@@ -1,5 +1,5 @@
 // Checks that the cards, the pick table and the skill lists carry the same names, and that the plugin folder stays script free.
-// Run with: node --test
+// Run with: npm test
 
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
