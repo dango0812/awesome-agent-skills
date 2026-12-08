@@ -1,98 +1,140 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='440' viewBox='0 0 1040 440' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
+<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='590' viewBox='0 0 1040 590' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
   <defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8b95a1'/></marker></defs>
-  <rect width='1040' height='440' fill='#ffffff'/>
-  <text x='24' y='38' font-size='13' font-weight='600' fill='#8b95a1'>Merged from</text>
-  <rect x='24' y='52' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='70' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>gstack</text>
-  <path d='M208 66H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='85' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='103' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>superpowers</text>
-  <path d='M208 99H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='118' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='136' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>ponytail</text>
-  <path d='M208 132H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='151' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='169' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>caveman</text>
-  <path d='M208 165H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='184' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='202' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>mattpocock/skills</text>
-  <path d='M208 198H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='217' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='235' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>addyosmani/agent-skills</text>
-  <path d='M208 231H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='250' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='268' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>anthropics/skills</text>
-  <path d='M208 264H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='283' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='301' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>vercel-labs/agent-skills</text>
-  <path d='M208 297H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='316' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='334' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>karpathy guidelines</text>
-  <path d='M208 330H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='349' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='367' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>humanizer</text>
-  <path d='M208 363H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <rect x='24' y='382' width='184' height='28' rx='8' fill='#f2f4f6'/>
-  <text x='116' y='400' text-anchor='middle' font-size='12' font-weight='600' fill='#4e5968'>autoresearch</text>
-  <path d='M208 396H226' stroke='#d1d6db' stroke-width='1.5'/>
-  <path d='M226 66V396' stroke='#d1d6db' stroke-width='1.5'/>
-  <path d='M226 231H264' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <rect x='270' y='24' width='746' height='392' rx='16' fill='#f9fafb' stroke='#e5e8eb'/>
-  <text x='294' y='52' font-size='13' font-weight='600' fill='#8b95a1'>One skill set</text>
-  <rect x='294' y='66' width='698' height='56' rx='12' fill='#3182f6'/>
-  <text x='643' y='90' text-anchor='middle' font-size='15' font-weight='700' fill='#ffffff'>dispatch</text>
-  <text x='643' y='109' text-anchor='middle' font-size='12' fill='#d6e7ff'>one request, split into parallel tasks, merged back</text>
-  <path d='M359 122V144' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <text x='359' y='166' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Think</text>
-  <path d='M427 157l5 5l-5 5' fill='none' stroke='#b0b8c1' stroke-width='1.5'/>
-  <rect x='294' y='180' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='359' y='205' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>brainstorm</text>
-  <text x='359' y='223' text-anchor='middle' font-size='11' fill='#6b7684'>what and why</text>
-  <rect x='294' y='248' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='359' y='273' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>write-plan</text>
-  <text x='359' y='291' text-anchor='middle' font-size='11' fill='#6b7684'>small checked tasks</text>
-  <path d='M501 122V144' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <text x='501' y='166' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Build</text>
-  <path d='M569 157l5 5l-5 5' fill='none' stroke='#b0b8c1' stroke-width='1.5'/>
-  <rect x='436' y='180' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='501' y='205' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>lean-code</text>
-  <text x='501' y='223' text-anchor='middle' font-size='11' fill='#6b7684'>least new code</text>
-  <rect x='436' y='248' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='501' y='273' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>test-first</text>
-  <text x='501' y='291' text-anchor='middle' font-size='11' fill='#6b7684'>failing test first</text>
-  <rect x='436' y='316' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='501' y='341' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>root-cause</text>
-  <text x='501' y='359' text-anchor='middle' font-size='11' fill='#6b7684'>cause before fix</text>
-  <path d='M643 122V144' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <text x='643' y='166' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Check</text>
-  <path d='M711 157l5 5l-5 5' fill='none' stroke='#b0b8c1' stroke-width='1.5'/>
-  <rect x='578' y='180' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='643' y='205' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>code-review</text>
-  <text x='643' y='223' text-anchor='middle' font-size='11' fill='#6b7684'>problems in a diff</text>
-  <rect x='578' y='248' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='643' y='273' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>verify-work</text>
-  <text x='643' y='291' text-anchor='middle' font-size='11' fill='#6b7684'>proof before done</text>
-  <rect x='578' y='316' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='643' y='341' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>ui-quality</text>
-  <text x='643' y='359' text-anchor='middle' font-size='11' fill='#6b7684'>intentional UI</text>
-  <path d='M785 122V144' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <text x='785' y='166' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Ship</text>
-  <path d='M853 157l5 5l-5 5' fill='none' stroke='#b0b8c1' stroke-width='1.5'/>
-  <rect x='720' y='180' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='785' y='205' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>ship-it</text>
-  <text x='785' y='223' text-anchor='middle' font-size='11' fill='#6b7684'>commit, PR, release</text>
-  <rect x='720' y='248' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='785' y='273' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>plain-writing</text>
-  <text x='785' y='291' text-anchor='middle' font-size='11' fill='#6b7684'>reads like a person</text>
-  <path d='M927 122V144' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <text x='927' y='166' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Learn</text>
-  <rect x='862' y='180' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='927' y='205' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>experiment-loop</text>
-  <text x='927' y='223' text-anchor='middle' font-size='11' fill='#6b7684'>keep or revert</text>
-  <rect x='862' y='248' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='927' y='273' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>retro</text>
-  <text x='927' y='291' text-anchor='middle' font-size='11' fill='#6b7684'>lessons that last</text>
-  <rect x='862' y='316' width='130' height='58' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='927' y='341' text-anchor='middle' font-size='13' font-weight='600' fill='#1b64da'>handoff</text>
-  <text x='927' y='359' text-anchor='middle' font-size='11' fill='#6b7684'>state for next time</text>
+  <rect width='1040' height='590' fill='#ffffff'/>
+  <rect x='24' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
+  <circle cx='52' cy='54' r='11' fill='#f2f4f6'/>
+  <text x='52' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>1</text>
+  <text x='72' y='59' font-size='15' font-weight='700' fill='#191f28'>Request</text>
+  <text x='42' y='90' font-size='12.5' fill='#4e5968'>Put Q3 sales in Excel</text>
+  <text x='42' y='110' font-size='12.5' fill='#4e5968'>and make a deck from it</text>
+  <path d='M256 80H274' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
+  <rect x='278' y='24' width='230' height='112' rx='14' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
+  <circle cx='306' cy='54' r='11' fill='#ffffff'/>
+  <text x='306' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#3182f6'>2</text>
+  <text x='326' y='59' font-size='15' font-weight='700' fill='#ffffff'>dispatch</text>
+  <text x='296' y='90' font-size='12.5' fill='#d6e7ff'>the one skill installed</text>
+  <text x='296' y='110' font-size='12.5' fill='#d6e7ff'>always loaded, about 120 tokens</text>
+  <path d='M510 80H528' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
+  <rect x='532' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
+  <circle cx='560' cy='54' r='11' fill='#f2f4f6'/>
+  <text x='560' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>3</text>
+  <text x='580' y='59' font-size='15' font-weight='700' fill='#191f28'>Pick</text>
+  <path d='M764 80H782' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
+  <rect x='786' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
+  <circle cx='814' cy='54' r='11' fill='#f2f4f6'/>
+  <text x='814' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>4</text>
+  <text x='834' y='59' font-size='15' font-weight='700' fill='#191f28'>Read, then work</text>
+  <text x='804' y='90' font-size='12.5' fill='#4e5968'>opens 2 of the 19 cards</text>
+  <text x='804' y='110' font-size='12.5' fill='#4e5968'>the other 17 stay closed</text>
+  <text x='550' y='87' font-size='12.5' fill='#4e5968'>role</text>
+  <rect x='616' y='72' width='62' height='22' rx='11' fill='#e8f3ff'/>
+  <text x='647' y='87' text-anchor='middle' font-size='11' font-weight='600' fill='#1b64da'>analyst</text>
+  <rect x='684' y='72' width='75' height='22' rx='11' fill='#e8f3ff'/>
+  <text x='721.5' y='87' text-anchor='middle' font-size='11' font-weight='600' fill='#1b64da'>presenter</text>
+  <text x='550' y='115' font-size='12.5' fill='#4e5968'>keyword</text>
+  <rect x='616' y='100' width='50' height='22' rx='11' fill='#f2f4f6'/>
+  <text x='641' y='115' text-anchor='middle' font-size='11' font-weight='600' fill='#4e5968'>excel</text>
+  <rect x='672' y='100' width='43' height='22' rx='11' fill='#f2f4f6'/>
+  <text x='693.5' y='115' text-anchor='middle' font-size='11' font-weight='600' fill='#4e5968'>deck</text>
+  <rect x='24' y='160' width='992' height='300' rx='16' fill='#f9fafb' stroke='#e5e8eb'/>
+  <text x='46' y='190' font-size='13' font-weight='600' fill='#8b95a1'>One library, 19 cards</text>
+  <rect x='770' y='179' width='14' height='14' rx='4' fill='#3182f6'/>
+  <text x='790' y='190.5' font-size='11.5' fill='#4e5968'>opened for this request</text>
+  <rect x='922' y='179' width='14' height='14' rx='4' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='942' y='190.5' font-size='11.5' fill='#4e5968'>stays closed</text>
+  <text x='108' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Plan</text>
+  <rect x='46' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='108' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>brainstorm</text>
+  <text x='108' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>what and why</text>
+  <rect x='46' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='108' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>write-plan</text>
+  <text x='108' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>small checked tasks</text>
+  <rect x='46' y='342' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='108' y='361' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>split-work</text>
+  <text x='108' y='377' text-anchor='middle' font-size='10.5' fill='#6b7684'>parallel tasks</text>
+  <text x='244' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Build</text>
+  <rect x='182' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='244' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>lean-code</text>
+  <text x='244' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>least new code</text>
+  <rect x='182' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='244' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>test-first</text>
+  <text x='244' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>failing test first</text>
+  <rect x='182' y='342' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='244' y='361' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>ui-quality</text>
+  <text x='244' y='377' text-anchor='middle' font-size='10.5' fill='#6b7684'>intentional UI</text>
+  <text x='380' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Check</text>
+  <rect x='318' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='380' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>root-cause</text>
+  <text x='380' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>cause before fix</text>
+  <rect x='318' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='380' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>code-review</text>
+  <text x='380' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>problems in a diff</text>
+  <rect x='318' y='342' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='380' y='361' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>verify-work</text>
+  <text x='380' y='377' text-anchor='middle' font-size='10.5' fill='#6b7684'>proof before done</text>
+  <text x='516' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Ship</text>
+  <rect x='454' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='516' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>ship-it</text>
+  <text x='516' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>commit, PR, release</text>
+  <rect x='454' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='516' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>experiment-loop</text>
+  <text x='516' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>keep or revert</text>
+  <text x='652' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Learn</text>
+  <rect x='590' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='652' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>retro</text>
+  <text x='652' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>lessons that last</text>
+  <rect x='590' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='652' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>handoff</text>
+  <text x='652' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>state for next time</text>
+  <text x='788' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Docs</text>
+  <rect x='726' y='236' width='124' height='45' rx='10' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
+  <text x='788' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#ffffff'>slides</text>
+  <text x='788' y='271' text-anchor='middle' font-size='10.5' fill='#d6e7ff'>PPT and decks</text>
+  <rect x='726' y='289' width='124' height='45' rx='10' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
+  <text x='788' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#ffffff'>spreadsheet</text>
+  <text x='788' y='324' text-anchor='middle' font-size='10.5' fill='#d6e7ff'>Excel and CSV</text>
+  <rect x='726' y='342' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='788' y='361' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>document</text>
+  <text x='788' y='377' text-anchor='middle' font-size='10.5' fill='#6b7684'>Word and reports</text>
+  <rect x='726' y='395' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='788' y='414' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>pdf</text>
+  <text x='788' y='430' text-anchor='middle' font-size='10.5' fill='#6b7684'>read, make, fill</text>
+  <text x='924' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Write</text>
+  <rect x='862' y='236' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='924' y='255' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>work-writing</text>
+  <text x='924' y='271' text-anchor='middle' font-size='10.5' fill='#6b7684'>email and updates</text>
+  <rect x='862' y='289' width='124' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
+  <text x='924' y='308' text-anchor='middle' font-size='12.5' font-weight='600' fill='#1b64da'>plain-writing</text>
+  <text x='924' y='324' text-anchor='middle' font-size='10.5' fill='#6b7684'>reads like a person</text>
+  <text x='24' y='492' font-size='13' font-weight='600' fill='#8b95a1'>Merged from</text>
+  <rect x='24' y='504' width='61' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='54.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>gstack</text>
+  <rect x='93' y='504' width='94' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='140' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>superpowers</text>
+  <rect x='195' y='504' width='74' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='232' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>ponytail</text>
+  <rect x='277' y='504' width='68' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='311' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>caveman</text>
+  <rect x='353' y='504' width='133' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='419.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>mattpocock/skills</text>
+  <rect x='494' y='504' width='172' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='580' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>addyosmani/agent-skills</text>
+  <rect x='674' y='504' width='133' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='740.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>anthropics/skills</text>
+  <rect x='815' y='504' width='178' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='904' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>vercel-labs/agent-skills</text>
+  <rect x='24' y='538' width='146' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='97' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>karpathy guidelines</text>
+  <rect x='178' y='538' width='81' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='218.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>humanizer</text>
+  <rect x='267' y='538' width='100' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='317' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>autoresearch</text>
+  <rect x='375' y='538' width='81' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='415.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>OfficeCLI</text>
+  <rect x='464' y='538' width='107' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='517.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>tivojn/Office</text>
+  <rect x='579' y='538' width='120' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='639' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>marketingskills</text>
+  <rect x='707' y='538' width='107' height='26' rx='8' fill='#f2f4f6'/>
+  <text x='760.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>openai/skills</text>
 </svg>
