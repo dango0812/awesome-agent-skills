@@ -1,6 +1,6 @@
 # Sources
 
-Ten skill sets and one loop were read on 2026-12-08. All 214 skill names and descriptions were listed to find the themes, and 68 of the skills were opened to pull out their rules. A theme became a skill here when at least two of the sets cover it. Every skill in this repository is written from scratch. The ideas belong to the projects below.
+Fourteen skill sets and one loop were read on 2026-12-08. For the first ten sets, all 214 skill names and descriptions were listed to find the themes and 68 skills were opened to pull out their rules. Four more sets were read for the document and writing cards, with 17 skills opened. A theme became a card here when at least two of the sets cover it. Every card in this repository is written from scratch. The ideas belong to the projects below.
 
 | Set | Skills | License |
 | --- | --- | --- |
@@ -15,13 +15,18 @@ Ten skill sets and one loop were read on 2026-12-08. All 214 skill names and des
 | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | 1 | no license file at the root |
 | [blader/humanizer](https://github.com/blader/humanizer) | 1 | MIT |
 | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | the loop in program.md | MIT |
+| [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 12 | Apache-2.0 |
+| [tivojn/Office](https://github.com/tivojn/Office) | 3 | no license file at the root |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 53 | MIT |
+| [openai/skills](https://github.com/openai/skills) | 44 | per skill |
 
-## What each skill merges
+## What each card merges
 
-| Skill here | Same theme in |
+| Card here | Same theme in |
 | --- | --- |
-| `dispatch` | superpowers dispatching-parallel-agents, subagent-driven-development, using-superpowers. gstack router, captain. caveman cavecrew. mattpocock chief-of-staff, ask-matt. addyosmani using-agent-skills |
+| `dispatch`, the entry skill | superpowers using-superpowers. addyosmani using-agent-skills. gstack router. mattpocock ask-matt |
 | `brainstorm` | superpowers brainstorming. gstack office-hours, plan-ceo-review. mattpocock grilling, grill-me. addyosmani interview-me, idea-refine. karpathy guidelines |
+| `split-work` | superpowers dispatching-parallel-agents, subagent-driven-development. gstack captain. caveman cavecrew. mattpocock chief-of-staff |
 | `write-plan` | superpowers writing-plans. gstack plan-eng-review, spec, autoplan. mattpocock to-spec, to-tickets, research. addyosmani spec-driven-development, planning-and-task-breakdown, source-driven-development |
 | `lean-code` | ponytail. karpathy guidelines. caveman lean-build, surgical-patch, safe-refactor. addyosmani incremental-implementation, code-simplification |
 | `test-first` | superpowers test-driven-development. mattpocock tdd. addyosmani test-driven-development. gstack test-audit |
@@ -34,7 +39,16 @@ Ten skill sets and one loop were read on 2026-12-08. All 214 skill names and des
 | `experiment-loop` | karpathy autoresearch. gstack benchmark, eval-plan. addyosmani performance-optimization |
 | `retro` | gstack retro, learn, write-skill. mattpocock retro, writing-for-agents. superpowers writing-skills. anthropics skill-creator |
 | `handoff` | gstack context-save, context-restore. mattpocock handoff. addyosmani context-engineering. caveman-compress |
+| `slides` | anthropics pptx. OfficeCLI officecli-pptx, officecli-pitch-deck. tivojn PowerPoint |
+| `spreadsheet` | anthropics xlsx. OfficeCLI officecli-xlsx. tivojn Excel |
+| `document` | anthropics docx, doc-coauthoring. OfficeCLI officecli-docx. tivojn Word |
+| `pdf` | anthropics pdf. openai pdf. gstack make-pdf |
+| `work-writing` | anthropics internal-comms, doc-coauthoring. marketingskills copywriting, copy-editing, emails |
+
+## How the cards are picked
+
+Only `dispatch` is a skill, so only its description is loaded all the time. Its table lists every card with the roles it serves and what to pick it for. The agent matches the request against that table and opens only the cards that fit. The entry skill pattern comes from superpowers using-superpowers and addyosmani using-agent-skills. Keeping the cards out of the always loaded list is what this repository adds.
 
 ## Not merged
 
-Skills tied to one product or one file format stay in their own sets. Examples are the Vercel deploy skills, the iOS skills in gstack, and the docx, pdf, pptx and xlsx skills from Anthropic.
+Skills tied to one product stay in their own sets. Examples are the Vercel deploy skills and the iOS skills in gstack. The document cards here carry the rules for a good result. The scripts and the library details stay in their own sets, such as the docx, pdf, pptx and xlsx skills from Anthropic and the OfficeCLI skills.
