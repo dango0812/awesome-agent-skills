@@ -1,29 +1,45 @@
 # awesome-agent-skills
 
-Skills any AI agent can use. The useful parts of well-known repositories, collected in one place. One install, every skill.
+English | [한국어](./README-ko_kr.md)
+
+Many well-known AI skill sets, searched and merged into one. Use AI well and efficiently without visiting each of them, with the latest trends already applied.
 
 ![Skill map](docs/skills-map.svg)
 
 ## Install
 
 ```bash
-git clone https://github.com/dango0812/awesome-agent-skills.git
-bash awesome-agent-skills/install.sh
+npx skills add dango0812/awesome-agent-skills
 ```
+
+Works with Claude Code, Codex, Cursor, OpenCode and other agents that read skills.
+
+| With | Command |
+| --- | --- |
+| pnpm | `pnpm dlx github:dango0812/awesome-agent-skills` |
+| Python | `uvx --from git+https://github.com/dango0812/awesome-agent-skills awesome-agent-skills` |
+| Claude Code plugin | `claude plugin marketplace add dango0812/awesome-agent-skills` then `claude plugin install awesome-agent-skills@dango0812` |
 
 ## Skills
 
 | Skill | Description |
 | --- | --- |
-| [`autoresearch`](skills/autoresearch) | The 5 minute keep or discard research loop on one NVIDIA GPU |
-| [`nanochat`](skills/nanochat) | Training, evaluating and chatting with a nanochat model |
-| [`autoresearch-macos`](skills/autoresearch-macos) | autoresearch on Apple Silicon or CPU with PyTorch |
-| [`autoresearch-mlx`](skills/autoresearch-mlx) | autoresearch on Apple Silicon with MLX and a multi-seed gate |
-| [`autoresearch-win-rtx`](skills/autoresearch-win-rtx) | autoresearch on Windows with a desktop RTX card |
-| [`autoresearch-amd`](skills/autoresearch-amd) | autoresearch on an AMD card through ROCm |
-| [`autoresearch-small-compute`](skills/autoresearch-small-compute) | Shrinking the defaults for a laptop or a small GPU |
-| [`experiment-loop`](skills/experiment-loop) | The same loop on any project with one number to move |
-| [`results-review`](skills/results-review) | Turning a night of runs into a short report |
+| [`dispatch`](skills/dispatch) | Splits one request into parallel tasks and merges the results |
+| [`brainstorm`](skills/brainstorm) | Settles what to build and why before any code |
+| [`write-plan`](skills/write-plan) | Breaks work into small tasks that each end with a check |
+| [`lean-code`](skills/lean-code) | Solves the task with the least new code |
+| [`test-first`](skills/test-first) | A failing test first, then just enough code |
+| [`root-cause`](skills/root-cause) | Finds the cause of a bug before fixing it |
+| [`code-review`](skills/code-review) | Finds real problems in a diff and handles feedback |
+| [`verify-work`](skills/verify-work) | Proves it works before saying it is done |
+| [`ui-quality`](skills/ui-quality) | Interfaces that look intentional and work for everyone |
+| [`ship-it`](skills/ship-it) | Clean commits, pull requests and releases |
+| [`plain-writing`](skills/plain-writing) | Words that read like a person wrote them |
+| [`experiment-loop`](skills/experiment-loop) | Improves one number through experiments that are kept or reverted |
+| [`retro`](skills/retro) | Turns mistakes into lasting improvements |
+| [`handoff`](skills/handoff) | Saves the state so the next session can continue |
+
+Where each one came from is in [docs/sources.md](docs/sources.md).
 
 ## License
 

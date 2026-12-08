@@ -1,15 +1,40 @@
-# What came from where
+# Sources
 
-Every skill was written from the public material of its source. This is the list, so anyone can check a skill against the original.
+Ten skill sets and one loop were read on 2026-12-08. All 214 skill names and descriptions were listed to find the themes, and 68 of the skills were opened to pull out their rules. A theme became a skill here when at least two of the sets cover it. Every skill in this repository is written from scratch. The ideas belong to the projects below.
 
-| Skill | Read | Kept |
+| Set | Skills | License |
 | --- | --- | --- |
-| `autoresearch` | README, `program.md`, file list | The three files and who edits them. Setup commands. Run tag and branch naming. The loop steps. `results.tsv` columns with the example rows. The 5 minute budget, the 10 minute kill, VRAM as a soft limit, the simplicity rule, what `val_bpb` is, the rule to never stop and ask. Added an ordered idea list and a `program.md` template. |
-| `nanochat` | README | The single `--depth` dial. `uv sync` extras. The speedrun, chat, research run and CPU commands. `NANOCHAT_DTYPE` and the precision table per platform. Module and script layout. `val_bpb`, CORE and MFU. The rule about disclosing LLM-written code in PRs. Added a note on which pieces to borrow when porting autoresearch. |
-| `autoresearch-macos` | README | MPS and CPU support. FlashAttention-3 dropped for SDPA. The `torch.compile`, batch size and optimizer dtype changes. The TinyStories tip. The leftover "NVIDIA required" sentence, kept as a warning. Added a troubleshooting table. |
-| `autoresearch-mlx` | README | MLX backend. AdamW only. Smaller eval budget. 6 to 7 minutes per run. `rigor.py` commands, seeds and confidence. `rigor_ledger.jsonl`. The 0.03 noise band. The public walk from 2.667 to 1.808 and the M4 Max and Mac Mini numbers. Added a keep policy that uses the gate, and MLX coding notes. |
-| `autoresearch-win-rtx` | README | TinyStories as the default dataset. SDPA and eager mode. VRAM floors per GPU generation and the supported card list. PowerShell install. `--smoke-test`. The autotune cache and its two env vars. The stated non-goals. Added PowerShell loop commands and the usual Windows slowdowns. |
-| `autoresearch-amd` | README, the "Notable forks" list upstream | The README does not say what changed for ROCm, so the skill starts with a diff against upstream and a device check. Added ROCm replacements for the CUDA-only parts and the HIP env vars that come up. |
-| `autoresearch-small-compute` | The upstream README section on small machines | The order of changes. TinyStories, smaller `vocab_size`, shorter `MAX_SEQ_LEN` with a bigger `DEVICE_BATCH_SIZE`, fewer `EVAL_TOKENS`, lower `DEPTH`, `WINDOW_PATTERN = "L"`, smaller `TOTAL_BATCH_SIZE`. Added starting values per machine and a checklist for whether the shrink worked. |
-| `experiment-loop` | The shape of `program.md` | Setup, rules, logging, loop, and the keep or revert habit. The GPU parts are replaced by a metric command, a list of editable files and a guardrail command. |
-| `results-review` | The `results.tsv` format | The five columns and the status values, read by a small script that prints baseline, best, delta and each keep. |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | 74 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | 15 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 6 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | 22 | Apache-2.0 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 40 | MIT |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 26 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | 20 | per skill |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 9 | no license file at the root |
+| [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | 1 | no license file at the root |
+| [blader/humanizer](https://github.com/blader/humanizer) | 1 | MIT |
+| [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | the loop in program.md | MIT |
+
+## What each skill merges
+
+| Skill here | Same theme in |
+| --- | --- |
+| `dispatch` | superpowers dispatching-parallel-agents, subagent-driven-development, using-superpowers. gstack router, captain. caveman cavecrew. mattpocock chief-of-staff, ask-matt. addyosmani using-agent-skills |
+| `brainstorm` | superpowers brainstorming. gstack office-hours, plan-ceo-review. mattpocock grilling, grill-me. addyosmani interview-me, idea-refine. karpathy guidelines |
+| `write-plan` | superpowers writing-plans. gstack plan-eng-review, spec, autoplan. mattpocock to-spec, to-tickets, research. addyosmani spec-driven-development, planning-and-task-breakdown, source-driven-development |
+| `lean-code` | ponytail. karpathy guidelines. caveman lean-build, surgical-patch, safe-refactor. addyosmani incremental-implementation, code-simplification |
+| `test-first` | superpowers test-driven-development. mattpocock tdd. addyosmani test-driven-development. gstack test-audit |
+| `root-cause` | superpowers systematic-debugging. mattpocock diagnosing-bugs. addyosmani debugging-and-error-recovery. caveman investigate-first |
+| `code-review` | gstack review. ponytail-review. caveman-review. mattpocock code-review. addyosmani code-review-and-quality, doubt-driven-development, security-and-hardening. superpowers requesting-code-review, receiving-code-review |
+| `verify-work` | superpowers verification-before-completion. caveman verify-and-stop. gstack qa, browse. addyosmani browser-testing-with-devtools. anthropics webapp-testing |
+| `ui-quality` | anthropics frontend-design. vercel web-design-guidelines, react-best-practices. gstack design-review. addyosmani frontend-ui-engineering, accessibility-engineering |
+| `ship-it` | gstack ship, document-release, careful. superpowers finishing-a-development-branch. mattpocock pr, git-guardrails-claude-code. addyosmani git-workflow-and-versioning, shipping-and-launch. caveman-commit |
+| `plain-writing` | humanizer. caveman. ponytail. vercel writing-guidelines. mattpocock writing-shape. anthropics doc-coauthoring |
+| `experiment-loop` | karpathy autoresearch. gstack benchmark, eval-plan. addyosmani performance-optimization |
+| `retro` | gstack retro, learn, write-skill. mattpocock retro, writing-for-agents. superpowers writing-skills. anthropics skill-creator |
+| `handoff` | gstack context-save, context-restore. mattpocock handoff. addyosmani context-engineering. caveman-compress |
+
+## Not merged
+
+Skills tied to one product or one file format stay in their own sets. Examples are the Vercel deploy skills, the iOS skills in gstack, and the docx, pdf, pptx and xlsx skills from Anthropic.
