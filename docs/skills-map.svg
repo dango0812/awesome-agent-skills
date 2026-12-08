@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b95a1"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3182f6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- column labels -->
+  <text x="135" y="36" text-anchor="middle" font-size="13" fill="#8b95a1" font-weight="600">SOURCE REPOSITORIES</text>
+  <text x="480" y="36" text-anchor="middle" font-size="13" fill="#8b95a1" font-weight="600">DISTILLED SKILLS</text>
+  <text x="820" y="36" text-anchor="middle" font-size="13" fill="#8b95a1" font-weight="600">EXTENSION SKILLS</text>
+
+  <!-- source column -->
+  <g>
+    <rect x="40" y="60" width="190" height="56" rx="12" fill="#f2f4f6" stroke="#e5e8eb"/>
+    <text x="135" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#191f28">karpathy/nanochat</text>
+    <text x="135" y="102" text-anchor="middle" font-size="11" fill="#6b7684">full training harness</text>
+
+    <rect x="40" y="150" width="190" height="56" rx="12" fill="#e8f3ff" stroke="#c9e2ff"/>
+    <text x="135" y="173" text-anchor="middle" font-size="13" font-weight="600" fill="#1b64da">karpathy/autoresearch</text>
+    <text x="135" y="192" text-anchor="middle" font-size="11" fill="#3182f6">program.md + train.py loop</text>
+
+    <rect x="40" y="250" width="190" height="48" rx="12" fill="#f2f4f6" stroke="#e5e8eb"/>
+    <text x="135" y="270" text-anchor="middle" font-size="11.5" font-weight="600" fill="#191f28">miolini/autoresearch-macos</text>
+    <text x="135" y="287" text-anchor="middle" font-size="11" fill="#6b7684">PyTorch MPS / CPU</text>
+
+    <rect x="40" y="320" width="190" height="48" rx="12" fill="#f2f4f6" stroke="#e5e8eb"/>
+    <text x="135" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#191f28">trevin-creator/autoresearch-mlx</text>
+    <text x="135" y="357" text-anchor="middle" font-size="11" fill="#6b7684">MLX + rigor gate</text>
+
+    <rect x="40" y="390" width="190" height="48" rx="12" fill="#f2f4f6" stroke="#e5e8eb"/>
+    <text x="135" y="410" text-anchor="middle" font-size="11.5" font-weight="600" fill="#191f28">jsegov/autoresearch-win-rtx</text>
+    <text x="135" y="427" text-anchor="middle" font-size="11" fill="#6b7684">Windows consumer RTX</text>
+
+    <rect x="40" y="460" width="190" height="48" rx="12" fill="#f2f4f6" stroke="#e5e8eb"/>
+    <text x="135" y="480" text-anchor="middle" font-size="11.5" font-weight="600" fill="#191f28">andyluo7/autoresearch</text>
+    <text x="135" y="497" text-anchor="middle" font-size="11" fill="#6b7684">AMD ROCm</text>
+  </g>
+
+  <!-- nanochat -> autoresearch (derived from) -->
+  <path d="M 135 116 L 135 150" stroke="#8b95a1" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="143" y="137" font-size="10" fill="#8b95a1">simplified into</text>
+
+  <!-- autoresearch -> forks -->
+  <path d="M 40 190 L 26 190 L 26 484" stroke="#8b95a1" stroke-width="1.5" fill="none"/>
+  <path d="M 26 274 L 40 274" stroke="#8b95a1" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 26 344 L 40 344" stroke="#8b95a1" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 26 414 L 40 414" stroke="#8b95a1" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 26 484 L 40 484" stroke="#8b95a1" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="46" y="228" font-size="10" fill="#8b95a1">forked</text>
+
+  <!-- skill column -->
+  <g>
+    <rect x="380" y="60" width="200" height="56" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="480" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#191f28">nanochat</text>
+    <text x="480" y="102" text-anchor="middle" font-size="11" fill="#6b7684">depth dial, dtype, structure</text>
+
+    <rect x="380" y="150" width="200" height="56" rx="12" fill="#3182f6" stroke="#3182f6"/>
+    <text x="480" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">autoresearch</text>
+    <text x="480" y="192" text-anchor="middle" font-size="11" fill="#d6e7ff">loop · TSV format · program.md</text>
+
+    <rect x="380" y="250" width="200" height="48" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="480" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="#191f28">autoresearch-macos</text>
+    <text x="480" y="287" text-anchor="middle" font-size="11" fill="#6b7684">SDPA fallback, MPS fixes</text>
+
+    <rect x="380" y="320" width="200" height="48" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="480" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="#191f28">autoresearch-mlx</text>
+    <text x="480" y="357" text-anchor="middle" font-size="11" fill="#6b7684">rigor.py multi-seed keeps</text>
+
+    <rect x="380" y="390" width="200" height="48" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="480" y="410" text-anchor="middle" font-size="12" font-weight="600" fill="#191f28">autoresearch-win-rtx</text>
+    <text x="480" y="427" text-anchor="middle" font-size="11" fill="#6b7684">VRAM floors, autotune cache</text>
+
+    <rect x="380" y="460" width="200" height="48" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="480" y="480" text-anchor="middle" font-size="12" font-weight="600" fill="#191f28">autoresearch-amd</text>
+    <text x="480" y="497" text-anchor="middle" font-size="11" fill="#6b7684">ROCm checks, CUDA-only swaps</text>
+  </g>
+
+  <!-- source -> skill arrows -->
+  <path d="M 230 88 L 380 88" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M 230 178 L 380 178" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M 230 274 L 380 274" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M 230 344 L 380 344" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M 230 414 L 380 414" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M 230 484 L 380 484" stroke="#3182f6" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="305" y="170" text-anchor="middle" font-size="10" fill="#3182f6">README + program.md</text>
+
+  <!-- fork skills depend on autoresearch skill (dashed) -->
+  <path d="M 600 178 L 620 178 L 620 484 L 580 484" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 620 274 L 580 274" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 620 344 L 580 344" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 620 414 L 580 414" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  <text x="626" y="226" font-size="10" fill="#8b95a1">loads the loop from</text>
+  <path d="M 580 178 L 600 178" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+
+  <!-- extension column -->
+  <g>
+    <rect x="720" y="130" width="200" height="56" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="820" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">autoresearch-small-compute</text>
+    <text x="820" y="172" text-anchor="middle" font-size="11" fill="#15803d">shrink ladder for laptops</text>
+
+    <rect x="720" y="250" width="200" height="56" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="820" y="273" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">experiment-loop</text>
+    <text x="820" y="292" text-anchor="middle" font-size="11" fill="#15803d">same loop, any metric</text>
+
+    <rect x="720" y="370" width="200" height="56" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="820" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">results-review</text>
+    <text x="820" y="412" text-anchor="middle" font-size="11" fill="#15803d">results.tsv to report</text>
+  </g>
+
+  <!-- autoresearch -> extensions -->
+  <path d="M 580 165 C 660 165, 660 158, 720 158" stroke="#22c55e" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 580 190 C 660 190, 660 278, 720 278" stroke="#22c55e" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 580 198 C 670 198, 670 398, 720 398" stroke="#22c55e" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- legend -->
+  <g font-size="11" fill="#6b7684">
+    <line x1="30" y1="540" x2="60" y2="540" stroke="#3182f6" stroke-width="1.5"/>
+    <text x="66" y="544">content distilled from</text>
+    <line x1="210" y1="540" x2="240" y2="540" stroke="#b0b8c1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="246" y="544">skill loads another skill</text>
+    <line x1="400" y1="540" x2="430" y2="540" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="436" y="544">pattern generalized into</text>
+  </g>
+</svg>
