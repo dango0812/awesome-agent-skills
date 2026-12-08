@@ -1,4 +1,4 @@
-// Checks that the cards, the pick table and the readmes list the same names, and that the plugin folder stays script free.
+// Checks that the cards, the pick table and the skill lists carry the same names, and that the plugin folder stays script free.
 // Run with: node --test
 
 import assert from 'node:assert/strict';
@@ -39,8 +39,8 @@ test('every card opens with its name, a description and a core that fits in twel
   }
 });
 
-test('the readmes list every card', () => {
-  for (const file of [join(ROOT, 'README.md'), join(ROOT, 'README-ko_kr.md'), join(PLUGIN, 'README.md')]) {
+test('the skill list and the plugin readme name every card', () => {
+  for (const file of [join(ROOT, 'docs', 'sources.md'), join(PLUGIN, 'README.md')]) {
     const text = read(file);
     for (const name of cards) assert.ok(text.includes(name), name + ' is missing in ' + file);
   }
