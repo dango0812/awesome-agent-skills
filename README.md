@@ -14,8 +14,19 @@ Use AI efficiently with one skill set, without having to find and download many 
 
 ## Install
 
+### macOS, Windows, Linux
+
 ```bash
-npx skills add dango0812/awesome-agent-skills
+npx skills add dango0812/awesome-agent-skills -g
+```
+
+Needs Node.js. Installs into Claude Code, Codex, Cursor and others, and works from the next session.
+
+### Claude Code
+
+```
+/plugin marketplace add dango0812/awesome-agent-skills
+/plugin install awesome-agent-skills@dango0812
 ```
 
 ## Skills
