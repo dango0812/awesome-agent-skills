@@ -7,7 +7,7 @@ Workbooks that recalculate, read clearly and have no errors.
 - Follow the spec to the letter. The tab names, headers and formulas the user named stay exactly as given.
 - Calculate with formulas, never pasted results. Change an input and the sheet must update.
 - Keep inputs, calculations and results apart, and put every assumption in its own labeled cell.
-- Zero formula errors. Recalculate and scan for error values before you hand it over.
+- Zero formula errors. Read every formula back and check its ranges before you hand it over.
 - Editing an existing file? Its conventions beat every rule here. Work on a copy.
 
 ## Structure
@@ -45,7 +45,8 @@ Workbooks that recalculate, read clearly and have no errors.
 
 ## Check
 
-- Recalculate with a real engine, such as LibreOffice or Excel, then search every sheet for error values.
+- Recalculate when LibreOffice or Excel is already installed, then search every sheet for error values. Do not install one for this.
+- Without an engine, read every formula back and check that its ranges cover the rows you meant.
 - A formula that evaluates is not yet a formula that is right. Check a few totals by hand or with a second method.
 - Change one input and watch the results move.
 - Reading a file with a library returns formulas or values, not both. Never save a values only load over the original, it wipes the formulas.
