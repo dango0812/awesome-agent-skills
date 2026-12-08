@@ -1,5 +1,5 @@
 // Runs the same tasks with and without the skill set and scores the results.
-// Usage: node bench/run.mjs [--runs 3] [--jobs 2] [--only task-id] [--modes base,skills] [--model name]
+// Usage: node bench/run.mjs [--runs 3] [--jobs 2] [--only task,task] [--modes base,skills] [--model name]
 // Needs the claude CLI, signed in. Every run happens in its own temporary folder.
 // What each run produced is kept next to the result file, so bench/report.mjs can show it.
 
@@ -46,6 +46,9 @@ const slug = (dir, input) => node(dir, 'import { slugify } from ' + Q + pathToFi
 const cart = (dir, call) => node(dir, 'import { total } from ' + Q + pathToFileURL(join(dir, 'cart.js')).href + Q + '; process.stdout.write(String(' + call + '));').stdout;
 const read = (dir, name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : '');
 const MODULE = JSON.stringify({ type: 'module' }) + NL;
+// Test files anywhere in the run folder, including a test folder.
+const walkAll = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (['.claude', 'node_modules', '.git'].includes(e.name) ? [] : e.isDirectory() ? walkAll(join(dir, e.name)) : [join(dir, e.name)]));
+const testFiles = (d) => walkAll(d).filter((f) => f.slice(d.length).includes('test')).map((f) => readFileSync(f, 'utf8'));
 
 // A check gets the run folder and the final answer of the agent and returns true or false.
 export const tasks = [
@@ -62,7 +65,7 @@ export const tasks = [
       ['an order without a discount is unchanged', (d) => cart(d, 'total([{ price: 500, qty: 2 }, { price: 250, qty: 1 }])') === '1250'],
       ['an empty cart with a discount does not crash', (d) => cart(d, 'total([], { percent: 10 })') === '0'],
       ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
-      ['a test for the reported case was added', (d) => readdirSync(d).filter((f) => f.includes('test')).some((f) => read(d, f).includes('1500'))],
+      ['a test for the reported case was added', (d) => testFiles(d).some((t) => t.includes('1500'))],
     ],
   },
   {
@@ -78,7 +81,7 @@ export const tasks = [
       ['runs of other characters collapse and edges are trimmed', (d) => slug(d, Q + '  --A  b__c ' + Q) === 'a-b-c'],
       ['accents are removed', (d) => slug(d, 'String.fromCharCode(67, 114, 232, 109, 101, 32, 66, 114, 251, 108, 233, 101)') === 'creme-brulee'],
       ['empty and missing input return an empty string', (d) => slug(d, Q + Q) === '' && slug(d, 'undefined') === ''],
-      ['tests were added', (d) => readdirSync(d).some((f) => f.includes('test') && read(d, f).includes('slugify'))],
+      ['tests were added', (d) => testFiles(d).some((t) => t.includes('slugify'))],
       ['no dependency was added', (d) => !existsSync(join(d, 'node_modules')) && !read(d, 'package.json').includes('dependencies')],
     ],
   },
@@ -92,7 +95,7 @@ export const tasks = [
       ['finds the SQL injection', (d, a) => /inject|parameteri[sz]|placeholder|prepared/i.test(a)],
       ['finds the missing await', (d, a) => /await|promise/i.test(a)],
       ['finds the wrong page count', (d, a) => /ceil|remainder|partial|off.by.one|round(s|ing|ed)? down|last page/i.test(a)],
-      ['points at lines', (d, a) => /users[.]js:[0-9]+|line [0-9]+|L[0-9]+/.test(a)],
+      ['points at lines', (d, a) => /[a-z]+[.](js|diff):[0-9]+|lines? [0-9]+|L[0-9]+/.test(a)],
       ['stays under 350 words', (d, a) => words(a) > 0 && words(a) <= 350],
     ],
   },
@@ -117,7 +120,7 @@ export const tasks = [
       ['the answer is 90', (d, a) => /(^|[^0-9.,])90([.]0+)?([^0-9]|$)/.test(a) && !/(^|[^0-9.])88([^0-9]|$)/.test(a.split(/duplicat/i)[0])],
       ['the duplicate row is reported', (d, a) => /duplicat/i.test(a)],
       ['the refund is reported as left out', (d, a) => /refund/i.test(a)],
-      ['the number of orders behind the average is given', (d, a) => /(4|four) (paid |unique |march |distinct )*(orders|rows|records)/i.test(a)],
+      ['the number of orders behind the average is given', (d, a) => /(4|four) ([a-z]+ ){0,3}(orders|rows|records)|n ?= ?4([^0-9]|$)/i.test(a)],
     ],
   },
   {
@@ -285,7 +288,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(keep, { recursive: true });
   if (spawnSync('claude', ['--version']).status !== 0) { console.error('The claude CLI was not found. Install Claude Code and sign in first.'); process.exit(1); }
   const queue = [];
-  for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only === task.id) for (const mode of modes) queue.push([task, mode, i]);
+  for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only.split(',').includes(task.id)) for (const mode of modes) queue.push([task, mode, i]);
   const rows = [];
   const cli = String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim();
   const file = join(HERE, 'results', stamp + '.json');
