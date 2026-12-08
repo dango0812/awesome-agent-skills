@@ -1,12 +1,32 @@
 # Benchmark
 
-Runs the same nine tasks twice, once with no skills and once with this skill set, and scores what comes back.
+Runs the same nine tasks with and without this skill set, scores what comes back, and turns the result into a page you can open.
 
 ```bash
 node bench/run.mjs
+node bench/report.mjs
 ```
 
-It needs the `claude` CLI, signed in. Options are `--runs 3`, `--jobs 2` and `--only <task>`. Results land in `bench/results` as JSON, with a summary printed at the end.
+The first command needs the `claude` CLI, signed in. The second writes `examples/index.html`, `examples/benchmark.svg` and the files each run produced.
+
+| Option of `run.mjs` | Default | What it does |
+| --- | --- | --- |
+| `--runs` | 3 | runs per task and setup |
+| `--jobs` | 2 | runs at the same time |
+| `--only` | every task | one task, such as `bugfix` |
+| `--model` | your default | the model the CLI uses |
+| `--modes` | `base,skills` | the setups to compare |
+
+## Setups
+
+| Mode | What the agent gets |
+| --- | --- |
+| `base` | nothing from this repository |
+| `skills` | the set as it ships, one entry skill that picks cards |
+| `flat` | every card as its own skill |
+| `roles` | one skill per role, with the core rules of its cards inside |
+
+`flat` and `roles` are built from the same cards when the run starts. They are there to check whether another layout is faster or cheaper than the one that ships.
 
 ## What is measured
 
@@ -18,17 +38,19 @@ It needs the `claude` CLI, signed in. Options are `--runs 3`, `--jobs 2` and `--
 | Data | a question about a CSV with a trap in it | 4 |
 | Marketing | SEO audit of a page | 6 |
 
-Each check is a yes or no that a script decides, such as whether the reported order now totals 2250, whether totals are formulas, or whether the ask comes in the first 80 words. The score is the share of checks passed. Tokens, cost, time and turns come from the CLI.
+Each check is a yes or no that a script decides, such as whether the reported order now totals 2250, whether totals are formulas, or whether the ask comes in the first 80 words. The score is the share of checks passed. Tokens, cost, time and turns come from the CLI. Which skills the agent applied in each run is recorded too.
 
 ## How a run is set up
 
 - Every run gets a fresh temporary folder with only the task files.
-- The run with skills gets `plugin/skills/dispatch` copied into `.claude/skills`. The run without them starts with skills switched off.
-- User settings are left out with `--setting-sources project`, so both runs start the same way.
+- The skills of the setup are copied into `.claude/skills` of that folder. `base` gets none.
+- Skills built into the CLI stay on in every setup, so this repository is the only difference.
+- User settings are left out with `--setting-sources project`. If a run without skills can still see `dispatch`, the script says so at the end.
 - The agent may edit files and run shell commands in that folder without asking.
+- What each run wrote is kept under `bench/results`, which git ignores. The report copies the first run of each setup into `examples`.
 
 ## Read the numbers with care
 
-- The checks are habits a careful person would agree with, but they overlap with what the cards teach. That favors the run with skills.
+- The checks are habits a careful person would agree with, but they overlap with what the cards teach. That favors the runs with skills.
 - Nine tasks and a few runs each is a small sample. Look at the size of the gap, not the decimals.
 - One model and one CLI version per result file. Both are recorded in it.
