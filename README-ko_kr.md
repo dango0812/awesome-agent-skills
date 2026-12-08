@@ -6,6 +6,20 @@
 
 ![Skill map](docs/skills-map.svg)
 
+## 동작 방식
+
+1. 평소처럼 요청합니다.
+2. 항상 로드되는 스킬은 `dispatch` 하나입니다. 요청한 사람의 역할과 요청에 담긴 키워드를 카드 표와 맞춰 봅니다.
+3. 24개 카드 중 맞는 카드만 엽니다. 보통 1~3개입니다.
+4. AI가 그 카드의 규칙대로 작업합니다.
+
+## 장점
+
+- 토큰을 적게 씁니다. 카드가 몇 개든 항상 로드되는 것은 설명 하나, 약 120 토큰입니다.
+- 한곳에서 관리합니다. 17개 스킬셋의 규칙을 라이브러리 하나에 모아 두었습니다.
+- 개발 작업만이 아닙니다. PPT, 엑셀, 워드, PDF, SEO, 마케팅 문구, 자료 조사, 회의록, 데이터 분석 카드가 있습니다.
+- 결과가 고르게 나옵니다. 카드마다 여러 스킬셋이 공통으로 강조하는 규칙을 맨 위에 두었습니다.
+
 ## 설치
 
 ```bash
@@ -37,6 +51,11 @@ npx skills add dango0812/awesome-agent-skills
 | [`pdf`](plugin/skills/dispatch/library/pdf.md) | PDF를 읽고, 만들고, 채우고, 합친 뒤 눈으로 확인합니다 |
 | [`work-writing`](plugin/skills/dispatch/library/work-writing.md) | 바쁜 사람이 바로 움직일 수 있는 메일, 보고, 공지를 씁니다 |
 | [`plain-writing`](plugin/skills/dispatch/library/plain-writing.md) | 사람이 쓴 것처럼 읽히는 글을 씁니다 |
+| [`marketing-copy`](plugin/skills/dispatch/library/marketing-copy.md) | 한 사람에게 한 가지를 분명히 말하는 랜딩 페이지, 광고, SNS 문구를 씁니다 |
+| [`seo`](plugin/skills/dispatch/library/seo.md) | 검색 엔진과 AI 답변이 찾고 읽고 인용할 수 있는 페이지를 만듭니다 |
+| [`research`](plugin/skills/dispatch/library/research.md) | 자료를 찾아 검증하고 출처와 함께 정리합니다 |
+| [`meeting-notes`](plugin/skills/dispatch/library/meeting-notes.md) | 회의 전 안건과 회의 후 결정 사항, 담당자를 정리합니다 |
+| [`data-analysis`](plugin/skills/dispatch/library/data-analysis.md) | 데이터로 질문에 답하고 공유 전에 결과를 검증합니다 |
 
 각 스킬의 출처는 [docs/sources.md](docs/sources.md)에 정리되어 있습니다.
 
