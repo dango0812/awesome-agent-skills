@@ -62,7 +62,7 @@
 
     <rect x="380" y="150" width="200" height="56" rx="12" fill="#3182f6" stroke="#3182f6"/>
     <text x="480" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">autoresearch</text>
-    <text x="480" y="192" text-anchor="middle" font-size="11" fill="#d6e7ff">loop · TSV format · program.md</text>
+    <text x="480" y="192" text-anchor="middle" font-size="11" fill="#d6e7ff">loop, TSV format, program.md</text>
 
     <rect x="380" y="250" width="200" height="48" rx="12" fill="#ffffff" stroke="#3182f6" stroke-width="1.5"/>
     <text x="480" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="#191f28">autoresearch-macos</text>
