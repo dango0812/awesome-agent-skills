@@ -23,9 +23,9 @@
   <rect x='786' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
   <circle cx='814' cy='54' r='11' fill='#f2f4f6'/>
   <text x='814' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>4</text>
-  <text x='834' y='59' font-size='15' font-weight='700' fill='#191f28'>Read, then work</text>
-  <text x='804' y='90' font-size='12.5' fill='#4e5968'>opens 2 of the 24 cards</text>
-  <text x='804' y='110' font-size='12.5' fill='#4e5968'>the other 22 stay closed</text>
+  <text x='834' y='59' font-size='15' font-weight='700' fill='#191f28'>Apply and work</text>
+  <text x='804' y='90' font-size='12.5' fill='#4e5968'>2 of the 24 skills applied</text>
+  <text x='804' y='110' font-size='12.5' fill='#4e5968'>work follows their rules</text>
   <text x='550' y='87' font-size='12.5' fill='#4e5968'>role</text>
   <rect x='616' y='72' width='62' height='22' rx='11' fill='#e8f3ff'/>
   <text x='647' y='87' text-anchor='middle' font-size='11' font-weight='600' fill='#1b64da'>analyst</text>
@@ -37,11 +37,11 @@
   <rect x='672' y='100' width='43' height='22' rx='11' fill='#f2f4f6'/>
   <text x='693.5' y='115' text-anchor='middle' font-size='11' font-weight='600' fill='#4e5968'>deck</text>
   <rect x='24' y='160' width='992' height='300' rx='16' fill='#f9fafb' stroke='#e5e8eb'/>
-  <text x='46' y='190' font-size='13' font-weight='600' fill='#8b95a1'>One library, 24 cards</text>
+  <text x='46' y='190' font-size='13' font-weight='600' fill='#8b95a1'>One library, 24 skills</text>
   <rect x='770' y='179' width='14' height='14' rx='4' fill='#3182f6'/>
-  <text x='790' y='190.5' font-size='11.5' fill='#4e5968'>opened for this request</text>
+  <text x='790' y='190.5' font-size='11.5' fill='#4e5968'>used for this request</text>
   <rect x='922' y='179' width='14' height='14' rx='4' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='942' y='190.5' font-size='11.5' fill='#4e5968'>stays closed</text>
+  <text x='942' y='190.5' font-size='11.5' fill='#4e5968'>not used</text>
   <text x='96.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Plan</text>
   <rect x='40' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
   <text x='96.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>brainstorm</text>
