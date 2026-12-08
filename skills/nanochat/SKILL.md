@@ -5,7 +5,7 @@ description: Work inside a karpathy/nanochat checkout, the full LLM training har
 
 # nanochat
 
-A minimal, hackable, end-to-end LLM harness: tokenizer training, pretraining, SFT, RL, evaluation and a CLI chat. Designed for one 8×H100 node, but it runs on a single GPU, CPU and Apple MPS with reduced speed.
+A minimal, hackable, end-to-end LLM harness: tokenizer training, pretraining, SFT, RL, evaluation and a CLI chat. Designed for one 8xH100 node, but it runs on a single GPU, CPU and Apple MPS with reduced speed.
 
 ## One dial: `--depth`
 
@@ -24,10 +24,10 @@ uv sync --extra gpu --group dev   # adds pytest, matplotlib, transformers
 
 | Task | Command |
 | --- | --- |
-| Full GPT-2 pipeline (~1.5 h on 8×H100) | `bash runs/speedrun.sh` (run inside `screen`) |
+| Full GPT-2 pipeline (~1.5 h on 8xH100) | `bash runs/speedrun.sh` (run inside `screen`) |
 | Chat with the trained model | `python -m scripts.chat_cli` |
 | Quick research run (d12, ~5 min pretraining) | `torchrun --standalone --nproc_per_node=8 -m scripts.base_train -- --depth=12` plus run name, model tag and reduced eval/sample/save frequency |
-| Single GPU | Drop `torchrun`; gradient accumulation takes over, about 8× slower |
+| Single GPU | Drop `torchrun`; gradient accumulation takes over, about 8 times slower |
 | Tiny CPU/MPS example | `runs/runcpu.sh` (weak results, for plumbing checks) |
 | Tests | `pytest` (optimizer test needs a GPU) |
 
@@ -45,16 +45,16 @@ Weights live in fp32 for the optimizer and a custom `Linear` casts them in the f
 
 ## Project structure
 
-- `nanochat/` — `gpt.py` (transformer), `engine.py` (KV-cache inference), `optim.py` (AdamW + Muon), `tokenizer.py` (GPT-4-style BPE), `dataloader.py`, `dataset.py`, `core_eval.py`, `loss_eval.py`, `checkpoint_manager.py`, `execution.py` (sandboxed Python tool use), `common.py`
-- `scripts/` — `base_train`, `base_eval`, `chat_cli`, `chat_sft`, `chat_rl`, `chat_eval`, `tok_train`, `tok_eval`, `infer_bench`
-- `runs/` — `speedrun.sh`, `miniseries.sh`, `scaling_laws.sh`, `runcpu.sh`
-- `tasks/` — ARC, GSM8K, MMLU, HumanEval, SmolTalk and other eval/training sets
-- `tests/` — attention fallback, engine, sandbox, optimizer, tasks, tokenizer
+- `nanochat/`: `gpt.py` (transformer), `engine.py` (KV-cache inference), `optim.py` (AdamW + Muon), `tokenizer.py` (GPT-4-style BPE), `dataloader.py`, `dataset.py`, `core_eval.py`, `loss_eval.py`, `checkpoint_manager.py`, `execution.py` (sandboxed Python tool use), `common.py`
+- `scripts/`: `base_train`, `base_eval`, `chat_cli`, `chat_sft`, `chat_rl`, `chat_eval`, `tok_train`, `tok_eval`, `infer_bench`
+- `runs/`: `speedrun.sh`, `miniseries.sh`, `scaling_laws.sh`, `runcpu.sh`
+- `tasks/`: ARC, GSM8K, MMLU, HumanEval, SmolTalk and other eval/training sets
+- `tests/`: attention fallback, engine, sandbox, optimizer, tasks, tokenizer
 
 ## Metrics to watch
 
-- `val_bpb` — validation bits per byte, vocab-size invariant; the metric autoresearch borrows
-- `core_metric` — DCLM CORE score; GPT-2 (1.6B) scores 0.256525 and beating it is the leaderboard target
+- `val_bpb`: validation bits per byte, vocab-size invariant; the metric autoresearch borrows
+- `core_metric`: DCLM CORE score; GPT-2 (1.6B) scores 0.256525 and beating it is the leaderboard target
 - VRAM, `train/mfu`, `train/tok_per_sec`
 
 Optional wandb logging exists for research runs.

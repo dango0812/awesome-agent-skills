@@ -53,10 +53,10 @@ LOOP FOREVER:
   3. git commit
   4. uv run train.py > run.log 2>&1        # never tee, never let output flood context
   5. grep "^val_bpb:\|^peak_vram_mb:" run.log
-  6. empty grep → crash → tail -n 50 run.log, fix if trivial, otherwise log crash and move on
+  6. empty grep means a crash, so tail -n 50 run.log, fix if trivial, otherwise log crash and move on
   7. append a row to results.tsv (do not commit it)
-  8. val_bpb lower than the best so far → keep the commit and advance
-  9. equal or worse → git reset --hard to the previous commit
+  8. val_bpb lower than the best so far: keep the commit and advance
+  9. equal or worse: git reset --hard to the previous commit
 ```
 
 Rules that the loop must respect:

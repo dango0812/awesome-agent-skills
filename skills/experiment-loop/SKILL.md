@@ -12,7 +12,7 @@ The autoresearch pattern with the LLM parts removed: pick a metric, pick the fil
 1. **Metric command**: one shell command that prints a single number, and whether lower or higher is better.
 2. **Editable surface**: the files or directories the agent may change. Everything else is read-only.
 3. **Guardrail command**: tests or a type check that must stay green for a change to count.
-4. **Budget**: wall-clock per experiment (kill above 2× budget) and total duration or run count.
+4. **Budget**: wall-clock per experiment (kill above twice the budget) and total duration or run count.
 
 If any of the four is missing, ask for it before writing `program.md`. Do not guess the metric.
 
@@ -85,5 +85,5 @@ When the budget is spent, stop, leave the branch at the best commit, and hand th
 
 ## Related skills
 
-- `autoresearch` — the original loop this generalizes
-- `results-review` — reporting on the finished run
+- `autoresearch`: the original loop this generalizes
+- `results-review`: reporting on the finished run

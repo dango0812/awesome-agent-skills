@@ -50,6 +50,6 @@ For smaller models that still produce something readable, apply the `autoresearc
 
 ## Related skills
 
-- `autoresearch` — the loop, logging rules and program.md
-- `autoresearch-mlx` — the MLX-based alternative on the same hardware
-- `autoresearch-small-compute` — hyperparameter ladder for small machines
+- `autoresearch`: the loop, logging rules and program.md
+- `autoresearch-mlx`: the MLX-based alternative on the same hardware
+- `autoresearch-small-compute`: hyperparameter ladder for small machines
