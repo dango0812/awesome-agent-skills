@@ -2,7 +2,7 @@
 
 English | [한국어](./README-ko_kr.md)
 
-Many well-known AI skill sets, searched and merged into one. Use AI well and efficiently without visiting each of them, with the latest trends already applied.
+Use AI efficiently with one skill set, without having to find and download many of them.
 
 ![Skill map](docs/skills-map.svg)
 
@@ -11,14 +11,6 @@ Many well-known AI skill sets, searched and merged into one. Use AI well and eff
 ```bash
 npx skills add dango0812/awesome-agent-skills
 ```
-
-Works with Claude Code, Codex, Cursor, OpenCode and other agents that read skills.
-
-| With | Command |
-| --- | --- |
-| pnpm | `pnpm dlx github:dango0812/awesome-agent-skills` |
-| Python | `uvx --from git+https://github.com/dango0812/awesome-agent-skills awesome-agent-skills` |
-| Claude Code plugin | `claude plugin marketplace add dango0812/awesome-agent-skills` then `claude plugin install awesome-agent-skills@dango0812` |
 
 ## Skills
 
