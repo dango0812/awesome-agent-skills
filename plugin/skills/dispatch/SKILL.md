@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Start here for any real task. Keeps many skill cards in one place and reads only the few that fit the request, picked by the role the person is in and the keywords they used. The work starts fast and uses few tokens. Use at the start of every request that is more than a one line answer. Code changes, bugs, tests, reviews, commits and PRs, UI, plans, experiments, slides and PPT, spreadsheets and Excel, Word documents and reports, PDF, emails, updates and any other writing.
+description: Start here for any real task. Keeps many skill cards in one place and reads only the few that fit the request, picked by the role the person is in and the keywords they used. The work starts fast and uses few tokens. Use at the start of every request that is more than a one line answer. Code changes, bugs, tests, reviews, commits and PRs, UI, plans, experiments, slides and PPT, spreadsheets and Excel, Word documents and reports, PDF, emails, updates, SEO, marketing copy, research, meeting notes, data analysis and any other writing.
 ---
 
 # dispatch
@@ -32,6 +32,11 @@ Match the request against the table, by the role the person is in and the keywor
 | pdf | writer, analyst | reading, making, filling or merging a PDF |
 | work-writing | writer, presenter | an email, an update, a notice, minutes |
 | plain-writing | writer | any text a person will read, AI tells in a draft |
+| marketing-copy | marketer, writer | a landing page, an ad, a social post, a headline |
+| seo | marketer, writer | search ranking, a site audit, keywords, meta tags, AI search |
+| research | analyst, writer | finding sources, a summary of a paper or an article |
+| meeting-notes | writer, planner | an agenda, minutes, action items from a transcript |
+| data-analysis | analyst | a question about data, cleaning, a metric, a chart |
 
 ## 2. Read
 
