@@ -1,5 +1,7 @@
 # awesome-agent-skills
 
+English | [한국어](./README-ko_kr.md)
+
 Skills any AI agent can use. The useful parts of well-known repositories, collected in one place. One install, every skill.
 
 ![Skill map](docs/skills-map.svg)
