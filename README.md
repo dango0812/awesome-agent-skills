@@ -1,6 +1,6 @@
 # awesome-agent-skills
 
-Agent skills for Claude Code, pulled out of well-known repositories. One install, every skill.
+Skills any AI agent can use. The useful parts of well-known repositories, collected in one place. One install, every skill.
 
 ![Skill map](docs/skills-map.svg)
 
@@ -11,7 +11,7 @@ git clone https://github.com/dango0812/awesome-agent-skills.git
 bash awesome-agent-skills/install.sh
 ```
 
-Links every skill into `~/.claude/skills`. Pass skill names to link only some.
+Links every skill into `~/.claude/skills`. Pass skill names to link only some. Other agents can point at a `skills/<name>` folder directly, or link into their own skills directory with `SKILLS_DIR=<path> bash install.sh`.
 
 ## Skills
 
@@ -29,7 +29,7 @@ Links every skill into `~/.claude/skills`. Pass skill names to link only some.
 
 ## Use
 
-Ask Claude Code for the task and the matching skill loads on its own. `/autoresearch ...` forces one. Examples are in [docs/usage.md](docs/usage.md).
+Ask the agent for the task and the matching skill loads on its own. In Claude Code, `/autoresearch ...` forces one. Examples are in [docs/usage.md](docs/usage.md).
 
 ## More
 
