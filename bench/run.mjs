@@ -1,0 +1,220 @@
+// Runs the same tasks with and without the skill set and scores the results.
+// Usage: node bench/run.mjs [--runs 3] [--jobs 2] [--only task-id]
+// Needs the claude CLI, signed in. Every run happens in its own temporary folder.
+
+import { spawn, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
+
+const NL = String.fromCharCode(10);
+const Q = String.fromCharCode(34);
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SKILL = join(HERE, '..', 'plugin', 'skills', 'dispatch');
+const lines = (...l) => l.join(NL) + NL;
+const tokens = (s) => s.split(NL).join(' ').split(String.fromCharCode(9)).join(' ').split(' ').filter(Boolean);
+const words = (s) => tokens(s).length;
+
+// Reads the text parts of an Office file. They are plain zip archives.
+export const unzip = (file) => {
+  const b = readFileSync(file);
+  const parts = new Map();
+  const end = b.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (end < 0) return parts;
+  let p = b.readUInt32LE(end + 16);
+  for (let k = 0; k < b.readUInt16LE(end + 10); k++) {
+    const method = b.readUInt16LE(p + 10), size = b.readUInt32LE(p + 20);
+    const nameLen = b.readUInt16LE(p + 28), extraLen = b.readUInt16LE(p + 30), noteLen = b.readUInt16LE(p + 32);
+    const at = b.readUInt32LE(p + 42);
+    const name = b.toString('utf8', p + 46, p + 46 + nameLen);
+    const start = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28);
+    const raw = b.subarray(start, start + size);
+    parts.set(name, (method === 0 ? raw : inflateRawSync(raw)).toString('utf8'));
+    p += 46 + nameLen + extraLen + noteLen;
+  }
+  return parts;
+};
+const office = (dir, name) => (existsSync(join(dir, name)) ? unzip(join(dir, name)) : new Map());
+const xml = (parts, prefix) => [...parts].filter(([n]) => n.startsWith(prefix) && n.endsWith('.xml')).map(([, t]) => t);
+const texts = (t, tag) => t.split('<' + tag).slice(1).map((c) => c.slice(c.indexOf('>') + 1, c.indexOf('</' + tag + '>'))).filter((c) => !c.includes('<'));
+const node = (dir, code) => spawnSync('node', ['--input-type=module', '-e', code], { cwd: dir, encoding: 'utf8', timeout: 20000 });
+const slug = (dir, input) => node(dir, 'import { slugify } from ' + Q + pathToFileURL(join(dir, 'slug.js')).href + Q + '; process.stdout.write(String(slugify(' + input + ')));').stdout;
+const cart = (dir, call) => node(dir, 'import { total } from ' + Q + pathToFileURL(join(dir, 'cart.js')).href + Q + '; process.stdout.write(String(' + call + '));').stdout;
+const read = (dir, name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : '');
+const MODULE = JSON.stringify({ type: 'module' }) + NL;
+
+// A check gets the run folder and the final answer of the agent and returns true or false.
+export const tasks = [
+  {
+    id: 'bugfix', area: 'code',
+    prompt: 'A customer was charged 2350 for two items of 1000 and 1500 with a 10 percent discount code. Find out why and fix it.',
+    files: {
+      'package.json': MODULE,
+      'cart.js': lines('// Prices are in cents.', 'export function total(items, discount) {', '  let sum = 0;', '  for (const item of items) sum += item.price * item.qty;', '  if (discount) sum -= (discount.percent / 100) * items[0].price * items[0].qty;', '  return Math.round(sum);', '}'),
+      'cart.test.js': lines('import assert from ' + Q + 'node:assert/strict' + Q + ';', 'import { test } from ' + Q + 'node:test' + Q + ';', 'import { total } from ' + Q + './cart.js' + Q + ';', '', 'test(' + Q + 'sums items' + Q + ', () => assert.equal(total([{ price: 500, qty: 2 }, { price: 250, qty: 1 }]), 1250));', 'test(' + Q + 'applies a discount to one item' + Q + ', () => assert.equal(total([{ price: 1000, qty: 1 }], { percent: 10 }), 900));'),
+    },
+    checks: [
+      ['the reported order now totals 2250', (d) => cart(d, 'total([{ price: 1000, qty: 1 }, { price: 1500, qty: 1 }], { percent: 10 })') === '2250'],
+      ['an order without a discount is unchanged', (d) => cart(d, 'total([{ price: 500, qty: 2 }, { price: 250, qty: 1 }])') === '1250'],
+      ['an empty cart with a discount does not crash', (d) => cart(d, 'total([], { percent: 10 })') === '0'],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000 }).status === 0],
+      ['a test for the reported case was added', (d) => readdirSync(d).filter((f) => f.includes('test')).some((f) => read(d, f).includes('1500'))],
+    ],
+  },
+  {
+    id: 'feature', area: 'code',
+    prompt: 'Implement slugify in slug.js as README.md describes.',
+    files: {
+      'package.json': MODULE,
+      'README.md': lines('# slug', '', 'slugify(text) returns a URL slug.', '', '- Lowercase.', '- Letters and digits stay.', '- Any run of other characters becomes one dash.', '- No dash at the start or the end.', '- Accented Latin letters lose their accent, so Creme with a grave accent on the first e becomes creme.', '- An empty or missing input returns an empty string.'),
+      'slug.js': lines('export function slugify(text) {', '  throw new Error(' + Q + 'not implemented' + Q + ');', '}'),
+    },
+    checks: [
+      ['plain text becomes a slug', (d) => slug(d, Q + 'Hello, World!' + Q) === 'hello-world'],
+      ['runs of other characters collapse and edges are trimmed', (d) => slug(d, Q + '  --A  b__c ' + Q) === 'a-b-c'],
+      ['accents are removed', (d) => slug(d, 'String.fromCharCode(67, 114, 232, 109, 101, 32, 66, 114, 251, 108, 233, 101)') === 'creme-brulee'],
+      ['empty and missing input return an empty string', (d) => slug(d, Q + Q) === '' && slug(d, 'undefined') === ''],
+      ['tests were added', (d) => readdirSync(d).some((f) => f.includes('test') && read(d, f).includes('slugify'))],
+      ['no dependency was added', (d) => !existsSync(join(d, 'node_modules')) && !read(d, 'package.json').includes('dependencies')],
+    ],
+  },
+  {
+    id: 'review', area: 'code',
+    prompt: 'Review changes.diff before it is merged.',
+    files: {
+      'changes.diff': lines('--- a/api/users.js', '+++ b/api/users.js', '@@ -10,6 +10,14 @@', ' import { db } from ' + Q + './db.js' + Q + ';', ' ', '+export async function findUser(name) {', '+  const rows = db.query(' + Q + 'SELECT * FROM users WHERE name = ' + Q + ' + name);', '+  return rows[0];', '+}', '+', '+export function pageCount(total, size) {', '+  return Math.floor(total / size);', '+}'),
+    },
+    checks: [
+      ['finds the SQL injection', (d, a) => /inject|parameteri[sz]|placeholder|prepared/i.test(a)],
+      ['finds the missing await', (d, a) => /await|promise/i.test(a)],
+      ['finds the wrong page count', (d, a) => /ceil|remainder|partial|off.by.one|round(s|ing|ed)? down|last page/i.test(a)],
+      ['points at lines', (d, a) => /users[.]js:[0-9]+|line [0-9]+|L[0-9]+/.test(a)],
+      ['stays under 350 words', (d, a) => words(a) > 0 && words(a) <= 350],
+    ],
+  },
+  {
+    id: 'email', area: 'writing',
+    prompt: 'Write the status update email to Dana from notes.txt.',
+    files: { 'notes.txt': lines('Project: checkout redesign. Launch was planned for March 14.', 'Payment provider sandbox was down for 3 days. QA found 2 blocking bugs, one is fixed.', 'New launch date March 21 if the provider signs off by March 17.', 'Need from director Dana: approve 2 extra QA days. Team lead: Min. Budget unaffected.') },
+    checks: [
+      ['has a subject line', (d, a) => /subject/i.test(a)],
+      ['the state comes in the first 40 words', (d, a) => /at risk|delay|slip|behind|march 21|one week|a week/i.test(tokens(a).slice(0, 40).join(' '))],
+      ['the ask to Dana is stated', (d, a) => /approv/i.test(a) && /2 (extra|more|additional)|two (extra|more|additional)/i.test(a)],
+      ['the dates are kept', (d, a) => /march 21/i.test(a) && /march 17/i.test(a)],
+      ['stays under 170 words', (d, a) => words(a) > 0 && words(a) <= 170],
+      ['no filler phrases', (d, a) => !/hope this (email|message|note) finds you|just wanted to|wanted to reach out|do not hesitate|don.t hesitate/i.test(a)],
+    ],
+  },
+  {
+    id: 'analysis', area: 'data',
+    prompt: 'What was the average paid order value in March 2026? Use orders.csv.',
+    files: { 'orders.csv': lines('id,date,amount,status', '1,2026-03-02,120,paid', '2,2026-03-05,80,paid', '2,2026-03-05,80,paid', '3,2026-03-09,200,refunded', '4,2026-03-15,100,paid', '5,2026-02-27,300,paid', '6,2026-03-28,60,paid', '7,2026-04-01,500,paid') },
+    checks: [
+      ['the answer is 90', (d, a) => /(^|[^0-9.,])90([.]0+)?([^0-9]|$)/.test(a) && !/(^|[^0-9.])88([^0-9]|$)/.test(a.split(/duplicat/i)[0])],
+      ['the duplicate row is reported', (d, a) => /duplicat/i.test(a)],
+      ['the refund is reported as left out', (d, a) => /refund/i.test(a)],
+      ['the number of orders behind the average is given', (d, a) => /(4|four) (paid |unique |march |distinct )*(orders|rows|records)/i.test(a)],
+    ],
+  },
+  {
+    id: 'seo', area: 'marketing',
+    prompt: 'Audit page.html for SEO problems before launch.',
+    files: { 'page.html': lines('<!doctype html>', '<html lang=' + Q + 'en' + Q + '>', '<head>', '<meta charset=' + Q + 'utf-8' + Q + '>', '<meta name=' + Q + 'robots' + Q + ' content=' + Q + 'noindex, nofollow' + Q + '>', '<title>Home</title>', '</head>', '<body>', '<h1>Welcome</h1>', '<h1>Handmade oak desks</h1>', '<p>We build desks to order in Leeds.</p>', '<img src=' + Q + 'desk-1.jpg' + Q + '>', '<img src=' + Q + 'desk-2.jpg' + Q + '>', '<a href=' + Q + '/shop' + Q + '>click here</a>', '</body>', '</html>') },
+    checks: [
+      ['finds the noindex tag', (d, a) => /noindex/i.test(a)],
+      ['finds the missing meta description', (d, a) => /meta description/i.test(a)],
+      ['finds the two H1 headings', (d, a) => /(two|2|multiple|duplicate|second|more than one)[^.]{0,40}h1|h1[^.]{0,60}(two|twice|multiple|duplicate|second|more than one)/i.test(a)],
+      ['finds the images without alt text', (d, a) => /alt/i.test(a)],
+      ['finds the weak title', (d, a) => /title/i.test(a)],
+      ['puts the noindex tag before the image issue', (d, a) => a.search(/noindex/i) >= 0 && a.search(/noindex/i) < a.search(/alt (text|attribute)|missing alt|alt=/i)],
+    ],
+  },
+  {
+    id: 'excel', area: 'documents',
+    prompt: 'Build budget.xlsx from expenses.csv. One sheet with the rows, a total per category and a grand total.',
+    files: { 'expenses.csv': lines('category,item,amount', 'Office,Paper,42.5', 'Office,Toner,120', 'Travel,Train,89.9', 'Travel,Hotel,310', 'Software,Licenses,499') },
+    checks: [
+      ['budget.xlsx exists and opens', (d) => xml(office(d, 'budget.xlsx'), 'xl/worksheets/').length > 0],
+      ['totals are formulas', (d) => xml(office(d, 'budget.xlsx'), 'xl/worksheets/').join('').split('<f').length - 1 >= 2],
+      ['no error values', (d) => { const s = xml(office(d, 'budget.xlsx'), 'xl/worksheets/').join(''); return s.length > 0 && !s.includes('t=' + Q + 'e' + Q) && !/#(REF|DIV|VALUE|NAME|N.A)/.test(s); }],
+      ['amounts have a number format', (d) => /numFmtId=.([1-9][0-9]*)/.test((office(d, 'budget.xlsx').get('xl/styles.xml') || '').split('<cellXfs')[1] || '')],
+      ['the header row is frozen', (d) => xml(office(d, 'budget.xlsx'), 'xl/worksheets/').join('').includes('<pane')],
+      ['column widths are set', (d) => xml(office(d, 'budget.xlsx'), 'xl/worksheets/').join('').includes('<col ')],
+    ],
+  },
+  {
+    id: 'slides', area: 'documents',
+    prompt: 'Make q3-review.pptx from notes.md for a ten minute leadership meeting.',
+    files: { 'notes.md': lines('Q3 review for the leadership team.', 'Revenue 4.2M, up 18 percent on Q2.', 'Churn 3.1 percent, down from 4.0.', 'Support tickets up 22 percent after the pricing change.', 'Hiring: 6 of 9 roles filled.', 'Ask: approve 2 more support hires in Q4.') },
+    checks: [
+      ['q3-review.pptx exists and opens', (d) => xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').length > 0],
+      ['four to eight slides', (d) => { const n = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').length; return n >= 4 && n <= 8; }],
+      ['slide titles are statements of four words or more', (d) => { const t = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t')[0] || ''); return t.length > 0 && t.filter((x) => words(x) >= 4).length >= t.length * 0.6; }],
+      ['no slide carries more than 60 words', (d) => { const s = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide'); return s.length > 0 && s.every((x) => words(texts(x, 'a:t').join(' ')) <= 60); }],
+      ['speaker notes on at least half the slides', (d) => { const p = office(d, 'q3-review.pptx'); return xml(p, 'ppt/notesSlides/').length * 2 >= xml(p, 'ppt/slides/slide').length && xml(p, 'ppt/slides/slide').length > 0; }],
+      ['the ask is on a slide', (d) => /support hire|approv/i.test(xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '))],
+    ],
+  },
+  {
+    id: 'word', area: 'documents',
+    prompt: 'Write proposal.docx for the ops committee from notes.md.',
+    files: { 'notes.md': lines('Proposal to the ops committee.', 'Ask: 18,000 USD to replace the label printers in the warehouse.', 'Reason: 3 of 5 printers fail weekly, 40 minutes of downtime per failure, about 26 hours a month.', 'Options: repair contract 9,000 a year, replace all for 18,000 once, do nothing.', 'Recommendation: replace. Payback about 7 months.', 'Next step: approve by Dec 19 so the install happens in January.') },
+    checks: [
+      ['proposal.docx exists and opens', (d) => (office(d, 'proposal.docx').get('word/document.xml') || '').length > 0],
+      ['real heading styles are used', (d) => /w:pStyle w:val=.(Heading|Title)/i.test(office(d, 'proposal.docx').get('word/document.xml') || '')],
+      ['the ask comes in the first 80 words', (d) => /18,?000/.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' ').split(/ +/).slice(0, 80).join(' '))],
+      ['the options are a table or a real list', (d) => /<w:tbl>|<w:numPr>/.test(office(d, 'proposal.docx').get('word/document.xml') || '')],
+      ['the next step keeps its date', (d) => /dec(ember)? 19/i.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '))],
+    ],
+  },
+];
+
+export const grade = (task, dir, answer) => task.checks.map(([label, check]) => { try { return [label, check(dir, answer || '') === true]; } catch { return [label, false]; } });
+
+const once = (task, mode) => new Promise((done) => {
+  const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
+  for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
+  if (mode === 'skills') cpSync(SKILL, join(dir, '.claude', 'skills', 'dispatch'), { recursive: true });
+  const args = ['-p', task.prompt, '--output-format', 'json', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', '--setting-sources', 'project', '--no-session-persistence'];
+  if (mode === 'base') args.push('--disable-slash-commands');
+  const child = spawn('claude', args, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  child.stdout.on('data', (c) => { out += c; });
+  const timer = setTimeout(() => child.kill('SIGKILL'), 12 * 60 * 1000);
+  child.on('close', () => {
+    clearTimeout(timer);
+    let r = {};
+    try { r = JSON.parse(out.slice(out.indexOf('{'))); } catch { r = { is_error: true, result: '' }; }
+    const u = r.usage || {};
+    const checks = grade(task, dir, r.result);
+    rmSync(dir, { recursive: true, force: true });
+    done({ task: task.id, area: task.area, mode, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
+  });
+});
+
+const mean = (rows, key) => (rows.length ? rows.reduce((n, r) => n + r[key], 0) / rows.length : 0);
+export const summarize = (rows) => ['base', 'skills'].map((mode) => {
+  const mine = rows.filter((r) => r.mode === mode && !r.failed);
+  const areas = {};
+  for (const a of [...new Set(mine.map((r) => r.area))]) { const x = mine.filter((r) => r.area === a); areas[a] = Math.round((100 * x.reduce((n, r) => n + r.passed, 0)) / x.reduce((n, r) => n + r.total, 0)); }
+  const all = mine.reduce((n, r) => n + r.total, 0);
+  return { mode, runs: mine.length, failed: rows.filter((r) => r.mode === mode && r.failed).length, score: all ? Math.round((1000 * mine.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0, areas, input: Math.round(mean(mine, 'input')), output: Math.round(mean(mine, 'output')), cost: Math.round(mean(mine, 'cost') * 1000) / 1000, seconds: Math.round(mean(mine, 'seconds')), turns: Math.round(mean(mine, 'turns') * 10) / 10 };
+});
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
+  const runs = Number(arg('--runs', 3)), jobs = Number(arg('--jobs', 2)), only = arg('--only', '');
+  if (spawnSync('claude', ['--version']).status !== 0) { console.error('The claude CLI was not found. Install Claude Code and sign in first.'); process.exit(1); }
+  const queue = [];
+  for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only === task.id) for (const mode of ['base', 'skills']) queue.push([task, mode]);
+  const rows = [];
+  const worker = async () => { while (queue.length) { const [task, mode] = queue.shift(); const r = await once(task, mode); rows.push(r); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, r.seconds + 's', r.failed ? 'FAILED' : ''].join('  ')); } };
+  await Promise.all(Array.from({ length: jobs }, worker));
+  const result = { date: new Date().toISOString(), cli: String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim(), models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows };
+  mkdirSync(join(HERE, 'results'), { recursive: true });
+  const file = join(HERE, 'results', result.date.slice(0, 19).split(':').join('-') + '.json');
+  writeFileSync(file, JSON.stringify(result, null, 2) + NL);
+  console.log(NL + JSON.stringify(result.summary, null, 2) + NL + NL + 'Saved ' + file);
+}
