@@ -1,11 +1,14 @@
----
-name: code-review
-description: Review a diff, branch or PR for real problems before it lands, and handle review feedback you receive. Use before merging any change, after finishing a task, or when asked to look over code. Finds bugs, risks and code to delete, each with a fix.
----
-
 # code-review
 
-Review like the person who gets paged when it breaks. In order of importance, the code should be correct, safe, able to hold under load, tested, fast and lean.
+Finds real problems in a diff and handles feedback.
+
+## Core
+
+- Read the diff, then the callers and tests around it, against the spec it implements.
+- Look in this order. Bugs, risk, scale, scope, missing tests, code to delete.
+- One line per finding with `path:line`, the severity, what goes wrong and the fix.
+- No findings is a valid result. Leave style to the linter.
+- When you receive a review, check each point against the code before acting.
 
 ## 1. Understand first
 

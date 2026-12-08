@@ -1,11 +1,14 @@
----
-name: handoff
-description: Save the working state so a fresh session or another agent can continue without rereading everything. Use when context is running low, before a long break or a compact, when switching tasks, or when passing work to someone else.
----
-
 # handoff
 
-Context runs out. A short note written now saves an hour of rediscovery later.
+Saves the state so the next session can continue.
+
+## Core
+
+- Write a note of about thirty lines before context runs out.
+- Goal, done, decisions, state, the next three steps and open questions.
+- Point at files and commits by path. Do not copy them in.
+- Mark each claim as checked or assumed.
+- On resume, check the note against the repo and run the tests before touching anything.
 
 ## Write the note
 
@@ -38,5 +41,5 @@ Keep it to about thirty lines.
 
 - Load only the files the current step needs. One example of an existing pattern beats ten.
 - Send long output to a file and read the part you need.
-- Give heavy reading and searching to a subagent and take back a summary. See `dispatch`.
+- Give heavy reading and searching to a subagent and take back a summary. See `split-work`.
 - Start a fresh session between unrelated tasks.

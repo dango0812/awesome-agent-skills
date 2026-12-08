@@ -1,11 +1,13 @@
----
-name: test-first
-description: Write a failing test, watch it fail, then write just enough code to pass. Use when adding logic, fixing a bug or changing behavior. Covers what a good test is and the test smells to avoid.
----
-
 # test-first
 
-A test you never saw fail proves nothing. It may be testing the wrong thing.
+A failing test first, then just enough code.
+
+## Core
+
+- Write one failing test for one behavior and watch it fail for the reason you expect.
+- Write the least code that makes it pass, then tidy with the tests green.
+- For a bug, the test that reproduces it comes first.
+- Test behavior through the public interface. Mock only what you do not own.
 
 ## The loop
 

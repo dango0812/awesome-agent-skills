@@ -21,7 +21,7 @@ AGENTS = {
 # Installed from a wheel the skills sit inside the package. In a checkout they sit at the repository root.
 SRC = Path(__file__).parent / 'skills'
 if not SRC.exists():
-    SRC = Path(__file__).parent.parent / 'skills'
+    SRC = Path(__file__).parent.parent / 'plugin' / 'skills'
 
 
 def main(argv: list[str] | None = None) -> int:

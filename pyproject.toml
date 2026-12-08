@@ -23,7 +23,7 @@ awesome-agent-skills = 'awesome_agent_skills:main'
 packages = ['awesome_agent_skills']
 
 [tool.hatch.build.targets.wheel.force-include]
-'skills' = 'awesome_agent_skills/skills'
+'plugin/skills' = 'awesome_agent_skills/skills'
 
 [tool.hatch.build.targets.sdist]
-include = ['awesome_agent_skills', 'skills', 'README.md', 'LICENSE']
+include = ['awesome_agent_skills', 'plugin/skills', 'README.md', 'LICENSE']

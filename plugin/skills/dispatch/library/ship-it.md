@@ -1,11 +1,14 @@
----
-name: ship-it
-description: Take finished work to a clean commit, pull request or release. Use when asked to commit, push, open a PR, merge or release. Covers pre-flight checks, commit and PR wording, docs and changelog, and stopping before destructive commands.
----
-
 # ship-it
 
-Shipping is a checklist. Skipping a line is how broken code lands.
+Clean commits, pull requests and releases.
+
+## Core
+
+- Work on a branch, bring in the latest base and run the full checks before anything lands.
+- One logical change per commit, in the convention of the repo.
+- A PR says what changed, why and how it was tested. Keep it small.
+- Update the docs and the changelog the change made wrong.
+- Stop and ask before anything that cannot be undone.
 
 ## Pre-flight
 

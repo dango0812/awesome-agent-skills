@@ -1,11 +1,14 @@
----
-name: experiment-loop
-description: Improve one measurable number through small experiments that are kept or reverted. Use when asked to make something faster, smaller, cheaper or more accurate, to tune parameters, or to run improvements unattended. Works for bundle size, page speed, test time, latency, model metrics and cost.
----
-
 # experiment-loop
 
-Change one thing, measure, keep it or throw it away, write it down, repeat. The log is the result.
+Improves one number through experiments that are kept or reverted.
+
+## Core
+
+- Fix four things first. One metric command, the files you may edit, a guardrail that stays green, a budget per run.
+- Run the untouched baseline twice. The gap between the runs is the noise band.
+- One change per run. Commit, measure, log a row.
+- Keep a change only when it beats the best by more than the noise with the guardrail green. Otherwise revert.
+- Never edit the metric or the guardrail in the middle of a run.
 
 ## Set up once
 

@@ -1,11 +1,13 @@
----
-name: brainstorm
-description: Turn a vague idea into an agreed design before any code. Use when a request is new, open ended, or missing who it is for, why it matters, what done looks like or the main constraint. Skip it when the request is already specific.
----
-
 # brainstorm
 
-Building the wrong thing well is the most expensive mistake. Settle what and why first.
+Settles what to build and why before any code.
+
+## Core
+
+- No code until what and why are settled and the user said yes to a short design note.
+- Read the code and the docs first. Never ask for a fact you can find yourself.
+- Ask one question at a time, only the ones that would change the design, each with your own guess attached.
+- Offer two or three approaches with the tradeoff of each and your pick.
 
 ## Look before you ask
 

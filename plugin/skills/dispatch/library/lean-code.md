@@ -1,11 +1,14 @@
----
-name: lean-code
-description: Solve the whole task with the least new code and touch only what the task needs. Use for any code change, feature, fix or refactor. Stops overbuilding, speculative abstractions, drive-by edits and needless dependencies.
----
-
 # lean-code
 
-The best code is code you did not write. Every extra line has to be read, tested and fixed later.
+Solves the task with the least new code.
+
+## Core
+
+- Touch only what the task needs. Every changed line traces back to the request.
+- Take the first option that fully works. Skip it, reuse what the codebase has, use the platform, use an installed dependency, and only then write new code.
+- No abstraction, option or error handling for a case that does not exist yet.
+- Never cut validation at trust boundaries, security, accessibility, or anything the user asked for.
+- Finish the job. Update the callers, tests and fixtures the change breaks.
 
 ## Before you write
 

@@ -1,11 +1,14 @@
----
-name: verify-work
-description: Prove the work meets the request with fresh evidence before saying it is done. Use before claiming something works, is fixed or passes, before a commit or PR, and when checking the result of a subagent. Covers tests, builds and real browser checks.
----
-
 # verify-work
 
-Evidence before claims. If you did not run it in this session, you do not know it.
+Proves it works before saying it is done.
+
+## Core
+
+- Evidence before claims. If you did not run it in this session, you do not know it.
+- Before saying done, name the check, run it now, read the whole output, and say what it shows.
+- Should, probably and seems mean you have not verified.
+- Report exactly. Pass, fail, could not run, or blocked.
+- Say what you did not verify, and why.
 
 ## The gate
 

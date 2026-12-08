@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "awesome-agent-skills",
-      "source": "./",
+      "source": "./plugin",
       "description": "Many well-known AI skill sets, searched and merged into one. Use AI well and efficiently without visiting each of them, with the latest trends already applied.",
       "version": "1.0.0",
       "category": "development",

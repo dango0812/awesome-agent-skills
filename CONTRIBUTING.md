@@ -12,25 +12,30 @@
 Format is `type(scope): subject`.
 
 - `type` is one of `feat`, `fix`, `docs`, `build`, `ci`, `chore`, `refactor`, `test`.
-- `scope` is optional. It names the area, such as `skills`, `cli`, `docs`, or one skill like `dispatch`.
+- `scope` is optional. It names the area, such as `skills`, `plugin`, `cli`, `docs`, or one card like `slides`.
 - `subject` is lowercase, imperative, no period at the end, under 72 characters. It says what the change does.
-- Write it as a full clause. `add a handoff skill for saving session state`, not `handoff skill`.
+- Write it as a full clause. `add a handoff card for saving session state`, not `handoff card`.
 - No body unless the subject cannot carry the reason. No generated descriptions, no trailers, no co-author lines.
 - GitHub appends the PR number to the squash commit. Do not type it yourself.
 
-## Adding or changing a skill
+## Adding or changing a card
 
-A theme becomes a skill when at least two well-known skill sets cover it. A skill here merges what those sets agree on, in this repository's own words.
+Only `dispatch` is a skill. Everything else is a card in `plugin/skills/dispatch/library`. A theme becomes a card when at least two well-known skill sets cover it. A card merges what those sets agree on, in this repository's own words.
 
-1. Create `skills/<name>/SKILL.md`. The frontmatter `name` equals the folder name. The `description` stays under 1024 characters and says what the skill does and when to use it.
-2. Keep the body short and in plain words. Steps in order, then rules.
-3. Add a row to the skill tables in `README.md` and `README-ko_kr.md`, and to both tables in `docs/sources.md`.
-4. Say in the PR which sets and skills the change was merged from.
+1. Create `plugin/skills/dispatch/library/<name>.md`. Line 1 is `# <name>` and line 3 is a one line description.
+2. Start with a `## Core` section of four to six rules that fits in the first twelve lines. A supporting card is read only that far.
+3. Add the sections after it. Keep them short and in plain words.
+4. Add a row to the table in `plugin/skills/dispatch/SKILL.md` with the roles and what to pick the card for. Roles are planner, developer, reviewer, designer, writer, presenter and analyst.
+5. Add a row to the tables in `README.md`, `README-ko_kr.md` and `plugin/README.md`, and to both tables in `docs/sources.md`.
+6. Run `node --test`. It checks that the cards, the pick table and the readmes list the same names.
+7. Say in the PR which sets and skills the change was merged from.
+
+The `plugin` folder is what the Claude plugin directory reads. Keep only Markdown, JSON and images in it. No scripts.
 
 ## Pull request description
 
 Three short parts in plain text.
 
 - What changed
-- Which sources it came from, for skills
+- Which sources it came from, for cards
 - How it was checked. A command you ran, a file you opened, a render you looked at

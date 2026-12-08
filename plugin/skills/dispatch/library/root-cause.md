@@ -1,11 +1,14 @@
----
-name: root-cause
-description: Find the cause of a bug before changing any code. Use for a failing test, an error, a crash, flaky or slow behavior, or a fix that did not work. Builds a fast repro, tests one hypothesis at a time and fixes the cause instead of the symptom.
----
-
 # root-cause
 
-Guessing at fixes feels fast and is slow. No fix until one mechanism explains everything you see.
+Finds the cause of a bug before fixing it.
+
+## Core
+
+- No fix until one mechanism explains everything you see.
+- Read the whole error and check what changed recently.
+- Make the bug happen on demand with one fast command.
+- Test one hypothesis at a time, and undo the change when it is wrong.
+- Fix the cause once, at the layer that owns it, and keep the repro as a test.
 
 ## 1. Read what is there
 

@@ -1,11 +1,14 @@
----
-name: retro
-description: Turn what went wrong or right in a session into a lasting improvement. Use at the end of a task, after repeated corrections from the user, when a mistake recurs, or when asked what was learned. Also use to write or tighten a skill or an agent instruction file.
----
-
 # retro
 
-An agent forgets everything between sessions. A lesson that is not written where the next session will read it is lost.
+Turns mistakes into lasting improvements.
+
+## Core
+
+- A lesson that is not written where the next session reads it is lost.
+- List the corrections the user gave, the wrong assumptions and the time sinks.
+- Fix each at the strongest level that fits. A check, then a tool, then a skill, then a line in the instruction file.
+- One lesson, one line, saying what to do and when.
+- Show the user the proposed changes before writing to shared files.
 
 ## 1. Collect
 

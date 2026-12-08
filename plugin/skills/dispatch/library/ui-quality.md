@@ -1,11 +1,14 @@
----
-name: ui-quality
-description: Build and review user interfaces that look intentional and work for everyone. Use when creating or changing a page, screen or component, or when asked to review UI, UX or accessibility. Covers design direction, the generic AI look, states, accessibility and frontend performance.
----
-
 # ui-quality
 
-A generated page is easy to spot. The same cards, the same gradient, the same copy. Make choices instead of taking defaults.
+Interfaces that look intentional and work for everyone.
+
+## Core
+
+- Name the subject, the audience and the one job of the screen before building.
+- Use the design system and components the project already has.
+- Decide colors, type and layout on purpose. If the plan would fit any product, it is a default.
+- Every screen handles loading, empty, error and long content, at narrow and wide widths.
+- Keyboard, contrast and labels are part of done. Open it in a browser before you report.
 
 ## Before building
 

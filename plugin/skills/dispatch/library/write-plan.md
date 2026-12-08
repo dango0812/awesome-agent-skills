@@ -1,11 +1,13 @@
----
-name: write-plan
-description: Break agreed work into small ordered tasks that each end with a check. Use when a task has more than one step, touches more than one file or will be handed to subagents. Use after brainstorm and before any code.
----
-
 # write-plan
 
-A plan is good when a fresh agent with no memory of this chat could carry it out.
+Breaks work into small tasks that each end with a check.
+
+## Core
+
+- A plan is good when a fresh agent with no memory of this chat could carry it out.
+- One plan, one deliverable, with success stated as something you can run.
+- Cut thin vertical slices. Each task works alone and ends with a check.
+- Every requirement maps to a task, and nothing is in the plan that nobody asked for.
 
 ## Before the tasks
 
@@ -19,7 +21,7 @@ A plan is good when a fresh agent with no memory of this chat could carry it out
 - Cut vertical slices. Each task delivers a thin working path through every layer it needs and can be shown or tested alone.
 - Size a task to fit one fresh context. If describing it takes the word and twice, split it.
 - An enabling refactor goes first, as a task of its own.
-- Mark what blocks what. Tasks with no shared files and no blocking edge can run in parallel through `dispatch`.
+- Mark what blocks what. Tasks with no shared files and no blocking edge can run in parallel. See `split-work`.
 
 ## Write each task
 

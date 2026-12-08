@@ -1,11 +1,15 @@
----
-name: plain-writing
-description: Write and edit prose so it reads like a person wrote it and a busy reader gets it in one pass. Use for replies, docs, READMEs, commit and PR text, emails and any other words a human will read, and to remove AI tells from a draft.
----
-
 # plain-writing
 
-Say the thing. The reader is busy and can tell when a sentence is only there to sound good.
+Words that read like a person wrote them.
+
+## Core
+
+- Answer first, then the reason, then the next step.
+- One idea per sentence. Active voice, a concrete subject, a plain verb, the short word.
+- Numbers, names and dates in place of adjectives.
+- Cut openers, closers, hedges and any line that repeats the one above.
+- Remove AI tells. Forced contrasts, lists of three by habit, dashes everywhere, inflated words.
+- Keep code, commands, paths and numbers exact.
 
 ## Order
 

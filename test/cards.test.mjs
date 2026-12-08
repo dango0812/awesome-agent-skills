@@ -1,0 +1,56 @@
+// Checks that the cards, the pick table and the readmes list the same names, and that the plugin folder stays script free.
+// Run with: node --test
+
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, extname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PLUGIN = join(ROOT, 'plugin');
+const SKILL = join(PLUGIN, 'skills', 'dispatch');
+const NL = String.fromCharCode(10);
+const ROLES = ['planner', 'developer', 'reviewer', 'designer', 'writer', 'presenter', 'analyst'];
+
+const read = (...parts) => readFileSync(join(...parts), 'utf8');
+const cards = readdirSync(join(SKILL, 'library')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).sort();
+const rows = read(SKILL, 'SKILL.md').split(NL).filter((l) => l.startsWith('| ') && !l.startsWith('| Card') && !l.startsWith('| ---')).map((l) => l.split('|').map((c) => c.trim()));
+
+test('every card has one row in the pick table', () => {
+  assert.deepEqual(rows.map((r) => r[1]).sort(), cards);
+});
+
+test('every row names known roles and says what to pick the card for', () => {
+  for (const [, name, roles, use] of rows) {
+    for (const role of roles.split(',').map((r) => r.trim())) assert.ok(ROLES.includes(role), name + ' has the role ' + role);
+    assert.ok(use.length > 10, name);
+  }
+});
+
+test('every card opens with its name, a description and a core that fits in twelve lines', () => {
+  for (const name of cards) {
+    const lines = read(SKILL, 'library', name + '.md').split(NL);
+    assert.equal(lines[0], '# ' + name);
+    assert.ok(lines[2].length > 10, name);
+    assert.equal(lines[4], '## Core', name);
+    const next = lines.findIndex((l, i) => i > 4 && l.startsWith('## '));
+    assert.ok(next > 6 && next <= 13, name + ' core ends at line ' + next);
+  }
+});
+
+test('the readmes list every card', () => {
+  for (const file of [join(ROOT, 'README.md'), join(ROOT, 'README-ko_kr.md'), join(PLUGIN, 'README.md')]) {
+    const text = read(file);
+    for (const name of cards) assert.ok(text.includes(name), name + ' is missing in ' + file);
+  }
+});
+
+test('the plugin folder holds only files the plugin directory accepts', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+  for (const file of walk(PLUGIN)) {
+    const ok = ['.md', '.json', '.png'].includes(extname(file)) || file.endsWith('LICENSE');
+    assert.ok(ok, file);
+    if (extname(file) !== '.png') assert.ok(!read(file).startsWith('#!'), file);
+  }
+});
