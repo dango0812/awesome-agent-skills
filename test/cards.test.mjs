@@ -11,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = join(ROOT, 'plugin');
 const SKILL = join(PLUGIN, 'skills', 'dispatch');
 const NL = String.fromCharCode(10);
-const ROLES = ['planner', 'developer', 'reviewer', 'designer', 'writer', 'presenter', 'analyst'];
+const ROLES = ['planner', 'developer', 'reviewer', 'designer', 'writer', 'presenter', 'analyst', 'marketer'];
 
 const read = (...parts) => readFileSync(join(...parts), 'utf8');
 const cards = readdirSync(join(SKILL, 'library')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).sort();

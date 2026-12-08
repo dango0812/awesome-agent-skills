@@ -1,6 +1,6 @@
 # Sources
 
-Fourteen skill sets and one loop were read on 2026-12-08. For the first ten sets, all 214 skill names and descriptions were listed to find the themes and 68 skills were opened to pull out their rules. Four more sets were read for the document and writing cards, with 17 skills opened. A theme became a card here when at least two of the sets cover it. Every card in this repository is written from scratch. The ideas belong to the projects below.
+Seventeen skill sets and one loop were read on 2026-12-08. For the first ten sets, all 214 skill names and descriptions were listed to find the themes and 68 skills were opened to pull out their rules. Four more sets were read for the document and writing cards, with 17 skills opened. Three more were read for the SEO, marketing, research, meeting and data cards, with another 17 opened. A theme became a card here when at least two of the sets cover it. Every card in this repository is written from scratch. The ideas belong to the projects below.
 
 | Set | Skills | License |
 | --- | --- | --- |
@@ -19,6 +19,9 @@ Fourteen skill sets and one loop were read on 2026-12-08. For the first ten sets
 | [tivojn/Office](https://github.com/tivojn/Office) | 3 | no license file at the root |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 53 | MIT |
 | [openai/skills](https://github.com/openai/skills) | 44 | per skill |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | 252 | Apache-2.0 |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 40 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | 502 | MIT |
 
 ## What each card merges
 
@@ -44,6 +47,11 @@ Fourteen skill sets and one loop were read on 2026-12-08. For the first ten sets
 | `document` | anthropics docx, doc-coauthoring. OfficeCLI officecli-docx. tivojn Word |
 | `pdf` | anthropics pdf. openai pdf. gstack make-pdf |
 | `work-writing` | anthropics internal-comms, doc-coauthoring. marketingskills copywriting, copy-editing, emails |
+| `marketing-copy` | marketingskills copywriting, copy-editing, social, ad-creative. knowledge-work-plugins content-creation, draft-content. alirezarezvani content-creator, copywriting |
+| `seo` | marketingskills seo-audit, ai-seo. claude-seo seo-audit, seo-geo. knowledge-work-plugins seo-audit. alirezarezvani seo-audit |
+| `research` | knowledge-work-plugins knowledge-synthesis, search-strategy. alirezarezvani research-summarizer. mattpocock research. openai notion-research-documentation |
+| `meeting-notes` | alirezarezvani meetings, meeting-analyzer. openai notion-meeting-intelligence |
+| `data-analysis` | knowledge-work-plugins analyze, explore-data, validate-data, data-visualization. alirezarezvani product-analytics, campaign-analytics. marketingskills analytics |
 
 ## How the cards are picked
 

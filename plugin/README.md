@@ -24,6 +24,11 @@ Use AI efficiently with one skill set, without having to find and download many 
 | pdf | Reads, makes, fills and merges PDF files and checks the result by eye |
 | work-writing | Emails, reports, updates and proposals a busy reader can act on |
 | plain-writing | Words that read like a person wrote them |
+| marketing-copy | Landing pages, ads and social posts that say one clear thing to one reader |
+| seo | Pages that search engines and AI answers can find, read and cite |
+| research | Finds sources, checks them and writes up what they say with citations |
+| meeting-notes | Agendas before a meeting and notes after it, with decisions and owners |
+| data-analysis | Answers a question from data and checks the answer before sharing it |
 
 More at https://github.com/dango0812/awesome-agent-skills
 
