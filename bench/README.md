@@ -48,6 +48,8 @@ Each check is a yes or no that a script decides, such as whether the reported or
 - User settings are left out with `--setting-sources project`. If a run without skills can still see `dispatch`, the script says so at the end.
 - The agent may edit files and run shell commands in that folder without asking.
 - What each run wrote is kept under `bench/results`, which git ignores. The report copies the first run of each setup into `examples`.
+- A run counts as finished when the agent exits, and anything it left running is stopped. One run can take up to 12 minutes.
+- The result file is written after every run, so stopping with Ctrl+C keeps the runs that finished.
 
 ## Read the numbers with care
 
