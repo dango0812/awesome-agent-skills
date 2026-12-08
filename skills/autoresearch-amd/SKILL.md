@@ -42,9 +42,9 @@ Then point the agent at `program.md` with permissions disabled.
 
 ## Useful environment variables
 
-- `HSA_OVERRIDE_GFX_VERSION=<x.y.z>` — makes an unofficially supported consumer card report a supported architecture (commonly needed on RDNA cards).
-- `HIP_VISIBLE_DEVICES=0` — pin the loop to one GPU on multi-GPU boxes.
-- `PYTORCH_HIP_ALLOC_CONF=expandable_segments:True` — reduces fragmentation OOMs on long loops.
+- `HSA_OVERRIDE_GFX_VERSION=<x.y.z>`: makes an unofficially supported consumer card report a supported architecture (commonly needed on RDNA cards).
+- `HIP_VISIBLE_DEVICES=0`: pin the loop to one GPU on multi-GPU boxes.
+- `PYTORCH_HIP_ALLOC_CONF=expandable_segments:True`: reduces fragmentation OOMs on long loops.
 
 ## Notes for the loop
 
@@ -54,6 +54,6 @@ Then point the agent at `program.md` with permissions disabled.
 
 ## Related skills
 
-- `autoresearch` — loop, logging and program.md
-- `nanochat` — reference implementation of the attention fallback and device detection
-- `autoresearch-small-compute` — for smaller AMD cards
+- `autoresearch`: loop, logging and program.md
+- `nanochat`: reference implementation of the attention fallback and device detection
+- `autoresearch-small-compute`: for smaller AMD cards
