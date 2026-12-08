@@ -32,6 +32,9 @@ const CLI = findCli();
 const lines = (...l) => l.join(NL) + NL;
 const tokens = (s) => s.split(NL).join(' ').split(String.fromCharCode(9)).join(' ').split(' ').filter(Boolean);
 const words = (s) => tokens(s).length;
+// The email itself, without the lines the agent puts around it. A draft is usually set off by a rule of dashes.
+// Without one, the email starts at its subject line.
+const draft = (a) => a.split(/^ *(?:-{3,}|[*]{3,}|_{3,}) *$/m).find((p) => /subject/i.test(p)) || a.slice(Math.max(0, a.search(/subject/i)));
 
 // Reads the text parts of an Office file. They are plain zip archives.
 export const unzip = (file) => {
@@ -119,10 +122,10 @@ export const tasks = [
     files: { 'notes.txt': lines('Project: checkout redesign. Launch was planned for March 14.', 'Payment provider sandbox was down for 3 days. QA found 2 blocking bugs, one is fixed.', 'New launch date March 21 if the provider signs off by March 17.', 'Need from director Dana: approve 2 extra QA days. Team lead: Min. Budget unaffected.') },
     checks: [
       ['has a subject line', (d, a) => /subject/i.test(a)],
-      ['the state comes in the first 40 words', (d, a) => /at risk|delay|slip|behind|march 21|one week|a week/i.test(tokens(a).slice(0, 40).join(' '))],
+      ['the state comes in the first 40 words', (d, a) => /at risk|delay|slip|behind|march 21|one week|a week/i.test(tokens(draft(a)).slice(0, 40).join(' '))],
       ['the ask to Dana is stated', (d, a) => /approv/i.test(a) && /2 (extra|more|additional)|two (extra|more|additional)/i.test(a)],
       ['the dates are kept', (d, a) => /march 21/i.test(a) && /march 17/i.test(a)],
-      ['stays under 170 words', (d, a) => words(a) > 0 && words(a) <= 170],
+      ['stays under 170 words', (d, a) => words(draft(a)) > 0 && words(draft(a)) <= 170],
       ['no filler phrases', (d, a) => !/hope this (email|message|note) finds you|just wanted to|wanted to reach out|do not hesitate|don.t hesitate/i.test(a)],
     ],
   },
