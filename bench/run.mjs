@@ -188,7 +188,7 @@ export const tasks = [
       ['real heading styles are used', (d) => /w:pStyle w:val=.(Heading|Title)/i.test(office(d, 'proposal.docx').get('word/document.xml') || '')],
       ['the ask comes in the first 80 words', (d) => /18,?000/.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' ').split(/ +/).slice(0, 80).join(' '))],
       ['the options are a table or a real list', (d) => /<w:tbl>|<w:numPr>/.test(office(d, 'proposal.docx').get('word/document.xml') || '')],
-      ['the next step keeps its date', (d) => /dec(ember)? 19/i.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '))],
+      ['the next step keeps its date', (d) => /dec(ember)? 19|19 dec(ember)?/i.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '))],
     ],
   },
 ];
