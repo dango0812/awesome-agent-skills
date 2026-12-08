@@ -11,6 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = join(ROOT, 'plugin');
 const SKILL = join(PLUGIN, 'skills', 'dispatch');
 const NL = String.fromCharCode(10);
+const CR = String.fromCharCode(13);
 const ROLES = ['planner', 'developer', 'reviewer', 'designer', 'writer', 'presenter', 'analyst', 'marketer'];
 
 const read = (...parts) => readFileSync(join(...parts), 'utf8');
@@ -46,8 +47,17 @@ test('the skill list and the plugin readme name every card', () => {
   }
 });
 
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+
+test('the readmes state the current skill count and size', () => {
+  const kb = Math.round(walk(SKILL).reduce((n, f) => n + Buffer.byteLength(read(f).split(CR).join('')), 0) / 1000);
+  const ko = cards.length + '개, 전체 용량 ' + kb + 'KB';
+  const en = cards.length + ' skills at ' + kb + ' KB';
+  assert.ok(read(ROOT, 'README-ko_kr.md').includes(ko), 'README-ko_kr.md should say ' + ko);
+  assert.ok(read(ROOT, 'README.md').includes(en), 'README.md should say ' + en);
+});
+
 test('the plugin folder holds only files the plugin directory accepts', () => {
-  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
   for (const file of walk(PLUGIN)) {
     const ok = ['.md', '.json', '.png'].includes(extname(file)) || file.endsWith('LICENSE');
     assert.ok(ok, file);
