@@ -30,7 +30,7 @@ const fail = (message) => {
   process.exit(1);
 };
 
-const src = path.join(__dirname, '..', 'skills');
+const src = path.join(__dirname, '..', 'plugin', 'skills');
 const all = fs.readdirSync(src).filter((name) => fs.existsSync(path.join(src, name, 'SKILL.md')));
 const args = process.argv.slice(2);
 const wanted = [];
