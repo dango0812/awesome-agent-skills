@@ -1,162 +1,61 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='624' viewBox='0 0 1040 624' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
-  <defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8b95a1'/></marker></defs>
-  <rect width='1040' height='624' fill='#ffffff'/>
-  <rect x='24' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
-  <circle cx='52' cy='54' r='11' fill='#f2f4f6'/>
-  <text x='52' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>1</text>
-  <text x='72' y='59' font-size='15' font-weight='700' fill='#191f28'>Request</text>
-  <text x='42' y='90' font-size='12.5' fill='#4e5968'>Put Q3 sales in Excel</text>
-  <text x='42' y='110' font-size='12.5' fill='#4e5968'>and make a deck from it</text>
-  <path d='M256 80H274' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <rect x='278' y='24' width='230' height='112' rx='14' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
-  <circle cx='306' cy='54' r='11' fill='#ffffff'/>
-  <text x='306' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#3182f6'>2</text>
-  <text x='326' y='59' font-size='15' font-weight='700' fill='#ffffff'>dispatch</text>
-  <text x='296' y='90' font-size='12.5' fill='#d6e7ff'>the one skill installed</text>
-  <text x='296' y='110' font-size='12.5' fill='#d6e7ff'>always loaded, about 120 tokens</text>
-  <path d='M510 80H528' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <rect x='532' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
-  <circle cx='560' cy='54' r='11' fill='#f2f4f6'/>
-  <text x='560' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>3</text>
-  <text x='580' y='59' font-size='15' font-weight='700' fill='#191f28'>Pick</text>
-  <path d='M764 80H782' stroke='#8b95a1' stroke-width='1.5' marker-end='url(#a)'/>
-  <rect x='786' y='24' width='230' height='112' rx='14' fill='#ffffff' stroke='#d1d6db' stroke-width='1.5'/>
-  <circle cx='814' cy='54' r='11' fill='#f2f4f6'/>
-  <text x='814' y='58.5' text-anchor='middle' font-size='12' font-weight='700' fill='#4e5968'>4</text>
-  <text x='834' y='59' font-size='15' font-weight='700' fill='#191f28'>Read, then work</text>
-  <text x='804' y='90' font-size='12.5' fill='#4e5968'>opens 2 of the 24 cards</text>
-  <text x='804' y='110' font-size='12.5' fill='#4e5968'>the other 22 stay closed</text>
-  <text x='550' y='87' font-size='12.5' fill='#4e5968'>role</text>
-  <rect x='616' y='72' width='62' height='22' rx='11' fill='#e8f3ff'/>
-  <text x='647' y='87' text-anchor='middle' font-size='11' font-weight='600' fill='#1b64da'>analyst</text>
-  <rect x='684' y='72' width='75' height='22' rx='11' fill='#e8f3ff'/>
-  <text x='721.5' y='87' text-anchor='middle' font-size='11' font-weight='600' fill='#1b64da'>presenter</text>
-  <text x='550' y='115' font-size='12.5' fill='#4e5968'>keyword</text>
-  <rect x='616' y='100' width='50' height='22' rx='11' fill='#f2f4f6'/>
-  <text x='641' y='115' text-anchor='middle' font-size='11' font-weight='600' fill='#4e5968'>excel</text>
-  <rect x='672' y='100' width='43' height='22' rx='11' fill='#f2f4f6'/>
-  <text x='693.5' y='115' text-anchor='middle' font-size='11' font-weight='600' fill='#4e5968'>deck</text>
-  <rect x='24' y='160' width='992' height='300' rx='16' fill='#f9fafb' stroke='#e5e8eb'/>
-  <text x='46' y='190' font-size='13' font-weight='600' fill='#8b95a1'>One library, 24 cards</text>
-  <rect x='770' y='179' width='14' height='14' rx='4' fill='#3182f6'/>
-  <text x='790' y='190.5' font-size='11.5' fill='#4e5968'>opened for this request</text>
-  <rect x='922' y='179' width='14' height='14' rx='4' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='942' y='190.5' font-size='11.5' fill='#4e5968'>stays closed</text>
-  <text x='96.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Plan</text>
-  <rect x='40' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='96.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>brainstorm</text>
-  <text x='96.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>what and why</text>
-  <rect x='40' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='96.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>write-plan</text>
-  <text x='96.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>small checked tasks</text>
-  <rect x='40' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='96.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>split-work</text>
-  <text x='96.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>parallel tasks</text>
-  <text x='217.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Build</text>
-  <rect x='161' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='217.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>lean-code</text>
-  <text x='217.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>least new code</text>
-  <rect x='161' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='217.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>test-first</text>
-  <text x='217.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>failing test first</text>
-  <rect x='161' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='217.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>ui-quality</text>
-  <text x='217.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>intentional UI</text>
-  <text x='338.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Check</text>
-  <rect x='282' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='338.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>root-cause</text>
-  <text x='338.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>cause before fix</text>
-  <rect x='282' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='338.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>code-review</text>
-  <text x='338.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>problems in a diff</text>
-  <rect x='282' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='338.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>verify-work</text>
-  <text x='338.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>proof before done</text>
-  <text x='459.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Ship</text>
-  <rect x='403' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='459.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>ship-it</text>
-  <text x='459.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>commit, PR, release</text>
-  <rect x='403' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='459.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>experiment-loop</text>
-  <text x='459.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>keep or revert</text>
-  <rect x='403' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='459.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>retro</text>
-  <text x='459.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>lessons that last</text>
-  <rect x='403' y='395' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='459.5' y='414' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>handoff</text>
-  <text x='459.5' y='430' text-anchor='middle' font-size='10' fill='#6b7684'>state for next time</text>
-  <text x='580.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Docs</text>
-  <rect x='524' y='236' width='113' height='45' rx='10' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
-  <text x='580.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#ffffff'>slides</text>
-  <text x='580.5' y='271' text-anchor='middle' font-size='10' fill='#d6e7ff'>PPT and decks</text>
-  <rect x='524' y='289' width='113' height='45' rx='10' fill='#3182f6' stroke='#3182f6' stroke-width='1.5'/>
-  <text x='580.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#ffffff'>spreadsheet</text>
-  <text x='580.5' y='324' text-anchor='middle' font-size='10' fill='#d6e7ff'>Excel and CSV</text>
-  <rect x='524' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='580.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>document</text>
-  <text x='580.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>Word and reports</text>
-  <rect x='524' y='395' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='580.5' y='414' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>pdf</text>
-  <text x='580.5' y='430' text-anchor='middle' font-size='10' fill='#6b7684'>read, make, fill</text>
-  <text x='701.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Write</text>
-  <rect x='645' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='701.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>work-writing</text>
-  <text x='701.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>email and updates</text>
-  <rect x='645' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='701.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>plain-writing</text>
-  <text x='701.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>reads like a person</text>
-  <rect x='645' y='342' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='701.5' y='361' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>meeting-notes</text>
-  <text x='701.5' y='377' text-anchor='middle' font-size='10' fill='#6b7684'>decisions, owners</text>
-  <text x='822.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Market</text>
-  <rect x='766' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='822.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>marketing-copy</text>
-  <text x='822.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>pages, ads, posts</text>
-  <rect x='766' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='822.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>seo</text>
-  <text x='822.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>found and cited</text>
-  <text x='943.5' y='222' text-anchor='middle' font-size='13' font-weight='700' fill='#191f28'>Research</text>
-  <rect x='887' y='236' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='943.5' y='255' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>research</text>
-  <text x='943.5' y='271' text-anchor='middle' font-size='10' fill='#6b7684'>sources, citations</text>
-  <rect x='887' y='289' width='113' height='45' rx='10' fill='#ffffff' stroke='#c9e2ff' stroke-width='1.5'/>
-  <text x='943.5' y='308' text-anchor='middle' font-size='12' font-weight='600' fill='#1b64da'>data-analysis</text>
-  <text x='943.5' y='324' text-anchor='middle' font-size='10' fill='#6b7684'>answers from data</text>
-  <text x='24' y='492' font-size='13' font-weight='600' fill='#8b95a1'>Merged from</text>
-  <rect x='24' y='504' width='61' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='54.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>gstack</text>
-  <rect x='93' y='504' width='94' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='140' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>superpowers</text>
-  <rect x='195' y='504' width='74' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='232' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>ponytail</text>
-  <rect x='277' y='504' width='68' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='311' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>caveman</text>
-  <rect x='353' y='504' width='133' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='419.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>mattpocock/skills</text>
-  <rect x='494' y='504' width='172' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='580' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>addyosmani/agent-skills</text>
-  <rect x='674' y='504' width='133' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='740.5' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>anthropics/skills</text>
-  <rect x='815' y='504' width='178' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='904' y='521' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>vercel-labs/agent-skills</text>
-  <rect x='24' y='538' width='146' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='97' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>karpathy guidelines</text>
-  <rect x='178' y='538' width='81' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='218.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>humanizer</text>
-  <rect x='267' y='538' width='100' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='317' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>autoresearch</text>
-  <rect x='375' y='538' width='81' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='415.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>OfficeCLI</text>
-  <rect x='464' y='538' width='107' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='517.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>tivojn/Office</text>
-  <rect x='579' y='538' width='120' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='639' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>marketingskills</text>
-  <rect x='707' y='538' width='107' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='760.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>openai/skills</text>
-  <rect x='822' y='538' width='87' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='865.5' y='555' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>claude-seo</text>
-  <rect x='24' y='572' width='165' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='106.5' y='589' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>knowledge-work-plugins</text>
-  <rect x='197' y='572' width='204' height='26' rx='8' fill='#f2f4f6'/>
-  <text x='299' y='589' text-anchor='middle' font-size='11.5' font-weight='600' fill='#4e5968'>alirezarezvani/claude-skills</text>
+<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='456' viewBox='0 0 1040 456' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
+  <defs><marker id='a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M1 1L8 5L1 9' fill='none' stroke='#b0b8c1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></marker></defs>
+  <rect width='1040' height='456' fill='#ffffff'/>
+  <rect x='32' y='32' width='298' height='108' rx='12' fill='#ffffff' stroke='#e5e8eb' stroke-width='1.5'/>
+  <text x='54' y='62' font-size='12' font-weight='600' fill='#8b95a1'>Request</text>
+  <text x='54' y='92' font-size='15' font-weight='600' fill='#191f28'>Put Q3 sales in Excel</text>
+  <text x='54' y='114' font-size='15' font-weight='600' fill='#191f28'>and make a deck from it</text>
+  <rect x='371' y='32' width='298' height='108' rx='12' fill='#f3f8ff' stroke='#3182f6' stroke-width='1.5'/>
+  <text x='393' y='62' font-size='12' font-weight='600' fill='#3182f6'>dispatch</text>
+  <text x='393' y='92' font-size='13' font-weight='500' fill='#8b95a1'>role</text>
+  <text x='467' y='92' font-size='14' font-weight='600' fill='#191f28'>analyst, presenter</text>
+  <text x='393' y='116' font-size='13' font-weight='500' fill='#8b95a1'>keyword</text>
+  <text x='467' y='116' font-size='14' font-weight='600' fill='#191f28'>excel, deck</text>
+  <rect x='710' y='32' width='298' height='108' rx='12' fill='#ffffff' stroke='#e5e8eb' stroke-width='1.5'/>
+  <text x='732' y='62' font-size='12' font-weight='600' fill='#8b95a1'>Applied skills</text>
+  <rect x='732' y='80' width='107' height='30' rx='15' fill='#3182f6'/>
+  <text x='785.5' y='100' font-size='13.5' font-weight='600' fill='#ffffff' text-anchor='middle'>spreadsheet</text>
+  <rect x='847' y='80' width='70' height='30' rx='15' fill='#3182f6'/>
+  <text x='882' y='100' font-size='13.5' font-weight='600' fill='#ffffff' text-anchor='middle'>slides</text>
+  <path d='M338 86H362' stroke='#b0b8c1' stroke-width='1.5' marker-end='url(#a)'/>
+  <path d='M677 86H701' stroke='#b0b8c1' stroke-width='1.5' marker-end='url(#a)'/>
+  <path d='M520 148V175' stroke='#b0b8c1' stroke-width='1.5' marker-end='url(#a)'/>
+  <rect x='32' y='184' width='976' height='184' rx='12' fill='#fafbfc' stroke='#e5e8eb' stroke-width='1.5'/>
+  <text x='60' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Plan</text>
+  <text x='60' y='250' font-size='13' font-weight='500' fill='#333d4b'>brainstorm</text>
+  <text x='60' y='280' font-size='13' font-weight='500' fill='#333d4b'>write-plan</text>
+  <text x='60' y='310' font-size='13' font-weight='500' fill='#333d4b'>split-work</text>
+  <text x='178' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Build</text>
+  <text x='178' y='250' font-size='13' font-weight='500' fill='#333d4b'>lean-code</text>
+  <text x='178' y='280' font-size='13' font-weight='500' fill='#333d4b'>test-first</text>
+  <text x='178' y='310' font-size='13' font-weight='500' fill='#333d4b'>ui-quality</text>
+  <text x='296' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Check</text>
+  <text x='296' y='250' font-size='13' font-weight='500' fill='#333d4b'>root-cause</text>
+  <text x='296' y='280' font-size='13' font-weight='500' fill='#333d4b'>code-review</text>
+  <text x='296' y='310' font-size='13' font-weight='500' fill='#333d4b'>verify-work</text>
+  <text x='414' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Ship</text>
+  <text x='414' y='250' font-size='13' font-weight='500' fill='#333d4b'>ship-it</text>
+  <text x='414' y='280' font-size='13' font-weight='500' fill='#333d4b'>experiment-loop</text>
+  <text x='414' y='310' font-size='13' font-weight='500' fill='#333d4b'>retro</text>
+  <text x='414' y='340' font-size='13' font-weight='500' fill='#333d4b'>handoff</text>
+  <text x='532' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Docs</text>
+  <rect x='522' y='233' width='63' height='25' rx='12.5' fill='#3182f6'/>
+  <text x='532' y='250' font-size='13' font-weight='600' fill='#ffffff'>slides</text>
+  <rect x='522' y='263' width='98' height='25' rx='12.5' fill='#3182f6'/>
+  <text x='532' y='280' font-size='13' font-weight='600' fill='#ffffff'>spreadsheet</text>
+  <text x='532' y='310' font-size='13' font-weight='500' fill='#333d4b'>document</text>
+  <text x='532' y='340' font-size='13' font-weight='500' fill='#333d4b'>pdf</text>
+  <text x='650' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Write</text>
+  <text x='650' y='250' font-size='13' font-weight='500' fill='#333d4b'>work-writing</text>
+  <text x='650' y='280' font-size='13' font-weight='500' fill='#333d4b'>plain-writing</text>
+  <text x='650' y='310' font-size='13' font-weight='500' fill='#333d4b'>meeting-notes</text>
+  <text x='768' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Market</text>
+  <text x='768' y='250' font-size='13' font-weight='500' fill='#333d4b'>marketing-copy</text>
+  <text x='768' y='280' font-size='13' font-weight='500' fill='#333d4b'>seo</text>
+  <text x='886' y='220' font-size='12' font-weight='600' fill='#8b95a1'>Research</text>
+  <text x='886' y='250' font-size='13' font-weight='500' fill='#333d4b'>research</text>
+  <text x='886' y='280' font-size='13' font-weight='500' fill='#333d4b'>data-analysis</text>
+  <text x='32' y='400' font-size='12' font-weight='600' fill='#8b95a1'>Merged from</text>
+  <text x='32' y='422' font-size='11.5' font-weight='400' fill='#8b95a1'>gstack, superpowers, ponytail, caveman, mattpocock/skills, addyosmani/agent-skills, anthropics/skills, vercel-labs/agent-skills, karpathy guidelines</text>
+  <text x='32' y='441' font-size='11.5' font-weight='400' fill='#8b95a1'>humanizer, autoresearch, OfficeCLI, tivojn/Office, marketingskills, openai/skills, claude-seo, knowledge-work-plugins, alirezarezvani/claude-skills</text>
 </svg>
