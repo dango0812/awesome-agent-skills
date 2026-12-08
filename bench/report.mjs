@@ -28,7 +28,7 @@ const main = modes.includes('skills') ? 'skills' : modes[modes.length - 1];
 const NAME = { base: 'Without skills', skills: modes.length > 2 ? 'Entry skill, as shipped' : 'With skills', flat: 'One skill per card', roles: 'One skill per role' };
 const COLOR = { base: '#b0b8c1', skills: '#3182f6', flat: '#f47230', roles: '#00b894' };
 const AREAS = [['code', 'Code'], ['documents', 'Documents'], ['writing', 'Writing'], ['data', 'Data'], ['marketing', 'Marketing']].filter(([id]) => data.rows.some((r) => r.area === id));
-const TITLE = { bugfix: 'Fix a bug from a customer report', feature: 'Build a small feature from a spec', review: 'Review a diff before merge', email: 'Write a status email', analysis: 'Answer a question from a CSV', seo: 'Audit a page for SEO', excel: 'Build a budget workbook', slides: 'Make a deck for a meeting', word: 'Write a proposal document' };
+const TITLE = { bugfix: 'Fix a bug from a customer report', feature: 'Build a small feature from a spec', spec: 'Build a function with edge cases from a spec', review: 'Review a diff before merge', email: 'Write a status email', analysis: 'Answer a question from a CSV', seo: 'Audit a page for SEO', excel: 'Build a budget workbook', slides: 'Make a deck for a meeting', word: 'Write a proposal document' };
 const shown = tasks.filter((t) => data.rows.some((r) => r.task === t.id));
 const sum = summarize(data.rows);
 const of = (mode) => sum.find((s) => s.mode === mode);
