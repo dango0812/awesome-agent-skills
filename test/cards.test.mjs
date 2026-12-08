@@ -40,6 +40,16 @@ test('every card opens with its name, a description and a core that fits in twel
   }
 });
 
+test('the skill file carries the core rules of every card', () => {
+  const skill = read(SKILL, 'SKILL.md');
+  for (const name of cards) {
+    const lines = read(SKILL, 'library', name + '.md').split(NL);
+    const next = lines.findIndex((l, i) => i > 4 && l.startsWith('## '));
+    assert.ok(skill.includes('### ' + name + NL), name + ' has no block in SKILL.md');
+    for (const rule of lines.slice(5, next).filter((l) => l.startsWith('- '))) assert.ok(skill.includes(rule), name + ' differs in SKILL.md at ' + rule);
+  }
+});
+
 test('the skill list and the plugin readme name every card', () => {
   for (const file of [join(ROOT, 'docs', 'sources.md'), join(PLUGIN, 'README.md')]) {
     const text = read(file);
