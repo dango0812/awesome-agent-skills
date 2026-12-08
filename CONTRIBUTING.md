@@ -27,10 +27,10 @@ Only `dispatch` is a skill. Everything else is a card in `plugin/skills/dispatch
 3. Add the sections after it. Keep them short and in plain words.
 4. Add a row to the table in `plugin/skills/dispatch/SKILL.md` with the roles and what to pick the card for. Roles are planner, developer, reviewer, designer, writer, presenter, analyst and marketer.
 5. Add a row to the skill table and the merge table in `docs/sources.md`, and to `plugin/README.md`.
-6. Run `node --test`. It checks that the cards, the pick table and the skill lists carry the same names.
+6. Run `node --test`. It checks that the cards, the pick table and the skill lists carry the same names, and that the skill count and size in the readmes are current.
 7. Say in the PR which sets and skills the change was merged from.
 
-The `plugin` folder is what the Claude plugin directory reads. Keep only Markdown, JSON and images in it. No scripts.
+Keep only Markdown, JSON and images in the `plugin` folder. No scripts.
 
 ## Pull request description
 
