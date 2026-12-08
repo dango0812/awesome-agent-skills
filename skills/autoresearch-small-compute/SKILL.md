@@ -16,7 +16,7 @@ Apply it once, before the baseline run, as a one-time setup commit. After that t
 | 1 | `prepare.py` | Switch the dataset to TinyStories (`karpathy/tinystories_gpt4_clean` or similar) | Narrow, low-entropy text; small models reach readable samples |
 | 2 | `prepare.py` | Lower `vocab_size` from 8192 to 4096, 2048, 1024, or byte-level 256 | Smaller embedding and output layers, faster steps |
 | 3 | `prepare.py` | Lower `MAX_SEQ_LEN`, down to 256 if needed | Attention cost drops quadratically |
-| 4 | `train.py` | Raise `DEVICE_BATCH_SIZE` slightly to compensate for step 3 | Tokens per forward/backward = `MAX_SEQ_LEN × DEVICE_BATCH_SIZE` |
+| 4 | `train.py` | Raise `DEVICE_BATCH_SIZE` slightly to compensate for step 3 | Tokens per forward/backward = `MAX_SEQ_LEN` times `DEVICE_BATCH_SIZE` |
 | 5 | `prepare.py` | Lower `EVAL_TOKENS` | Eval stops eating the budget |
 | 6 | `train.py` | Lower `DEPTH` from 8 to 4 (or 3) | Most sizes derive from depth; this is the main complexity knob |
 | 7 | `train.py` | Set `WINDOW_PATTERN = "L"` | `"SSSL"` banded attention is slow without fast kernels |
@@ -51,5 +51,5 @@ Commit the setup as `setup: shrink defaults for <machine>` on the run branch bef
 
 ## Related skills
 
-- `autoresearch` — loop, logging and program.md
-- `autoresearch-macos`, `autoresearch-mlx`, `autoresearch-win-rtx`, `autoresearch-amd` — platform layers
+- `autoresearch`: loop, logging and program.md
+- `autoresearch-macos`, `autoresearch-mlx`, `autoresearch-win-rtx`, `autoresearch-amd`: platform layers
