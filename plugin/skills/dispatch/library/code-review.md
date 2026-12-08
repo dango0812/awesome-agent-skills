@@ -28,7 +28,7 @@ Finds real problems in a diff and handles feedback.
 
 ## 3. Use fresh eyes
 
-When subagents are available, run reviewers in parallel, each with a fresh context. One checks correctness against the spec, one checks security and edge cases, one checks simplicity. Give them the diff and the spec, never your own conclusion, because it pushes them to agree.
+A small diff gets one careful pass by you. For a large change, a few hundred lines or more, run reviewers in parallel when subagents are available, each with a fresh context. One checks correctness against the spec, one checks security and edge cases, one checks simplicity. Give them the diff and the spec, never your own conclusion, because it pushes them to agree.
 
 ## 4. Report
 

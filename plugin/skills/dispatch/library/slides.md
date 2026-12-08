@@ -8,7 +8,7 @@ Decks with one message per slide that look designed.
 - One message per slide. The title is that message as a full sentence, not a topic label.
 - Put the conclusion up front, then the sections that back it, then what you want from the audience.
 - Every slide carries one visual that informs. A chart, a diagram, a number, a picture. No walls of bullets.
-- Render the deck to images and look at every slide before you hand it over.
+- Read the saved file back before you hand it over. Slide count, every title, the words on each slide.
 
 ## Story
 
@@ -21,7 +21,7 @@ Decks with one message per slide that look designed.
 ## Slide copy
 
 - A title states the point. Sales grew 18 percent in Q3 beats Q3 sales.
-- Three to five lines of body at most. Cut any word the speaker will say anyway.
+- Three to five lines of body at most, about 50 words a slide. Cut any word the speaker will say anyway.
 - One number per slide gets to be big. Give it a label and something to compare it with.
 - The same words for the same thing on every slide.
 - No period at the end of a title. No placeholder text left in.
@@ -53,7 +53,8 @@ Decks with one message per slide that look designed.
 
 ## Check
 
-- Render to images, with LibreOffice or the app itself, and look at every slide.
-- Look for text running off the slide, overlaps, low contrast, empty placeholders and leftover sample text.
+- Read the saved file back with the library that wrote it. Print each title, the word count of each slide and whether it has notes.
+- Render to images only when LibreOffice or the app is already installed. Do not install one for this.
+- With images, look for text running off the slide, overlaps, low contrast, empty placeholders and leftover sample text.
 - Check every number against its source.
 - Open the file once in the real app when you can.

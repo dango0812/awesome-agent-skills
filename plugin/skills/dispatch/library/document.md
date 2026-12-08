@@ -8,7 +8,7 @@ Word documents and reports with real structure that hold up when opened.
 - Put the conclusion or the ask in the first paragraph.
 - Build the structure with real heading styles, real lists and real tables, never with bold text and typed spaces.
 - Editing an existing file? Keep its styles, numbering and layout. Change only what was asked, on a copy.
-- Convert it to PDF or images and look at every page before you hand it over.
+- Read the saved file back before you hand it over. Headings, lists, tables, names, dates and amounts.
 
 ## Outline first
 
@@ -45,7 +45,8 @@ Word documents and reports with real structure that hold up when opened.
 
 ## Check
 
-- Render to PDF and read it as the reader will.
+- Read the saved file back with the library that wrote it and list the headings, lists and tables it really holds.
+- Render to PDF only when a converter is already installed. Do not install one for this.
 - Look for leftover placeholders, broken numbering, tables split badly across pages, a lone heading at the bottom of a page and an outdated table of contents.
 - Check names, dates, amounts and totals against the source.
 - Test it on a reader with no context. Could someone who was not in this chat act on it?

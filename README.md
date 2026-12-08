@@ -10,7 +10,7 @@ Use AI efficiently with one skill set, without having to find and download many 
 - Handles code work from writing and testing to debugging, review and release.
 - Handles slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis.
 - Applies only the skills that match the role and keywords of the request.
-- Rules shared across 17 skill sets, merged into 24 skills at 54 KB in total.
+- Rules shared across 17 skill sets, merged into 24 skills at 65 KB in total.
 
 ## Install
 

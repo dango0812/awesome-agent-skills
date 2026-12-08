@@ -13,7 +13,7 @@ The first command needs the `claude` CLI, signed in. The second writes `examples
 | --- | --- | --- |
 | `--runs` | 3 | runs per task and setup |
 | `--jobs` | 2 | runs at the same time |
-| `--only` | every task | one task, such as `bugfix` |
+| `--only` | every task | one or more tasks, such as `bugfix` or `slides,word` |
 | `--model` | your default | the model the CLI uses |
 | `--modes` | `base,skills` | the setups to compare |
 
