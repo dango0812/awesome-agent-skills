@@ -15,10 +15,10 @@ Use AI efficiently with one skill set, without having to find and download many 
 
 ## Why it helps
 
-- Few tokens. One description is loaded all the time, about 120 tokens, however many cards there are.
-- One place. Rules from 17 skill sets, kept and updated in a single library.
-- Not only code. Slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis have cards too.
-- Even results. Each card opens with the few rules that the well-known sets agree on.
+- Only one description is loaded all the time, so it costs about 120 tokens however many cards there are.
+- Rules from 17 skill sets are kept and updated in one place.
+- It covers more than code. Slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis have cards too.
+- Each card opens with the rules the well-known sets agree on, so results stay even.
 
 ## Install
 
