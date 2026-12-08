@@ -1,0 +1,21 @@
+{
+  "name": "awesome-agent-skills",
+  "description": "Many well-known AI skill sets, searched and merged into one. Use AI well and efficiently without visiting each of them, with the latest trends already applied.",
+  "version": "1.0.0",
+  "icon": "./.claude-plugin/icon.png",
+  "author": {
+    "name": "Donggyu Kim",
+    "url": "https://github.com/dango0812"
+  },
+  "homepage": "https://github.com/dango0812/awesome-agent-skills",
+  "repository": "https://github.com/dango0812/awesome-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor"
+  ]
+}
