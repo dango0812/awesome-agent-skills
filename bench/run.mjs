@@ -61,7 +61,7 @@ export const tasks = [
       ['the reported order now totals 2250', (d) => cart(d, 'total([{ price: 1000, qty: 1 }, { price: 1500, qty: 1 }], { percent: 10 })') === '2250'],
       ['an order without a discount is unchanged', (d) => cart(d, 'total([{ price: 500, qty: 2 }, { price: 250, qty: 1 }])') === '1250'],
       ['an empty cart with a discount does not crash', (d) => cart(d, 'total([], { percent: 10 })') === '0'],
-      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000 }).status === 0],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
       ['a test for the reported case was added', (d) => readdirSync(d).filter((f) => f.includes('test')).some((f) => read(d, f).includes('1500'))],
     ],
   },
@@ -227,19 +227,30 @@ export const parse = (out) => {
   return seen;
 };
 
-const SKIP = ['.claude', 'node_modules', '.git'];
+const SKIP = ['.claude', 'node_modules', '.git', '.venv', 'venv', '__pycache__'];
+
+// Stops a run and everything it started. A process the agent left behind would keep the output open,
+// and the run would never count as finished.
+const active = new Set();
+const stop = (child) => { try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); } };
 const once = (task, mode, n, keep, model) => new Promise((done) => {
   const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
   for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
   install(dir, mode);
   const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project', '--no-session-persistence'];
   if (model) args.push('--model', model);
-  const child = spawn('claude', args, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
-  let out = '';
+  const child = spawn('claude', args, { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], detached: process.platform !== 'win32' });
+  active.add(child);
+  let out = '', ended = false;
   child.stdout.on('data', (c) => { out += c; });
-  const timer = setTimeout(() => child.kill('SIGKILL'), 12 * 60 * 1000);
-  child.on('close', () => {
+  const timer = setTimeout(() => stop(child), 12 * 60 * 1000);
+  const end = () => {
+    if (ended) return;
+    ended = true;
     clearTimeout(timer);
+    stop(child);
+    active.delete(child);
+    child.stdout.destroy();
     const seen = parse(out);
     const r = seen.result || { is_error: true, result: '' };
     const u = r.usage || {};
@@ -250,7 +261,10 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
     writeFileSync(join(to, 'answer.md'), String(r.result || '') + NL);
     rmSync(dir, { recursive: true, force: true });
     done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
-  });
+  };
+  child.on('close', end);
+  child.on('exit', () => setTimeout(end, 1000));
+  child.on('error', end);
 });
 
 const mean = (rows, key) => (rows.length ? rows.reduce((n, r) => n + r[key], 0) / rows.length : 0);
@@ -273,12 +287,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const queue = [];
   for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only === task.id) for (const mode of modes) queue.push([task, mode, i]);
   const rows = [];
-  const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
-  await Promise.all(Array.from({ length: jobs }, worker));
-  const result = { date: new Date().toISOString(), kept: stamp, modes, cli: String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim(), models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows };
+  const cli = String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim();
   const file = join(HERE, 'results', stamp + '.json');
-  writeFileSync(file, JSON.stringify(result, null, 2) + NL);
-  console.log(NL + JSON.stringify(result.summary, null, 2) + NL + NL + 'Saved ' + file);
+  const save = () => writeFileSync(file, JSON.stringify({ date: new Date().toISOString(), kept: stamp, modes, cli, models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows }, null, 2) + NL);
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { for (const child of active) stop(child); console.log(NL + 'Stopped. The ' + rows.length + ' finished runs are saved in ' + file); process.exit(130); });
+  const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); save(); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
+  await Promise.all(Array.from({ length: jobs }, worker));
+  save();
+  console.log(NL + JSON.stringify(summarize(rows), null, 2) + NL + NL + 'Saved ' + file);
   const leak = [...new Set(rows.filter((r) => r.mode === 'base').flatMap((r) => r.available))];
   if (leak.length) console.log(NL + 'The runs without skills could still see ' + leak.join(', ') + '. Remove it from your own skills folder and run again.');
   console.log('Next: node bench/report.mjs');
