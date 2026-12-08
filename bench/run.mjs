@@ -229,7 +229,7 @@ const OURS = (name) => name === 'dispatch' || name.startsWith('aas-');
 // Paths may use either slash. In the JSON of a Windows path each backslash comes doubled.
 const CARD = /skills[/\\]+[a-z-]+[/\\]+(?:library|cards)[/\\]+([a-z-]+)[.]md/g;
 export const parse = (out) => {
-  const seen = { result: null, available: [], others: [], applied: [] };
+  const seen = { result: null, available: [], others: [], applied: [], calls: [] };
   for (const line of out.split(NL)) {
     if (!line.startsWith('{')) continue;
     let o = null;
@@ -240,6 +240,8 @@ export const parse = (out) => {
     for (const b of blocks) {
       if (b.type !== 'tool_use') continue;
       const called = b.name === 'Skill' && b.input ? String(b.input.skill || b.input.command || b.input.name || '') : '';
+      const what = b.input ? String(b.input.command || b.input.file_path || b.input.pattern || b.input.skill || '') : '';
+      seen.calls.push(b.name + ' ' + what.split(NL).join(' ').slice(0, 160));
       if (OURS(called)) seen.applied.push(called.startsWith('aas-') ? called.slice(4) : called);
       for (const m of JSON.stringify(b.input || {}).matchAll(CARD)) seen.applied.push(m[1]);
     }
@@ -283,6 +285,8 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
     mkdirSync(to, { recursive: true });
     cpSync(dir, join(to, 'files'), { recursive: true, filter: (src) => !SKIP.includes(basename(src)) });
     writeFileSync(join(to, 'answer.md'), String(r.result || '') + NL);
+    // The tool calls in order, and the ones the CLI refused, to see where the turns went.
+    writeFileSync(join(to, 'trace.txt'), [...seen.calls, ...(r.permission_denials || []).map((x) => 'denied ' + JSON.stringify(x).slice(0, 300))].join(NL) + NL);
     try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch {}
     done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
   };
