@@ -62,6 +62,6 @@ Each gated run writes to `rigor_ledger.jsonl` with bootstrap confidence. Suggest
 
 ## Related skills
 
-- `autoresearch` — loop, logging and program.md
-- `autoresearch-macos` — PyTorch/MPS alternative on the same hardware
-- `results-review` — summarizing results.tsv and the rigor ledger together
+- `autoresearch`: loop, logging and program.md
+- `autoresearch-macos`: PyTorch/MPS alternative on the same hardware
+- `results-review`: summarizing results.tsv and the rigor ledger together

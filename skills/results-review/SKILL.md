@@ -29,7 +29,7 @@ Keep it under 300 words unless asked for more.
 ```
 ## Run <tag> on <machine>
 
-Baseline <metric> → best <metric> (<delta>, <n> keeps out of <total> runs, <crashes> crashes).
+Baseline <metric> to best <metric> (<delta>, <n> keeps out of <total> runs, <crashes> crashes).
 
 ### What worked
 - <commit> <description>: <one line on why, from the diff>
@@ -57,5 +57,5 @@ Two baseline-like rows differ by <x>; treat keeps smaller than that as unconfirm
 
 ## Related skills
 
-- `autoresearch` — produces the TSV this skill reads
-- `experiment-loop` — the generalized loop for non-ML metrics
+- `autoresearch`: produces the TSV this skill reads
+- `experiment-loop`: the generalized loop for non-ML metrics

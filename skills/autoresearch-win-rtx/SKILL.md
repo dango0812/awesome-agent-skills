@@ -53,6 +53,6 @@ Refresh the cache after a driver or PyTorch upgrade, or after changing the model
 
 ## Related skills
 
-- `autoresearch` — loop, logging and program.md
-- `autoresearch-small-compute` — further shrinking for 8 to 12 GB cards
-- `results-review` — summarizing the night's results.tsv
+- `autoresearch`: loop, logging and program.md
+- `autoresearch-small-compute`: further shrinking for 8 to 12 GB cards
+- `results-review`: summarizing the night's results.tsv
