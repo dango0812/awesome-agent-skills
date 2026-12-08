@@ -8,17 +8,18 @@ Use AI efficiently with one skill set, without having to find and download many 
 
 ## How it works
 
-1. You ask for something, in your own words.
-2. `dispatch` is the only skill loaded. It matches the request against a table of cards, by the role you are in and the keywords you used.
-3. It opens only the cards that fit, usually one to three out of 24.
-4. The AI does the work by the rules on those cards.
+One request is enough. `dispatch` selects the cards that match its role and keywords, and the work follows their rules.
+
+1. It reads the role and the keywords in the request.
+2. It loads only the matching cards, one to three out of 24.
+3. The work follows the rules on those cards.
 
 ## Why it helps
 
-- Only one description is loaded all the time, so it costs about 120 tokens however many cards there are.
-- Rules from 17 skill sets are kept and updated in one place.
-- It covers more than code. Slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis have cards too.
-- Each card opens with the rules the well-known sets agree on, so results stay even.
+- Built to load only the cards a request needs.
+- Rules from 17 skill sets, managed in one library.
+- Beyond code, it covers slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis.
+- Each card opens with the rules the well-known sets share, which keeps results consistent.
 
 ## Install
 
@@ -28,7 +29,7 @@ npx skills add dango0812/awesome-agent-skills
 
 ## Skills
 
-One skill, `dispatch`, gets installed. It picks from the cards below by the role you are in and the keywords in your request, and reads only those.
+Only `dispatch` is installed. It loads the cards below that match the role and the keywords in the request.
 
 | Skill | Description |
 | --- | --- |
