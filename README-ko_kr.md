@@ -2,7 +2,7 @@
 
 [English](./README.md) | 한국어
 
-좋은 성능과 효율적으로 AI를 사용할 수 있도록 많은 AI 스킬셋을 탐색, 취합하여 여러 스킬셋을 방문할 필요 없이 최신 트렌드에 맞게 통합 적용한 스킬셋입니다.
+여러 스킬셋을 찾아보고 다운받을 필요 없이, 스킬셋 하나로 효율적으로 AI를 사용할 수 있습니다.
 
 ![Skill map](docs/skills-map.svg)
 
@@ -11,14 +11,6 @@
 ```bash
 npx skills add dango0812/awesome-agent-skills
 ```
-
-Claude Code, Codex, Cursor, OpenCode 등 스킬을 읽는 에이전트에서 모두 사용할 수 있습니다.
-
-| 방법 | 명령어 |
-| --- | --- |
-| pnpm | `pnpm dlx github:dango0812/awesome-agent-skills` |
-| Python | `uvx --from git+https://github.com/dango0812/awesome-agent-skills awesome-agent-skills` |
-| Claude Code 플러그인 | `claude plugin marketplace add dango0812/awesome-agent-skills` 실행 후 `claude plugin install awesome-agent-skills@dango0812` |
 
 ## 스킬
 
