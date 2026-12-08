@@ -14,22 +14,29 @@ npx skills add dango0812/awesome-agent-skills
 
 ## 스킬
 
+`dispatch` 스킬 하나만 설치됩니다. 요청한 사람의 역할과 요청에 담긴 키워드로 아래 카드 중 필요한 것만 골라서 읽습니다.
+
 | 스킬 | 설명 |
 | --- | --- |
-| [`dispatch`](skills/dispatch) | 요청 하나를 여러 작업으로 나눠 병렬로 처리하고 결과를 합칩니다 |
-| [`brainstorm`](skills/brainstorm) | 코드를 쓰기 전에 무엇을 왜 만드는지 정합니다 |
-| [`write-plan`](skills/write-plan) | 작업을 확인 가능한 작은 단위로 나눕니다 |
-| [`lean-code`](skills/lean-code) | 가장 적은 코드로 작업을 끝냅니다 |
-| [`test-first`](skills/test-first) | 실패하는 테스트를 먼저 쓰고 통과할 만큼만 구현합니다 |
-| [`root-cause`](skills/root-cause) | 고치기 전에 버그의 원인을 찾습니다 |
-| [`code-review`](skills/code-review) | 변경 사항에서 실제 문제를 찾고 리뷰 피드백을 처리합니다 |
-| [`verify-work`](skills/verify-work) | 끝났다고 말하기 전에 동작을 증명합니다 |
-| [`ui-quality`](skills/ui-quality) | 의도가 보이고 누구나 쓸 수 있는 화면을 만듭니다 |
-| [`ship-it`](skills/ship-it) | 커밋, PR, 릴리스를 깔끔하게 마무리합니다 |
-| [`plain-writing`](skills/plain-writing) | 사람이 쓴 것처럼 읽히는 글을 씁니다 |
-| [`experiment-loop`](skills/experiment-loop) | 실험을 반복해 숫자 하나를 개선합니다 |
-| [`retro`](skills/retro) | 실수를 다음에도 남는 개선으로 바꿉니다 |
-| [`handoff`](skills/handoff) | 다음 세션이 이어서 할 수 있게 상태를 저장합니다 |
+| [`brainstorm`](plugin/skills/dispatch/library/brainstorm.md) | 코드를 쓰기 전에 무엇을 왜 만드는지 정합니다 |
+| [`write-plan`](plugin/skills/dispatch/library/write-plan.md) | 작업을 확인 가능한 작은 단위로 나눕니다 |
+| [`split-work`](plugin/skills/dispatch/library/split-work.md) | 요청 하나를 여러 작업으로 나눠 병렬로 처리하고 결과를 합칩니다 |
+| [`lean-code`](plugin/skills/dispatch/library/lean-code.md) | 가장 적은 코드로 작업을 끝냅니다 |
+| [`test-first`](plugin/skills/dispatch/library/test-first.md) | 실패하는 테스트를 먼저 쓰고 통과할 만큼만 구현합니다 |
+| [`root-cause`](plugin/skills/dispatch/library/root-cause.md) | 고치기 전에 버그의 원인을 찾습니다 |
+| [`code-review`](plugin/skills/dispatch/library/code-review.md) | 변경 사항에서 실제 문제를 찾고 리뷰 피드백을 처리합니다 |
+| [`verify-work`](plugin/skills/dispatch/library/verify-work.md) | 끝났다고 말하기 전에 동작을 증명합니다 |
+| [`ui-quality`](plugin/skills/dispatch/library/ui-quality.md) | 의도가 보이고 누구나 쓸 수 있는 화면을 만듭니다 |
+| [`ship-it`](plugin/skills/dispatch/library/ship-it.md) | 커밋, PR, 릴리스를 깔끔하게 마무리합니다 |
+| [`experiment-loop`](plugin/skills/dispatch/library/experiment-loop.md) | 실험을 반복해 숫자 하나를 개선합니다 |
+| [`retro`](plugin/skills/dispatch/library/retro.md) | 실수를 다음에도 남는 개선으로 바꿉니다 |
+| [`handoff`](plugin/skills/dispatch/library/handoff.md) | 다음 세션이 이어서 할 수 있게 상태를 저장합니다 |
+| [`slides`](plugin/skills/dispatch/library/slides.md) | 슬라이드마다 메시지가 하나인 발표자료를 만듭니다 |
+| [`spreadsheet`](plugin/skills/dispatch/library/spreadsheet.md) | 수식이 살아 있고 오류가 없는 엑셀 파일을 만듭니다 |
+| [`document`](plugin/skills/dispatch/library/document.md) | 구조가 잡힌 워드 문서와 보고서를 만듭니다 |
+| [`pdf`](plugin/skills/dispatch/library/pdf.md) | PDF를 읽고, 만들고, 채우고, 합친 뒤 눈으로 확인합니다 |
+| [`work-writing`](plugin/skills/dispatch/library/work-writing.md) | 바쁜 사람이 바로 움직일 수 있는 메일, 보고, 공지를 씁니다 |
+| [`plain-writing`](plugin/skills/dispatch/library/plain-writing.md) | 사람이 쓴 것처럼 읽히는 글을 씁니다 |
 
 각 스킬의 출처는 [docs/sources.md](docs/sources.md)에 정리되어 있습니다.
 
