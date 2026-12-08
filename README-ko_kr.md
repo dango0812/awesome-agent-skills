@@ -20,8 +20,6 @@
 npx skills add dango0812/awesome-agent-skills -g
 ```
 
-Node.js 필요. Claude Code, Codex, Cursor 등에 설치되며 새 세션부터 적용.
-
 ### Claude Code
 
 ```

@@ -20,8 +20,6 @@ Use AI efficiently with one skill set, without having to find and download many 
 npx skills add dango0812/awesome-agent-skills -g
 ```
 
-Needs Node.js. Installs into Claude Code, Codex, Cursor and others, and works from the next session.
-
 ### Claude Code
 
 ```
