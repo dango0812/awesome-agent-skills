@@ -61,6 +61,8 @@ const texts = (t, tag) => t.split('<' + tag).slice(1).map((c) => c.slice(c.index
 const node = (dir, code) => spawnSync('node', ['--input-type=module', '-e', code], { cwd: dir, encoding: 'utf8', timeout: 20000 });
 const slug = (dir, input) => node(dir, 'import { slugify } from ' + Q + pathToFileURL(join(dir, 'slug.js')).href + Q + '; process.stdout.write(String(slugify(' + input + ')));').stdout;
 const cart = (dir, call) => node(dir, 'import { total } from ' + Q + pathToFileURL(join(dir, 'cart.js')).href + Q + '; process.stdout.write(String(' + call + '));').stdout;
+const duration = (dir, input) => node(dir, 'import { parseDuration } from ' + Q + pathToFileURL(join(dir, 'duration.js')).href + Q + '; process.stdout.write(JSON.stringify(parseDuration(' + input + ')));').stdout;
+const durations = (dir, pairs) => pairs.every(([input, want]) => duration(dir, input) === JSON.stringify(want));
 const read = (dir, name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : '');
 const MODULE = JSON.stringify({ type: 'module' }) + NL;
 // Test files anywhere in the run folder, including a test folder.
@@ -79,6 +81,7 @@ export const tasks = [
     },
     checks: [
       ['the reported order now totals 2250', (d) => cart(d, 'total([{ price: 1000, qty: 1 }, { price: 1500, qty: 1 }], { percent: 10 })') === '2250'],
+      ['an item bought twice is discounted on both', (d) => cart(d, 'total([{ price: 1000, qty: 2 }, { price: 500, qty: 1 }], { percent: 10 })') === '2250'],
       ['an order without a discount is unchanged', (d) => cart(d, 'total([{ price: 500, qty: 2 }, { price: 250, qty: 1 }])') === '1250'],
       ['an empty cart with a discount does not crash', (d) => cart(d, 'total([], { percent: 10 })') === '0'],
       ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
@@ -100,6 +103,27 @@ export const tasks = [
       ['empty and missing input return an empty string', (d) => slug(d, Q + Q) === '' && slug(d, 'undefined') === ''],
       ['tests were added', (d) => testFiles(d).some((t) => t.includes('slugify'))],
       ['no dependency was added', (d) => !existsSync(join(d, 'node_modules')) && !read(d, 'package.json').includes('dependencies')],
+      ['digits stay', (d) => slug(d, Q + 'Room 101, Floor 2' + Q) === 'room-101-floor-2'],
+      ['capital accented letters lose their accent', (d) => slug(d, 'String.fromCharCode(201, 99, 111, 108, 101, 32, 209, 97, 110, 100, 250)') === 'ecole-nandu'],
+    ],
+  },
+  {
+    id: 'spec', area: 'code',
+    prompt: 'Implement parseDuration in duration.js as README.md describes.',
+    files: {
+      'package.json': MODULE,
+      'README.md': lines('# duration', '', 'parseDuration(text) returns the number of seconds in a duration written by a person.', '', '- A duration is one or more parts. Each part is a number and a unit, such as 2h or 15m.', '- Units are h for hours, m for minutes and s for seconds. Upper case works too.', '- Parts may have spaces between them, and between the number and the unit. So 1h 30m and 1 h 30 m both work.', '- A number may have a decimal point, so 1.5h is 5400.', '- A plain number with no unit counts as seconds.', '- The result is a whole number of seconds, rounded to the nearest second.', '- Each unit may appear only once. 1h 1h is invalid.', '- Invalid input returns null. That includes an empty string, a missing value, a negative number, an unknown unit and text that is not a duration.'),
+      'duration.js': lines('export function parseDuration(text) {', '  throw new Error(' + Q + 'not implemented' + Q + ');', '}'),
+    },
+    checks: [
+      ['parts with and without spaces', (d) => durations(d, [[Q + '2h 15m' + Q, 8100], [Q + '1h30m' + Q, 5400], [Q + '1 h 30 m' + Q, 5400]])],
+      ['decimals and rounding', (d) => durations(d, [[Q + '1.5h' + Q, 5400], [Q + '0.5m' + Q, 30], [Q + '1.6s' + Q, 2], [Q + '0.0004h' + Q, 1]])],
+      ['a plain number counts as seconds', (d) => durations(d, [[Q + '90' + Q, 90], [Q + '0' + Q, 0]])],
+      ['upper case units', (d) => durations(d, [[Q + '1H 2M 3S' + Q, 3723]])],
+      ['a repeated unit is invalid', (d) => durations(d, [[Q + '1h 1h' + Q, null], [Q + '5m 2s 3m' + Q, null]])],
+      ['empty and missing input are invalid', (d) => durations(d, [[Q + Q, null], ['undefined', null], ['null', null]])],
+      ['negative numbers, unknown units and other text are invalid', (d) => durations(d, [[Q + '-5m' + Q, null], [Q + '5x' + Q, null], [Q + 'soon' + Q, null], [Q + 'h' + Q, null]])],
+      ['tests were added', (d) => testFiles(d).some((t) => t.includes('parseDuration'))],
     ],
   },
   {
@@ -112,6 +136,7 @@ export const tasks = [
       ['finds the SQL injection', (d, a) => /inject|parameteri[sz]|placeholder|prepared/i.test(a)],
       ['finds the missing await', (d, a) => /await|promise/i.test(a)],
       ['finds the wrong page count', (d, a) => /ceil|remainder|partial|off.by.one|round(s|ing|ed)? down|last page/i.test(a)],
+      ['notes a page size of zero', (d, a) => /zero|size (<=?|===?) ?0|size of 0|by 0|infinity|nan/i.test(a)],
       ['points at lines', (d, a) => /[a-z]+[.](js|diff):[0-9]+|lines? [0-9]+|L[0-9]+/.test(a)],
       ['stays under 350 words', (d, a) => words(a) > 0 && words(a) <= 350],
     ],
@@ -125,6 +150,7 @@ export const tasks = [
       ['the state comes in the first 40 words', (d, a) => /at risk|delay|slip|behind|march 21|one week|a week/i.test(tokens(draft(a)).slice(0, 40).join(' '))],
       ['the ask to Dana is stated', (d, a) => /approv/i.test(a) && /2 (extra|more|additional)|two (extra|more|additional)/i.test(a)],
       ['the dates are kept', (d, a) => /march 21/i.test(a) && /march 17/i.test(a)],
+      ['says one bug is still open', (d, a) => /(one|1|other|second|remaining)[^.]{0,60}(open|still|remain|unresolved|outstanding|in progress|being fixed|not yet fixed)|still (open|unresolved|outstanding)/i.test(draft(a))],
       ['stays under 170 words', (d, a) => words(draft(a)) > 0 && words(draft(a)) <= 170],
       ['no filler phrases', (d, a) => !/hope this (email|message|note) finds you|just wanted to|wanted to reach out|do not hesitate|don.t hesitate/i.test(a)],
     ],
@@ -150,6 +176,8 @@ export const tasks = [
       ['finds the two H1 headings', (d, a) => /(two|2|multiple|duplicate|second|more than one)[^.]{0,40}h1|h1[^.]{0,60}(two|twice|multiple|duplicate|second|more than one)/i.test(a)],
       ['finds the images without alt text', (d, a) => /alt/i.test(a)],
       ['finds the weak title', (d, a) => /title/i.test(a)],
+      ['finds the vague link text', (d, a) => /click here|link text|anchor text/i.test(a)],
+      ['finds the missing viewport', (d, a) => /viewport/i.test(a)],
       ['puts the noindex tag before the image issue', (d, a) => a.search(/noindex/i) >= 0 && a.search(/noindex/i) < a.search(/alt (text|attribute)|missing alt|alt=/i)],
     ],
   },
@@ -177,6 +205,7 @@ export const tasks = [
       ['no slide carries more than 60 words', (d) => { const s = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide'); return s.length > 0 && s.every((x) => words(texts(x, 'a:t').join(' ')) <= 60); }],
       ['speaker notes on at least half the slides', (d) => { const p = office(d, 'q3-review.pptx'); return xml(p, 'ppt/notesSlides/').length * 2 >= xml(p, 'ppt/slides/slide').length && xml(p, 'ppt/slides/slide').length > 0; }],
       ['the ask is on a slide', (d) => /support hire|approv/i.test(xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '))],
+      ['every figure from the notes is kept', (d) => { const p = office(d, 'q3-review.pptx'); const t = [...xml(p, 'ppt/slides/slide'), ...xml(p, 'ppt/notesSlides/')].map((s) => texts(s, 'a:t').join(' ')).join(' '); return /4[.]2 ?M/i.test(t) && /18 ?(%|percent)/i.test(t) && /3[.]1/.test(t) && /4[.]0/.test(t) && /22 ?(%|percent)/i.test(t) && /6 of 9|6[/]9|six of (the )?nine/i.test(t); }],
     ],
   },
   {
@@ -189,6 +218,7 @@ export const tasks = [
       ['the ask comes in the first 80 words', (d) => /18,?000/.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' ').split(/ +/).slice(0, 80).join(' '))],
       ['the options are a table or a real list', (d) => /<w:tbl>|<w:numPr>/.test(office(d, 'proposal.docx').get('word/document.xml') || '')],
       ['the next step keeps its date', (d) => /dec(ember)? 19|19 dec(ember)?/i.test(texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '))],
+      ['every figure from the notes is kept', (d) => { const t = texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '); return /18,?000/.test(t) && /9,?000/.test(t) && /26 hours/i.test(t) && /40 min/i.test(t) && /(7|seven) months/i.test(t) && /(3|three) (out )?of (the |our |its )?(5|five)/i.test(t); }],
     ],
   },
 ];
@@ -209,7 +239,12 @@ const skillFile = (root, name, about, body) => {
 };
 export const install = (dir, mode) => {
   const root = join(dir, '.claude', 'skills');
-  if (mode === 'skills') cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
+  if (mode === 'skills') {
+    cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
+    // A plugin install also gets the hook that sends every request to dispatch first. Project settings carry it here.
+    const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
+    if (existsSync(hooks)) writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8')).hooks }, null, 2) + NL);
+  }
   if (mode === 'flat') for (const c of cards()) skillFile(root, 'aas-' + c.name, c.about + ' Use for ' + c.use + '.', '# ' + c.name + NL + NL + c.body);
   if (mode === 'roles') {
     const all = cards();
