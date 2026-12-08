@@ -1,16 +1,18 @@
 // Runs the same tasks with and without the skill set and scores the results.
-// Usage: node bench/run.mjs [--runs 3] [--jobs 2] [--only task-id]
+// Usage: node bench/run.mjs [--runs 3] [--jobs 2] [--only task-id] [--modes base,skills] [--model name]
 // Needs the claude CLI, signed in. Every run happens in its own temporary folder.
+// What each run produced is kept next to the result file, so bench/report.mjs can show it.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 
 const NL = String.fromCharCode(10);
 const Q = String.fromCharCode(34);
+const A = String.fromCharCode(39);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILL = join(HERE, '..', 'plugin', 'skills', 'dispatch');
 const lines = (...l) => l.join(NL) + NL;
@@ -173,48 +175,111 @@ export const tasks = [
 
 export const grade = (task, dir, answer) => task.checks.map(([label, check]) => { try { return [label, check(dir, answer || '') === true]; } catch { return [label, false]; } });
 
-const once = (task, mode) => new Promise((done) => {
+// The same cards packaged three ways, so the layouts can be compared.
+// skills is the set as it ships, flat is one skill per card, roles is one skill per role.
+export const MODES = ['base', 'skills', 'flat', 'roles'];
+const cards = () => readFileSync(join(SKILL, 'SKILL.md'), 'utf8').split(NL).filter((l) => l.startsWith('| ') && !l.startsWith('| Card') && !l.startsWith('| ---')).map((l) => l.split('|').map((c) => c.trim())).map(([, name, roles, use]) => {
+  const text = readFileSync(join(SKILL, 'library', name + '.md'), 'utf8').split(NL);
+  const next = text.findIndex((l, i) => i > 4 && l.startsWith('## '));
+  return { name, role: roles.split(',')[0].trim(), use, about: text[2], core: text.slice(5, next).join(NL).trim(), body: text.slice(4).join(NL) };
+});
+const skillFile = (root, name, about, body) => {
+  mkdirSync(join(root, name), { recursive: true });
+  writeFileSync(join(root, name, 'SKILL.md'), lines('---', 'name: ' + name, 'description: ' + A + about.split(A).join(A + A) + A, '---', '', body));
+};
+export const install = (dir, mode) => {
+  const root = join(dir, '.claude', 'skills');
+  if (mode === 'skills') cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
+  if (mode === 'flat') for (const c of cards()) skillFile(root, 'aas-' + c.name, c.about + ' Use for ' + c.use + '.', '# ' + c.name + NL + NL + c.body);
+  if (mode === 'roles') {
+    const all = cards();
+    for (const role of [...new Set(all.map((c) => c.role))]) {
+      const mine = all.filter((c) => c.role === role);
+      const body = ['# ' + role, '', 'The core rules for this kind of work. Open the full card only when a block is not enough.'];
+      for (const c of mine) body.push('', '## ' + c.name, '', 'For ' + c.use + '.', '', c.core, '', 'Full card: cards/' + c.name + '.md');
+      skillFile(root, 'aas-' + role, 'Rules for ' + role + ' work. Use for ' + mine.map((c) => c.use).join(', ') + '.', body.join(NL));
+      mkdirSync(join(root, 'aas-' + role, 'cards'), { recursive: true });
+      for (const c of mine) cpSync(join(SKILL, 'library', c.name + '.md'), join(root, 'aas-' + role, 'cards', c.name + '.md'));
+    }
+  }
+};
+
+// Reads the stream the CLI prints. One JSON object per line.
+const OURS = (name) => name === 'dispatch' || name.startsWith('aas-');
+const CARD = /skills[/][a-z-]+[/](?:library|cards)[/]([a-z-]+)[.]md/g;
+export const parse = (out) => {
+  const seen = { result: null, available: [], others: [], applied: [] };
+  for (const line of out.split(NL)) {
+    if (!line.startsWith('{')) continue;
+    let o = null;
+    try { o = JSON.parse(line); } catch { continue; }
+    if (o.type === 'system' && o.subtype === 'init') { seen.available = (o.skills || []).filter(OURS); seen.others = (o.skills || []).filter((name) => !OURS(name)); }
+    if (o.type === 'result') seen.result = o;
+    const blocks = o.type === 'assistant' && o.message && Array.isArray(o.message.content) ? o.message.content : [];
+    for (const b of blocks) {
+      if (b.type !== 'tool_use') continue;
+      const called = b.name === 'Skill' && b.input ? String(b.input.skill || b.input.command || b.input.name || '') : '';
+      if (OURS(called)) seen.applied.push(called.startsWith('aas-') ? called.slice(4) : called);
+      for (const m of JSON.stringify(b.input || {}).matchAll(CARD)) seen.applied.push(m[1]);
+    }
+  }
+  seen.applied = [...new Set(seen.applied)];
+  return seen;
+};
+
+const SKIP = ['.claude', 'node_modules', '.git'];
+const once = (task, mode, n, keep, model) => new Promise((done) => {
   const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
   for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
-  if (mode === 'skills') cpSync(SKILL, join(dir, '.claude', 'skills', 'dispatch'), { recursive: true });
-  const args = ['-p', task.prompt, '--output-format', 'json', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', '--setting-sources', 'project', '--no-session-persistence'];
-  if (mode === 'base') args.push('--disable-slash-commands');
+  install(dir, mode);
+  const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project', '--no-session-persistence'];
+  if (model) args.push('--model', model);
   const child = spawn('claude', args, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';
   child.stdout.on('data', (c) => { out += c; });
   const timer = setTimeout(() => child.kill('SIGKILL'), 12 * 60 * 1000);
   child.on('close', () => {
     clearTimeout(timer);
-    let r = {};
-    try { r = JSON.parse(out.slice(out.indexOf('{'))); } catch { r = { is_error: true, result: '' }; }
+    const seen = parse(out);
+    const r = seen.result || { is_error: true, result: '' };
     const u = r.usage || {};
     const checks = grade(task, dir, r.result);
+    const to = join(keep, task.id, mode + '-' + (n + 1));
+    mkdirSync(to, { recursive: true });
+    cpSync(dir, join(to, 'files'), { recursive: true, filter: (src) => !SKIP.includes(basename(src)) });
+    writeFileSync(join(to, 'answer.md'), String(r.result || '') + NL);
     rmSync(dir, { recursive: true, force: true });
-    done({ task: task.id, area: task.area, mode, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
+    done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
   });
 });
 
 const mean = (rows, key) => (rows.length ? rows.reduce((n, r) => n + r[key], 0) / rows.length : 0);
-export const summarize = (rows) => ['base', 'skills'].map((mode) => {
+export const summarize = (rows) => MODES.filter((mode) => rows.some((r) => r.mode === mode)).map((mode) => {
   const mine = rows.filter((r) => r.mode === mode && !r.failed);
   const areas = {};
   for (const a of [...new Set(mine.map((r) => r.area))]) { const x = mine.filter((r) => r.area === a); areas[a] = Math.round((100 * x.reduce((n, r) => n + r.passed, 0)) / x.reduce((n, r) => n + r.total, 0)); }
   const all = mine.reduce((n, r) => n + r.total, 0);
-  return { mode, runs: mine.length, failed: rows.filter((r) => r.mode === mode && r.failed).length, score: all ? Math.round((1000 * mine.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0, areas, input: Math.round(mean(mine, 'input')), output: Math.round(mean(mine, 'output')), cost: Math.round(mean(mine, 'cost') * 1000) / 1000, seconds: Math.round(mean(mine, 'seconds')), turns: Math.round(mean(mine, 'turns') * 10) / 10 };
+  return { mode, runs: mine.length, failed: rows.filter((r) => r.mode === mode && r.failed).length, score: all ? Math.round((1000 * mine.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0, areas, applied: mine.length ? Math.round((100 * mine.filter((r) => (r.applied || []).length).length) / mine.length) : 0, input: Math.round(mean(mine, 'input')), output: Math.round(mean(mine, 'output')), cost: Math.round(mean(mine, 'cost') * 1000) / 1000, seconds: Math.round(mean(mine, 'seconds')), turns: Math.round(mean(mine, 'turns') * 10) / 10 };
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
-  const runs = Number(arg('--runs', 3)), jobs = Number(arg('--jobs', 2)), only = arg('--only', '');
+  const runs = Number(arg('--runs', 3)), jobs = Number(arg('--jobs', 2)), only = arg('--only', ''), model = arg('--model', '');
+  const modes = arg('--modes', 'base,skills').split(',').filter((m) => MODES.includes(m));
+  const stamp = new Date().toISOString().slice(0, 19).split(':').join('-');
+  const keep = join(HERE, 'results', stamp);
+  mkdirSync(keep, { recursive: true });
   if (spawnSync('claude', ['--version']).status !== 0) { console.error('The claude CLI was not found. Install Claude Code and sign in first.'); process.exit(1); }
   const queue = [];
-  for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only === task.id) for (const mode of ['base', 'skills']) queue.push([task, mode]);
+  for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only === task.id) for (const mode of modes) queue.push([task, mode, i]);
   const rows = [];
-  const worker = async () => { while (queue.length) { const [task, mode] = queue.shift(); const r = await once(task, mode); rows.push(r); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, r.seconds + 's', r.failed ? 'FAILED' : ''].join('  ')); } };
+  const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
   await Promise.all(Array.from({ length: jobs }, worker));
-  const result = { date: new Date().toISOString(), cli: String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim(), models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows };
-  mkdirSync(join(HERE, 'results'), { recursive: true });
-  const file = join(HERE, 'results', result.date.slice(0, 19).split(':').join('-') + '.json');
+  const result = { date: new Date().toISOString(), kept: stamp, modes, cli: String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim(), models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows };
+  const file = join(HERE, 'results', stamp + '.json');
   writeFileSync(file, JSON.stringify(result, null, 2) + NL);
   console.log(NL + JSON.stringify(result.summary, null, 2) + NL + NL + 'Saved ' + file);
+  const leak = [...new Set(rows.filter((r) => r.mode === 'base').flatMap((r) => r.available))];
+  if (leak.length) console.log(NL + 'The runs without skills could still see ' + leak.join(', ') + '. Remove it from your own skills folder and run again.');
+  console.log('Next: node bench/report.mjs');
 }
