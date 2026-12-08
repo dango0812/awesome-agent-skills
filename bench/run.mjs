@@ -15,6 +15,20 @@ const Q = String.fromCharCode(34);
 const A = String.fromCharCode(39);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILL = join(HERE, '..', 'plugin', 'skills', 'dispatch');
+// On Windows an npm install puts claude.cmd on the path, which Node cannot start without a shell.
+// The real program sits next to it, so start that one instead.
+const findCli = () => {
+  if (process.env.CLAUDE_BIN) return process.env.CLAUDE_BIN;
+  if (process.platform !== 'win32') return 'claude';
+  const found = String(spawnSync('where', ['claude'], { encoding: 'utf8' }).stdout || '').split(NL).map((l) => l.trim()).filter(Boolean);
+  for (const f of found) {
+    if (f.toLowerCase().endsWith('.exe')) return f;
+    const exe = join(dirname(f), 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe');
+    if (existsSync(exe)) return exe;
+  }
+  return 'claude';
+};
+const CLI = findCli();
 const lines = (...l) => l.join(NL) + NL;
 const tokens = (s) => s.split(NL).join(' ').split(String.fromCharCode(9)).join(' ').split(' ').filter(Boolean);
 const words = (s) => tokens(s).length;
@@ -209,7 +223,8 @@ export const install = (dir, mode) => {
 
 // Reads the stream the CLI prints. One JSON object per line.
 const OURS = (name) => name === 'dispatch' || name.startsWith('aas-');
-const CARD = /skills[/][a-z-]+[/](?:library|cards)[/]([a-z-]+)[.]md/g;
+// Paths may use either slash. In the JSON of a Windows path each backslash comes doubled.
+const CARD = /skills[/\\]+[a-z-]+[/\\]+(?:library|cards)[/\\]+([a-z-]+)[.]md/g;
 export const parse = (out) => {
   const seen = { result: null, available: [], others: [], applied: [] };
   for (const line of out.split(NL)) {
@@ -235,14 +250,17 @@ const SKIP = ['.claude', 'node_modules', '.git', '.venv', 'venv', '__pycache__']
 // Stops a run and everything it started. A process the agent left behind would keep the output open,
 // and the run would never count as finished.
 const active = new Set();
-const stop = (child) => { try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); } };
+const stop = (child) => {
+  if (process.platform === 'win32') { if (child.pid) spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' }); return; }
+  try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
+};
 const once = (task, mode, n, keep, model) => new Promise((done) => {
   const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
   for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
   install(dir, mode);
   const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project', '--no-session-persistence'];
   if (model) args.push('--model', model);
-  const child = spawn('claude', args, { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], detached: process.platform !== 'win32' });
+  const child = spawn(CLI, args, { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], detached: process.platform !== 'win32' });
   active.add(child);
   let out = '', ended = false;
   child.stdout.on('data', (c) => { out += c; });
@@ -262,7 +280,7 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
     mkdirSync(to, { recursive: true });
     cpSync(dir, join(to, 'files'), { recursive: true, filter: (src) => !SKIP.includes(basename(src)) });
     writeFileSync(join(to, 'answer.md'), String(r.result || '') + NL);
-    rmSync(dir, { recursive: true, force: true });
+    try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch {}
     done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
   };
   child.on('close', end);
@@ -286,11 +304,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const stamp = new Date().toISOString().slice(0, 19).split(':').join('-');
   const keep = join(HERE, 'results', stamp);
   mkdirSync(keep, { recursive: true });
-  if (spawnSync('claude', ['--version']).status !== 0) { console.error('The claude CLI was not found. Install Claude Code and sign in first.'); process.exit(1); }
+  if (spawnSync(CLI, ['--version']).status !== 0) { console.error('The claude CLI was not found. Install Claude Code and sign in first.'); process.exit(1); }
   const queue = [];
   for (let i = 0; i < runs; i++) for (const task of tasks) if (!only || only.split(',').includes(task.id)) for (const mode of modes) queue.push([task, mode, i]);
   const rows = [];
-  const cli = String(spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout).trim();
+  const cli = String(spawnSync(CLI, ['--version'], { encoding: 'utf8' }).stdout).trim();
   const file = join(HERE, 'results', stamp + '.json');
   const save = () => writeFileSync(file, JSON.stringify({ date: new Date().toISOString(), kept: stamp, modes, cli, models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows }, null, 2) + NL);
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { for (const child of active) stop(child); console.log(NL + 'Stopped. The ' + rows.length + ' finished runs are saved in ' + file); process.exit(130); });
