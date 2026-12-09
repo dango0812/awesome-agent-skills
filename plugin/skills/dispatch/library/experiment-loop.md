@@ -11,6 +11,28 @@ Improves one number through single-change experiments that are measured against 
 - Never edit the metric, the grader or the guardrail during a run.
 - Name the limiter. A gain larger than the limiter allows measured something else.
 
+## Topics
+
+The full working detail is in the folder. The list with keywords is in [experiment-loop/index.md](experiment-loop/index.md).
+
+- [loop-setup.md](experiment-loop/loop-setup.md). Before the first run. Sizing the question, the four fixed things, branch, data check, baseline.
+- [running-the-loop.md](experiment-loop/running-the-loop.md). During the loop. Keep or revert, the simplicity rule, crashes, timeouts, unattended runs, running out of ideas.
+- [experiment-log.md](experiment-loop/experiment-log.md). Starting or reading the log of attempts, the tab separated loop log and the human ledger.
+- [ml-training-runs.md](experiment-loop/ml-training-runs.md). A loop that tunes a model training script, a fair metric, and shrinking the run for a small machine.
+- [noise-and-baselines.md](experiment-loop/noise-and-baselines.md). Taking a baseline, warmup, interleaving, reading the spread, a rank test script.
+- [vet-the-number.md](experiment-loop/vet-the-number.md). Before reporting any speedup or regression. The seven questions and the verdict format.
+- [web-page-benchmark.md](experiment-loop/web-page-benchmark.md). Measuring page load numbers in a browser, saving a baseline, regression thresholds, budgets, grade and trend.
+- [web-vitals-and-budgets.md](experiment-loop/web-vitals-and-budgets.md). The published Core Web Vitals and related thresholds, the Lighthouse score, budget values and CI gates.
+- [performance-workflow.md](experiment-loop/performance-workflow.md). Something is slow. Measure, identify, fix, verify, guard, with symptom tables and excuses.
+- [frontend-performance.md](experiment-loop/frontend-performance.md). Browser bottlenecks. Images, bundles, main thread and INP, re-renders, CSS, fonts, network, rendering.
+- [backend-performance.md](experiment-loop/backend-performance.md). Server bottlenecks. One query per row, pagination, query plans and indexes, connection pools, API handlers.
+- [caching.md](experiment-loop/caching.md). Before adding a cache. Layer, key, invalidation, stampede protection, negative caching.
+- [profiling-tools.md](experiment-loop/profiling-tools.md). Picking the profiler or measurement tool for browser, Node, Python and the database.
+- [model-comparison.md](experiment-loop/model-comparison.md). A quick comparison of AI models on one prompt or skill.
+- [eval-preregistration.md](experiment-loop/eval-preregistration.md). Before spending on an eval. Bars, decisions, arms, decoys, stop rules, the bare arm, the interim look.
+- [eval-grader-integrity.md](experiment-loop/eval-grader-integrity.md). Proving and locking the grader, calibrating a model judge, blinding, held-out leaks, hostile repos.
+- [eval-pilot-and-spend.md](experiment-loop/eval-pilot-and-spend.md). The free dry run, the priced pilot, the spend ledger, the approval ask and the results checks.
+
 ## When to use
 
 - Use it to make a number better. Speed, size, memory, cost, accuracy, an eval score, a pass rate.
