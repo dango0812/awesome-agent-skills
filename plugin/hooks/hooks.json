@@ -1,0 +1,15 @@
+{
+  "description": "Reminds the agent on every request to start with the dispatch skill.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo Before anything else, use the dispatch skill on this request and follow its work process."
+          }
+        ]
+      }
+    ]
+  }
+}
