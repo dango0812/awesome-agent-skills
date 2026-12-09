@@ -10,6 +10,37 @@ Finds sources, checks them, and writes up what they say with a citation on every
 - Keep what the sources say apart from what you conclude. Show disagreements instead of quietly picking one.
 - Say how sure you are, how fresh the sources are, and what you could not find.
 
+## Topics
+
+The full working detail lives in topic files. Start at `research/index.md`, which lists every file with its keywords, and open only the ones the task needs.
+
+- `research/framing-and-depth.md`. Open first. Framing, question types, depth, sub-questions, delegating the reading.
+- `research/search-strategy.md`. Before searching. Queries, operators, broadening, failures, the search log, stop rules.
+- `research/source-evaluation.md`. When judging sources. Tiers, ratings, authority ladders, tracing numbers, triangulation.
+- `research/synthesis-and-confidence.md`. When writing the answer. Merging, conflicts, confidence wording, the adversarial check, escalation.
+- `research/brief-templates.md`. When shaping the deliverable. Quick brief, summary, comparison, full report, briefing with audit, customer brief.
+- `research/citations.md`. When citing. Placement, internal attribution, citation styles, extracting citations.
+- `research/rigorous-investigation.md`. When a wrong answer is expensive. Hypotheses, plan, triangulation, research folder, refresh.
+- `research/summarizing-sources.md`. When documents are handed over to digest or compare.
+- `research/deep-reading.md`. When a text must be understood and remembered. Argument trees, knowledge maps, the Feynman loop.
+- `research/teaching-a-topic.md`. When someone wants to be taught a subject over several sessions.
+- `research/internal-knowledge-search.md`. For questions answered from the organization's own sources, including customer questions.
+- `research/channel-digests.md`. For daily or weekly catch-up digests.
+- `research/knowledge-capture.md`. For saving answers as FAQs, decision records, how-tos, post-mortems or wiki pages.
+- `research/competitive-analysis.md`. For competitor research and competitive briefs.
+- `research/battlecards-and-win-loss.md`. For battlecards, in-deal plays and win/loss reviews.
+- `research/account-research.md`. For researching a prospect company or contact.
+- `research/customer-voice.md`. For attributed customer quotes on a topic.
+- `research/qualitative-synthesis.md`. For turning interviews, surveys and feedback into findings and personas.
+- `research/user-research-planning.md`. Before running user research. Method, sample size, recruitment, plan.
+- `research/interview-craft.md`. Before any research interview.
+- `research/interview-lenses-customer.md`. When coding a customer, user or expert interview.
+- `research/interview-lenses-people-and-groups.md`. When coding employee, candidate, conflict, focus group or retro interviews.
+- `research/literature-review.md`. To orient in an academic field.
+- `research/literature-review-report.md`. When writing up a literature review.
+- `research/evidence-review-and-code-exploration.md`. To locate code in a repo, or explain cost, latency or errors from traces and logs.
+- More topic files may be listed in `research/index.md` than here. The index is the complete list.
+
 ## When to use
 
 - Use it for a fact from outside the workspace (how an API behaves, what a spec or law says, whether a version claim holds), a market, competitor or technical investigation, a summary of a paper, article or report, a comparison of several sources, a synthesis of internal docs, threads and notes, and a citation list.
@@ -17,17 +48,17 @@ Finds sources, checks them, and writes up what they say with a citation on every
 
 ## Procedure
 
-1. Frame the question in one sentence. Add the decision it feeds, the scope (one product, one version, one region, one period), the format the reader needs, and the stop rule. A narrow question comes back far better than "research X". When nobody is there to narrow it, pick the most useful answerable reading, note it in one line, and go on.
+1. Frame the question in one sentence. Add the decision it feeds, the scope (one product, one version, one region, one period), the format the reader needs, and the stop rule. A narrow question comes back far better than "research X". When nobody is there to narrow it, pick the most useful answerable reading, note it in one line, and go on. Check first whether the project already has the answer. Depth and decomposition rules are in `research/framing-and-depth.md`; when a wrong answer is expensive, run `research/rigorous-investigation.md`.
 2. Classify the question, since the type decides where to look first.
    - Fact or policy. Official docs and specs, then shared final documents, then announcements, then chat.
    - What was decided or what happened. Meeting notes, thread conclusions, confirming emails, then chat.
    - Current status. The task tracker and recent activity first, older status docs last.
    - Finding a document, a person or a date. Search titles, owners, assignees and timestamps.
    - Exploratory. Search broadly everywhere, then narrow.
-3. Split it into sub-questions. For each, write several queries. Different wordings, synonyms, acronyms and the full name, exact phrases for known terms, plain-language queries for concepts. Run independent searches in parallel.
+3. Split it into sub-questions. For each, write several queries. Different wordings, synonyms, acronyms and the full name, exact phrases for known terms, plain-language queries for concepts. Run independent searches in parallel, and pace calls to any one service. Operators and stop rules are in `research/search-strategy.md`.
 4. Start broad to learn the vocabulary, then narrow. When a search returns nothing, widen in this order. Drop the date filter, then the location or source filter, then the less important words, keeping the core entity.
 5. Read each useful source and log it in your notes. Title, author or publisher, date, link or location, the exact claim, a short quote with page or section, and for any number its sample, period, unit and method.
-6. Rate each source on four points. Credibility (peer review or official owner, versus an unknown blog). Evidence (a large rigorous study, versus anecdote). Recency (fast-moving topics go stale in a year or two). Objectivity (who paid for it, who gains). Strong sources are cited with confidence, adequate ones with a caveat, weak ones only after independent confirmation.
+6. Rate each source on four points. Credibility (peer review or official owner, versus an unknown blog). Evidence (a large rigorous study, versus anecdote). Recency (fast-moving topics go stale in a year or two). Objectivity (who paid for it, who gains). Strong sources are cited with confidence, adequate ones with a caveat, weak ones only after independent confirmation. Scales and red flags are in `research/source-evaluation.md`.
 7. Follow every number back to where it was first published. Two sources that copy the same origin count as one.
 8. Look for the strongest evidence against your first answer before you settle.
 9. Synthesize.
@@ -35,8 +66,8 @@ Finds sources, checks them, and writes up what they say with a citation on every
    - Keep items separate when they reach different conclusions, come from different people with different views, or show a decision that changed over time.
    - Group by theme or sub-question, never source by source.
    - Rate confidence for each finding by freshness, authority and agreement.
-10. Write it up in the format below, answer first.
-11. Verify the citations before handing over.
+10. Write it up in the format below, answer first. Templates are in `research/brief-templates.md`.
+11. Verify the citations before handing over (checklist in `research/citations.md`).
 
 ## Confidence wording
 
