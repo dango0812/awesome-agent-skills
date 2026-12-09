@@ -11,6 +11,34 @@ Splits one request into parts run by subagents, briefs them, reviews what comes 
 - Review every unit for spec and quality before the next one, and log every finding you set aside as a ruling.
 - Answer the user in one piece. Outcome first, then what they must decide, then what was not verified.
 
+## Topics
+
+The full working detail lives in `split-work/index.md`. Open the file that matches the task.
+
+- `split-work/when-to-split.md`. Deciding whether to split. The independence test, the decision flow, good and poor fits, a worked example and sizing.
+- `split-work/cost-and-models.md`. Choosing models or watching context. Spawn cost, small returns, batching same-shape edits, the tier per role.
+- `split-work/orchestration-patterns.md`. Designing a multi-agent workflow. Fan out, pipeline, research isolation, teams for competing hypotheses, anti-patterns.
+- `split-work/agent-roles-and-contracts.md`. Delegating a search, a one or two file edit, or a quick bug review, with fixed return shapes.
+- `split-work/personas-and-agent-config.md`. Defining a specialist agent and its model, tools and turn limits without breaking portable skill files.
+- `split-work/worktree-isolation.md`. Before parallel writers start. Detecting, creating and cleaning git worktrees, and the clean baseline.
+- `split-work/writing-briefs.md`. Before any dispatch. The parts of a brief, stop rules, the return contract, lane brief header.
+- `split-work/prompt-templates.md`. Dispatching an implementer, reviewer, re-reviewer, final reviewer, investigator or builder.
+- `split-work/ledger-preflight-and-resume.md`. Starting a multi-task run or resuming after compaction. Ledger lines, the conflict table, rulings, the four stops.
+- `split-work/task-loop-and-reports.md`. Executing a plan task by task. Dispatch, waiting, report statuses, the review package.
+- `split-work/unit-review-and-fix-loop.md`. A review came back. Two verdicts, severity, cannot-verify items, fix rounds, the breaker.
+- `split-work/final-review-and-merge.md`. Every unit is done. Integration, prefix bisect, whole-branch review, one fix wave, the rulings list.
+- `split-work/crew-lanes-and-digest.md`. Running many lanes for days. Rules file, standing rules, the digest, the log, lane reports, waves.
+- `split-work/ready-contract-and-merge-trains.md`. Lanes hand in work to merge. Ready signal fields, merge trains, red trains, the freeze.
+- `split-work/flaky-test-ledger.md`. A test failed and then passed. Rerun once, the ledger, the daily fix pass.
+- `split-work/spend-ceilings-and-audits.md`. Spend needs a cap or a review. Weekly ceiling, daily audit, reread ratio, stalled agents, blind self-audit.
+- `split-work/owner-asks-and-approvals.md`. Asking the owner anything. The ask format, approval records, plan ask, merge ask.
+- `split-work/issue-intake.md`. Triage of outside issues and pull requests on a daily sweep.
+- `split-work/postmortems-and-lessons.md`. A merged agent change was reverted. The postmortem and turning lessons into rules.
+- `split-work/delegation-wiki.md`. Delegating across many sessions with a dated wiki as memory.
+- `split-work/software-factory-design.md`. Automating work from tickets, pull requests and clocks with brakes.
+- `split-work/factory-service-slots.md`. Picking a tracker, git host, runner or observability product for a factory.
+- `split-work/sharing-resources-between-agents.md`. Giving another agent access to a live browser or service.
+
 ## When to use
 
 - Use it for two or more problems that can each be understood without the others, such as failing tests in different modules with different causes.
