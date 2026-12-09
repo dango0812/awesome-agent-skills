@@ -11,6 +11,25 @@ Turns mistakes, corrections and lessons into lasting changes, and writes and tes
 - No new skill and no skill edit without first watching an agent fail at the task without it.
 - Show the user the proposed changes before writing to shared files.
 
+## Topics
+
+The full working detail lives in `retro/index.md`. Open the file that matches the task.
+
+- `retro/session-harvest.md`. After a hard session or when asked what went wrong. The five kinds of correction, finding silent edits with git, the struggle categories, filtering and presenting by severity.
+- `retro/fix-levels.md`. Before writing any rule. The ladder from check to instruction line, mechanical against judgment, existing guardrails, and which file holds what.
+- `retro/lesson-writing.md`. Turning an approved candidate into text. One positive rule with its reason, duplicates and conflicts, the numbered approval list, and the all-or-none write.
+- `retro/design-taste.md`. Learn my taste, or after corrections to UI work. Rules in the design rules file, lint proposals, and taste prune.
+- `retro/learnings-store.md`. Recording, searching or pruning learnings. Record fields, types, sources, confidence, modes, and a stale and conflict check.
+- `retro/lesson-pruning.md`. An instruction or memory file has grown, or rules are ignored. What to remove, the memory and rule file audit, one yes per edit.
+- `retro/context-cost.md`. Asked to lower token cost or trim a heavy instruction file. Sinks by class, honest money, the per-turn gate, moving context to memory, skills with a holdout, savings by evidence strength.
+- `retro/writing-for-agents.md`. Writing or editing an instruction file, prompt, skill or doc for agents. Pointers, the two budgets, the information ladder, done conditions, leading words, positive phrasing, pruning, invocation.
+- `retro/git-retro-data.md`. A weekly retro or what did we ship. The window, base branch and freshness guard, git commands, every metric, and tested scripts.
+- `retro/git-retro-analysis.md`. After the metrics are computed. Time, pace, quality, focus, people, trends, extra inputs, shortcut ledger, delivery scorecard.
+- `retro/retro-report.md`. Writing up a period retro. Section order, tone with examples, the weekly changelog for users, closing status.
+- `retro/retro-history-compare.md`. Saving a retro, showing trends, or comparing with the prior period. Snapshot schema, recommendation follow-through, compare mode.
+- `retro/retro-global.md`. A retro across all projects. Repos from AI tool session logs, global streak, context switching, the personal card.
+- Writing and testing skills, see the skill-* files listed in index.md
+
 ## When to use
 
 - Use it after a hard session, after the user corrected you more than once, after a revert, or when asked what went wrong or what to learn.
