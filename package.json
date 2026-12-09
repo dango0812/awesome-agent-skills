@@ -1,7 +1,7 @@
 {
   "name": "awesome-agent-skills",
   "version": "1.0.0",
-  "description": "Many well-known AI skill sets, searched and merged into one. Use AI well and efficiently without visiting each of them, with the latest trends already applied.",
+  "description": "Many well-known AI skill sets, searched and merged into one. Get work right the first time without visiting each of them, with the latest trends already applied.",
   "bin": {
     "awesome-agent-skills": "cli/install.js"
   },
@@ -10,7 +10,8 @@
     "plugin/skills"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "keywords": "node test/keywords.mjs"
   },
   "engines": {
     "node": ">=18"
