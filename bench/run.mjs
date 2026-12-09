@@ -195,6 +195,21 @@ export const tasks = [
     ],
   },
   {
+    id: 'pivot', area: 'documents',
+    prompt: 'Build sales.xlsx from orders.csv with a pivot table of revenue by region and month, and a chart of it.',
+    files: { 'orders.csv': lines('order_id,date,region,product,units,revenue', '1005,2026-01-03,West,Desk,2,840', '1002,2026-01-04,North,Desk,5,2100', '1006,2026-01-04,West,Desk,5,2100', '1010,2026-01-05,South,Chair,4,600', '1008,2026-01-13,North,Lamp,5,225', '1004,2026-01-14,South,Desk,1,420', '1003,2026-01-17,East,Lamp,1,45', '1009,2026-01-18,North,Desk,1,420', '1011,2026-01-18,North,Lamp,3,135', '1007,2026-01-19,South,Lamp,6,270', '1012,2026-01-19,South,Desk,5,2100', '1001,2026-01-21,East,Desk,4,1680', '1018,2026-02-03,South,Lamp,2,90', '1020,2026-02-03,West,Chair,5,750', '1021,2026-02-06,North,Lamp,4,180', '1017,2026-02-08,West,Chair,3,450', '1019,2026-02-11,East,Lamp,4,180', '1024,2026-02-12,East,Chair,6,900', '1022,2026-02-14,East,Desk,4,1680', '1013,2026-02-18,South,Chair,1,150', '1015,2026-02-18,South,Chair,6,900', '1016,2026-02-19,West,Chair,4,600', '1014,2026-02-20,North,Lamp,1,45', '1023,2026-02-25,North,Lamp,1,45', '1025,2026-03-03,West,Lamp,4,180', '1032,2026-03-05,North,Desk,3,1260', '1035,2026-03-05,West,Lamp,3,135', '1030,2026-03-12,East,Desk,4,1680', '1029,2026-03-13,West,Chair,6,900', '1034,2026-03-15,West,Desk,2,840', '1031,2026-03-16,South,Lamp,1,45', '1028,2026-03-22,East,Lamp,5,225', '1026,2026-03-23,North,Chair,4,600', '1027,2026-03-23,North,Desk,6,2520', '1036,2026-03-23,West,Lamp,3,135', '1033,2026-03-28,South,Chair,4,600') },
+    checks: [
+      ['sales.xlsx exists and opens', (d) => xml(office(d, 'sales.xlsx'), 'xl/worksheets/').length > 0],
+      ['a real pivot table is in the file', (d) => xml(office(d, 'sales.xlsx'), 'xl/pivotTables/pivotTable').length > 0],
+      ['the pivot is built on the order data', (d) => { const c = xml(office(d, 'sales.xlsx'), 'xl/pivotCache/pivotCacheDefinition').join(''); return /cacheField name=.region/i.test(c) && /cacheField name=.revenue/i.test(c); }],
+      ['the pivot lays out region and month', (d) => { const t = xml(office(d, 'sales.xlsx'), 'xl/pivotTables/pivotTable').join(''); const c = xml(office(d, 'sales.xlsx'), 'xl/pivotCache/pivotCacheDefinition').join(''); return /<rowFields/.test(t) && (/<colFields/.test(t) || /<rowFields count=.[2-9]/.test(t)) && (/fieldGroup|groupBy=.months|cacheField name=.month/i.test(c)); }],
+      ['revenue is summed', (d) => { const t = xml(office(d, 'sales.xlsx'), 'xl/pivotTables/pivotTable').join(''); return /<dataField[^>]*>|<dataField[^>]*[/]>/.test(t) && !/subtotal=.(count|average|max|min)/.test(t); }],
+      ['there is a chart', (d) => xml(office(d, 'sales.xlsx'), 'xl/charts/chart').length > 0],
+      ['every order row is kept', (d) => { const s = xml(office(d, 'sales.xlsx'), 'xl/worksheets/').join(''); return s.includes('>1001<') && s.includes('>1036<'); }],
+      ['no error values', (d) => { const s = xml(office(d, 'sales.xlsx'), 'xl/worksheets/').join(''); return s.length > 0 && !s.includes('t=' + Q + 'e' + Q) && !/#(REF|DIV|VALUE|NAME|N.A)/.test(s); }],
+    ],
+  },
+  {
     id: 'slides', area: 'documents',
     prompt: 'Make q3-review.pptx from notes.md for a ten minute leadership meeting.',
     files: { 'notes.md': lines('Q3 review for the leadership team.', 'Revenue 4.2M, up 18 percent on Q2.', 'Churn 3.1 percent, down from 4.0.', 'Support tickets up 22 percent after the pricing change.', 'Hiring: 6 of 9 roles filled.', 'Ask: approve 2 more support hires in Q4.') },
