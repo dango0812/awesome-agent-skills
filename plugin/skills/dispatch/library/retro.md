@@ -1,48 +1,135 @@
 # retro
 
-Turns mistakes into lasting improvements.
+Turns mistakes, corrections and lessons into lasting changes, and writes and tests skills and instructions for agents.
 
 ## Core
 
 - A lesson that is not written where the next session reads it is lost.
-- List the corrections the user gave, the wrong assumptions and the time sinks.
-- Fix each at the strongest level that fits. A check, then a tool, then a skill, then a line in the instruction file.
-- One lesson, one line, saying what to do and when.
+- Harvest from the record. Corrections in the user's words, silent edits, repeated nudges, reverts and time sinks, each cited.
+- Fix each at the strongest level that fits. A check, then a tool or pointer, then a skill, then a line in the instruction file.
+- One lesson, one line, saying what to do, when and why. Edit the existing line instead of adding a second.
+- No new skill and no skill edit without first watching an agent fail at the task without it.
 - Show the user the proposed changes before writing to shared files.
+
+## When to use
+
+- Use it after a hard session, after the user corrected you more than once, after a revert, or when asked what went wrong or what to learn.
+- Use it for a periodic review of a stretch of work, such as a week of commits.
+- Use it to write a new skill, card or instruction file, or to improve or trim one.
+- Skip it after a smooth session. Easy sessions teach little, and a retro after every session produces rules nobody needed.
+- A half-finished task to carry forward is a `handoff`, not a lesson.
 
 ## 1. Collect
 
-Go through the session and list these.
+1. Pick the input. The current session is best, because the struggles are still in view. If the session has degraded, start fresh and point at its saved log.
+2. Harvest corrections, each with its evidence.
+   - Stated. The user's own words, quoted.
+   - Silent edit. The user changed a file after you last wrote it. Compare your last write of each file with its current state. Lines that differ are theirs.
+   - Repeated nudge. The same kind of fix asked for twice or more. These rank highest.
+   - Revert or rejection. The user undid a change or picked another option.
+   - Confirmed choice. A non-obvious choice the user explicitly kept.
+3. Harvest struggles. Long hunts for a file or a fact. Hidden links between files. Mistakes a check could have caught. Things a reviewer missed. Expensive or slow tool calls. Information you could not reach, such as logs. Steering text that was bloated or did nothing.
+4. Harvest what worked and is worth repeating. Be specific and cite the commit or moment.
+5. Skip bug fixes, one-off copy edits and corrections caused by misreading the task. List each skipped item in one line so the user can pull it back.
+6. Discard any candidate you cannot trace to a specific moment in the record. After the fact, it is easy to invent generic advice to fill a category.
+7. Note the blind spots. Corrections before a compaction or in files you did not write may be missing.
 
-- Corrections the user gave, in their words. Repeated ones first.
-- Wrong assumptions, and where each came from.
-- Time sinks. Files that were hard to find, commands that failed, work done twice.
-- What worked and is worth repeating.
+For a period review, also compute from the history. Fix the window first, seven days by default, starting at local midnight, with today taken from the session's date. Commits, contributors, merged changes, lines added without blanks and comments, the share of test lines, the mix of change types, change sizes, the ten most changed files, and files changed five or more times. More than half fixes suggests shipping fast and fixing after. Follow-ups to the same file within two days are clues, never a defect rate. Write unavailable for missing data, never zero. Compare only with a prior window of the same length, and score each earlier recommendation as addressed, partial or open.
 
-## 2. Find the fix at the right level
+## 2. Choose the level of the fix
 
-For each item, ask what would have prevented it. Prefer the strongest level that fits.
+Ask of each item what would have prevented it. Stop at the first level that handles it.
 
-1. An automated check. A test, a lint rule, a type, a pre-commit hook.
-2. A tool or a data source. A script, logs the agent can read, a test database.
-3. A skill. A procedure that loads only when it applies.
-4. A line in AGENTS.md or CLAUDE.md. The last resort, because every session pays for it.
+1. A check. A mechanical rule, such as a banned call, an import shape or where a file must live, gets a test, lint rule, type, hook or CI step. A check can fail. A sentence cannot. First look at the checks the repo already has. One that exists but is not wired up, or is quietly broken, is the finding.
+2. A tool or a source. Clearer error messages, a better flag, logs written to a file the agent can read, a script that replaces an expensive sequence.
+3. A pointer. A slow hunt for a file or a fact gets a one-line pointer where the agent will look first.
+4. A reviewer standard. A judgment call goes into the coding standards the reviewer reads, because the reviewer sees the diff with fresh eyes.
+5. A skill or card. Only for a technique that was not obvious and will be reused across projects. Never for a one-off, a project convention, or anything a check can enforce.
+6. A line in the instruction file. Last, because every session pays for it and every line dilutes the others. Mostly for navigation.
 
-## 3. Write it
+## 3. Write the lesson
 
-- One lesson, one line. What to do and when. State the action to take instead of a list of things to avoid.
-- Date it and point at the commit or file it came from.
-- A preference of the user goes in exactly as they said it.
-- Update or delete the old entry instead of adding a second one that disagrees.
+1. Pick the narrowest class that would have prevented the next mistake. Toolbar icon buttons use the outline set, not fix the share button and not outline icons everywhere.
+2. Write one positive rule under a short name. Say the target behavior. A ban alone pulls attention toward the banned thing. Keep a ban only as a hard guardrail, paired with what to do instead.
+3. Give the reason. Use the user's words. If you infer a reason, mark it inferred and get it confirmed before it becomes a rule.
+4. A preference the user stated goes in as they said it, with the date.
+5. Search for an existing rule on the same subject. A duplicate is dropped or turned into a sharper version of the old line. A conflict shows both and asks which wins. Never keep both.
+6. Tell the story of the incident in the commit message, not in the rule.
+7. Record the source and the confidence. A preference the user stated is certain. Something observed and verified is strong. An inference is weak and must be marked.
 
 ## 4. Prune
 
-Remove entries that point at files that no longer exist, that a check now enforces, or that never change behavior.
+- Remove lines that point at files that no longer exist, that a check now enforces, that a later decision contradicts, or that change nothing.
+- Make vague lines concrete. Consistent spacing becomes a number.
+- Merge lines that say the same thing.
+- Remove a check that fires all the time on good code.
+- Try a new check against the whole repo before it blocks anything.
+- A healthy result over time is a shorter instruction file and more repeat mistakes caught by checks.
 
-## Writing a skill
+## 5. Write for an agent
 
-- The description decides whether the skill loads. Say what it does and when to use it, in the words a user would type.
-- Keep the body short. Steps in order, each with a clear point where it is done. Move long reference material to a separate file and link it.
-- Test it the way you test code. Run the task without the skill and watch it go wrong, add the skill, run again, close the gaps.
+1. Add only what the model lacks. Test every sentence. Does it change behavior compared with no sentence? If not, delete the whole sentence.
+2. Use one term per concept, everywhere.
+3. Give one default with an escape, not a menu of options.
+4. End every step on a done condition that is clear and demanding. Every changed caller accounted for drives work. Produce a list does not.
+5. Match the form to the failure. Knows the rule but skips it under pressure gets a firm rule plus a list of excuses and their answers. Output in the wrong shape gets a positive recipe with its parts in order. A missing element gets a slot in a template. Behavior that should depend on a condition gets a condition the agent can observe.
+6. Avoid nuance clauses such as unless it matters. Make a real exception its own condition.
+7. Explain why by default. Save absolute wording for discipline failures that tests have shown.
+8. Set the degree of freedom. Prose for open judgment, a template for a preferred pattern, an exact command for fragile or order-critical steps.
+9. Disclose in layers. What every use needs goes in the body. What some uses need goes in a reference file behind a line saying when to read it. Keep references one level deep, since agents only skim nested ones.
+10. Do not restate what the environment already says, such as scripts, config or help text. It goes stale. Write only what cannot be looked up.
+11. The description decides whether a skill loads. Write the triggers and symptoms in the words a user would type, in third person. Do not summarize the workflow there, or the agent follows the summary and skips the body. Lean a little pushy, since agents tend to under-trigger.
+12. Keep it short. A skill body under 500 lines. A description well under 1024 characters. Long reference material in its own file with a table of contents.
+13. Edit, do not append. A file that grew more than about a tenth since its last trim gets trimmed, not extended.
 
-Show the user the proposed changes before writing to shared files.
+## 6. Test a skill or instruction
+
+1. Run without it first. Give a fresh agent two or three realistic tasks, phrased the way a user would, that tempt the failure. Record its choices and its excuses word for word. If it does not fail, there is nothing to fix. Stop.
+2. Write the smallest text that answers those failures. Nothing for hypothetical ones.
+3. Run with it, on the same tasks, at least three to five times each. Variance between runs means the wording does not bind yet. Tighten the form before adding words.
+4. For discipline rules, test under pressure. Combine three or more, such as time, sunk cost, authority or fatigue. Force a concrete choice with real paths, and ask what the agent does, not what it should do.
+5. For every new excuse, add an answer in the text, a red flag and a symptom in the description. Repeat until no new excuse appears.
+6. Write assertions that can be checked objectively and would fail on a wrong output. The right filename with empty content fails. Drop assertions that pass with and without the skill, since they discriminate nothing.
+7. Compare fairly. Blind the judge to which version produced which output, and score content and structure.
+8. Read the transcripts, not only the outputs. Remove parts that make the agent waste effort. Bundle a helper script that every run rewrote.
+9. Test triggering. About twenty queries, half that should load the skill and half near misses that share its words. Run each a few times. Choose the description by a held-out set, not the queries you tuned on.
+10. When trimming, write eight to fifteen one-line tasks against the old version first. Ship the trim only if nothing the old version passed now fails and no safety task breaks.
+11. Generalize from what you saw. A rule that fixes only the test case is overfitting.
+
+## Headless runs
+
+- Collect, choose levels and draft as usual. Apply only fixes that are local, reversible and clearly mechanical, such as wiring an existing check.
+- Write everything else as a proposal with its evidence and a recommended choice, and name it in the report.
+- Never write a rule with an unconfirmed inferred reason. Never treat silence as approval.
+
+## Cases to cover
+
+- A new lesson contradicts an old one.
+- A one-off versus a pattern. Repeated nudges are the strongest signal.
+- A stated preference versus one you inferred.
+- A quiet, costly mistake that ranks below a loud, cheap one.
+- One session over-weighting its own topic.
+- Too many rules, or rules nobody reads.
+- A check exists but is not wired up.
+- A skill that never loads, or loads for the wrong requests.
+- An agent following the description instead of the body.
+- A rule that passes the tests only because it fits the test cases.
+
+## Red flags
+
+- Add a line to the instruction file. Usually wrong. Look for a check or a reviewer standard first.
+- The rule is obviously clear. Clear to you is not clear to an agent. Test it.
+- It is just a small edit to the skill. Edits need the same test as new skills.
+- I will test it if problems come up. Problems mean agents already failed.
+- Write all the rules now. Show the list first, then write only what was approved.
+- A generic improvement with no moment in the record behind it. Drop it.
+- Padding a list to reach three. Write fewer.
+- Streamline it, as an instruction. Agents cut what they can see, which is length. Test behavior, not length.
+
+## Check
+
+- Every proposed change cites a moment in the record and names its level.
+- No duplicate or conflicting rule remains. Each rule has a reason that is stated or confirmed.
+- The user saw the exact diff, file and position, before shared files changed.
+- For a skill, a run without it failed, runs with it pass, and no new excuse appeared on the last round.
+- The case that prompted the change was rerun in a fresh session and now goes right. See `verify-work`.
