@@ -10,6 +10,24 @@ Workbooks that recalculate, read clearly, carry no errors and keep everything th
 - Ship zero error values, and check ranges and totals by a second method. A formula that evaluates is not yet a formula that is right.
 - Editing an existing file? Work on a copy, keep its conventions, and never save a values only load over it.
 
+## Topics
+
+The full Excel reference is in the folder, verified on Excel 365 where marked. The list with keywords is in [spreadsheet/index.md](spreadsheet/index.md).
+
+- [functions.md](spreadsheet/functions.md). Function families, which Excel version has which function, error values, formula hygiene.
+- [functions-lookup.md](spreadsheet/functions-lookup.md). XLOOKUP, INDEX MATCH, XMATCH, the VLOOKUP traps, OFFSET and INDIRECT.
+- [functions-dynamic-arrays.md](spreadsheet/functions-dynamic-arrays.md). Spill rules, FILTER, UNIQUE, SORT, SEQUENCE, LET, LAMBDA, GROUPBY.
+- [functions-aggregation-logic.md](spreadsheet/functions-aggregation-logic.md). SUMIFS and its family, SUMPRODUCT, SUBTOTAL, IF, IFS, IFERROR against IFNA.
+- [functions-text-date.md](spreadsheet/functions-text-date.md). How Excel stores dates and times, the date functions that trip people up, cleaning, splitting and joining text.
+- [functions-math-finance-stats.md](spreadsheet/functions-math-finance-stats.md). Rounding that matches what people expect, loan and return formulas with the right signs, statistics choices, functions that test what a cell holds.
+- [pivot.md](spreadsheet/pivot.md). Pivot tables from start to finish, grouping, show values as, calculated fields, slicers, timelines, refresh, GETPIVOTDATA, the data model.
+- [charts.md](spreadsheet/charts.md). Picking and building charts, combo and secondary axis, waterfall, histogram, sparklines, charts that grow with the data.
+- [formatting.md](spreadsheet/formatting.md). Number formats, conditional formatting, validation, freeze panes, print setup and PDF.
+- [data-tools.md](spreadsheet/data-tools.md). Tables, sort, filter, remove duplicates, text to columns, goal seek, data tables, protection, names.
+- [power-query-and-macros.md](spreadsheet/power-query-and-macros.md). Power Query imports and refresh, Power Pivot and DAX measures, using VBA macros safely.
+- [automation.md](spreadsheet/automation.md). Choosing the route, file libraries and what they lose, Mac, LibreOffice.
+- [automation-windows-com.md](spreadsheet/automation-windows-com.md). The verified Windows COM skeleton and recipes.
+
 ## When to use
 
 - Creating or editing an xlsx, xlsm, xltx, csv or tsv file. A budget, a model, a tracker, a dashboard, a cleaned data set.
