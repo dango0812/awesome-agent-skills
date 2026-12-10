@@ -10,6 +10,15 @@ Decks with one message per slide that look designed, open cleanly and survive a 
 - Nothing overflows, overlaps or drops below 14 point body text. Cut words, grow the box or split the slide instead.
 - Read the saved deck back and list what it holds. Render it only when a renderer is already installed.
 
+## Topics
+
+The full PowerPoint reference is in the folder, verified on PowerPoint 365 where marked. The list with keywords is in [slides/index.md](slides/index.md).
+
+- [design.md](slides/design.md). Slide size, masters, layouts, placeholders, themes, fonts, colors, grids and templates.
+- [content.md](slides/content.md). Story and titles, text, native charts, tables, pictures, icons, SmartArt, video, speaker notes, links and accessibility.
+- [delivery.md](slides/delivery.md). Sections, transitions, animation, rehearsal, presenting, and exports to PDF, handouts, images and video.
+- [automation.md](slides/automation.md). Driving PowerPoint on Windows, python-pptx, pptxgenjs and LibreOffice, with the recipes that ran and the traps they hit.
+
 ## When to use
 
 - A new deck, pitch, training or review deck, or a pptx or potx file as input or output.
