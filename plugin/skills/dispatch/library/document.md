@@ -10,6 +10,15 @@ Word documents and reports with real structure, written for their reader, that h
 - Editing an existing file? Work on a copy, keep its styles and numbering, change only what was asked, and track changes when someone will review.
 - Read the saved file back and list its headings, lists and tables, then test it on a reader with no context.
 
+## Topics
+
+The full Word reference is in the folder, verified on Word 365 where marked. The list with keywords is in [document/index.md](document/index.md).
+
+- [structure.md](document/structure.md). Styles, outline levels, numbered headings, real lists, tables, sections, page setup, headers, footers and page numbers.
+- [references.md](document/references.md). Table of contents, captions, cross references, notes, citations, bookmarks, links, indexes and the fields behind them.
+- [review-and-forms.md](document/review-and-forms.md). Track changes, comments, compare, protection, content controls, forms, mail merge, templates, properties and the accessibility checker.
+- [automation.md](document/automation.md). Driving Word on Windows, python-docx, docx for Node and LibreOffice, with the recipes that ran and the traps they hit.
+
 ## When to use
 
 - A report, proposal, memo, letter, manual, spec, policy or contract delivered as a docx or dotx file.
