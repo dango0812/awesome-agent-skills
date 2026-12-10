@@ -99,7 +99,7 @@ Checks on the plan:
 
 Two widely used change models help check coverage.
 
-The individual model (often called ADKAR) says each person moves through five stages in order. Tag each touchpoint to one.
+The individual model (often called `ADKAR`) says each person moves through five stages in order. Tag each touchpoint to one.
 
 | Stage | The person needs | Touchpoint that serves it |
 |---|---|---|

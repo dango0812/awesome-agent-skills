@@ -20,7 +20,7 @@ Every later step reads it.
 
 Identity and registration. Legal name and entity type, tax ID, government supplier registrations and their expiry dates, charity registration where required, and the document proving tax-exempt status for a nonprofit. In the United States these include the federal award registration (SAM.gov, which is renewed yearly), the Unique Entity ID, the CAGE code for contracting, and the 501(c)(3) determination letter. Other countries have their own equivalents; ask which apply.
 
-Classification. Industry codes for contracting (NAICS in the United States), nonprofit category codes where used, the size standard for the relevant code, and any set-aside certifications (in the United States, for example 8(a), HUBZone, WOSB, SDVOSB, and state or local equivalents). Certifications matter most, because set-aside pools are smaller and are where small organizations realistically win.
+Classification. Industry codes for contracting (`NAICS` in the United States), nonprofit category codes where used, the size standard for the relevant code, and any set-aside certifications (in the United States, for example 8(a), HUBZone, WOSB, `SDVOSB`, and state or local equivalents). Certifications matter most, because set-aside pools are smaller and are where small organizations realistically win.
 
 Capacity. Annual budget or revenue, staff count, service area, bonding capacity, insurance limits and carriers, audit status and date, indirect cost rate and whether it is negotiated with a funder, and whether the accounting system meets funder tests.
 

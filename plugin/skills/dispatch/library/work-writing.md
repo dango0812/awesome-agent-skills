@@ -31,10 +31,15 @@ The full working detail for each kind of message lives in the folder `work-writi
 - `work-writing/rfp-and-grant-responses.md` for a formal RFP, tender or grant, from go or no-go to post-award duties.
 - `work-writing/contracts-sow-nda.md` for a first draft of a service agreement, retainer, partnership agreement, NDA or data processing addendum.
 - `work-writing/decision-docs-and-coauthoring.md` for a decision doc, design doc, RFC or strategy brief written with the person who holds the context, and the fresh-reader test.
+- `work-writing/technical-docs-planning.md` when asked to write or plan docs for a feature, module or project, to choose between tutorial, how-to, reference and explanation, or to decide where docs live.
+- `work-writing/technical-docs-templates.md` for drafting reference, API reference, explanation, how-to and tutorial pages and checking them before commit.
+- `work-writing/readme-writing.md` for writing a README or auditing and polishing an existing one.
+- `work-writing/onboarding-and-architecture-docs.md` for an onboarding guide, an architecture overview or a guided code tour.
+- `work-writing/runbooks-and-sops.md` for an operational runbook or a standard operating procedure with owners and exceptions.
 
 ## When to use
 
-- Use it for an email or a reply, a request, a status or leadership update, an announcement, an incident summary, an FAQ, an internal newsletter, a short memo, a proposal or decision doc, and customer emails such as a notice, a renewal reminder or a short sequence. Also a change announcement package, a daily or weekly brief, a roadmap update or release notes, an escalation brief, a knowledge base article, payment reminders, inbox triage, a quote or statement of work, an RFP or grant response, and a first-draft contract or NDA.
+- Use it for an email or a reply, a request, a status or leadership update, an announcement, an incident summary, an FAQ, an internal newsletter, a short memo, a proposal or decision doc, and customer emails such as a notice, a renewal reminder or a short sequence. Also a change announcement package, a daily or weekly brief, a roadmap update or release notes, an escalation brief, a knowledge base article, payment reminders, inbox triage, a quote or statement of work, an RFP or grant response, and a first-draft contract or NDA. Technical documentation too, a README, tutorials, how-to guides, reference pages, an onboarding or architecture guide, and runbooks or standard operating procedures.
 - Not for page, ad or social copy, which is `marketing-copy`. Not for agendas and minutes, which are `meeting-notes`. Not for a styled Word file, which is `document`. Sentence-level polish is `plain-writing`, and every draft here goes through it at the end.
 
 ## Procedure

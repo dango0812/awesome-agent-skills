@@ -224,5 +224,6 @@ A hierarchy that matches how customers think, for example getting started (accou
 - [newsletters-and-faqs.md](newsletters-and-faqs.md) (faq): internal FAQs drawn from employee questions.
 - [customer-replies.md](customer-replies.md) (support reply): the reply that often comes before the article.
 - [incident-and-escalations.md](incident-and-escalations.md) (known issue): incident communication while the fix is pending.
+- [technical-docs-templates.md](technical-docs-templates.md) (how-to, troubleshooting): developer docs pages with the same how-to and troubleshooting shapes, plus reference and tutorials.
 - [../plain-writing/docs-style-review.md](../plain-writing/docs-style-review.md) (docs style): sentence and style review for documentation.
 - [../seo/audit-checklist.md](../seo/audit-checklist.md) (search): when help articles also need to rank on the web.

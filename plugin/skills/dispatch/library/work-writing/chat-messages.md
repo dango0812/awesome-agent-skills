@@ -27,7 +27,7 @@ Slack's own markup (often called mrkdwn) differs from Markdown in ways that brea
 | Inline code | `` `code` `` | Backticks |
 | Code block | three backticks before and after | |
 | Quote | `> text` | |
-| Link | `<https://example.com|label>` | Not `[label](url)` |
+| Link | `<https://example.com|label>` | Not `[label](https://example.com)` |
 | User mention | `<@U123456>` | The user's ID, not their name |
 | Channel mention | `<#C123456>` | The channel's ID |
 | Bullets | `- item` or a bullet character | |

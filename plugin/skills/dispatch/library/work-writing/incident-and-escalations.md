@@ -237,3 +237,4 @@ De-escalate when the cause turns out to be solvable in support, a workaround unb
 - [stakeholder-updates.md](stakeholder-updates.md) (risk, escalation): wording a risk or escalation inside a leadership update.
 - [knowledge-base-articles.md](knowledge-base-articles.md) (known issue): publishing the known issue and workaround.
 - [chat-messages.md](chat-messages.md) (incident channel): formatting updates posted in chat.
+- [runbooks-and-sops.md](runbooks-and-sops.md) (escalation path, incident): the runbook on-call follows, and updating it after the postmortem.
