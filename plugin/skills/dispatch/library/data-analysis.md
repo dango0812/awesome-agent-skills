@@ -11,6 +11,38 @@ Answers a question from data, checks the answer a second way, and says how far i
 - Compare like with like. Same window length, closed periods, same definitions, and segments checked before totals.
 - Lead with the answer, then the evidence, then the limits and how sure you are.
 
+## Topics
+
+The folder index `data-analysis/index.md` lists every topic file with its keywords. Open only the files the request needs.
+
+- `data-analysis/answering-data-questions.md`, at the start of any data question to pick the depth, and at the end to write the answer.
+- `data-analysis/profiling-and-exploration.md`, the first time you meet a table or file, or when a number looks wrong because of the data.
+- `data-analysis/data-quality-audit-and-cleaning.md`, when the profile shows problems, before a model or dashboard, or to set up pipeline checks.
+- `data-analysis/validating-an-analysis.md`, before any analysis is shared, or when reviewing someone else's.
+- `data-analysis/sql-writing-and-patterns.md`, when writing or reviewing a query, or when a query result looks wrong.
+- `data-analysis/sql-dialects-and-performance.md`, when writing for a specific engine, exploring an unknown schema, or a query is slow or costly.
+- `data-analysis/descriptive-stats-and-trends.md`, when summarizing a metric, comparing periods, explaining a rise or drop, or flagging anomalies.
+- `data-analysis/hypothesis-tests-and-power.md`, when asked whether a difference is real, which variant won, or how big a test must be.
+- `data-analysis/modeling-and-causal-inference.md`, for prediction models, feature work, model evaluation, or causal effects without a randomized test.
+- `data-analysis/charts-and-visualization.md`, before drawing any chart or reviewing one.
+- `data-analysis/dashboards.md`, when asked for a dashboard or several charts with filters in one shareable file.
+- `data-analysis/notebooks.md`, when creating, cleaning up or verifying a Jupyter notebook.
+- `data-analysis/data-context-and-dictionaries.md`, when documenting a warehouse, defining metrics once for everyone, or onboarding to new data.
+- `data-analysis/metric-frameworks.md`, when choosing which metrics matter, setting targets or defining a north star.
+- `data-analysis/campaign-metrics-and-benchmarks.md`, for campaign, channel and marketing funnel results and benchmarks.
+- `data-analysis/metrics-review.md`, for a weekly, monthly or quarterly metrics review or scorecard.
+- `data-analysis/product-analytics.md`, for activation, engagement, retention, cohorts or feature adoption from event data.
+- `data-analysis/saas-metrics.md`, for subscription metrics such as ARR, churn, NRR, CAC and LTV.
+- `data-analysis/finance-forecasting.md`, for revenue, cost or cash forecasts and scenarios.
+- `data-analysis/finance-variance-analysis.md`, when explaining actual against budget, forecast or prior period.
+- `data-analysis/financial-statements-ratios.md`, when reading financial statements or computing ratios.
+- `data-analysis/valuation-dcf.md`, when estimating what a business is worth.
+- `data-analysis/sales-pipeline-forecast.md`, for a sales pipeline forecast, stalled deals or leaking customer cohorts.
+- `data-analysis/people-analytics.md`, for headcount, attrition, diversity or engagement reporting.
+- `data-analysis/compensation-analysis.md`, for pay benchmarks, salary bands, pay equity or equity grants.
+- `data-analysis/data-strategy.md`, when deciding a data platform, data governance or the next data hire.
+- `data-analysis/data-rights-and-assets.md`, when data use for training or sharing, anonymization or data value is in question.
+
 ## When to use
 
 - Use it for a question about a CSV, a workbook, a SQL table or an export, defining a metric, explaining a rise or a drop, comparing segments, funnels, cohorts and retention, campaign and channel results, an A/B test readout, cleaning data, a data quality check, a chart, and reviewing someone else's analysis before it is shared.
@@ -20,14 +52,7 @@ Answers a question from data, checks the answer a second way, and says how far i
 
 1. Frame. Write the question, the decision it feeds and who reads the answer. Pick the depth (a quick number, a full analysis, or a formal report). Define each metric in writing with its numerator, denominator, unit, inclusion rules, currency and time zone. Name the period and the baseline it is compared to. When nobody can confirm a definition, use the standard one for the field, state it, and go on.
 2. Write down your expected answer before computing. A result that differs a lot is a signal to check the work, and a result that matches perfectly deserves a check too.
-3. Profile.
-   - Table level. Row and column count, the grain (one row per what), whether the key is unique, the date range, when it was last updated.
-   - Classify columns as identifier, dimension, metric, date, text, boolean or nested.
-   - Every column. Null rate, distinct count, the most and least common values.
-   - Numbers. Min, max, mean, median, the 1st, 5th, 25th, 75th, 95th and 99th percentiles, zero count, negative count.
-   - Text. Empty strings, length range, case and whitespace problems, format patterns.
-   - Dates. Min and max, future dates, gaps in the series, distribution by week or month.
-   - Flags. Null rate over 5 percent deserves a look and over 20 percent is serious. An ID column with few distinct values, or a category with thousands. Placeholders such as 0, -1, 999999, N/A, TBD, test. Many round numbers, which suggests estimates. Rule breaks such as an end before its start, a completed status with no completion date, a percentage over 100. Foreign keys with no parent row.
+3. Profile. Grain, key uniqueness, date range and freshness, then each column by type (nulls, distinct values, percentiles, text hygiene, date gaps), then the quality flags. Null rate over 5 percent deserves a look and over 20 percent is serious. Watch for placeholders such as 0, -1, 999999, N/A, TBD and test, for many round numbers, for rule breaks, and for foreign keys with no parent row. The full checklist, queries and thresholds are in `data-analysis/profiling-and-exploration.md`.
 4. Clean on a copy, logging each step with the row count before and after.
    - Fix types first. Dates as dates, numbers as numbers, currency strings parsed, IDs kept as text so leading zeros survive.
    - Trim spaces and unify spellings of the same category, such as US, USA and United States.
@@ -49,12 +74,7 @@ Answers a question from data, checks the answer a second way, and says how far i
    - Recompute the headline number a second way, such as from a different grouping or by multiplying per-unit values by counts.
    - Trace three to five records end to end by hand.
    - Investigate any change over 50 percent with no known cause, exact round results, rates of exactly 0 or 100 percent, and identical values across segments.
-8. Chart when a chart is clearer than a table.
-   - Line for time, bar for categories, horizontal bar for rankings, histogram or box plot for distributions, scatter for two measures, small multiples for many series. Pie only for a few parts, never 3D, a dual axis only when nothing else works.
-   - The title states the finding. The subtitle gives the period, filters and source. Axes carry units.
-   - Bars start at zero. Panels that are compared share a scale. Sort by value unless the order is natural, such as months or funnel stages.
-   - Highlight the series that matters and grey the rest. Never rely on color alone, and use a palette color-blind readers can tell apart.
-   - Show uncertainty when the data is uncertain.
+8. Chart when a chart is clearer than a table. Pick the form by what is shown (line for time, bar for categories, horizontal bar for rankings, histogram for distributions, scatter for two measures). The title states the finding, axes carry units, bars start at zero, compared panels share a scale, and color never carries meaning alone. Rules and tested code are in `data-analysis/charts-and-visualization.md`.
 9. Report.
    - The answer in one or two sentences, with the number and its comparison.
    - The evidence as a small table or chart.
