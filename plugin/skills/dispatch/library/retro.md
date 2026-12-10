@@ -28,7 +28,18 @@ The full working detail lives in `retro/index.md`. Open the file that matches th
 - `retro/retro-report.md`. Writing up a period retro. Section order, tone with examples, the weekly changelog for users, closing status.
 - `retro/retro-history-compare.md`. Saving a retro, showing trends, or comparing with the prior period. Snapshot schema, recommendation follow-through, compare mode.
 - `retro/retro-global.md`. A retro across all projects. Repos from AI tool session logs, global streak, context switching, the personal card.
-- Writing and testing skills, see the skill-* files listed in index.md
+- `retro/skill-anatomy.md`. Before creating or restructuring a skill. When a skill is worth writing, kinds, folder, frontmatter limits, loading levels, body sections.
+- `retro/skill-descriptions-and-discovery.md`. Writing a description, or a skill that never loads or loads wrongly. Triggers, names, token budgets, one router, the trigger eval and its scripts.
+- `retro/skill-body-patterns.md`. Drafting or revising skill text. Degrees of freedom, form for the failure, templates, examples, checklists, feedback loops, flowcharts, anti-patterns.
+- `retro/skill-scripts-and-resources.md`. A skill needs code or bundled files. Which folder, run or read, error handling, constants, dependencies, shell helper conventions.
+- `retro/skill-testing-with-subagents.md`. Before writing or editing any skill or instruction. Baseline, smallest passing text, loopholes, micro-tests, pressure scenarios, meta-testing.
+- `retro/skill-bulletproofing.md`. The agent knows a rule and skips it under pressure. Named loopholes, spirit versus letter, rationalization table, red flags.
+- `retro/skill-persuasion-principles.md`. Choosing how firm the wording should be. The seven principles, combinations by kind of skill, honest use.
+- `retro/skill-eval-loop.md`. Building a skill with checkable results or proving a new version is better. Runs with and without, assertions, grading, benchmark, human review, iteration.
+- `retro/skill-grader-and-comparator.md`. Grading eval runs or comparing two versions. Grader, blind comparator, analysts, record shapes.
+- `retro/skill-editing-and-diet.md`. Adding to or trimming an existing skill. Edit ladder, size and evidence records, the full diet with tasks before cuts.
+- `retro/skill-from-a-workflow.md`. "Turn this into a skill" or "make this permanent". Six steps, and codifying a procedure with fixture test, staging and approval.
+- `retro/skill-adoption-and-catalogs.md`. Introducing skills to a project or maintaining a collection. Loading by phase, new versus established codebase, layered catalog checks.
 
 ## When to use
 
