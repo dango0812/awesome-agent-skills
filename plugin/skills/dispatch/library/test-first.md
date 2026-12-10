@@ -11,6 +11,24 @@ Writes the test before the code, so every behavior and every bug fix is backed b
 - Test behavior through the public interface, with expected values worked out by hand. Mock only what you do not own.
 - Run the whole suite before calling it done, and name every failure you see.
 
+## Topics
+
+The full working detail lives in the topic files. The list with keywords is in [test-first/index.md](test-first/index.md).
+
+- [finding-the-test-setup.md](test-first/finding-the-test-setup.md). Open before the first test in a repo, or when there is no test setup.
+- [tdd-loop.md](test-first/tdd-loop.md). Open whenever you build or change behavior, for the loop with its gates and the excuses.
+- [test-levels.md](test-first/test-levels.md). Open to decide unit, integration, contract, component or end to end.
+- [writing-good-tests.md](test-first/writing-good-tests.md). Open when writing or changing any test.
+- [test-doubles.md](test-first/test-doubles.md). Open before replacing any dependency with a fake, stub, spy or mock.
+- [testing-anti-patterns.md](test-first/testing-anti-patterns.md). Open when reviewing tests or when a green run feels untrustworthy.
+- [bug-regression-tests.md](test-first/bug-regression-tests.md). Open for any bug fix.
+- [tests-for-existing-code.md](test-first/tests-for-existing-code.md). Open for legacy or untested code, characterization and golden master tests.
+- [property-and-mutation.md](test-first/property-and-mutation.md). Open for risky logic, property tests, fuzzing and mutation testing.
+- [flaky-tests.md](test-first/flaky-tests.md). Open when writing async, time or browser tests, or when a test flakes.
+- [test-data-and-fixtures.md](test-first/test-data-and-fixtures.md). Open when a test needs data, a database, time, files or environment.
+- [ui-and-e2e-tests.md](test-first/ui-and-e2e-tests.md). Open for component and browser end-to-end tests.
+- [test-audit.md](test-first/test-audit.md). Open to judge, prune or find gaps in an existing suite.
+
 ## When to use
 
 - Any new logic, a bug fix, a behavior change, edge case handling, adding tests to existing code, or judging the tests in a suite.
@@ -66,36 +84,19 @@ If no seam can reproduce the bug, say so in the report. That is a finding about 
 
 ## Mocks and doubles
 
-- Prefer the real thing, then a fake such as an in-memory store, then a stub, then a mock. Each step down buys speed and loses confidence.
-- Mock only at system boundaries you do not own. Third party APIs, payment and email, the clock, randomness, and sometimes the database or the file system. Never your own modules.
-- Before replacing a method, list its side effects and keep real the ones the test depends on.
-- A fake response carries the full real shape, every documented field, not only the ones this test reads.
-- Never assert that the mock exists or was rendered. Assert a call only when the call is the contract, such as an email sent to this address, and then pin the arguments and the count, with one double per branch.
-- When mock setup outgrows the test, switch to an integration test with real parts.
-- Cleanup or hooks that only tests use live in test utilities. Add no export, flag or hook to production code that only a test calls. Test at the real boundary instead.
-- Crash and rollback behavior needs the real boundary. A thrown exception is not a killed process, and a mocked transaction is not a rollback.
-- Hard to test usually means hard to use. Pass dependencies in rather than creating them inside.
+- Prefer the real thing, then a fake, then a stub, then a mock. Mock only at boundaries you do not own, never your own modules.
+- Learn a method's side effects before replacing it, mirror the full real data shape, and never assert on the mock itself.
+- Assert a call only when the call is the contract, with exact arguments and count. Test-only cleanup lives in test utilities, not production code.
+- Crash and rollback need the real boundary. Hard to test means hard to use, so pass dependencies in.
+- The full rules, examples and the built-in mock tools per runner are in [test-doubles.md](test-first/test-doubles.md).
 
 ## The mutation check
 
-Before finishing, change the production code in your head, and for risky logic for real, then restore it from a copy. At least one test must fail for each of these.
-
-- A wrong constant or argument.
-- A flipped condition, or and swapped for or.
-- The wrong branch handler.
-- A missing state change or side effect.
-- An empty or default return value.
-- A missing guard for zero, empty, null, unauthorized or malformed input.
-
-A mutation nothing catches marks behavior that is not protected.
+Before finishing, change the production code in your head, and for risky logic for real from a copy. At least one test must fail for a wrong constant or argument, a flipped condition, the wrong branch, a missing state change or side effect, an empty or default return, and a missing guard for zero, empty, null, unauthorized or malformed input. A mutation nothing catches marks unprotected behavior. Tools and a worked example are in [property-and-mutation.md](test-first/property-and-mutation.md).
 
 ## Judging an existing suite
 
-- Keep a test only when you can say what behavior it protects, which believable regression makes it fail, and why no other test already catches that.
-- Low value. Tests with no assertions, a value compared with itself, copied fixture or export lists, greps of source text that are not a declared contract, the same contract tested twice, a helper's tests replayed for every caller, and change detectors that only fail when someone edits a constant or a message on purpose.
-- Always keep tests that enforce a public API, a wire or file format, a migration, a security rule, a default, or generated output.
-- Prefer one more row in a table-driven test over a near copy.
-- Removing tests or test-only code needs evidence first. Search for callers outside tests, read the history, name the stronger test that covers it, and remove production code only when the build and type check pass without it. Report candidates unless the user asked you to delete.
+Keep a test only when you can say what it protects, which believable regression fails it, and why no other test already catches that. Always keep tests that enforce a public contract, a format, a migration, a security rule, a default or generated output. Removing tests or test-only code needs evidence and, unless the user asked you to delete, approval. The value bar, the low-value catalog and the retirement procedure are in [test-audit.md](test-first/test-audit.md).
 
 ## Cases to cover
 
