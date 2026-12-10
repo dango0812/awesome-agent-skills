@@ -31,7 +31,23 @@ The folder `write-plan/` holds the full working detail. Its [index](write-plan/i
 - [implementing-from-spec.md](write-plan/implementing-from-spec.md), to build tickets with subagents. Integration branch, frontier, spawning from a spec, the builder contract.
 - [goal-driven-execution.md](write-plan/goal-driven-execution.md), when a request is vague or a small task needs a brief plan. Worked examples of verifiable goals.
 - [lean-code-worked-examples.md](write-plan/lean-code-worked-examples.md), to judge how small a task or diff should be. Before and after examples.
-- Plan reviews, see the review-* files listed in index.md
+- [review-ceo-premise-and-scope.md](write-plan/review-ceo-premise-and-scope.md), before reviewing a written plan as a founder would. Standing directives, system audit, premise challenge, reality rows, dream state and alternatives.
+- [review-ceo-scope-modes.md](write-plan/review-ceo-scope-modes.md), when deciding how big a plan should be. Expand, cherry-pick, hold or cut, and the scope summary.
+- [review-ceo-decisions-and-approval.md](write-plan/review-ceo-decisions-and-approval.md), whenever a review must ask, record or apply a choice. The decision ledger and one question at a time.
+- [review-ceo-review-sections.md](write-plan/review-ceo-review-sections.md), while reviewing a plan section by section. Architecture, error paths, threats, data flow, tests, performance, rollout and design.
+- [review-ceo-outputs-and-report.md](write-plan/review-ceo-outputs-and-report.md), when finishing a plan review. Outside voice, registries, tasks, the report and the exit gate.
+- [review-ceo-autoplan-pipeline.md](write-plan/review-ceo-autoplan-pipeline.md), when asked to run every plan review in one automatic pass. Decision principles, phases and consensus tables.
+- [review-ceo-autoplan-gate.md](write-plan/review-ceo-autoplan-gate.md), at the final approval gate of an automatic review, or when it runs unattended.
+- [review-ceo-question-tuning.md](write-plan/review-ceo-question-tuning.md), when there are too many questions. What not to ask, preferences and the question log.
+- [review-eng-scope-challenge.md](write-plan/review-eng-scope-challenge.md), first in an engineering review of a plan, diff or path. Target, review record, context, scope challenge and the complexity gate.
+- [review-eng-architecture-and-quality.md](write-plan/review-eng-architecture-and-quality.md), for the architecture, code quality and performance sections. Design it twice and the design red flags.
+- [review-eng-tests-and-failure-modes.md](write-plan/review-eng-tests-and-failure-modes.md), to review the tests in a plan. Coverage diagram, test value bar, e2e or unit, QA plan and failure table.
+- [review-eng-findings-and-decisions.md](write-plan/review-eng-findings-and-decisions.md), to score a finding, prove it and turn it into one approved decision.
+- [review-eng-outputs-and-report.md](write-plan/review-eng-outputs-and-report.md), to close an engineering review. Parallel lanes, completion summary, report, readiness and recovery.
+- [review-eng-devex-investigation.md](write-plan/review-eng-devex-investigation.md), for a plan with a developer-facing surface. Principles, time to hello world, persona, benchmark and journey.
+- [review-eng-devex-passes.md](write-plan/review-eng-devex-passes.md), after that first step, to run the eight developer experience passes and write the scorecard.
+- [review-eng-agent-ready-errors.md](write-plan/review-eng-agent-ready-errors.md), to design or score error messages that agents and people can act on.
+- [review-eng-devex-hall-of-fame.md](write-plan/review-eng-devex-hall-of-fame.md), for examples and anti-patterns per pass, measurement frameworks and the agent skill checklist.
 
 ## When to use
 
