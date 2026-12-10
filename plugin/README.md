@@ -1,10 +1,10 @@
 # awesome-agent-skills
 
-Use AI efficiently with one skill set, without having to find and download many of them.
+Get AI to do the work right the first time with one skill set, without having to find and download many of them.
 
 | Skill | Description |
 | --- | --- |
-| dispatch | The one skill that gets installed. Picks from the cards below by role and keyword and reads only those |
+| dispatch | The one skill that gets installed. Runs first on every request with one work process, then applies the cards below that match the role and keywords |
 | brainstorm | Settles what to build and why before any code |
 | write-plan | Breaks work into small tasks that each end with a check |
 | split-work | Splits one request into parallel tasks and merges the results |
