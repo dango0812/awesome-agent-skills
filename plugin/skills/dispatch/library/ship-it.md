@@ -1,6 +1,6 @@
 # ship-it
 
-Turns finished work into clean commits, pull requests and releases, and does nothing irreversible without a yes.
+Turns finished work into clean commits, pull requests, releases and safe deploys, keeps CI, observability and docs in step, and does nothing irreversible without a yes.
 
 ## Core
 
@@ -10,6 +10,18 @@ Turns finished work into clean commits, pull requests and releases, and does not
 - A PR says what changed, why, how it was proven and what could break. Keep it small.
 - Update the docs, the changelog and the version that the change made wrong.
 - Stop and ask before anything that cannot be undone, such as a force push, a history rewrite or a deploy.
+
+## Topics
+
+The folder `ship-it/` holds the full working detail. Its list with keywords is `ship-it/index.md`. Open only the files the task needs.
+
+- Getting ready. `ship-it/ship-preflight.md` for the whole ship flow, branch, base and sync. `ship-it/ship-tests.md` to run the suite and sort failures. `ship-it/ship-coverage-audit.md` to audit coverage of the changed paths and close gaps. `ship-it/merge-readiness-gate.md` right before a merge. `ship-it/verify-and-push.md` for the last gate and the push.
+- Git and PRs. `ship-it/commits-and-messages.md` to split, stage and word commits. `ship-it/branching-and-worktrees.md` for branch strategy, worktrees and finishing a branch. `ship-it/pull-requests.md` for the PR body, size and stacking.
+- Releases. `ship-it/release-versioning-changelog.md` for semver, changelog, tags and release notes. `ship-it/app-store-release.md` for Apple platform apps. `ship-it/documentation-release.md` to bring every doc in line before merge. `ship-it/documentation-and-adrs.md` for ADRs, READMEs, comments and stale docs.
+- CI. `ship-it/ci-pipelines.md` to set up, speed up or audit a pipeline. `ship-it/fixing-ci.md` when checks are red. `ship-it/pre-commit-hooks.md` for git hooks.
+- Production. `ship-it/launch-checklist.md` for the gates before launch and the rollback plan. `ship-it/land-and-deploy.md` to merge and deploy. `ship-it/deploy-setup.md` to find and configure the deploy target. `ship-it/feature-flags-and-rollout.md` for flags and staged exposure. `ship-it/canary-and-rollback.md` to watch a deploy and roll back.
+- Running it. `ship-it/observability.md` for logs, metrics and traces. `ship-it/alerts-and-slos.md` for SLOs, alerts and runbooks. `ship-it/incident-response.md` when production breaks.
+- Safety. `ship-it/destructive-command-guardrails.md` before any command on the stop-and-ask list, or to install guard hooks.
 
 ## When to use
 
