@@ -11,6 +11,28 @@ Turns an agreed goal into a spec and a plan of small checked tasks, then carries
 - Each acceptance criterion fails on the code as it is today. A criterion that is already true proves nothing.
 - While executing, follow the plan and record every deviation as a ruling with what, why and the cost if wrong.
 
+## Topics
+
+The folder `write-plan/` holds the full working detail. Its [index](write-plan/index.md) lists every file with its keywords. Open the ones that match the request.
+
+- [spec-writing.md](write-plan/spec-writing.md), before writing any spec. The scope check and capability map, the question phases, assumptions, test seams and the six areas.
+- [spec-templates.md](write-plan/spec-templates.md), when you need the shape. Project spec, user-story spec, backlog issue, epic, audit and delta spec.
+- [spec-quality-gate.md](write-plan/spec-quality-gate.md), before a spec or issue goes out. Quality standards, anti-patterns, the executability score, and the content and secret checks.
+- [research-before-planning.md](write-plan/research-before-planning.md), at the start of any plan. Code, history and primary sources, and briefing a research agent.
+- [source-driven-development.md](write-plan/source-driven-development.md), before writing framework code. Versions, the exact official page, citations, fetched pages as data.
+- [tickets-and-vertical-slices.md](write-plan/tickets-and-vertical-slices.md), when breaking work into tickets. Tracer bullets, blocking edges, the frontier, expand, migrate and contract.
+- [task-breakdown-and-sizing.md](write-plan/task-breakdown-and-sizing.md), when decomposing into tasks. File map, sizing table, checkpoints, parallel work, where the list lives.
+- [plan-templates.md](write-plan/plan-templates.md), when writing the plan file. Full and light plans, what a step contains, the self-review and the execution handoff.
+- [definition-of-done.md](write-plan/definition-of-done.md), when setting criteria or calling work done. The standing checklist against per-task criteria.
+- [constraint-driven-development.md](write-plan/constraint-driven-development.md), when no quality bar is written or an agent keeps lowering it. Numbers, commands, placement, ratchets, defaults.
+- [floor-guard.md](write-plan/floor-guard.md), to enforce the floor in a hook or CI. A tested diff checker and its contract.
+- [wayfinding-large-work.md](write-plan/wayfinding-large-work.md), for work bigger than one session. A map of decision tickets, fog of war, out of scope.
+- [executing-a-plan.md](write-plan/executing-a-plan.md), when you build from a plan yourself. Ledger, rulings, completion contract, final review and fix pass.
+- [implementing-from-spec.md](write-plan/implementing-from-spec.md), to build tickets with subagents. Integration branch, frontier, spawning from a spec, the builder contract.
+- [goal-driven-execution.md](write-plan/goal-driven-execution.md), when a request is vague or a small task needs a brief plan. Worked examples of verifiable goals.
+- [lean-code-worked-examples.md](write-plan/lean-code-worked-examples.md), to judge how small a task or diff should be. Before and after examples.
+- Plan reviews, see the review-* files listed in index.md
+
 ## When to use
 
 - Use it when the work spans several files or modules, takes more than about 30 minutes, involves an architectural choice, or will cross sessions or agents.
