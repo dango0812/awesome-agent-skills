@@ -39,6 +39,15 @@ The full working detail lives in topic files. Start at `research/index.md`, whic
 - `research/literature-review.md`. To orient in an academic field.
 - `research/literature-review-report.md`. When writing up a literature review.
 - `research/evidence-review-and-code-exploration.md`. To locate code in a repo, or explain cost, latency or errors from traces and logs.
+- `research/interview-coding-and-reliability.md`. When coding a transcript. Verified quotes, the support check, re-runs, rubric and calibration.
+- `research/atomic-insights-and-repository.md`. When many interviews must add up to findings. Insight cards, decision memos, opportunity trees, the repository.
+- `research/personas-and-journey-maps.md`. For personas, customer journeys and service blueprints.
+- `research/usability-testing.md`. To plan, run or report a usability test.
+- `research/survey-design-and-sample-size.md`. To size or write a survey.
+- `research/market-sizing-and-segmentation.md`. For market size and choosing segments.
+- `research/entity-dossier.md`. For due diligence or meeting prep on one company or person.
+- `research/social-listening-pulse.md`. For what people are saying online right now.
+- `research/research-ethics-and-privacy.md`. Before recording or analyzing people's words. Consent and de-identification.
 - More topic files may be listed in `research/index.md` than here. The index is the complete list.
 
 ## When to use
