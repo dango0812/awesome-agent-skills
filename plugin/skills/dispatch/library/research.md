@@ -38,6 +38,17 @@ The full working detail lives in topic files. Start at `research/index.md`, whic
 - `research/interview-lenses-people-and-groups.md`. When coding employee, candidate, conflict, focus group or retro interviews.
 - `research/literature-review.md`. To orient in an academic field.
 - `research/literature-review-report.md`. When writing up a literature review.
+- `research/patent-search.md`. For a prior-art, freedom-to-operate, landscape, diligence or invalidity search.
+- `research/patent-report-and-legal.md`. When writing up a patent search. Verdicts, report sections, the disclaimer.
+- `research/grant-funding-search.md`. To find which funder, institute and call fit a research idea.
+- `research/grant-proposal-strategy.md`. When choosing a grant mechanism or writing the funding strategy.
+- `research/reading-list-from-syllabus.md`. To build course readings from a syllabus.
+- `research/clinical-study-design.md`. When shaping a clinical study. Estimand, design, endpoints, synopsis.
+- `research/clinical-sample-size-and-feasibility.md`. For a first power estimate, enrollment feasibility and the phase gate.
+- `research/rd-program-budget.md`. To budget or track an R&D program. Indirect costs, runway, capitalize or expense.
+- `research/problem-selection-ideation.md`. When someone is choosing what to research.
+- `research/problem-selection-risk-and-impact.md`. To stress-test a research project's assumptions and impact case.
+- `research/problem-selection-navigation.md`. When a research project is stuck, pivoting or needs a plan and pitch.
 - `research/evidence-review-and-code-exploration.md`. To locate code in a repo, or explain cost, latency or errors from traces and logs.
 - `research/interview-coding-and-reliability.md`. When coding a transcript. Verified quotes, the support check, re-runs, rubric and calibration.
 - `research/atomic-insights-and-repository.md`. When many interviews must add up to findings. Insight cards, decision memos, opportunity trees, the repository.
