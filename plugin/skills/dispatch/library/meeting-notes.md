@@ -10,6 +10,22 @@ Decides whether a meeting is needed, prepares the agenda, and turns transcripts 
 - Write only what was said. Keep names, numbers and dates exact, and mark anything unclear instead of guessing.
 - Send the notes the same day, short enough to read in a minute.
 
+## Topics
+
+The full working detail lives in topic files. Start at `meeting-notes/index.md`, or open the file that fits the step.
+
+- `meeting-notes/meeting-gate-and-cost.md`. Before any invite, or when asked if a meeting is worth it or what it costs. The three checks, the verdicts, the cost math and a fillable worksheet.
+- `meeting-notes/agendas-and-pre-reads.md`. When writing an agenda or pre-read. Question-shaped items, decision-first order, timebox math, the recap slot, and separate internal and external documents.
+- `meeting-notes/meeting-templates.md`. When you need the shape for a decision, status, sprint planning, retro, one to one, brainstorm or standup meeting.
+- `meeting-notes/briefings-and-call-prep.md`. When one person must be prepared for a meeting or call. Sources to gather, customer call types, the brief template and the honest short brief.
+- `meeting-notes/decision-and-board-meetings.md`. When a meeting exists to make one decision, or for board and executive deliberation. Independent views, the critic pass, synthesis, overrides, failure modes and board minutes.
+- `meeting-notes/running-the-meeting.md`. When helping during the meeting. Roles, holding timeboxes, the parking lot and the closing recap.
+- `meeting-notes/transcripts-and-transcription.md`. When given audio, video or a transcript export. Getting, normalizing and checking a transcript.
+- `meeting-notes/extracting-decisions-and-actions.md`. When pulling decisions and actions from a transcript or notes, with a tested extraction sketch.
+- `meeting-notes/notes-and-follow-ups.md`. When writing the notes, the follow-up to attendees, the internal summary or proposed tracker updates.
+- `meeting-notes/decision-logs.md`. When recording decisions, checking past ones or finding overdue actions.
+- `meeting-notes/meeting-behavior-analysis.md`. Only when asked how someone comes across in meetings.
+
 ## When to use
 
 - Use it to judge whether a meeting should happen, to write an agenda or pre-read, to write notes or minutes from a transcript or rough notes, to pull out action items, to draft the follow-up, and to review how someone comes across in their meetings.
@@ -17,7 +33,7 @@ Decides whether a meeting is needed, prepares the agenda, and turns transcripts 
 
 ## Before the meeting
 
-1. Gate it. Name the decision the meeting will make and what happens if it is not made this week. If the honest answer is "share an update" or "sync", recommend a written update to the same people instead, and stop. If there is a decision but no agenda or no owner, say the meeting is not ready and name the gap. When asked about cost, give attendees times minutes times an hourly rate, plus roughly 20 minutes of refocus time per person.
+1. Gate it. Name the decision the meeting will make and what happens if it is not made this week. If the honest answer is "share an update" or "sync", recommend a written update to the same people instead, and stop. If there is a decision but no agenda or no owner, say the meeting is not ready and name the gap. When asked about cost, give attendees times minutes times an hourly rate, plus about 23 minutes of refocus time per person.
 2. Invite only the people needed to make the decision. Everyone else gets the notes.
 3. Build the agenda. Each item is a question with a desired outcome that starts with a verb (decide, choose, approve, agree, review), a time box and one owner. Decide, choose and approve items go first. Inform items move to the pre-read. Keep the last five minutes for reading every action aloud. If the items do not fit the length, cut or split them, never stretch the meeting. If the decision is made early, end early.
 4. Write the pre-read. Two or three lines of background, the decision required with its deadline and who it affects, the options with pros, cons, cost and risk (including doing nothing), the criteria, a recommendation if there is one, and links to earlier notes and to open actions from the last meeting. Send it early enough to be read.
@@ -53,7 +69,7 @@ Decides whether a meeting is needed, prepares the agenda, and turns transcripts 
 
 ## Reviewing how someone comes across
 
-Use this only when asked to analyze meeting behavior.
+Use this only when asked to analyze meeting behavior. The full method, report shape and edge cases are in `meeting-notes/meeting-behavior-analysis.md`.
 
 - Per speaker, share of words, number of turns, and the longest uninterrupted stretch.
 - Flags. One person over about 60 percent of words in a group meeting. A facilitator under about 15 percent. Someone who never speaks. Interrupting others far more than being interrupted.
