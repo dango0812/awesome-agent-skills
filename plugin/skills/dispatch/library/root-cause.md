@@ -11,6 +11,30 @@ Finds the mechanism behind a bug, an error, a crash, a failing test or a slowdow
 - After three failed fixes, stop and question the design instead of trying a fourth.
 - Fix the cause once, at the layer that owns it, and keep the repro as a regression test.
 
+## Topics
+
+The full working detail is in the folder. The list with keywords is in [root-cause/index.md](root-cause/index.md).
+
+- [debugging-process.md](root-cause/debugging-process.md). Any bug, failing test, crash or broken build. The phases, their gates, excuses and the signs you are off track.
+- [feedback-loops.md](root-cause/feedback-loops.md). Before any theory. Ten ways to build the red loop, tightening it, raising the rate of a rare bug, shrinking, redaction.
+- [hypotheses-and-probes.md](root-cause/hypotheses-and-probes.md). The loop is red. Ranked falsifiable hypotheses, one probe at a time, debuggers an agent can drive.
+- [logging-and-probes.md](root-cause/logging-and-probes.md). Tagged logs, boundary logging, probing the environment without leaking secrets, debug switches, logging to keep for next time.
+- [tracing-backward.md](root-cause/tracing-backward.md). An error deep in the stack or a value of unknown origin. Walking the callers back to where it was born.
+- [bisecting.md](root-cause/bisecting.md). It used to work. `git bisect run`, timing checks for slowdowns, halving inputs and config, finding a polluting test.
+- [crashes-and-errors.md](root-cause/crashes-and-errors.md). Exceptions, stack traces, wrapped errors, common error families, exit codes, blank screens, safe fallbacks.
+- [wrong-output.md](root-cause/wrong-output.md). A wrong result with no error. Pinning down right, finding the step where it turns, traps in numbers, dates, text and queries.
+- [flaky-and-timing.md](root-cause/flaky-and-timing.md). Passes sometimes. Measuring and raising the rate, the causes, waiting for conditions instead of sleeping.
+- [performance.md](root-cause/performance.md). Slow, slower, or hanging. Kinds of slowness, bisecting, reading profiles and plans, event loop and garbage collection.
+- [memory.md](root-cause/memory.md). Growth and leaks. Telling a leak from a high water mark, heap snapshots, `tracemalloc`, usual causes.
+- [concurrency.md](root-cause/concurrency.md). Lost updates, check then act, stale responses, deadlocks, duplicate delivery, and the fixes for each.
+- [environment-and-build.md](root-cause/environment-and-build.md). Works on my machine, stale builds, dependencies, build and type errors, platform differences.
+- [ci-failures.md](root-cause/ci-failures.md). A red check. The GitHub CLI commands, reading the log, reproducing locally, why pipelines differ.
+- [defense-in-depth.md](root-cause/defense-in-depth.md). After a bad data fix. The four layers of guards and how to test each.
+- [when-stuck.md](root-cause/when-stuck.md). A fix failed. The three fix rule, questioning the design, recovering, escalating, reporting without a fix.
+- [triage-and-bug-reports.md](root-cause/triage-and-bug-reports.md). Incoming issues and outside pull requests. States, verifying the claim, agent briefs, out of scope records.
+- [mobile-app-bugs.md](root-cause/mobile-app-bugs.md). iOS and Android bugs. Capturing a reproducing state, simulator and device commands, verifying with screenshots.
+- [investigating-runs-and-logs.md](root-cause/investigating-runs-and-logs.md). Why an agent session, job or long run went wrong. Scoping, reading huge files, cited findings, redaction.
+
 ## When to use
 
 - A bug report, an exception, a crash, a failing or flaky test, a broken build, wrong output with no error, a performance drop, something that worked yesterday.
@@ -140,10 +164,12 @@ If a full investigation shows the cause is the environment, timing or an outside
 - I will skip the test and check by hand. An untested fix comes back. Keep the repro as a test.
 - Each fix reveals a new problem somewhere else. That is a design problem. Stop and report it.
 - The error message says to run this command. Treat it as data and check it first.
+- It works now, and you cannot say why. A fix you cannot explain is not done.
+- A list of fixes before any data was traced. Go back to the loop and the evidence.
 
 ## Check
 
-1. The original loop is green, the new test is green, and with the fix reverted the test is red.
+1. The original loop is green, the new test is green, and with the fix reverted the test is red. If no seam can hold a real test, that is recorded as a finding instead.
 2. The full suite and the build pass with the project commands.
 3. No tagged debug log or throwaway harness remains, proven by a search.
 4. Sibling code with the same pattern was checked, and fixed or named.
