@@ -30,6 +30,16 @@ The folder index `data-analysis/index.md` lists every topic file with its keywor
 - `data-analysis/data-context-and-dictionaries.md`, when documenting a warehouse, defining metrics once for everyone, or onboarding to new data.
 - `data-analysis/metric-frameworks.md`, when choosing which metrics matter, setting targets or defining a north star.
 - `data-analysis/campaign-metrics-and-benchmarks.md`, for campaign, channel and marketing funnel results and benchmarks.
+- `data-analysis/funnel-analysis.md`, when conversions drop at some stage or a funnel needs building.
+- `data-analysis/ab-test-design.md`, before launching an A/B test, to size and plan it.
+- `data-analysis/ab-test-readout-and-records.md`, when a test has finished and needs a decision and a write-up.
+- `data-analysis/campaign-performance-report.md`, for a campaign or channel report with budget recommendations.
+- `data-analysis/attribution-models.md`, when deciding which channel gets credit, or when platform and CRM numbers differ.
+- `data-analysis/event-tracking-plan.md`, when setting up or auditing analytics events and campaign tags.
+- `data-analysis/tracking-debugging.md`, when events are missing, doubled or disagree between tools.
+- `data-analysis/business-pulse.md`, for a small business snapshot or a Monday or Friday brief.
+- `data-analysis/growth-pulse.md`, when an owner asks if growth or marketing is working.
+- `data-analysis/recurring-report-spec.md`, for a report that recurs or a scheduled report pack.
 - `data-analysis/metrics-review.md`, for a weekly, monthly or quarterly metrics review or scorecard.
 - `data-analysis/product-analytics.md`, for activation, engagement, retention, cohorts or feature adoption from event data.
 - `data-analysis/saas-metrics.md`, for subscription metrics such as ARR, churn, NRR, CAC and LTV.
