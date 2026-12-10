@@ -11,6 +11,24 @@ Writes or changes code with the least new code that fully solves the task, and l
 - Never cut validation at trust boundaries, security, data safety, accessibility, or anything the user asked for.
 - Finish the job. Update what the change breaks and leave a test behind for new logic.
 
+## Topics
+
+Full detail lives in [lean-code/index.md](lean-code/index.md). Open only the files the task needs.
+
+- [scope-and-reach](lean-code/scope-and-reach.md). Framing the change, the reach map, non-goals and surgical diffs. Open at the start of any change to existing code.
+- [choosing-the-approach](lean-code/choosing-the-approach.md). The ladder, confirming APIs exist, dependency and technology choice. Open before new code or a new package.
+- [worked-examples](lean-code/worked-examples.md). Tested before and after examples of lean rewrites and their traps. Open for a concrete model.
+- [implementation-slices](lean-code/implementation-slices.md). Thin slices, keeping green, story size and feature flags. Open for work across several files or layers.
+- [interfaces-and-contracts](lean-code/interfaces-and-contracts.md). Errors, pagination, versioning, breaking changes and idempotency. Open when touching a public surface.
+- [refactoring-safely](lean-code/refactoring-safely.md). Behavior boundary, one move at a time, parallel change and codemods. Open for restructuring.
+- [simplification](lean-code/simplification.md). Signals, traps, protected blocks and finding code worth sharing. Open to make working code easier to read.
+- [module-design](lean-code/module-design.md). Deep modules, seams, design it twice, boundary checks and architecture choice. Open for new modules or an architecture review.
+- [domain-modeling](lean-code/domain-modeling.md). Glossary, decision records and keeping docs true. Open for fuzzy terms or a hard-to-reverse decision.
+- [migrations-and-deprecation](lean-code/migrations-and-deprecation.md). Deprecation, expand and contract, backfills, reconciliation and rollback. Open before removing or reshaping anything others use.
+- [porting-and-modernizing](lean-code/porting-and-modernizing.md). Sliced ports with parity tests and stale pull requests. Open for a rewrite or an old PR.
+- [prototyping](lean-code/prototyping.md). Throwaway logic demos and UI variants. Open when trying beats arguing.
+- [debt-and-cost-audit](lean-code/debt-and-cost-audit.md). Repo audits, the shortcut ledger, stale flags and debt ranking. Open for audits and debt planning.
+
 ## When to use
 
 - Writing new code, changing behavior, adding a small feature or an integration, a refactor or a cleanup.
