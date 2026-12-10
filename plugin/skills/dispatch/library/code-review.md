@@ -1,6 +1,6 @@
 # code-review
 
-Finds the real problems in a diff before it lands, says each once with its fix, and handles review feedback on your own work.
+Finds the real problems in a diff before it lands, says each once with its fix, and handles review feedback, with deep guides for security, API design, performance, data, tests and developer experience reviews.
 
 ## Core
 
@@ -10,6 +10,18 @@ Finds the real problems in a diff before it lands, says each once with its fix, 
 - One finding per root cause, said once, with `path:line`, the severity, what goes wrong and the smallest fix.
 - No findings is a valid result. Leave style to the linter and personal taste out of it.
 - When you receive a review, check each point against the code before you act on it.
+
+## Topics
+
+The folder `code-review/` holds the full working detail. Its list with keywords is `code-review/index.md`. Open only the files the change touches.
+
+- The flow and the report. `code-review/review-procedure.md` for every review from scope to re-review. `code-review/severity-and-reporting.md` to rate findings and write the report. `code-review/spec-and-plan-conformance.md` when there is a plan or spec to check the diff against.
+- Risk areas. `code-review/correctness-and-edge-cases.md` for logic, boundaries, enums, time and model output. `code-review/concurrency-and-state.md` when the diff writes shared state, retries or runs jobs. `code-review/data-and-migrations.md` for schema and data changes. `code-review/error-handling-review.md` for swallowed errors, partial failure and guards that must fail closed.
+- Tests. `code-review/test-review.md` to judge the tests in a diff. `code-review/test-gate-integrity.md` when tests, CI or lint config were weakened.
+- Security. `code-review/security-review.md` for the method and the classes of flaws, `code-review/security-checklist.md` for the full list, `code-review/security-hardening-patterns.md` for safe code, `code-review/security-supply-chain.md` for dependencies and lockfiles, `code-review/threat-modeling.md` for a threat model, `code-review/security-ownership-map.md` for who owns sensitive code. Per stack, `code-review/security-express.md`, `security-nextjs.md`, `security-go.md`, `security-fastapi.md` with `security-fastapi-input.md`, `security-django.md` with `security-django-data.md`, `security-flask.md`, `security-frontend.md`, `security-react.md`, `security-vue.md`. `code-review/security-frontend-policies.md` for CSP, headers and third-party scripts.
+- Interfaces and speed. `code-review/api-design.md` to design an interface, `code-review/api-contract-changes.md` when an existing contract changes, `code-review/performance-review.md` for queries, caching, bundles and Web Vitals.
+- Other kinds of review. `code-review/maintainability-and-simplification.md` for dead code, duplication and over-building. `code-review/ui-diff-review.md` for CSS, markup and components. `code-review/devex-review.md` for a live developer experience audit.
+- Reviewers and feedback. `code-review/requesting-review.md` to ask for a review. `code-review/independent-reviewers.md` for fresh-context and specialist reviewers. `code-review/second-opinion-and-doubt.md` for an outside voice. `code-review/receiving-review.md` for handling comments, including review bots.
 
 ## When to use
 
@@ -64,8 +76,8 @@ A finding is a pattern, not a line. Search for the same pattern at every other e
 
 ### 6. Rate severity
 
-- Must fix. It would fail a test, break production, lose or leak data or secrets, break a public API or CLI contract, or silently skip a validation or safety check. Data loss, a broken trust boundary and unbounded spending are always must fix, whoever raised them.
-- Should fix. A real bug a caller will hit, risky code with no test, real slowness at the expected load, copies that must change together, a function mixing jobs, code that should not exist.
+- Must fix. It would fail a test, break production, cause a confirmed wrong behavior a caller will hit, lose or leak data or secrets, break a public API or CLI contract, or silently skip a validation or safety check. Data loss, a broken trust boundary and unbounded spending are always must fix, whoever raised them. The full rubric is `code-review/severity-and-reporting.md`.
+- Should fix. Risky code with no test, real slowness at the expected load, copies that must change together, a function mixing jobs, code that should not exist.
 - Nit. Optional and rare. Never the reason for another round.
 - Question. When you are unsure, ask instead of asserting.
 
