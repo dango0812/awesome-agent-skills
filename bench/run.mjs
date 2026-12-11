@@ -350,7 +350,11 @@ export const install = (dir, mode) => {
     cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
     // A plugin install also gets the hook that sends every request to dispatch first. Project settings carry it here.
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
-    if (existsSync(hooks)) writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8')).hooks }, null, 2) + NL);
+    // The hook scripts sit next to hooks.json. In a project the plugin root is the .claude folder, where they are copied.
+    if (existsSync(hooks)) {
+      for (const f of readdirSync(dirname(hooks)).filter((f) => f.endsWith('.mjs'))) { mkdirSync(join(dir, '.claude', 'hooks'), { recursive: true }); cpSync(join(dirname(hooks), f), join(dir, '.claude', 'hooks', f)); }
+      writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude')).hooks }, null, 2) + NL);
+    }
   }
   if (mode === 'superpowers') {
     if (!SUPERPOWERS || !existsSync(join(SUPERPOWERS, 'skills'))) throw new Error('Set SUPERPOWERS_DIR to a clone of obra/superpowers');
