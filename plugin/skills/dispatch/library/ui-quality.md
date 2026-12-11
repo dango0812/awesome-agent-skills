@@ -11,6 +11,76 @@ Builds and reviews interfaces that look chosen for their product, work for every
 - Keyboard, focus, contrast, labels and reduced motion are part of done.
 - Open it in a browser, use it and look at screenshots before you report.
 
+## Topics
+
+The folder `ui-quality/` holds the full working detail, listed with keywords in `ui-quality/index.md`; open only the files the task needs.
+
+- `ui-quality/design-direction.md`. When starting a new screen or look.
+- `ui-quality/generic-ui-and-ai-slop.md`. When a page looks generic or machine made.
+- `ui-quality/generic-ui-detectable-tells.md`. When scanning pages or code for the generic look.
+- `ui-quality/design-exploration-and-variants.md`. When the owner wants options to pick from.
+- `ui-quality/design-consultation-and-design-md.md`. When a product has no design system yet.
+- `ui-quality/brand-application.md`. When a screen must look on brand.
+- `ui-quality/design-tokens-and-systems.md`. When adding or auditing tokens.
+- `ui-quality/typography.md`. When choosing or fixing type.
+- `ui-quality/color-and-contrast.md`. When picking colors or checking contrast.
+- `ui-quality/theming-and-dark-mode.md`. When adding dark mode or a theme.
+- `ui-quality/layout-and-spacing.md`. When a layout reads in the wrong order.
+- `ui-quality/responsive-design.md`. When a screen breaks at some width.
+- `ui-quality/design-to-code-and-handoff.md`. When implementing a design.
+- `ui-quality/design-library-method.md`. When design and code tokens disagree.
+- `ui-quality/design-library-components.md`. When making or checking library components.
+- `ui-quality/components-and-states.md`. When building a component or its states.
+- `ui-quality/forms.md`. When building or fixing a form.
+- `ui-quality/data-display-and-tables.md`. When showing data people scan.
+- `ui-quality/navigation-and-information-architecture.md`. When people cannot find things.
+- `ui-quality/ux-copy.md`. When writing interface text.
+- `ui-quality/i18n-and-rtl.md`. When a UI ships in more languages.
+- `ui-quality/html-css-craft.md`. When building or reviewing markup and styles.
+- `ui-quality/single-file-html-and-artifacts.md`. When a page must work as one file.
+- `ui-quality/landing-pages.md`. When building a landing or pricing page.
+- `ui-quality/design-review-live-audit.md`. When reviewing a running site.
+- `ui-quality/design-audit-checklist.md`. When you need every check item.
+- `ui-quality/plan-design-review.md`. When reviewing a spec or plan.
+- `ui-quality/design-critique.md`. When giving or receiving design feedback.
+- `ui-quality/browser-qa-of-ui.md`. Before calling a screen done.
+- `ui-quality/design-lint-and-build-loop.md`. When linting design or iterating a build.
+- `ui-quality/motion-principles.md`. When adding any animation.
+- `ui-quality/motion-review.md`. When reviewing animation in a diff.
+- `ui-quality/motion-showcase-loops.md`. When making a showcase loop.
+- `ui-quality/motion-showcase-capture.md`. When capturing or exporting a loop.
+- `ui-quality/scroll-and-cinematic-effects.md`. When a brief asks for a cinematic page.
+- `ui-quality/scroll-patterns.md`. When building scroll architecture.
+- `ui-quality/scroll-reveals.md`. When a section should wipe or reveal.
+- `ui-quality/scroll-text-animations.md`. When animating text.
+- `ui-quality/scroll-inter-section-and-blueprints.md`. When motion spans section boundaries.
+- `ui-quality/view-transitions.md`. When adding page or state transitions.
+- `ui-quality/view-transitions-patterns-and-recipes.md`. When you need a specific transition pattern.
+- `ui-quality/view-transitions-nextjs-and-troubleshooting.md`. When a transition misbehaves in Next.js.
+- `ui-quality/accessibility-wcag-22.md`. When you need a criterion's exact ask.
+- `ui-quality/accessibility-keyboard-and-focus.md`. When keyboard use or focus breaks.
+- `ui-quality/accessibility-screen-readers-and-aria.md`. When building custom widgets.
+- `ui-quality/accessibility-testing-and-audit.md`. When auditing accessibility.
+- `ui-quality/accessibility-by-framework.md`. When fixing accessibility in a framework.
+- `ui-quality/frontend-engineering.md`. When shaping a front-end app.
+- `ui-quality/react-patterns-and-composition.md`. When a component API grows messy.
+- `ui-quality/react-perf-waterfalls-and-server.md`. When data loads slowly or in sequence.
+- `ui-quality/react-perf-bundle-and-loading.md`. When the bundle is too big.
+- `ui-quality/react-perf-rerender.md`. When components render too often.
+- `ui-quality/react-perf-rendering-and-js.md`. When rendering or scripts are slow.
+- `ui-quality/react-native-lists-and-performance.md`. When a native list stutters.
+- `ui-quality/react-native-ui-patterns.md`. When building React Native UI.
+- `ui-quality/react-native-state-and-architecture.md`. When a native app crashes or links badly.
+- `ui-quality/ios-and-apple-platforms.md`. When designing for Apple platforms.
+- `ui-quality/windows-winui.md`. When starting or building a WinUI app.
+- `ui-quality/windows-winui-design.md`. When designing or reviewing a WinUI app.
+- `ui-quality/frontend-performance-and-web-vitals.md`. When a page is slow.
+- `ui-quality/frontend-performance-frameworks.md`. When tuning a meta-framework page.
+- `ui-quality/generative-art.md`. When making art with code.
+- `ui-quality/visual-art-and-posters.md`. When making a still visual piece.
+- `ui-quality/diagrams.md`. When drawing a diagram.
+- `ui-quality/ux-research-and-usability.md`. When you need evidence from users.
+
 ## When to use
 
 - Building or changing a page, a component, a form, a dashboard, a landing page, an email template, or any screen people use.
