@@ -28,7 +28,7 @@ Assume you know nothing about this person, this project or this machine. Find ou
 - Say the goal in one sentence, who gets the result, and what they will do with it.
 - Write down what done means as checks you can run or read. A test passes, the file opens and holds these parts, every number matches the source, the reader can act without a question.
 - Pick the cards for this request from the table in step 8. One to three is normal. Read the full card of each one you pick, since its procedure, cases and checks feed the steps below.
-- Find the topics. Each card has a folder of topic files with the full working detail, and every topic file carries a `Keywords:` line in English and Korean. Search the library for the words of the request and their synonyms, for example with a grep for `Keywords:.*pivot` over `library/`, or look them up in `keywords.md` next to this file. Open every topic file that matches, then follow its `Related` links while they stay on this request. Prefer reading one topic too many over missing one.
+- Find the topics. Each card has a folder of topic files with the full working detail, and every topic file carries a `Keywords:` line in English and Korean. Search for the words of the request and their synonyms, in English and in Korean, with a case-insensitive grep over `keywords.md` next to this file, which lists every keyword with the files that carry it (for example `grep -i "pivot" keywords.md`). It is too large to read whole, so always search it. A grep for `Keywords:.*pivot` over `library/` finds the same files. Also skim the `index.md` of each card you picked. Open every topic file that matches, then follow its `Related` links while they stay on this request. Prefer reading one topic too many over missing one.
 
 ## 2. Cases
 
