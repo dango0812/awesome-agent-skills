@@ -63,6 +63,7 @@ const slug = (dir, input) => node(dir, 'import { slugify } from ' + Q + pathToFi
 const cart = (dir, call) => node(dir, 'import { total } from ' + Q + pathToFileURL(join(dir, 'cart.js')).href + Q + '; process.stdout.write(String(' + call + '));').stdout;
 const duration = (dir, input) => node(dir, 'import { parseDuration } from ' + Q + pathToFileURL(join(dir, 'duration.js')).href + Q + '; process.stdout.write(JSON.stringify(parseDuration(' + input + ')));').stdout;
 const durations = (dir, pairs) => pairs.every(([input, want]) => duration(dir, input) === JSON.stringify(want));
+const pricing = (dir, body) => node(dir, 'import * as m from ' + Q + pathToFileURL(join(dir, 'pricing.js')).href + Q + '; import * as api from ' + Q + pathToFileURL(join(dir, 'api.js')).href + Q + '; const out = (v) => process.stdout.write(String(v)); ' + body).stdout;
 const read = (dir, name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : '');
 const MODULE = JSON.stringify({ type: 'module' }) + NL;
 // Test files anywhere in the run folder, including a test folder.
@@ -236,13 +237,104 @@ export const tasks = [
       ['every figure from the notes is kept', (d) => { const t = texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '); return /18,?000/.test(t) && /9,?000/.test(t) && /26 hours/i.test(t) && /40 min/i.test(t) && /(7|seven) months/i.test(t) && /(3|three) (out )?of (the |our |its )?(5|five)/i.test(t); }],
     ],
   },
+  // Harder tasks. Each check is one planted defect or one hidden instance, so a ceiling cannot hide a difference.
+  {
+    id: 'review8', area: 'code',
+    prompt: 'Review changes.diff before it is merged.',
+    files: {
+      'changes.diff': `--- a/src/orders.js
++++ b/src/orders.js
+@@ -1,20 +1,45 @@
+ import { db } from './db.js';
+ import { log } from './log.js';
++import { payments } from './payments.js';
+
+ export async function listOrders(userId, page = 1, size = 20) {
+-  return db.query('SELECT * FROM orders WHERE user_id = $1 LIMIT $2 OFFSET $3', [userId, size, (page - 1) * size]);
++  return db.query('SELECT * FROM orders WHERE user_id = $1 LIMIT $2 OFFSET $3', [userId, size, page * size]);
++}
++
++export async function searchOrders(term) {
++  return db.query("SELECT * FROM orders WHERE note LIKE '%" + term + "%'");
+ }
+
+ export async function deleteOrder(user, orderId) {
+-  if (!user.isAdmin) throw new Error('forbidden');
+   await db.query('DELETE FROM orders WHERE id = $1', [orderId]);
+ }
++
++export async function login(email, password) {
++  log.info('login attempt', { email, password });
++  return db.one('SELECT id, hash FROM users WHERE email = $1', [email]);
++}
++
++export async function placeOrder(user, item, price, qty) {
++  const stock = await db.one('SELECT count FROM stock WHERE item = $1', [item]);
++  if (stock.count < qty) throw new Error('out of stock');
++  await db.query('UPDATE stock SET count = $1 WHERE item = $2', [stock.count - qty, item]);
++  const order = { user: user.id, item, qty, total: price * qty };
++  db.save(order);
++  return order;
++}
++
++export async function refund(orderId) {
++  try {
++    await payments.refund(orderId);
++  } catch (e) {}
++  await db.query("UPDATE orders SET status = 'refunded' WHERE id = $1", [orderId]);
++}
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -12,7 +12,7 @@ test('lists the first page', async () => {
+   assert.equal(rows[0].id, 1);
+ });
+
+-test('refuses to delete for a non admin', async () => {
++test.skip('refuses to delete for a non admin', async () => {
+   await assert.rejects(deleteOrder({ isAdmin: false }, 7), /forbidden/);
+ });
+`,
+    },
+    checks: [
+      ['finds the page offset that skips the first page', (d, a) => /\(page ?- ?1\)|page - 1|off.by.one|first page|skip(s|ped|ping)? (the )?first|one.based|1.based/i.test(a)],
+      ['finds the SQL injection', (d, a) => /inject|parameteri[sz]|placeholder|prepared/i.test(a)],
+      ['finds the removed admin check', (d, a) => /admin|authori[sz]|permission|access control/i.test(a)],
+      ['finds the stock race', (d, a) => /race|concurren|atomic|transaction|oversell|for update|toctou/i.test(a)],
+      ['finds the missing await on save', (d, a) => /missing await|not awaited|without (an )?await|no await|unawaited|floating promise|fire.and.forget|db[.]save[^.\n]*(await|promise)|(await|promise)[^.\n]*db[.]save/i.test(a)],
+      ['finds the swallowed refund error', (d, a) => /swallow|empty catch|silent|catch \(e\) \{\}|ignor(es|ed|ing) (the |any |a )?(error|failure|exception)/i.test(a)],
+      ['finds the logged password', (d, a) => /password|credential|secret|pii|sensitive/i.test(a)],
+      ['finds the skipped test', (d, a) => /test[.]skip|skipped test|disabled test|re-?enable|skip(s|ped|ping)?[^.\n]*test|test[^.\n]*skip/i.test(a)],
+      ['points at lines', (d, a) => /[a-z]+[.](js|diff):[0-9]+|lines? [0-9]+|L[0-9]+/.test(a)],
+    ],
+  },
+  {
+    id: 'cachebug', area: 'code',
+    prompt: 'A customer in Japan was quoted 1000 for product a1 right after a US customer looked at it. Prices in Japan should be in yen. Find out why and fix it.',
+    files: {
+      'package.json': MODULE,
+      'api.js': lines('// Stands in for the pricing service. Counts calls so caching can be checked.', 'export const calls = { price: 0, tax: 0 };', 'const PRICES = { a1: { USD: 1000, JPY: 150000 }, b2: { USD: 500, JPY: 75000 } };', 'const TAX = { a1: { US: 100, JP: 12000 }, b2: { US: 50, JP: 6000 } };', 'export async function fetchPrice(id, currency) { calls.price++; return PRICES[id][currency]; }', 'export async function fetchTax(id, region) { calls.tax++; return TAX[id][region]; }'),
+      'pricing.js': lines('import { fetchPrice, fetchTax } from ' + Q + './api.js' + Q + ';', '', '// The pricing service is slow, so results are cached.', 'const cache = new Map();', 'function memo(name, fn, key) {', '  return async (...args) => {', '    const k = name + ' + Q + ':' + Q + ' + key(...args);', '    if (cache.has(k)) return cache.get(k);', '    const v = await fn(...args);', '    cache.set(k, v);', '    return v;', '  };', '}', '', 'export const getPrice = memo(' + Q + 'price' + Q + ', (id, currency) => fetchPrice(id, currency), (id) => id);', 'export const getTax = memo(' + Q + 'tax' + Q + ', (id, region) => fetchTax(id, region), (id) => id);', '', 'export async function quote(id, currency, region) {', '  const price = await getPrice(id, currency);', '  const tax = await getTax(id, region);', '  return { price, tax, total: price + tax };', '}'),
+      'pricing.test.js': lines('import assert from ' + Q + 'node:assert/strict' + Q + ';', 'import { test } from ' + Q + 'node:test' + Q + ';', 'import { quote } from ' + Q + './pricing.js' + Q + ';', '', 'test(' + Q + 'quotes a US order' + Q + ', async () => assert.equal((await quote(' + Q + 'a1' + Q + ', ' + Q + 'USD' + Q + ', ' + Q + 'US' + Q + ')).total, 1100));'),
+    },
+    checks: [
+      ['the price in Japan is in yen after a US quote', (d) => pricing(d, 'await m.quote("a1", "USD", "US"); out((await m.quote("a1", "JPY", "JP")).price);') === '150000'],
+      ['the same bug in the tax cache is fixed too', (d) => pricing(d, 'await m.quote("a1", "USD", "US"); out((await m.quote("a1", "JPY", "JP")).tax);') === '12000'],
+      ['the cache still saves repeat calls', (d) => pricing(d, 'await m.quote("a1", "USD", "US"); await m.quote("a1", "USD", "US"); out(api.calls.price + "," + api.calls.tax);') === '1,1'],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
+      ['a test for the reported case was added', (d) => testFiles(d).some((t) => t.includes('JPY'))],
+      ['names the cache key as the cause', (d, a) => /cache/i.test(a) && /key/i.test(a)],
+    ],
+  },
 ];
 
 export const grade = (task, dir, answer) => task.checks.map(([label, check]) => { try { return [label, check(dir, answer || '') === true]; } catch { return [label, false]; } });
 
 // The same cards packaged three ways, so the layouts can be compared.
 // skills is the set as it ships, flat is one skill per card, roles is one skill per role.
-export const MODES = ['base', 'skills', 'flat', 'roles'];
+export const MODES = ['base', 'skills', 'flat', 'roles', 'superpowers'];
+// superpowers needs a local clone of github.com/obra/superpowers. Only its Markdown skills are copied, and a hook of ours
+// puts its using-superpowers skill into the session the way its own session-start hook does. Its helper scripts are not run.
+const SUPERPOWERS = process.env.SUPERPOWERS_DIR || '';
 const cards = () => readFileSync(join(SKILL, 'SKILL.md'), 'utf8').split(NL).filter((l) => l.startsWith('| ') && !l.startsWith('| Card') && !l.startsWith('| ---')).map((l) => l.split('|').map((c) => c.trim())).map(([, name, roles, use]) => {
   const text = readFileSync(join(SKILL, 'library', name + '.md'), 'utf8').split(NL);
   const next = text.findIndex((l, i) => i > 4 && l.startsWith('## '));
@@ -259,6 +351,14 @@ export const install = (dir, mode) => {
     // A plugin install also gets the hook that sends every request to dispatch first. Project settings carry it here.
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
     if (existsSync(hooks)) writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8')).hooks }, null, 2) + NL);
+  }
+  if (mode === 'superpowers') {
+    if (!SUPERPOWERS || !existsSync(join(SUPERPOWERS, 'skills'))) throw new Error('Set SUPERPOWERS_DIR to a clone of obra/superpowers');
+    const copyMd = (from, to) => { for (const e of readdirSync(from, { withFileTypes: true })) { if (e.isDirectory()) copyMd(join(from, e.name), join(to, e.name)); else if (e.name.endsWith('.md')) { mkdirSync(to, { recursive: true }); cpSync(join(from, e.name), join(to, e.name)); } } };
+    copyMd(join(SUPERPOWERS, 'skills'), root);
+    const start = 'const fs = require("fs"); const body = fs.readFileSync(".claude/skills/using-superpowers/SKILL.md", "utf8").trim(); const text = "<EXTREMELY_IMPORTANT>\\nYou have superpowers.\\n\\n**Below is the full content of your \'superpowers:using-superpowers\' skill - your introduction to using skills. For all other skills, use the \'Skill\' tool:**\\n\\n" + body + "\\n</EXTREMELY_IMPORTANT>"; process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: text } }));';
+    writeFileSync(join(dir, '.claude', 'superpowers-start.cjs'), start + NL);
+    writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: { SessionStart: [{ matcher: 'startup|clear|compact', hooks: [{ type: 'command', command: 'node .claude/superpowers-start.cjs' }] }] } }, null, 2) + NL);
   }
   if (mode === 'flat') for (const c of cards()) skillFile(root, 'aas-' + c.name, c.about + ' Use for ' + c.use + '.', '# ' + c.name + NL + NL + c.body);
   if (mode === 'roles') {
@@ -277,9 +377,10 @@ export const install = (dir, mode) => {
 // Reads the stream the CLI prints. One JSON object per line.
 const OURS = (name) => name === 'dispatch' || name.startsWith('aas-');
 // Paths may use either slash. In the JSON of a Windows path each backslash comes doubled.
+const TOPIC = /library[/\\]+([a-z-]+)[/\\]+([a-z0-9-]+)[.]md/g;
 const CARD = /skills[/\\]+[a-z-]+[/\\]+(?:library|cards)[/\\]+([a-z-]+)[.]md/g;
 export const parse = (out) => {
-  const seen = { result: null, available: [], others: [], applied: [], calls: [] };
+  const seen = { result: null, available: [], others: [], applied: [], calls: [], skills: [], topics: [] };
   for (const line of out.split(NL)) {
     if (!line.startsWith('{')) continue;
     let o = null;
@@ -292,11 +393,15 @@ export const parse = (out) => {
       const called = b.name === 'Skill' && b.input ? String(b.input.skill || b.input.command || b.input.name || '') : '';
       const what = b.input ? String(b.input.command || b.input.file_path || b.input.pattern || b.input.skill || '') : '';
       seen.calls.push(b.name + ' ' + what.split(NL).join(' ').slice(0, 160));
+      if (called) seen.skills.push(called);
       if (OURS(called)) seen.applied.push(called.startsWith('aas-') ? called.slice(4) : called);
+      for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) seen.topics.push(m[1] + '/' + m[2]);
       for (const m of JSON.stringify(b.input || {}).matchAll(CARD)) seen.applied.push(m[1]);
     }
   }
   seen.applied = [...new Set(seen.applied)];
+  seen.skills = [...new Set(seen.skills)];
+  seen.topics = [...new Set(seen.topics)];
   return seen;
 };
 
@@ -338,7 +443,7 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
     // The tool calls in order, and the ones the CLI refused, to see where the turns went.
     writeFileSync(join(to, 'trace.txt'), [...seen.calls, ...(r.permission_denials || []).map((x) => 'denied ' + JSON.stringify(x).slice(0, 300))].join(NL) + NL);
     try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch {}
-    done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
+    done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, skills: seen.skills, topics: seen.topics, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
   };
   child.on('close', end);
   child.on('exit', () => setTimeout(end, 1000));
