@@ -1,6 +1,6 @@
 # Benchmark
 
-Runs the same ten tasks with and without this skill set, scores what comes back, and turns the result into a page you can open.
+Runs the same tasks with and without this skill set, scores what comes back, and turns the result into a page you can open.
 
 ```bash
 node bench/run.mjs
@@ -25,6 +25,7 @@ The first command needs the `claude` CLI, signed in. The second writes `examples
 | `skills` | the set as it ships, one entry skill that runs first, with the hook a plugin install adds |
 | `flat` | every card as its own skill |
 | `roles` | one skill per role, with the core rules of its cards inside |
+| `superpowers` | the Markdown skills of [obra/superpowers](https://github.com/obra/superpowers), with a hook that loads its entry skill at session start the way its own hook does. Its helper scripts are not copied. Needs `SUPERPOWERS_DIR` set to a local clone |
 
 `flat` and `roles` are built from the same cards when the run starts. They are there to check whether another layout is faster or cheaper than the one that ships.
 
@@ -32,13 +33,13 @@ The first command needs the `claude` CLI, signed in. The second writes `examples
 
 | Area | Tasks | Checks |
 | --- | --- | --- |
-| Code | bug fix, small feature, a function built from a spec, review of a diff | 28 |
+| Code | bug fix, small feature, a function built from a spec, review of a diff, review of a diff with eight planted defects, a cache bug whose cause also hides in a second place | 43 |
 | Documents | Excel, slides, Word | 19 |
 | Writing | status email | 7 |
 | Data | a question about a CSV with a trap in it | 4 |
 | Marketing | SEO audit of a page | 8 |
 
-Each check is a yes or no that a script decides. Some look at the shape of the result, such as whether the reported order now totals 2250, whether totals are formulas, or whether the ask comes in the first 80 words. Others look at whether it is right, such as the edge cases a spec states or every figure from the notes surviving into the document. The score is the share of checks passed. Tokens, cost, time and turns come from the CLI. Which skills the agent applied in each run is recorded too.
+Each check is a yes or no that a script decides. Some look at the shape of the result, such as whether the reported order now totals 2250, whether totals are formulas, or whether the ask comes in the first 80 words. Others look at whether it is right, such as the edge cases a spec states or every figure from the notes surviving into the document. The score is the share of checks passed. Tokens, cost, time and turns come from the CLI. Which skills the agent called and which topic files it opened in each run are recorded too.
 
 ## How a run is set up
 
