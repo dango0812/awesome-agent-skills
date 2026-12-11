@@ -127,7 +127,7 @@ $pk = $wb.Model.ModelTables.Item('Customers').ModelTableColumns.Item('CustomerID
 
 ### Running a macro from automation
 
-Not verified on this machine. No macro enabled workbook was available, and creating one from code needs the VBA project access setting left off on purpose. The standard calls are below.
+Not verified when this was written. No macro enabled workbook was available, and creating one from code needs the VBA project access setting left off on purpose. The standard calls are below.
 
 ```powershell
 $xl.AutomationSecurity = 1                       # only for a file the user asked you to run

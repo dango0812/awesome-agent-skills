@@ -24,7 +24,7 @@ Where they live depends on the host. Check, do not assume.
 | A host that keeps no transcript on the machine | none | Say so and work from the shared record and git alone. |
 | Other hosts | check their docs | Some file sessions by the folder they started in. |
 
-Checked on this machine with Claude Code 2.1. A sketch that lists this workspace's sessions in the window, newest first, by modified time.
+Checked when this was written with Claude Code 2.1. A sketch that lists this workspace's sessions in the window, newest first, by modified time.
 
 ```js
 // node list-sessions.mjs <project root> [days]
@@ -84,7 +84,7 @@ gh pr list --author @me --state all --limit 20
 gh issue list --assignee @me --limit 20
 ```
 
-The last two need the GitHub CLI and a signed-in account (`gh auth status`). Without it, say the tracker was not checked. The `gh` lines were not run on this machine, since it is not installed here.
+The last two need the GitHub CLI and a signed-in account (`gh auth status`). Without it, say the tracker was not checked. The `gh` lines were not run when this was written, since gh was not available.
 
 Check every pull request, branch and ticket a transcript mentions against git and the tracker before it enters the brief. The transcript says what was intended. The live state says what is true.
 

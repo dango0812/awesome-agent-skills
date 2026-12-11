@@ -54,7 +54,7 @@ Single items done well. None of these alone meets every item.
 - **Elm compiler errors** show the exact location with the offending code underlined, explain in complete first-person sentences, and end with a hint giving the fix. Strong on what and fix.
 - **Rust compiler errors** carry a stable code such as `E0308`, primary and secondary labels on the source, and a help line showing the exact edit. `rustc --explain E0308` prints the long explanation. Strong on code and fix.
 - **Stripe API errors** return a JSON body with a type, a stable `code`, the offending `param`, a message and a `doc_url` for that code. Strong on code, doc anchor and channel.
-- **Node.js file errors**, as seen on this machine with Node 24. Reading a missing file prints `Error: ENOENT: no such file or directory, open '<full path>'` with a stack trace and exits with code 1. It covers what (operation and path), code (`ENOENT`), trace and channel. It has no fix line and no recovery class, so it would score `CAP6:read:fix`.
+- **Node.js file errors**, as seen with Node 24 when this was written. Reading a missing file prints `Error: ENOENT: no such file or directory, open '<full path>'` with a stack trace and exits with code 1. It covers what (operation and path), code (`ENOENT`), trace and channel. It has no fix line and no recovery class, so it would score `CAP6:read:fix`.
 
 A partial example of the usual kind.
 

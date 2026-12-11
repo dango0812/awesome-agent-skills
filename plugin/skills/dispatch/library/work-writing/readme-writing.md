@@ -121,7 +121,7 @@ How much decoration fits depends on what kind of repo it is, not on taste. Two p
 
 The middle tier may use a badge row of six or fewer, one Mermaid diagram, native callouts, a comparison table, collapsible reference sections and explicit anchors. It does not use banners, sponsor tables, badge walls, animated demos or centered marketing headlines.
 
-To calibrate, read the READMEs of two or three leading repos in the same category and note which pattern they use. With the GitHub CLI, these calls do it (from the GitHub REST API, not run here since gh is not installed on this machine).
+To calibrate, read the READMEs of two or three leading repos in the same category and note which pattern they use. With the GitHub CLI, these calls do it (from the GitHub REST API, not run here since gh was not available when this was written).
 
 ```bash
 gh api "search/repositories?q=topic:your_topic&sort=stars&per_page=10" \

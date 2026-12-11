@@ -33,7 +33,7 @@ Only `dispatch` is installed. The skills below are applied as each request needs
 
 ## Where they came from
 
-Every skill here is written from scratch. The ideas come from the projects below.
+The library adapts material from the projects below, rewritten and extended. Their copyright notices and license texts are in [plugin/NOTICE.md](../plugin/NOTICE.md).
 
 | Set | License |
 | --- | --- |
@@ -55,6 +55,21 @@ Every skill here is written from scratch. The ideas come from the projects below
 | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT |
+| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | MIT |
+| [jakubkrehel/oklch-skill](https://github.com/jakubkrehel/oklch-skill) | MIT |
+| [ibelick/skills](https://github.com/ibelick/skills) | MIT |
+| [raphaelsalaja/userinterface-wiki](https://github.com/raphaelsalaja/userinterface-wiki) | MIT |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
+| [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | MIT |
+| [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | MIT |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
+| [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | no license file at the root |
+| [expo/skills](https://github.com/expo/skills) | MIT |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT |
+| [designbookmark.com](https://designbookmark.com) motion and inspirations | no license stated |
 
 ## What each skill merges
 
@@ -69,7 +84,7 @@ Every skill here is written from scratch. The ideas come from the projects below
 | `root-cause` | superpowers systematic-debugging. mattpocock diagnosing-bugs. addyosmani debugging-and-error-recovery. caveman investigate-first |
 | `code-review` | gstack review. ponytail-review. caveman-review. mattpocock code-review. addyosmani code-review-and-quality, doubt-driven-development, security-and-hardening. superpowers requesting-code-review, receiving-code-review |
 | `verify-work` | superpowers verification-before-completion. caveman verify-and-stop. gstack qa, browse. addyosmani browser-testing-with-devtools. anthropics webapp-testing |
-| `ui-quality` | anthropics frontend-design. vercel web-design-guidelines, react-best-practices. gstack design-review. addyosmani frontend-ui-engineering, accessibility-engineering |
+| `ui-quality` | anthropics frontend-design. vercel web-design-guidelines, react-best-practices, composition-patterns, react-view-transitions. gstack design-review. addyosmani frontend-ui-engineering, accessibility-engineering, web-quality accessibility. emilkowalski animate, choreograph, gestures, break-ui, review-animations, mobile-native. jakubkrehel better-ui, better-motion, better-typography, better-layout, make-interfaces-feel-better. ibelick baseline-ui, fixing-motion-performance. userinterface-wiki. impeccable. ui-ux-pro-max. refero design. gsap core. figma use-motion, implement-motion. expo native-ui, animation. shadcn chat. designbookmark motion, inspirations |
 | `ship-it` | gstack ship, document-release, careful. superpowers finishing-a-development-branch. mattpocock pr, git-guardrails-claude-code. addyosmani git-workflow-and-versioning, shipping-and-launch. caveman-commit |
 | `plain-writing` | humanizer. caveman. ponytail. vercel writing-guidelines. mattpocock writing-shape. anthropics doc-coauthoring |
 | `experiment-loop` | karpathy autoresearch. gstack benchmark, eval-plan. addyosmani performance-optimization |

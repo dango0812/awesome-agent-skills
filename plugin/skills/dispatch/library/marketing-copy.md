@@ -11,6 +11,274 @@ Landing pages, ads, social posts and campaign emails that say one clear, true th
 - Claims need proof. Never invent testimonials, numbers, quotes or urgency. Mark a gap as missing instead.
 - Fit the channel. Respect its character limits, put the hook before the cut-off, and count before you deliver.
 
+## Topics
+
+The topic index is [marketing-copy/index.md](marketing-copy/index.md); it groups every file below by the work it serves and gives each file's keywords.
+
+- `marketing-copy/index.md`. Finding the right group and file.
+- `marketing-copy/index-plan.md`. Picking a file in plan, position and run the program.
+- `marketing-copy/index-research-brand-pricing.md`. Picking a file in research, competitors, brand and pricing.
+- `marketing-copy/index-copy-content.md`. Picking a file in copy, content, images and video.
+- `marketing-copy/index-conversion-measurement.md`. Picking a file in conversion, measurement and tracking.
+- `marketing-copy/index-paid-ads.md`. Picking a file in paid ads and ad creative.
+- `marketing-copy/index-social-pr-events.md`. Picking a file in social, LinkedIn, community, PR and events.
+- `marketing-copy/index-launch-offers-partners.md`. Picking a file in launches, offers, app stores and partners.
+- `marketing-copy/index-lifecycle.md`. Picking a file in lifecycle, retention and customers.
+- `marketing-copy/index-sales.md`. Picking a file in sales, outbound and revenue operations.
+
+### Plan, position and run the program
+
+- `marketing-copy/strategy-aarrr-and-measurement.md`. Tagging moves to funnel stages and measuring a plan.
+- `marketing-copy/strategy-budget-team-stack.md`. Setting budget, team or agencies.
+- `marketing-copy/strategy-business-models.md`. Shifting plan weight for a business model.
+- `marketing-copy/strategy-campaign-plan.md`. Turning one goal into a campaign brief.
+- `marketing-copy/strategy-current-state-audit.md`. Scoring where a company's marketing stands.
+- `marketing-copy/strategy-growth-stages.md`. Matching tactics to revenue stage.
+- `marketing-copy/strategy-idea-bank.md`. Mapping the idea library onto a plan.
+- `marketing-copy/strategy-market-sizing.md`. Sizing a market for a plan.
+- `marketing-copy/strategy-marketing-operations.md`. Running a small marketing team's operations.
+- `marketing-copy/strategy-marketing-plan.md`. Building a full 12-month marketing plan.
+- `marketing-copy/strategy-plan-template.md`. Filling in the 13-section plan structure.
+- `marketing-copy/strategy-worked-example.md`. You want to see a finished plan.
+- `marketing-copy/positioning-cmo-leadership.md`. Answering a head of marketing's questions or board metrics.
+- `marketing-copy/positioning-context-doc.md`. Creating or updating the product marketing context doc.
+- `marketing-copy/positioning-growth-models.md`. Choosing product-led, sales-led or community-led growth.
+- `marketing-copy/positioning-gtm-pmm.md`. Running product marketing after positioning is set.
+- `marketing-copy/positioning-international-gtm.md`. Deciding which countries to enter and when.
+- `marketing-copy/positioning-messaging.md`. Turning positioning into a message hierarchy.
+- `marketing-copy/positioning-product-marketing.md`. Deciding who the product is for and why it wins.
+- `marketing-copy/industry-commerce-and-consumer.md`. Working on ecommerce, retail, consumer goods or automotive.
+- `marketing-copy/industry-health-and-care.md`. Working on healthcare, care services or fitness.
+- `marketing-copy/industry-local-and-professional.md`. Working on local, professional, agency or real estate businesses.
+- `marketing-copy/industry-media-events-travel.md`. Working on media, creators, events, hospitality or travel.
+- `marketing-copy/industry-public-and-industrial.md`. Working on public sector, nonprofit, education or industrial firms.
+- `marketing-copy/industry-regulated.md`. Working on finance, insurance, gambling or restricted goods.
+- `marketing-copy/industry-software-and-apps.md`. Working on software, apps, games, crypto or marketplaces.
+- `marketing-copy/ideas-catalog-1.md`. Browsing ideas 1 to 64 of the idea library.
+- `marketing-copy/ideas-catalog-2.md`. Browsing ideas 65 to 139 of the idea library.
+- `marketing-copy/ideas-guerrilla.md`. Planning a guerrilla stunt or direct mail.
+- `marketing-copy/ideas-library.md`. Choosing which marketing ideas fit a product.
+- `marketing-copy/lenses-advisors-brand.md`. You need brand, behavior or attention advisor lenses.
+- `marketing-copy/lenses-advisors-response.md`. You need response, offer or positioning advisor lenses.
+- `marketing-copy/lenses-expert-council.md`. Stress-testing a marketing decision with conflicting views.
+- `marketing-copy/loops-catalog-1.md`. Picking a search, content or paid loop.
+- `marketing-copy/loops-catalog-2.md`. Picking an earned, social, partner or outbound loop.
+- `marketing-copy/loops-catalog-3.md`. Picking a retention, revenue or operations loop.
+- `marketing-copy/loops-growth-loops.md`. Setting up recurring marketing work an agent runs.
+- `marketing-copy/loops-operating.md`. Running scheduled marketing loops safely.
+
+### Research, competitors, brand and pricing
+
+- `marketing-copy/research-customers.md`. Turning transcripts and reviews into findings.
+- `marketing-copy/research-interviews-surveys.md`. Running customer interviews or surveys.
+- `marketing-copy/research-personas.md`. Building buyer personas from research.
+- `marketing-copy/research-sources.md`. Mining customer language in public sources.
+- `marketing-copy/competitors-battlecards.md`. Building a battlecard reps use against one competitor.
+- `marketing-copy/competitors-comparison-pages.md`. Writing versus or alternative pages.
+- `marketing-copy/competitors-profiling.md`. Profiling or scoring competitors from public evidence.
+- `marketing-copy/competitors-teardown-signals.md`. Looking for evidence a normal teardown misses.
+- `marketing-copy/competitors-teardown.md`. Working out how a company grew.
+- `marketing-copy/competitors-weak-spots.md`. Finding where a competitor is losing.
+- `marketing-copy/brand-guidelines.md`. Building or applying a brand system.
+- `marketing-copy/brand-naming.md`. Naming or checking a business, brand or product name.
+- `marketing-copy/brand-review.md`. Writing in a brand voice or reviewing content against it.
+- `marketing-copy/brand-voice-discovery.md`. Turning scattered brand material into voice guidelines.
+- `marketing-copy/pricing-page.md`. Designing or testing a pricing page.
+- `marketing-copy/pricing-research.md`. Researching willingness to pay.
+- `marketing-copy/pricing-strategy.md`. Setting prices, models or packaging.
+- `marketing-copy/psychology-principles.md`. Applying buyer psychology to an asset.
+- `marketing-copy/psychology-thinking-models.md`. Using mental models for a marketing decision.
+
+### Copy, content, images and video
+
+- `marketing-copy/copy-ai-tells.md`. Copy reads as machine-written.
+- `marketing-copy/copy-content-refresh.md`. Updating a decayed page or post.
+- `marketing-copy/copy-editing-checklist.md`. Doing the final edit pass on copy.
+- `marketing-copy/copy-editing.md`. Editing existing copy without changing its message.
+- `marketing-copy/copy-frameworks.md`. Structuring persuasive copy or testing clarity.
+- `marketing-copy/copy-headlines-and-ctas.md`. Writing or scoring headlines, subheads and buttons.
+- `marketing-copy/copy-humanize-voice.md`. Making a draft sound like a specific person.
+- `marketing-copy/copy-landing-build.md`. Turning finished landing copy into a page.
+- `marketing-copy/copy-landing-pages.md`. Writing a landing page from intake to delivery.
+- `marketing-copy/copy-page-types.md`. Planning the sections of a marketing page.
+- `marketing-copy/content-ai-prompts.md`. Turning marketing prompts into tested, reusable assets.
+- `marketing-copy/content-briefs.md`. Writing a content brief.
+- `marketing-copy/content-calendar-and-audit.md`. Scheduling content or auditing an existing library.
+- `marketing-copy/content-channel-formats.md`. Drafting a blog post, newsletter, social post or release.
+- `marketing-copy/content-distribution.md`. Getting a finished piece seen.
+- `marketing-copy/content-formats.md`. Choosing an article format and its structure.
+- `marketing-copy/content-headless-cms.md`. Deciding on or modeling a headless content system.
+- `marketing-copy/content-ideation.md`. Finding and ranking content ideas.
+- `marketing-copy/content-measurement.md`. Measuring content from reach to revenue.
+- `marketing-copy/content-production.md`. Taking an approved topic to a publish-ready article.
+- `marketing-copy/content-sales-brief.md`. A small business asks what to promote this month.
+- `marketing-copy/content-source-audit.md`. Checking a draft's citations before publishing.
+- `marketing-copy/content-strategy.md`. Deciding what content to make and for whom.
+- `marketing-copy/content-voice-check.md`. Checking a draft against a brand voice.
+- `marketing-copy/image-creation.md`. Producing marketing images.
+- `marketing-copy/video-ai-prompting.md`. Writing prompts for AI video models.
+- `marketing-copy/video-editing.md`. Turning an admired edit into a reusable spec.
+- `marketing-copy/video-product-demos.md`. Making product demo videos without a recording session.
+- `marketing-copy/video-production.md`. Planning marketing video production.
+- `marketing-copy/video-youtube.md`. Planning a YouTube channel or scripting a video.
+
+### Conversion, measurement and tracking
+
+- `marketing-copy/cro-experiments.md`. Looking for test ideas by page type.
+- `marketing-copy/cro-forms.md`. Improving completion of a lead or contact form.
+- `marketing-copy/cro-free-tools.md`. Planning or judging a free tool as marketing.
+- `marketing-copy/cro-lead-magnets-content-to-skill.md`. Turning a content library into an agent skill.
+- `marketing-copy/cro-lead-magnets.md`. Planning or improving a lead magnet.
+- `marketing-copy/cro-onboarding.md`. Improving onboarding and activation.
+- `marketing-copy/cro-page.md`. A marketing page is not converting.
+- `marketing-copy/cro-paywalls.md`. Designing an in-app paywall or upgrade prompt.
+- `marketing-copy/cro-popups.md`. Deciding on or building a popup.
+- `marketing-copy/cro-signup.md`. Improving a signup or trial start flow.
+- `marketing-copy/measure-ab-testing.md`. Planning or reading a marketing A/B test.
+- `marketing-copy/measure-analytics-plan.md`. Setting up or auditing marketing analytics.
+- `marketing-copy/measure-attribution.md`. Working out which marketing drives revenue.
+- `marketing-copy/measure-event-library.md`. Picking events to track for a business type.
+- `marketing-copy/measure-first-party-tracking.md`. Building your own attribution on a site you control.
+- `marketing-copy/measure-ga4-gtm.md`. Implementing Google Analytics 4 and Tag Manager.
+- `marketing-copy/measure-sample-size.md`. Sizing a test or estimating its duration.
+- `marketing-copy/tracking-ad-platforms.md`. Diagnosing conversion tracking on one ad platform.
+- `marketing-copy/tracking-browser-side.md`. Installing pixels or conversion tags.
+- `marketing-copy/tracking-conversion-moments.md`. Finding the real success signal of a form or checkout.
+- `marketing-copy/tracking-conversion-setup.md`. Setting up and verifying conversion tracking.
+- `marketing-copy/tracking-discrepancies-and-audit.md`. Conversion numbers do not match.
+- `marketing-copy/tracking-ecommerce.md`. Tracking purchases on a store platform.
+- `marketing-copy/tracking-server-side.md`. Deciding whether to send conversions from a server.
+
+### Paid ads and ad creative
+
+- `marketing-copy/ads-abm.md`. Running ads at a named account list.
+- `marketing-copy/ads-audiences.md`. Building or fixing targeting on an ad platform.
+- `marketing-copy/ads-audit.md`. Auditing a live ad account.
+- `marketing-copy/ads-b2b-playbook.md`. Running paid acquisition for a long B2B sales cycle.
+- `marketing-copy/ads-copy-templates.md`. Writing ad copy from a formula or search ad output.
+- `marketing-copy/ads-creative-research.md`. Researching competitors' ads and reviews before briefing creative.
+- `marketing-copy/ads-demand-gen.md`. Planning a demand generation program for a growth-stage company.
+- `marketing-copy/ads-google-audit-checklist.md`. Auditing a Google search and shopping account for a store.
+- `marketing-copy/ads-google-search.md`. Building or fixing Google search campaigns.
+- `marketing-copy/ads-linkedin-b2b.md`. Running LinkedIn ads for business buyers.
+- `marketing-copy/ads-meta-creative-era.md`. Planning Meta creative volume and variety.
+- `marketing-copy/ads-meta.md`. Deciding whether to kill, keep or scale Meta ads.
+- `marketing-copy/ads-new-channels.md`. Someone asks about ads inside AI assistant answers.
+- `marketing-copy/ads-operating-check.md`. Running the weekly ad account review.
+- `marketing-copy/ads-payback-and-budget.md`. Checking whether a paid channel pays back.
+- `marketing-copy/ads-platform-setup.md`. Setting up an ad platform before spending.
+- `marketing-copy/ads-reading-data.md`. Reading search ad reports before pausing or scaling.
+- `marketing-copy/ads-strategy.md`. Planning paid ads across platforms.
+- `marketing-copy/adcreative-generative-tools.md`. Choosing an image, video or voice generator for ads.
+- `marketing-copy/adcreative-hooks-and-angles.md`. Ad hooks are weak or you need new angles.
+- `marketing-copy/adcreative-platform-specs.md`. Checking character limits before writing ad copy.
+- `marketing-copy/adcreative-process.md`. Producing ad copy and concepts in volume.
+- `marketing-copy/adcreative-review-and-roadmap.md`. Deciding which ads to make next or reviewing a batch.
+- `marketing-copy/adcreative-static-templates.md`. Laying out a static image ad.
+- `marketing-copy/adcreative-video-ads.md`. Picking the next video ad format or checking vertical specs.
+- `marketing-copy/adcreative-video-reveal-and-motion.md`. Making phone-screen reveal ads or generated motion ads.
+- `marketing-copy/smallbiz-ads-manager.md`. A small business asks if its ad spend is worth it.
+
+### Social, LinkedIn, community, PR and events
+
+- `marketing-copy/social-analytics.md`. Measuring social posts honestly.
+- `marketing-copy/social-build-in-public.md`. Turning shipped work into a build-in-public post.
+- `marketing-copy/social-carousels.md`. Structuring a carousel.
+- `marketing-copy/social-china-platforms.md`. Working on Chinese social platforms.
+- `marketing-copy/social-content-engine.md`. Running a small business's posting operation.
+- `marketing-copy/social-listening.md`. Triaging posts worth engaging with.
+- `marketing-copy/social-platforms.md`. Checking a platform's limits, specs or norms.
+- `marketing-copy/social-post-formats.md`. Picking a post shape or hook.
+- `marketing-copy/social-repurposing.md`. Turning one long piece into many social posts.
+- `marketing-copy/social-short-video.md`. Making TikTok, Reels or Shorts.
+- `marketing-copy/social-strategy.md`. Deciding where and how often to post.
+- `marketing-copy/social-x.md`. Growing on X.
+- `marketing-copy/linkedin-analytics.md`. Reading a LinkedIn export honestly.
+- `marketing-copy/linkedin-cadence-and-newsletter.md`. Sizing a LinkedIn posting plan or newsletter.
+- `marketing-copy/linkedin-content.md`. Drafting or reviewing a LinkedIn post.
+- `marketing-copy/linkedin-engagement.md`. Planning LinkedIn comments as distribution.
+- `marketing-copy/linkedin-formats.md`. Picking a LinkedIn native format.
+- `marketing-copy/linkedin-networking-outreach.md`. Reaching out to one person on LinkedIn.
+- `marketing-copy/linkedin-platform-rules.md`. Checking a LinkedIn request against the rules.
+- `marketing-copy/linkedin-profile.md`. Auditing or rewriting a LinkedIn profile.
+- `marketing-copy/linkedin-repurposing.md`. Turning a talk or article into LinkedIn posts.
+- `marketing-copy/linkedin-strategy.md`. Planning a personal LinkedIn presence.
+- `marketing-copy/community-marketing.md`. Launching or growing a community.
+- `marketing-copy/pr-crisis.md`. Something went wrong and you must respond.
+- `marketing-copy/pr-journalist-pitching.md`. Pitching journalists.
+- `marketing-copy/pr-media-outlets.md`. Looking for outlets, newsletters or podcasts to pitch.
+- `marketing-copy/pr-newsjacking.md`. Reacting to a trending story.
+- `marketing-copy/pr-podcast-guesting.md`. Preparing for a podcast guest spot.
+- `marketing-copy/pr-press-releases.md`. Writing or distributing a press release.
+- `marketing-copy/pr-strategy.md`. Planning earned media.
+- `marketing-copy/events-speaking-sponsorship.md`. Pitching a talk or judging a sponsorship.
+- `marketing-copy/events-strategy.md`. Deciding which events deserve budget.
+- `marketing-copy/events-webinars.md`. Planning, promoting or rescuing a webinar.
+
+### Launches, offers, app stores and partners
+
+- `marketing-copy/launch-shipped-changes.md`. Turning merged code into a changelog and announcements.
+- `marketing-copy/launch-site-qa.md`. Checking a site launch, redesign or migration.
+- `marketing-copy/launch-strategy.md`. Planning a product or feature launch.
+- `marketing-copy/launch-week.md`. Planning a launch week or a launch-day run sheet.
+- `marketing-copy/offers-design.md`. Improving the offer itself.
+- `marketing-copy/offers-formats-and-examples.md`. Picking an offer shape for a business type.
+- `marketing-copy/offers-guarantees-and-bonuses.md`. Choosing a guarantee or bonus stack.
+- `marketing-copy/offers-scarcity-urgency.md`. Adding honest scarcity or urgency.
+- `marketing-copy/aso-audit-and-scoring.md`. Auditing an App Store or Google Play listing.
+- `marketing-copy/aso-platform-specs.md`. Looking up store field limits, asset specs or benchmarks.
+- `marketing-copy/aso-strategy.md`. Planning app store keywords, listing tests or ratings.
+- `marketing-copy/partners-channel-economics.md`. Checking whether a sales channel pays for itself.
+- `marketing-copy/partners-co-marketing.md`. Planning co-marketing with a partner company.
+- `marketing-copy/partners-creator-programs.md`. Running a creator program at volume.
+- `marketing-copy/partners-influencers.md`. Picking and contracting influencers.
+- `marketing-copy/partners-newsletter-sponsorships.md`. Buying newsletter sponsorships.
+- `marketing-copy/partners-programs.md`. Designing partner tiers or joint selling.
+
+### Lifecycle, retention and customers
+
+- `marketing-copy/lifecycle-affiliates.md`. Starting or fixing an affiliate program.
+- `marketing-copy/lifecycle-cancel-flows.md`. Designing a cancel flow or save offer.
+- `marketing-copy/lifecycle-churn.md`. Reducing subscription churn.
+- `marketing-copy/lifecycle-dunning.md`. Recovering failed payments.
+- `marketing-copy/lifecycle-email-sequences.md`. Writing a welcome, nurture or onboarding sequence.
+- `marketing-copy/lifecycle-email-strategy.md`. Planning email or writing any marketing email.
+- `marketing-copy/lifecycle-email-types.md`. Listing the lifecycle emails a product needs.
+- `marketing-copy/lifecycle-referrals.md`. Building a referral program or virality.
+- `marketing-copy/lifecycle-reviews.md`. Asking for, answering or reusing reviews.
+- `marketing-copy/lifecycle-sms.md`. Running text message marketing.
+- `marketing-copy/lifecycle-whatsapp.md`. Running WhatsApp marketing or service flows.
+- `marketing-copy/lifecycle-winback.md`. Bringing back quiet customers.
+- `marketing-copy/customers-health-and-renewal.md`. Checking account health, renewals or success plans.
+
+### Sales, outbound and revenue operations
+
+- `marketing-copy/outbound-cold-email.md`. Writing a cold email.
+- `marketing-copy/outbound-compliance.md`. Checking prospect lists and outreach against the law.
+- `marketing-copy/outbound-data-and-enrichment.md`. Sourcing, enriching or verifying prospect data.
+- `marketing-copy/outbound-deliverability.md`. Cold email is not reaching the inbox.
+- `marketing-copy/outbound-linkedin.md`. Adding LinkedIn to B2B outbound.
+- `marketing-copy/outbound-personalization.md`. Personalizing outreach from account research.
+- `marketing-copy/outbound-prospecting.md`. Building a scored lead list.
+- `marketing-copy/outbound-reply-handling.md`. Answering replies to outbound.
+- `marketing-copy/outbound-segment-playbooks.md`. Prospecting SaaS, B2B or local businesses.
+- `marketing-copy/outbound-sequences-and-cadence.md`. Planning follow-ups and a multichannel cadence.
+- `marketing-copy/outbound-signals.md`. Ranking buying signals and choosing whom to contact now.
+- `marketing-copy/sales-accounts-and-expansion.md`. Briefing, planning or tiering accounts.
+- `marketing-copy/sales-crm-workflows.md`. Updating the CRM or wrapping a seller's day.
+- `marketing-copy/sales-decks-and-one-pagers.md`. Building a sales deck or one-pager.
+- `marketing-copy/sales-enablement.md`. Building scripts, calculators or playbooks for sales.
+- `marketing-copy/sales-engineering.md`. Running technical discovery, a demo, a proof of concept or an RFP.
+- `marketing-copy/sales-leadership-and-comp.md`. Reviewing revenue health, qualification or sales compensation.
+- `marketing-copy/sales-leads-and-outreach.md`. Triaging a lead or drafting a first touch.
+- `marketing-copy/sales-objections.md`. Preparing for or answering an objection.
+- `marketing-copy/sales-pipeline-and-deals.md`. Reviewing a pipeline or moving a deal.
+- `marketing-copy/revops-lifecycle-and-scoring.md`. Defining lifecycle stages or a lead score.
+- `marketing-copy/revops-pipeline-and-crm.md`. Designing pipeline stages, CRM automation or hygiene.
+- `marketing-copy/revops-routing.md`. Routing leads or fixing speed to lead.
+- `marketing-copy/deals-desk-and-policy.md`. Approving a discount, setting deal policy or deciding to bid.
+- `marketing-copy/smallbiz-leads-and-follow-up.md`. A small business needs leads, replies or CRM upkeep.
+
 ## When to use
 
 - Use it for homepage, landing, pricing, feature and about pages, search and social ads, organic posts, threads and carousels, short video scripts, campaign emails and newsletters, blog posts written to market, press releases, case studies, headlines, taglines and buttons, and for editing any of these.

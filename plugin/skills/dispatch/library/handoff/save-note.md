@@ -110,7 +110,7 @@ The same note can start a second agent that carries on while this session stays 
 4. Give it a descriptive name, such as "Fix login retry", so it is easy to find in the list of running agents.
 5. The new agent starts in the current folder. If it should work elsewhere, say so in the note.
 
-Claude Code 2.1 example, checked on this machine with `claude --help`. `claude --bg --name "Fix login retry" -- "$(cat /path/to/note.md)"` starts a background session, and `claude agents` lists and manages them. Other agent hosts have their own launch command. Check their help before using one.
+Claude Code 2.1 example, checked when this was written with `claude --help`. `claude --bg --name "Fix login retry" -- "$(cat /path/to/note.md)"` starts a background session, and `claude agents` lists and manages them. Other agent hosts have their own launch command. Check their help before using one.
 
 ## Common mistakes
 

@@ -54,7 +54,7 @@ A rules file persists across sessions and is the highest-value context you can g
 <one short example of code written the way this project wants it>
 ```
 
-Each agent tool reads its own file name. `CLAUDE.md` for Claude Code. `AGENTS.md`, read by Codex and a growing number of other agents. `.github/copilot-instructions.md` for GitHub Copilot. A rules folder under `.cursor/` for Cursor (older projects use `.cursorrules`). A rules file or folder for Windsurf (older projects use `.windsurfrules`). These names change between tool versions, so check the tool's current docs before creating one. Not verified on this machine.
+Each agent tool reads its own file name. `CLAUDE.md` for Claude Code. `AGENTS.md`, read by Codex and a growing number of other agents. `.github/copilot-instructions.md` for GitHub Copilot. A rules folder under `.cursor/` for Cursor (older projects use `.cursorrules`). A rules file or folder for Windsurf (older projects use `.windsurfrules`). These names change between tool versions, so check the tool's current docs before creating one. Not verified when this was written.
 
 When you write one, see `retro` for how to keep it short and how to test that the agent follows it.
 

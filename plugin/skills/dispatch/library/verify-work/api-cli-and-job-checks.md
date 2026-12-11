@@ -53,7 +53,7 @@ done
 
 ## API checks with curl
 
-Checked on this machine against a small local server with `curl` 8.
+Checked when this was written against a small local server with `curl` 8.
 
 Status and body apart. `-o` writes the body to a file and `-w` prints the status.
 

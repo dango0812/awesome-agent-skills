@@ -48,7 +48,7 @@ Run the project's own test command in full. Read the count of tests that ran and
 4. Restore the fix and run it once more. Green.
 5. Run the tests around the change and the full suite, since a fix can move the bug.
 
-Checked on this machine with a small Git repository.
+Checked when this was written with a small Git repository.
 
 ```bash
 git stash push -- src/math.mjs   # set aside only the fix

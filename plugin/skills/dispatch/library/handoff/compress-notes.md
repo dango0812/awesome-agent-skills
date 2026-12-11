@@ -58,7 +58,7 @@ Compression drops "why" first. A rule without its reason gets misapplied at the 
 
 ## Example
 
-Checked on this machine. Token counts use the o200k_base encoding of tiktoken 0.14.
+Checked when this was written. Token counts use the o200k_base encoding of tiktoken 0.14.
 
 ```markdown
 ## Testing
@@ -105,7 +105,7 @@ The whole sample file (with a code block left untouched) went from 145 to 86 tok
 
 ## Structure check
 
-A small script compares the original and the short version. It fails when a heading, a code block, an inline code span, a URL, a number or a table row changed, and prints the bullet counts so you can confirm any drop came from merged duplicates. Checked on this machine with Node 24. It is a structure check only. It does not prove that the meaning survived.
+A small script compares the original and the short version. It fails when a heading, a code block, an inline code span, a URL, a number or a table row changed, and prints the bullet counts so you can confirm any drop came from merged duplicates. Checked when this was written with Node 24. It is a structure check only. It does not prove that the meaning survived.
 
 ```js
 // node check-compressed.mjs original.md compressed.md

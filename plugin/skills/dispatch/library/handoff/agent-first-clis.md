@@ -35,7 +35,7 @@ Never add a dependency only to make output prettier. Use the repo's installed to
 - `rg` exits 0 when it found a match, 1 when nothing matched, and 2 on an error. Treat 1 as data, not a crash, and never treat 2 as "no matches".
 - Bound every search with a path or `--glob`. Skip generated output and dependency trees unless the task needs them.
 
-Checked on this machine with ripgrep 14.1.1.
+Checked when this was written with ripgrep 14.1.1.
 
 ```bash
 rg -n zzz notes.txt;  echo $?   # 1, no match
@@ -49,7 +49,7 @@ rg -n alpha missing.txt; echo $? # 2, error
 - Turn off presentation in captured output. `git --no-pager <command>`, and `--no-color` on commands that color their output.
 - Read before you change. A parseable status does not authorize `add`, `commit`, `push` or a history rewrite.
 
-Checked on this machine with git 2.55. `git status --porcelain=v1` printed ` M a` for a modified file and `git --no-pager diff --numstat --no-color` printed added, removed and path separated by tabs.
+Checked when this was written with git 2.55. `git status --porcelain=v1` printed ` M a` for a modified file and `git --no-pager diff --numstat --no-color` printed added, removed and path separated by tabs.
 
 ## GitHub
 
@@ -57,7 +57,7 @@ Checked on this machine with git 2.55. `git status --porcelain=v1` printed ` M a
 - Run `gh auth status` before a workflow that needs a signed-in account.
 - In automation, pass the repo and branch explicitly. Never depend on an interactive repo picker.
 
-The GitHub CLI is not installed on this machine, so these flags come from its manual and were not run here.
+The GitHub CLI was not available when this was written, so these flags come from its manual and were not run here.
 
 ## Static analysis and builds
 

@@ -30,7 +30,7 @@ and constraints. Copy names and types from the code exactly.]
 
 [Two or three real examples that run as written, with real output.]
 
-## Related
+## See also
 
 [Links to the how-to, the explanation and neighboring reference pages.]
 ```

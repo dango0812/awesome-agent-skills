@@ -61,7 +61,7 @@ for i, page in enumerate(doc, 1):
     # zoom into a region: page.get_pixmap(dpi=200, clip=pymupdf.Rect(x0, y0, x1, y1))
 ```
 
-Other renderers (pypdfium2 verified, pdftoppm not installed here):
+Other renderers (pypdfium2 verified, pdftoppm not checked when this was written):
 
 ```python
 import pypdfium2 as pdfium

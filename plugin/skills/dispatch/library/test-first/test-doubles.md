@@ -117,7 +117,7 @@ test('registering twice with one email is refused and sends one welcome mail', a
 
 ## Built-in tools, by runner
 
-All of these were run on this machine (Node 24, Vitest 5, Python 3.12). Jest's `jest.fn`, `jest.spyOn` and `jest.mock` work the same way as the Vitest forms, but were not run here.
+All of these were run when this was written (Node 24, Vitest 5, Python 3.12). Jest's `jest.fn`, `jest.spyOn` and `jest.mock` work the same way as the Vitest forms, but were not run here.
 
 ```js
 // node:test

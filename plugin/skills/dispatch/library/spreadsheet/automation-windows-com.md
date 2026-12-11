@@ -176,7 +176,7 @@ $wb = $xl.Workbooks.Open($xlsmPath)
 $result = $xl.Run("'$($wb.Name)'!Module1.BuildReport", 'arg1')
 ```
 
-Not run on this machine. There was no macro enabled workbook, and writing one from code requires Trust access to the VBA project object model, which stays off unless the user turns it on.
+Not run when this was written. There was no macro enabled workbook, and writing one from code requires Trust access to the VBA project object model, which stays off unless the user turns it on.
 
 ## Surprises found while testing
 

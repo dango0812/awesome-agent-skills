@@ -54,7 +54,7 @@ A mutation tool makes many small changes to the code (mutants), runs the tests a
 | Rust | cargo-mutants |
 | Go | gremlins, go-mutesting |
 
-A run of StrykerJS 10 on this machine with the command runner, so it works with any test command, `node:test` included.
+A run of StrykerJS 10, made when this was written, with the command runner, so it works with any test command, `node:test` included.
 
 ```json
 {
@@ -186,7 +186,7 @@ Fuzzing feeds random or mutated bytes to code that reads untrusted input, lookin
 - Rust has cargo-fuzz, Python has Atheris, Java has Jazzer, C and C++ have libFuzzer and AFL++.
 - Keep the corpus of interesting inputs in the repo, and add each crash it finds as a regression example.
 
-None of the fuzzing tools were run on this machine.
+None of the fuzzing tools were run when this was written.
 
 ## Related
 
