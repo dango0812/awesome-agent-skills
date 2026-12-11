@@ -15,7 +15,7 @@ A file sent to a model service for compression, summary or review leaves the mac
 3. Ask whether this text should go to that service at all. If not, use a local model or do the work by hand.
 4. Check the size. Very large files are more likely to hold pasted logs or data dumps.
 
-A simple scan, checked on this machine with Node 24. It caught a fake AWS key id and a fake GitHub token in a test file, and refused `.env.local` by name. No match is not proof the file is clean. Read the file too.
+A simple scan, checked with Node 24 when this was written. It caught a fake AWS key id and a fake GitHub token in a test file, and refused `.env.local` by name. No match is not proof the file is clean. Read the file too.
 
 ```js
 // node scan-secrets.mjs <file>   exits 1 when the name or the text looks like it holds a secret

@@ -75,7 +75,7 @@ cover = sum(pymupdf.Rect(i["bbox"]).get_area() for i in page.get_image_info()) /
 | PyMuPDF, imported as `pymupdf` (AGPL or a paid license) | Fast text in many modes, search with rectangles, render to PNG, extract images, true redaction, annotations, fill and flatten widgets, insert text and images, n-up, table finder, OCR through tesseract | Check that the AGPL fits the project before you ship code that imports it |
 | pypdfium2 (Apache or BSD) | Fast rendering with the PDFium engine used by Chromium, plain text | Fine grained editing |
 | pikepdf (MPL, on qpdf) | Opens damaged files, repairs, linearizes, encrypts with fine permissions, edits XMP metadata, low level object work | Text extraction, rendering |
-| qpdf command line (Apache) | Merge, split, page ranges, rotate, decrypt, encrypt, linearize, check, repair | Not installed here, pikepdf covers it from Python |
+| qpdf command line (Apache) | Merge, split, page ranges, rotate, decrypt, encrypt, linearize, check, repair | Not checked when this was written, pikepdf covers it from Python |
 | pdftotext | Fast text, layout mode keeps columns | Two different programs share the name, see below |
 | reportlab (BSD) | New PDFs from code, platypus flow layout, tables, charts, AcroForm fields | Edit existing pages |
 | pdf-lib (MIT, JavaScript) | Create and modify PDFs in Node or the browser, fill fields, copy pages | Render, extract text |
@@ -84,7 +84,7 @@ cover = sum(pymupdf.Rect(i["bbox"]).get_area() for i in page.get_image_info()) /
 | Headless Edge or Chrome | HTML to PDF with selectable text, live links, tags, outline | Edit an existing PDF |
 | Word, Excel, PowerPoint | Their own files to PDF, most faithfully | Fill AcroForm fields |
 
-Two notes measured on this machine.
+Two notes measured when this was written.
 
 - Git for Windows ships `pdftotext` from xpdf 4.06, not the poppler one. It has `-layout`, `-table`, `-raw` and `-enc`, but no `-bbox-layout`, and without `-enc UTF-8` it dropped every Korean character. Poppler builds add `-bbox-layout`, `pdftoppm`, `pdfimages` and `pdffonts`. Run `pdftotext -v` to see which one you have.
 - Versions in the lab were pypdf 7.3.1, pdfplumber 0.11.11, PyMuPDF 2.2, pypdfium2 5.15.2, pikepdf 10.18.4, reportlab 5.1.3, pyHanko 0.38.2. APIs move. pypdf 7 removed the old `remove_identicals` and `remove_orphans` arguments, for example. When a call fails, print `inspect.signature(...)` and adapt instead of guessing.

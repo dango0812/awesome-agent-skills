@@ -14,7 +14,7 @@ To set up or speed up a pipeline, open [ci-pipelines.md](ci-pipelines.md). To de
 
 ## Default flow
 
-The commands below use the GitHub CLI. They were not run on this machine, since `gh` is not installed here, so check `gh <command> --help` if a flag is rejected.
+The commands below use the GitHub CLI. They were not run when this was written, since `gh` was not available when this was written, so check `gh <command> --help` if a flag is rejected.
 
 1. Check access. Run `gh auth status`. If it is not logged in, stop and report that `gh auth login` is needed, with the repo and workflow scopes. Do not try to work around missing access.
 2. Find the PR. With no number given, use the PR of the current branch: `gh pr view --json number,url,headRefName,baseRefName`. If the user gave a number or URL, use that.

@@ -73,7 +73,7 @@ For a bug that does not happen every time, the goal is not a clean repro. It is 
 - Add timestamps to logs around the suspected area.
 - Run the failing scenario alone and after other operations, to catch leaked state.
 
-A counting loop for Git Bash and one for PowerShell, both run on this machine against a test that fails about one time in five.
+A counting loop for Git Bash and one for PowerShell, both run when this was written against a test that fails about one time in five.
 
 ```bash
 pass=0; fail=0

@@ -276,7 +276,7 @@ Worktree removal refused. These files were never committed:
 
 - Merged into the base: `git branch --merged main` lists them. `git branch -d <name>` deletes a branch only when it is merged, so it is the safe default.
 - Remote branch already deleted: after `git fetch --prune`, `git branch -vv` shows `[origin/<name>: gone]`. A script can use `git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads`.
-- Squash merged or rebase merged: git does not see the branch as merged, so `-d` refuses with "not fully merged". For a single-commit branch, `git cherry <base> <branch>` prints `-` when an equivalent patch is already in the base. Otherwise confirm the PR merged (`gh pr view <branch> --json state,mergedAt`, not verified here since gh is not installed on this machine). Deleting it then needs `-D`, which discards commits if you are wrong, so ask first.
+- Squash merged or rebase merged: git does not see the branch as merged, so `-d` refuses with "not fully merged". For a single-commit branch, `git cherry <base> <branch>` prints `-` when an equivalent patch is already in the base. Otherwise confirm the PR merged (`gh pr view <branch> --json state,mergedAt`, not verified here since gh was not available when this was written). Deleting it then needs `-D`, which discards commits if you are wrong, so ask first.
 - Never delete branches you did not create, and never delete remote branches without a yes. See [destructive-command-guardrails.md](destructive-command-guardrails.md).
 
 ## Headless defaults

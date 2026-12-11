@@ -57,7 +57,7 @@ Most runners ship this. Testing Library has `waitFor` and `findBy*` queries, Pla
 
 ## Detecting flakiness before it bites
 
-Run new and changed tests in the ways that expose hidden dependencies. All flags below were checked against the installed versions on this machine (Vitest 5, pytest 9 with pytest-randomly 5 and pytest-repeat 0.9, Playwright 1.65, Node 24).
+Run new and changed tests in the ways that expose hidden dependencies. All flags below were checked against the installed versions when this was written (Vitest 5, pytest 9 with pytest-randomly 5 and pytest-repeat 0.9, Playwright 1.65, Node 24).
 
 | Check | How |
 |---|---|

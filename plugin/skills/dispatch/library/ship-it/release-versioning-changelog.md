@@ -272,7 +272,7 @@ The command or steps to upgrade, and anything to do after.
 Full changelog: https://github.com/owner/repo/compare/v1.3.2...v1.4.0
 ```
 
-Publish a GitHub release from a pushed tag with the gh CLI. These flags come from the gh manual and were not run here, since gh is not installed on this machine.
+Publish a GitHub release from a pushed tag with the gh CLI. These flags come from the gh manual and were not run here, since gh was not available when this was written.
 
 ```bash
 gh release create v1.4.0 --verify-tag --title "v1.4.0" --notes-file notes.md

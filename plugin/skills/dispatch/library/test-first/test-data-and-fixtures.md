@@ -148,7 +148,7 @@ def test_writes_into_a_private_folder(tmp_path):   # pytest gives each test a fr
     out.write_text("id,total\n1,15\n", encoding="utf-8")
 ```
 
-Both verified on this machine. Build paths with the path library, set the encoding explicitly, and do not assume `LF` line endings or a case-sensitive file system.
+Both verified when this was written. Build paths with the path library, set the encoding explicitly, and do not assume `LF` line endings or a case-sensitive file system.
 
 ## Environment variables and config
 

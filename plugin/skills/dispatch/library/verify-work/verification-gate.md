@@ -35,7 +35,7 @@ Most false greens come from reading the result badly, not from running the wrong
 - Capture the full log, then parse it. Take counts from the complete output, not from the last screen of it.
 - Record the checker's own exit code before any parser, `tail` or display command runs. Their status is not the checker's status.
 
-### Exit code traps, checked on this machine
+### Exit code traps, checked when this was written
 
 A pipe hides the exit code of the first command in Bash. Use `pipefail` or `PIPESTATUS`.
 

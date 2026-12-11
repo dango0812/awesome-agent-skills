@@ -59,7 +59,7 @@ npm audit signatures               # verify registry signatures and attestations
 pip-audit -r requirements.txt      # exit code 1 when any advisory is found
 ```
 
-All five ran here. `npm audit signatures` reported verified registry signatures and attestations for the lab packages. `pip-audit` listed advisories for an old `requests` pin and exited 1. In pnpm 10.28, `pnpm audit signatures` is not a signature check. It ran an ordinary audit. Treat a missing signature as a reason to look closer, not as proof of compromise.
+All five were run when this was written. `npm audit signatures` reported verified registry signatures and attestations for the lab packages. `pip-audit` listed advisories for an old `requests` pin and exited 1. In pnpm 10.28, `pnpm audit signatures` is not a signature check. It ran an ordinary audit. Treat a missing signature as a reason to look closer, not as proof of compromise.
 
 Triage each advisory.
 

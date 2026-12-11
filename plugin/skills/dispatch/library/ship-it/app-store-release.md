@@ -11,7 +11,7 @@ Keywords: app store, app store connect, testflight, ios release, apple release, 
 
 Read this before any branch or preflight step. A store release is its own path, not a repository landing. The branch, commit and PR steps of the rest of this card apply only when the request also asks to land code. A clean working tree on the base branch is a normal place to archive and upload from. Never abort a store release because of which branch you are on. Do record the exact commit you built, and offer to tag it, see [release-versioning-changelog.md](release-versioning-changelog.md).
 
-The facts about Apple's tools below come from fastlane's and Apple's documentation and from a source that ran many real releases. Nothing here was run on this machine, which is Windows. Treat command names and option names as (not verified here) and check them against the installed fastlane version.
+The facts about Apple's tools below come from fastlane's and Apple's documentation and from a source that ran many real releases. Nothing here was run when this was written, which is Windows. Treat command names and option names as (not verified here) and check them against the installed fastlane version.
 
 ## The toolchain
 

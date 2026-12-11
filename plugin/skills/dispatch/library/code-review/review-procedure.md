@@ -43,7 +43,7 @@ Nothing named means the uncommitted changes. With none, take the last commit. St
 Try these in order and stop at the first that answers.
 
 1. The base named by the user or the plan.
-2. The PR's base, with `gh pr view --json baseRefName --jq .baseRefName` (not verified here, gh is not installed on this machine).
+2. The PR's base, with `gh pr view --json baseRefName --jq .baseRefName` (not verified when this was written, since gh was not available).
 3. The remote default branch, with `git symbolic-ref --quiet --short refs/remotes/origin/HEAD`. It exits 1 when the remote has no recorded HEAD.
 4. `main`, then `master`.
 

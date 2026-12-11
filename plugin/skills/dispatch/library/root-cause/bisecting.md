@@ -56,7 +56,7 @@ The script's exit code is the verdict.
 | 125 | This commit cannot be tested, skip it |
 | Anything else (128 and above) | Stop the bisect |
 
-Verified on this machine with git 2.55 and Node 24 on a twenty commit toy repo. `git bisect run npm run check` also worked from Git Bash. When every commit near the break must be skipped, git says it cannot decide and lists the candidates, which is still a useful narrow range.
+Verified when this was written with git 2.55 and Node 24 on a twenty commit toy repo. `git bisect run npm run check` also worked from Git Bash. When every commit near the break must be skipped, git says it cannot decide and lists the candidates, which is still a useful narrow range.
 
 Rules that save a wasted bisect.
 

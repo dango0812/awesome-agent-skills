@@ -208,7 +208,7 @@ Show a before and an after.
 - With no visible surface, show the source section or the test output that best proves the change.
 - On a private repo, prefer text evidence over uploaded images unless the owner is fine with images there. An image upload that fails never blocks the PR. Use the text version and say the image is missing.
 
-The gh CLI has no command to upload an image into a PR body. Images go in through the web editor, or as files committed to the branch and linked (not verified here, gh is not installed on this machine).
+The gh CLI has no command to upload an image into a PR body. Images go in through the web editor, or as files committed to the branch and linked (not verified when this was written, since gh was not available).
 
 ### Risk, door and blast radius
 
@@ -232,7 +232,7 @@ gh repo view --json visibility -q .visibility          # PUBLIC means anyone can
 gh pr create --base <base> --title "$(cat .git/pr-title.txt)" --body-file .git/pr-body.md
 ```
 
-Notes on the command. The gh flags here come from the gh manual and were not run here, since gh is not installed on this machine.
+Notes on the command. The gh flags here come from the gh manual and were not run here, since gh was not available when this was written.
 
 - `--draft` opens it as a draft. Use a draft when a blocking finding is still open, or when the request asked for one. The owner marks it ready after deciding on the open items.
 - `--head <branch>` is needed only when the current branch is not the one to propose.

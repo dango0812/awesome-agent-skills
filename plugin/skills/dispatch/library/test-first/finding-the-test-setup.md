@@ -62,7 +62,7 @@ Common focused forms. Check them against the project's config, since a script ma
 
 Through an npm script, pass extra arguments after `--`, as in `npm test -- -t "rejects empty"`. Inside a monorepo, run the command from the package that owns the code, or use the workspace flag the repo uses.
 
-Verified on this machine with Node 24, Vitest 5, pytest 9 and Playwright 1.65. Go was not installed and the Rust toolchain here could not run its test binary, so the Go and Rust rows are standard usage, not run here.
+Verified when this was written with Node 24, Vitest 5, pytest 9 and Playwright 1.65. Go was not installed and the Rust toolchain here could not run its test binary, so the Go and Rust rows are standard usage, not run here.
 
 ## Step 3. Learn the conventions
 
@@ -131,7 +131,7 @@ A monorepo with several runtimes gets one setup per package, starting with the o
 
 ## Declined or blocked
 
-If the owner says no tests are wanted, respect it and say in the report that the change has no automated proof. If the setup cannot run on this machine (a missing toolchain, a service you cannot start), say what you tried and what would unblock it. Do not fake a run.
+If the owner says no tests are wanted, respect it and say in the report that the change has no automated proof. If the setup cannot run when this was written (a missing toolchain, a service you cannot start), say what you tried and what would unblock it. Do not fake a run.
 
 ## Common mistakes
 

@@ -41,7 +41,7 @@ Bisect when you can. If the output was right at a known commit, data version or 
 
 ## Usual suspects
 
-Each row was checked on this machine in Node 24, Python 3.12 or SQLite unless marked.
+Each row was checked when this was written in Node 24, Python 3.12 or SQLite unless marked.
 
 ### Numbers
 

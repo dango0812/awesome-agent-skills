@@ -63,7 +63,7 @@ async function gitInit(directory: string) {
 }
 ```
 
-Two traps in this guard were checked with Node 24 on this machine. A plain `startsWith(tmpdir())` accepts a sibling folder such as `C:\Users\LG\AppData\Local\Tempevil`, so compare with `path.relative` instead. And an empty string resolves to the current directory, which passed the containment check when the process ran inside the temp folder. That is why the guard rejects an empty value on its own.
+Two traps in this guard were checked with Node 24 when this was written. A plain `startsWith(tmpdir())` accepts a sibling folder such as `C:\Users\me\AppData\Local\Tempevil`, so compare with `path.relative` instead. And an empty string resolves to the current directory, which passed the containment check when the process ran inside the temp folder. That is why the guard rejects an empty value on its own.
 
 ### 4. Debug instrumentation
 

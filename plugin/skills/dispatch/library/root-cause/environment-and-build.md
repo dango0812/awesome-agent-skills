@@ -22,7 +22,7 @@ When it works in one place and fails in another, the cause is a difference. List
 | File system | Case sensitivity, path separators, line endings, permissions |
 | Network | Proxy, firewall, `localhost` resolving to `IPv6` or `IPv4`, `DNS` |
 
-All the commands above were run on this machine with Node 24 and Python 3.12, except `where` and `which`, which are standard.
+All the commands above were run when this was written with Node 24 and Python 3.12, except `where` and `which`, which are standard.
 
 Then apply the differences one at a time, or half at a time, from the failing side to the working side until it breaks. See `bisecting.md`.
 
@@ -65,11 +65,11 @@ For type errors.
 
 ## Things that differ between Windows, macOS and Linux
 
-- Case sensitivity. Windows and macOS file systems usually ignore case, Linux does not. On this machine, a file written as `Case.txt` was found as `case.txt`. An import with the wrong case works locally and fails in a Linux `CI` or container.
+- Case sensitivity. Windows and macOS file systems usually ignore case, Linux does not. In one test on Windows, a file written as `Case.txt` was found as `case.txt`. An import with the wrong case works locally and fails in a Linux `CI` or container.
 - Line endings. Git on Windows may convert `LF` to `CRLF` on checkout (`core.autocrlf` was `true` here). Shell scripts with `CRLF` fail on Linux with odd errors such as `bad interpreter`. Snapshot tests and hashes differ. A `.gitattributes` file with `* text=auto eol=lf` or per type rules makes it consistent.
 - Path separators and drive letters. Build paths with the platform's path functions, not string concatenation. A `C:/...` path is not a valid `ESM` import specifier in Node. Convert it with `pathToFileURL`.
 - Shells. A script written for Bash may run under PowerShell or `cmd` on Windows. Environment variable syntax, quoting and globbing differ.
-- Time zone in Git Bash. On this machine, `TZ=America/New_York node ...` in Git Bash did not reach Node (it still used Seoul time), while `$env:TZ='America/New_York'` in PowerShell did. Set it in PowerShell, or inside the program before the first date call.
+- Time zone in Git Bash. In one test on Windows, `TZ=America/New_York node ...` in Git Bash did not reach Node (it still used Seoul time), while `$env:TZ='America/New_York'` in PowerShell did. Set it in PowerShell, or inside the program before the first date call.
 - Default text encoding. On this Korean Windows machine, Python's `open()` used `cp949` by default. `python -X utf8` or `PYTHONUTF8=1` switched it to `utf-8` (both checked). Always pass `encoding='utf-8'` when reading or writing text.
 - Locale. Sorting, number formats and date formats follow the locale (`ko-KR` here). Tests that compare formatted strings break on machines with another locale. Pin the locale in tests.
 - File locks. Windows does not let you delete or rename a file another process holds open, which causes `EBUSY` or `EPERM` during cleanup or reinstall.
