@@ -1,5 +1,5 @@
 {
-  "description": "Reminds the agent on every request to start with the dispatch skill.",
+  "description": "Reminds the agent on every request to start with the dispatch skill, and to load it again after a compaction.",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -7,6 +7,17 @@
           {
             "type": "command",
             "command": "echo Before anything else, use the dispatch skill on this request and follow its work process."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo The conversation was just compacted. Load the dispatch skill again, then reopen the cards and topic files the current task uses before going on."
           }
         ]
       }
