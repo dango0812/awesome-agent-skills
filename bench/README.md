@@ -44,8 +44,9 @@ Each check is a yes or no that a script decides. Some look at the shape of the r
 ## How a run is set up
 
 - Every run gets a fresh temporary folder with only the task files.
-- The skills of the setup are copied into `.claude/skills` of that folder. `base` gets none. `skills` also gets the plugin hook in `.claude/settings.json`.
+- The skills of the setup are copied into `.claude/skills` of that folder. `base` gets none. `skills` also gets the plugin hooks in `.claude/settings.json`, with their scripts in `.claude/hooks`.
 - Skills built into the CLI stay on in every setup, so this repository is the only difference.
+- The session is saved like any other, because the topic gate hook reads its transcript.
 - User settings are left out with `--setting-sources project`. If a run without skills can still see `dispatch`, the script says so at the end.
 - The agent may edit files and run shell commands in that folder without asking.
 - What each run wrote is kept under `bench/results`, which git ignores, with `trace.txt` listing the tool calls in order. The report copies the first run of each setup into `examples`.
