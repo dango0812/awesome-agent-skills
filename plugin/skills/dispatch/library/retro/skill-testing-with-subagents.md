@@ -219,3 +219,4 @@ A practical way to build and refine a skill.
 - [../retro.md](../retro.md), test a skill or instruction. The card's short test procedure.
 - [writing-for-agents.md](writing-for-agents.md), wording, form for the failure. What the micro-tests are checking.
 - [../experiment-loop/eval-grader-integrity.md](../experiment-loop/eval-grader-integrity.md), judge, hidden eval. Keeping the test honest.
+- [measuring-a-skill-change.md](measuring-a-skill-change.md), baseline, noise. The larger measurement once the failure is reproduced.

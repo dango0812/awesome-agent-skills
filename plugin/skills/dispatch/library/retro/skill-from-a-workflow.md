@@ -2,7 +2,7 @@
 
 How to turn work that just succeeded in a session into a skill, from concrete examples to a tested, approved artifact on disk, including codifying an ad hoc procedure as a script with a fixture test.
 
-Keywords: turn this into a skill, skillify, codify, capture a workflow, make this permanent, save as a skill, skill from conversation, init skill, scaffold, fixture test, staging, atomic write, approval gate, provenance, trigger phrases, 스킬로 만들기, 워크플로 저장, 작업 절차 기록, 영구 저장, 픽스처 테스트, 승인
+Keywords: turn this into a skill, skillify, codify, capture a workflow, make this permanent, save as a skill, skill from conversation, init skill, scaffold, fixture test, staging, atomic write, approval gate, provenance, trigger phrases, reusable workflow, 스킬로 만들기, 워크플로 저장, 작업 절차 기록, 영구 저장, 픽스처 테스트, 승인
 
 ## When to use it
 

@@ -104,3 +104,4 @@ Any skill that discovers something real during its work, a retro included, ends 
 - [retro-history-compare.md](retro-history-compare.md), shares history. The other store a retro writes.
 - [../handoff.md](../handoff.md), shares memory. What to carry to the next session when the work is unfinished.
 - [../research/knowledge-capture.md](../research/knowledge-capture.md), shares knowledge base. Turning findings into pages people can find later.
+- [learning-loop.md](learning-loop.md), shares lessons and read back. Solved-problem records and the search that planning and review run.

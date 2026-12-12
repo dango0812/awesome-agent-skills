@@ -185,3 +185,4 @@ When the user asks whether the new version is really better, give both outputs t
 - [../experiment-loop/noise-and-baselines.md](../experiment-loop/noise-and-baselines.md), baseline, spread. Deciding whether a pass rate change is real.
 - [../experiment-loop/eval-pilot-and-spend.md](../experiment-loop/eval-pilot-and-spend.md), eval cost, pilot. Running a cheap pilot before many runs.
 - [../experiment-loop/model-comparison.md](../experiment-loop/model-comparison.md), several models. Running one skill across models fairly.
+- [measuring-a-skill-change.md](measuring-a-skill-change.md), headroom, placebo, noise. Proving a change helps before claiming it.

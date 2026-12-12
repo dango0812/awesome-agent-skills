@@ -40,6 +40,9 @@ The full working detail lives in `retro/index.md`. Open the file that matches th
 - `retro/skill-editing-and-diet.md`. Adding to or trimming an existing skill. Edit ladder, size and evidence records, the full diet with tasks before cuts.
 - `retro/skill-from-a-workflow.md`. "Turn this into a skill" or "make this permanent". Six steps, and codifying a procedure with fixture test, staging and approval.
 - `retro/skill-adoption-and-catalogs.md`. Introducing skills to a project or maintaining a collection. Loading by phase, new versus established codebase, layered catalog checks.
+- `retro/measuring-a-skill-change.md`. Before claiming a skill or prompt change helps, or when with and without tie. Real tasks plus hardest failures, headroom, noise floor, preregistered effect, off, on and placebo arms, discriminating checks only, a dated ledger.
+- `retro/session-forensics.md`. Why a session went wrong, a skill or topic file skipped, a plan ignored, a done claim unproven. Reading transcripts safely, parallel analyst passes, a report with a cited line per finding.
+- `retro/learning-loop.md`. After solving a problem worth remembering, and at the start of planning or review. The lesson schema, the read-back search, repeats moving up to checks.
 
 ## When to use
 
