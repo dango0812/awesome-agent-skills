@@ -245,3 +245,12 @@ test('the skill counts as loaded by a plugin name, by reading SKILL.md or when c
   const carried = line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch', content: '# dispatch' }] } });
   assert.ok(loaded(bare(skill, compacted, carried, request('go on'))));
 });
+
+test('the request hook hands over the Check list of the best topics, and the gate counts it as read', () => {
+  const out = message('계정 설정 폼 만들어줘. react-hook-form이랑 zod 써서', index);
+  assert.match(out, /Check list of library\/ui-quality\/frontend-forms-engineering[.]md/);
+  assert.match(out, /focuses the first invalid field/);
+  const hooked = line({ attachment: { type: 'hook_success', hookEvent: 'UserPromptSubmit', content: out } });
+  assert.equal(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), hooked)), null);
+  assert.notEqual(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), line({ attachment: { type: 'hook_success', hookEvent: 'UserPromptSubmit', content: '- library/ui-quality/frontend-forms-engineering.md: purpose only' } }))), null);
+});

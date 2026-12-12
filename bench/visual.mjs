@@ -304,6 +304,10 @@ const once = async (task, mode, port, keep, model) => {
   leftovers(dir);
   const seen = parse(out);
   const r = seen.result || { is_error: true, result: '' };
+  // A background task that ends after the answer wakes the agent for one more short turn, which prints its own result.
+  // Time adds up over all of them. Cost is already the total for the session.
+  const turns = out.split(NL).filter((l) => l.startsWith('{"type":"result"')).map((l) => { try { return JSON.parse(l); } catch { return {}; } });
+  const spent = turns.reduce((n, t) => n + (t.duration_ms || 0), 0) || r.duration_ms || 0;
   const to = join(keep, task.id, mode);
   mkdirSync(to, { recursive: true });
   writeFileSync(join(to, 'answer.md'), String(r.result || '') + NL);
@@ -312,7 +316,7 @@ const once = async (task, mode, port, keep, model) => {
   const graded = await grade(task, dir, to, port);
   const u = r.usage || {};
   remove(dir);
-  return { task: task.id, mode, leftProcesses: Number(left) || 0, failed: Boolean(r.is_error), ...graded, topics: seen.topics, applied: seen.applied, agents: seen.agents, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), output: u.output_tokens || 0 };
+  return { task: task.id, mode, leftProcesses: Number(left) || 0, failed: Boolean(r.is_error), ...graded, topics: seen.topics, applied: seen.applied, agents: seen.agents, cost: r.total_cost_usd || 0, seconds: Math.round(spent / 1000), output: u.output_tokens || 0 };
 };
 
 // Builds the app in dir, opens it and runs the task's checks. Screenshots and notes go to to.

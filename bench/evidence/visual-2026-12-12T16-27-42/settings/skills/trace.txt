@@ -1,0 +1,36 @@
+Skill dispatch
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && ls -la && cat package.json 2>/dev/null; ls src 2>/dev/null; ls .claude/skills/dispatch/library
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\api.ts
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\App.tsx
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && cat src/main.tsx src/index.css index.html tsconfig.json vite.config.ts; ls .claude .claude/skills; find
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\ui-quality.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\lean-code.md
+Grep form|폼|password|비밀번호|zod|validation|검증|settings|설정
+Grep react-hook-form|zod|비밀번호|password|form validation|폼
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\ui-quality\frontend-forms-engineering.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\ui-quality\library-pairings.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\ui-quality\forms.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\.claude\skills\dispatch\library\ui-quality\korean-ui-copy.md
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && node -v && for p in react react-hook-form @hookform/resolvers zod typescript vite tailwindcss; do node 
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && cat node_modules/@hookform/resolvers/zod/dist/zod.d.ts | head -60
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\accountSettingsSchema.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\tests\accountSettingsSchema.test.ts
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && node --test tests/ 2>&1 | tail -30
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && node --test "tests/*.test.ts" 2>&1 | tail -30
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\AccountSettings.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\AccountSettings.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\AccountSettings.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\src\App.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-bhcttH\package.json
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && npm run typecheck 2>&1 | tail -20 && npm test 2>&1 | grep -E "^ℹ (pass|fail)" && npm run build 2>&1 | t
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && rm -rf dist && SP="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-bhct
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && npx vite --port 5179 --strictPort
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH\054847b3-4d4e-485d-abda-9849191f23d0\scratchpad\pw\check.mjs
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH/054847b3-4d4e-485d-abda-9849191f23d0/scratchpad" && mkdir -p "$SP/sho
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH/054847b3-4d4e-485d-abda-9849191f23d0/scratchpad" && cd "$SP/pw" && se
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH\054847b3-4d4e-485d-abda-9849191f23d0\scratchpad\pw\focus.mjs
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH/054847b3-4d4e-485d-abda-9849191f23d0/scratchpad/pw" && node focus.mjs
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH\054847b3-4d4e-485d-abda-9849191f23d0\scratchpad\shots\desktop-errors.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH\054847b3-4d4e-485d-abda-9849191f23d0\scratchpad\shots\mobile-errors.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-bhcttH\054847b3-4d4e-485d-abda-9849191f23d0\scratchpad\shots\desktop-saved.png
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-bhcttH" && (taskkill //F //IM node.exe //FI "WINDOWTITLE eq *vite*" >/dev/null 2>&1; true); netstat -ano | grep ":

@@ -53,13 +53,16 @@ export const load = (skill = SKILL) => {
     for (const f of readdirSync(join(lib, card)).filter((f) => f.endsWith('.md') && !/^index(-.*)?[.]md$/.test(f))) {
       const lines = readFileSync(join(lib, card, f), 'utf8').replace(/\r\n/g, '\n').split('\n');
       const keywords = (lines[4] || '').replace(/^Keywords:\s*/, '');
+      // The Check list at the end of a topic holds its rules in a few lines, so the hook can hand those over directly.
+      const at = lines.findIndex((l) => /^## Check\s*$/.test(l));
+      const check = at < 0 ? '' : lines.slice(at + 1, lines.findIndex((l, i) => i > at && /^## /.test(l)) >>> 0).join('\n').trim();
       const parts = { title: (lines[0] || '').replace(/^#+\s*/, ''), keywords, purpose: lines[2] || '', headings: lines.filter((l) => /^#{2,4} /.test(l) && !l.startsWith('## Related')).join(' ') };
       const tf = new Map();
       let len = 0;
       for (const [field, weight] of Object.entries(FIELDS)) for (const t of tokens(parts[field])) { tf.set(t, (tf.get(t) || 0) + weight); len += weight; }
       // A keyword of two or more words that appears whole in the request is a strong sign.
       const phrases = keywords.split(',').map((s) => s.trim()).filter((s) => s.includes(' ') || (HANGUL.test(s) && s.length >= 3)).map(plain);
-      docs.push({ file: `library/${card}/${f}`, card, purpose: parts.purpose, tf, len, phrases });
+      docs.push({ file: `library/${card}/${f}`, card, purpose: parts.purpose, check, tf, len, phrases });
     }
   }
   const df = new Map();
@@ -76,6 +79,8 @@ const MIN = 12;
 const KEEP = 0.45;
 const CARDS = 2;
 const LIMIT = 3;
+const CHECKS = 2;
+export const CHECKED = 'Check list of ';
 
 export const rank = (prompt, index) => {
   // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
@@ -93,7 +98,7 @@ export const rank = (prompt, index) => {
       score += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * (f * (K1 + 1)) / (f + K1 * (1 - B + B * d.len / index.avg));
     }
     for (const p of d.phrases) if (text.includes(HANGUL.test(p) ? p.trimEnd() : p)) score += PHRASE;
-    if (score > 0) scored.push({ file: d.file, card: d.card, purpose: d.purpose, score });
+    if (score > 0) scored.push({ file: d.file, card: d.card, purpose: d.purpose, check: d.check, score });
   }
   scored.sort((a, b) => b.score - a.score);
   if (!scored.length || scored[0].score < MIN) return [];
@@ -107,11 +112,14 @@ export const rank = (prompt, index) => {
 export const message = (prompt, index) => {
   const hits = rank(prompt, index);
   if (!hits.length) return REMINDER + ' No topic file stood out for the words of this request, so search keywords.md with the words and synonyms of the task in step 1 and open the files that fit.';
-  return [
+  const lines = [
     REMINDER,
-    'Topic files that best match the words of this request, best first. The match is by words, so judge each by its purpose: open the ones that fit, in full, before you plan (paths are under the dispatch skill folder). If none fits, search keywords.md with other words and open what fits there.',
+    'Topic files that best match the words of this request, best first. The match is by words, so judge each by its purpose (paths are under the dispatch skill folder). If none fits, search keywords.md with other words and open what fits there.',
     ...hits.map((h) => '- ' + h.file + ': ' + h.purpose),
-  ].join('\n');
+  ];
+  // The Check list of the two best files that have one. Apply these rules; open the file itself only for the detail the change needs.
+  for (const h of hits.filter((x) => x.check).slice(0, CHECKS)) lines.push('', CHECKED + h.file + ' (apply these; open the file only for the detail a rule needs):', h.check.slice(0, 1600));
+  return lines.join('\n');
 };
 
 // npx skills links the skill folder by default. Node resolves the link for import.meta.url but not for argv[1], so compare real paths.

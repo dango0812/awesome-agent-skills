@@ -1,0 +1,32 @@
+Skill dispatch
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -type f -print | grep -v 
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\data\orders.ts
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\App.tsx
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && cat index.html src/index.css src/main.tsx tsconfig.json vite.config.ts .claude/settings.json; ls .claud
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\.claude\skills\dispatch\library\ui-quality.md
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T/.claude/skills/dispatch" && grep -iE "cva|variant|table|모바일|mobile|pagination|페이지|sort|정렬|filter|필터|badge|뱃
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\.claude\skills\dispatch\library\ui-quality\data-display-and-tables.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\.claude\skills\dispatch\library\ui-quality\library-pairings.md
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\.claude\skills\dispatch\library\ui-quality\responsive-design.md
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && node -v && ls node_modules | head -80 && ls node_modules/.bin | head -40; npx --no-install playwright -
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\features\orders\orderQuery.ts
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\features\orders\orderQuery.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\tests\orderQuery.test.ts
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && node --test tests/ 2>&1 | tail -30
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && node --test "tests/*.test.ts" 2>&1 | tail -30
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\package.json
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\lib\utils.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\features\orders\StatusBadge.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\features\orders\StatusBadge.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\features\orders\OrdersPage.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-KmIB5T\src\App.tsx
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && npm run typecheck 2>&1 | tail -20 && npm run build 2>&1 | tail -15
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T/3af93835-2d26-4328-ac2d-eed99915742c/scratchpad" && npm init -y >/dev
+Bash ls "$LOCALAPPDATA/ms-playwright/chromium-1234/"; ls "$LOCALAPPDATA/ms-playwright/chromium-1234/"*/ | head
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && npx vite preview --port 4317 --strictPort
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T\3af93835-2d26-4328-ac2d-eed99915742c\scratchpad\e2e.cjs
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T/3af93835-2d26-4328-ac2d-eed99915742c/scratchpad" && node e2e.cjs 2>&1
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T\3af93835-2d26-4328-ac2d-eed99915742c\scratchpad\shot-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T\3af93835-2d26-4328-ac2d-eed99915742c\scratchpad\shot-1440.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-KmIB5T\3af93835-2d26-4328-ac2d-eed99915742c\scratchpad\shot-768.png
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-KmIB5T" && rm -rf dist && powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 4317 -State Listen -Erro

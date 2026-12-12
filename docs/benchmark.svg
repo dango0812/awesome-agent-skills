@@ -10,22 +10,22 @@
 <path d='M159.33333333333334 304V124.66666666666669Q159.33333333333334 120.66666666666669 163.33333333333334 120.66666666666669H211.33333333333334Q215.33333333333334 120.66666666666669 215.33333333333334 124.66666666666669V304Z' fill='#b0b8c1'><title>Claude Code alone: 11 of 12, $0.76, 3 min</title></path>
 <text x='187.33333333333334' y='112.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
 <text x='187.33333333333334' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$0.76</text>
-<path d='M227.33333333333334 304V108Q227.33333333333334 104 231.33333333333334 104H279.33333333333337Q283.33333333333337 104 283.33333333333337 108V304Z' fill='#3182f6'><title>With awesome-agent-skills: 12 of 12, $1.53, 4 min</title></path>
+<path d='M227.33333333333334 304V108Q227.33333333333334 104 231.33333333333334 104H279.33333333333337Q283.33333333333337 104 283.33333333333337 108V304Z' fill='#3182f6'><title>With awesome-agent-skills: 12 of 12, $1.64, 5 min</title></path>
 <text x='255.33333333333334' y='96' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='255.33333333333334' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$1.53</text>
+<text x='255.33333333333334' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$1.64</text>
 <text x='221.33333333333334' y='350' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Order list</text>
 <path d='M474 304V141.33333333333331Q474 137.33333333333331 478 137.33333333333331H526Q530 137.33333333333331 530 141.33333333333331V304Z' fill='#b0b8c1'><title>Claude Code alone: 10 of 12, $0.46, 2 min</title></path>
 <text x='502' y='129.33333333333331' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>10/12</text>
 <text x='502' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$0.46</text>
-<path d='M542 304V124.66666666666669Q542 120.66666666666669 546 120.66666666666669H594Q598 120.66666666666669 598 124.66666666666669V304Z' fill='#3182f6'><title>With awesome-agent-skills: 11 of 12, $2.02, 6 min</title></path>
-<text x='570' y='112.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
-<text x='570' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$2.02</text>
+<path d='M542 304V108Q542 104 546 104H594Q598 104 598 108V304Z' fill='#3182f6'><title>With awesome-agent-skills: 12 of 12, $1.64, 0 min</title></path>
+<text x='570' y='96' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
+<text x='570' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$1.64</text>
 <text x='536' y='350' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Settings form</text>
 <path d='M788.6666666666667 304V124.66666666666669Q788.6666666666667 120.66666666666669 792.6666666666667 120.66666666666669H840.6666666666667Q844.6666666666667 120.66666666666669 844.6666666666667 124.66666666666669V304Z' fill='#b0b8c1'><title>Claude Code alone: 11 of 12, $0.88, 4 min</title></path>
 <text x='816.6666666666667' y='112.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
 <text x='816.6666666666667' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$0.88</text>
-<path d='M856.6666666666667 304V108Q856.6666666666667 104 860.6666666666667 104H908.6666666666667Q912.6666666666667 104 912.6666666666667 108V304Z' fill='#3182f6'><title>With awesome-agent-skills: 12 of 12, $3.01, 11 min</title></path>
+<path d='M856.6666666666667 304V108Q856.6666666666667 104 860.6666666666667 104H908.6666666666667Q912.6666666666667 104 912.6666666666667 108V304Z' fill='#3182f6'><title>With awesome-agent-skills: 12 of 12, $2.13, 6 min</title></path>
 <text x='884.6666666666667' y='96' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='884.6666666666667' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$3.01</text>
+<text x='884.6666666666667' y='324' font-size='12' fill='#4e5968' text-anchor='middle'>$2.13</text>
 <text x='850.6666666666667' y='350' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Delete dialog and undo</text>
 </svg>

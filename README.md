@@ -11,7 +11,7 @@ Get AI to do the work right the first time with one skill set, without having to
 - Handles code work from writing and testing to debugging, review and release.
 - Handles slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis.
 - Applies only the skills that match the role and keywords of the request.
-- 24 skills at 11850 KB in total, with 809 topic files linked by English and Korean keywords.
+- 24 skills at 11851 KB in total, with 809 topic files linked by English and Korean keywords.
 
 ## Measured
 
@@ -19,8 +19,8 @@ Get AI to do the work right the first time with one skill set, without having to
 
 - Three everyday screens, an order list, a settings form and a delete dialog with undo, built from the same request and the same starting app.
 - Each result was opened in a browser and checked by clicking through it: search, filters, sorting, form errors, keyboard focus, a phone-width screen and an accessibility scan.
-- With the skills, 35 of 36 checks passed. Without them, 32. The base missed a phone layout, a color contrast rule and a save message.
-- The skills cost about 3 times as much, $6.56 against $2.10 for the three screens. One run each, so read it as an example.
+- With the skills, all 36 checks passed. Without them, 32. The base missed a phone layout, a color contrast rule, a save message and moving focus to the first wrong field.
+- The skills cost about 2.6 times as much, $5.41 against $2.10 for the three screens. One run each, so read it as an example.
 - Every run's code, screenshots and checks are in [bench/evidence](bench/evidence), and `node bench/visual.mjs` runs it again.
 
 ## Install
