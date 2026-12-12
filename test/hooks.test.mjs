@@ -38,6 +38,14 @@ const finds = [
   ['페이지 안에서만 쓰는 컴포넌트는 _components 폴더로 분리해줘', 'ui-quality/frontend-component-boundaries.md'],
   ['t3-env로 환경 변수 검증 추가', 'ui-quality/frontend-project-structure.md'],
   ['Split this 600 line component into smaller reusable pieces', 'ui-quality/frontend-component-boundaries.md'],
+  ['eslint prettier 설정하고 .vscode settings 추가해줘', 'ui-quality/frontend-tooling-setup.md'],
+  ['Claude API로 오답 해설 생성하는 기능 만들어줘', 'lean-code/backend-ai-features.md'],
+  ['neon postgres 연결 풀 설정이랑 트랜잭션 코드 짜줘', 'lean-code/backend-postgres-access.md'],
+  ['로그인 세션 쿠키 구현해줘', 'lean-code/backend-auth-and-sessions.md'],
+  ['Add file uploads to private blob storage with signed download links', 'lean-code/backend-files-and-storage.md'],
+  ['드롭다운 메뉴를 popover로 만들어줘', 'ui-quality/popover-dialog-and-invokers.md'],
+  ['브라우저에서 TTS 모델 돌려서 음성 재생', 'ui-quality/in-browser-ml-and-audio.md'],
+  ['Position a tooltip next to its button with CSS anchor positioning', 'ui-quality/modern-css-platform.md'],
 ];
 
 for (const [prompt, file] of finds) {
