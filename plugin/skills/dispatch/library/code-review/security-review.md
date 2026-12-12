@@ -38,6 +38,7 @@ As a size default, a backend diff over about 100 lines, or any auth change of an
 | FastAPI | [security-fastapi.md](security-fastapi.md) |
 | Django | [security-django.md](security-django.md) |
 | Flask | [security-flask.md](security-flask.md) |
+| Spring Boot and Spring Security | [security-spring-boot.md](security-spring-boot.md), then the five other `security-spring-*` files it lists |
 | Any browser frontend | [security-frontend.md](security-frontend.md) |
 | React | [security-react.md](security-react.md) |
 | Vue | [security-vue.md](security-vue.md) |
