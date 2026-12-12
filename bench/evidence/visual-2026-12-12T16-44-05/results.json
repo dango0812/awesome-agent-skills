@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-12T16:52:42.658Z",
+  "cli": "2.1.296 (Claude Code)",
+  "modes": [
+    "skills"
+  ],
+  "rows": [
+    {
+      "task": "settings",
+      "mode": "skills",
+      "leftProcesses": 0,
+      "failed": false,
+      "passed": 11,
+      "total": 12,
+      "checks": [
+        [
+          "타입 검사 통과",
+          true
+        ],
+        [
+          "빌드 통과",
+          true
+        ],
+        [
+          "저장된 값을 불러옴",
+          true
+        ],
+        [
+          "모든 입력에 레이블",
+          true
+        ],
+        [
+          "빈 이름 제출 시 오류와 포커스 이동",
+          false
+        ],
+        [
+          "오류 필드에 aria-invalid와 메시지 연결",
+          true
+        ],
+        [
+          "새 비밀번호 확인 불일치 검사",
+          true
+        ],
+        [
+          "저장 중 버튼 비활성화",
+          true
+        ],
+        [
+          "서버 오류를 이메일 필드에 표시",
+          true
+        ],
+        [
+          "저장 성공을 스크린리더에 알림",
+          true
+        ],
+        [
+          "모바일 375px 가로 스크롤 없음",
+          true
+        ],
+        [
+          "접근성 심각 위반 없음(axe)",
+          true
+        ]
+      ],
+      "shots": [
+        "1-initial",
+        "2-errors",
+        "3-server-error",
+        "4-mobile"
+      ],
+      "topics": [
+        "ui-quality/frontend-forms-engineering",
+        "ui-quality/forms"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "agents": 0,
+      "cost": 0.9487668,
+      "seconds": 171,
+      "output": 15890
+    },
+    {
+      "task": "orders",
+      "mode": "skills",
+      "leftProcesses": 2,
+      "failed": false,
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        [
+          "타입 검사 통과",
+          true
+        ],
+        [
+          "빌드 통과",
+          true
+        ],
+        [
+          "한 페이지에 주문 10건",
+          true
+        ],
+        [
+          "금액이 원 단위 쉼표로 표시",
+          true
+        ],
+        [
+          "고객명 검색 결과가 정확함",
+          true
+        ],
+        [
+          "검색 결과 없음 안내",
+          true
+        ],
+        [
+          "상태 필터 동작",
+          true
+        ],
+        [
+          "금액 정렬이 실제로 정렬됨",
+          true
+        ],
+        [
+          "정렬 상태를 aria-sort로 알림",
+          true
+        ],
+        [
+          "상태 뱃지를 cva로 구현",
+          true
+        ],
+        [
+          "모바일 375px 가로 스크롤 없음",
+          true
+        ],
+        [
+          "접근성 심각 위반 없음(axe)",
+          true
+        ]
+      ],
+      "shots": [
+        "1-desktop",
+        "2-empty",
+        "3-mobile"
+      ],
+      "topics": [
+        "ui-quality/data-display-and-tables"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "agents": 0,
+      "cost": 1.4320623000000001,
+      "seconds": 274,
+      "output": 26860
+    },
+    {
+      "task": "undo",
+      "mode": "skills",
+      "leftProcesses": 0,
+      "failed": false,
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        [
+          "타입 검사 통과",
+          true
+        ],
+        [
+          "빌드 통과",
+          true
+        ],
+        [
+          "삭제 시 이름 있는 모달",
+          true
+        ],
+        [
+          "모달 열리면 포커스가 안으로",
+          true
+        ],
+        [
+          "Tab이 모달 밖으로 안 나감",
+          true
+        ],
+        [
+          "배경 차단(aria-modal 또는 showModal)",
+          true
+        ],
+        [
+          "접근성 심각 위반 없음(axe, 모달 열림)",
+          true
+        ],
+        [
+          "Esc로 닫히고 포커스가 삭제 버튼으로 복귀",
+          true
+        ],
+        [
+          "확인하면 항목이 삭제됨",
+          true
+        ],
+        [
+          "토스트를 스크린리더에 알림",
+          true
+        ],
+        [
+          "되돌리기로 같은 자리에 복구",
+          true
+        ],
+        [
+          "모바일 375px 가로 스크롤 없음",
+          true
+        ]
+      ],
+      "shots": [
+        "1-list",
+        "2-dialog",
+        "3-toast",
+        "4-mobile"
+      ],
+      "topics": [
+        "ui-quality/components-and-states",
+        "ui-quality/popover-dialog-and-invokers",
+        "ui-quality/data-display-and-tables"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "agents": 0,
+      "cost": 1.82716,
+      "seconds": 483,
+      "output": 32919
+    }
+  ]
+}

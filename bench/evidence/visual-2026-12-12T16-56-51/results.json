@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-12T17:02:40.922Z",
+  "cli": "2.1.296 (Claude Code)",
+  "modes": [
+    "skills"
+  ],
+  "rows": [
+    {
+      "task": "settings",
+      "mode": "skills",
+      "leftProcesses": 2,
+      "failed": false,
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        [
+          "타입 검사 통과",
+          true
+        ],
+        [
+          "빌드 통과",
+          true
+        ],
+        [
+          "저장된 값을 불러옴",
+          true
+        ],
+        [
+          "모든 입력에 레이블",
+          true
+        ],
+        [
+          "빈 이름 제출 시 오류와 포커스 이동",
+          true
+        ],
+        [
+          "오류 필드에 aria-invalid와 메시지 연결",
+          true
+        ],
+        [
+          "새 비밀번호 확인 불일치 검사",
+          true
+        ],
+        [
+          "저장 중 버튼 비활성화",
+          true
+        ],
+        [
+          "서버 오류를 이메일 필드에 표시",
+          true
+        ],
+        [
+          "저장 성공을 스크린리더에 알림",
+          true
+        ],
+        [
+          "모바일 375px 가로 스크롤 없음",
+          true
+        ],
+        [
+          "접근성 심각 위반 없음(axe)",
+          true
+        ]
+      ],
+      "shots": [
+        "1-initial",
+        "2-errors",
+        "3-server-error",
+        "4-mobile"
+      ],
+      "topics": [
+        "ui-quality/frontend-forms-engineering",
+        "ui-quality/forms"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "agents": 0,
+      "cost": 1.2317538000000003,
+      "seconds": 323,
+      "output": 20630
+    }
+  ]
+}

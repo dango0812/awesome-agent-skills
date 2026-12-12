@@ -20,7 +20,7 @@ Get AI to do the work right the first time with one skill set, without having to
 - Three everyday screens, an order list, a settings form and a delete dialog with undo, built from the same request and the same starting app.
 - Each result was opened in a browser and checked by clicking through it: search, filters, sorting, form errors, keyboard focus, a phone-width screen and an accessibility scan.
 - With the skills, all 36 checks passed. Without them, 32. The base missed a phone layout, a color contrast rule, a save message and moving focus to the first wrong field.
-- The skills cost about 2.6 times as much, $5.41 against $2.10 for the three screens. One run each, so read it as an example.
+- The skills cost about 2.1 times as much, $4.49 against $2.10 for the three screens. One run each, so read it as an example.
 - Every run's code, screenshots and checks are in [bench/evidence](bench/evidence), and `node bench/visual.mjs` runs it again.
 
 ## Install

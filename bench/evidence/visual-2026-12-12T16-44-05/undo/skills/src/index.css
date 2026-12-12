@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-zinc-100 text-zinc-900 antialiased break-keep;
+}
+
+body:has(dialog:modal) {
+  overflow: hidden;
+}
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-countdown {
+  animation-name: toast-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-countdown {
+    display: none;
+  }
+}

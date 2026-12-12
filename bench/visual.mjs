@@ -429,7 +429,8 @@ const summary = (keep, rows, modes) => {
 // ---------- README chart ----------
 
 // Draws checks passed per task for each setup, with cost under each bar, from one or more kept results.
-// Usage: node bench/visual.mjs --chart base=visual-A,skills=visual-B --out docs/benchmark.svg
+// Usage: node bench/visual.mjs --chart base=visual-A,skills=visual-B+visual-C --out docs/benchmark.svg
+// With folders joined by +, a later folder's run of a task replaces an earlier one.
 const SETUP = { base: { name: 'Claude Code alone', color: '#b0b8c1' }, skills: { name: 'With awesome-agent-skills', color: '#3182f6' } };
 const TASK = { orders: 'Order list', settings: 'Settings form', undo: 'Delete dialog and undo' };
 export const chartSvg = (picks) => {
@@ -462,7 +463,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
   const only = arg('--only', ''), modes = arg('--modes', 'base,skills').split(','), jobs = Number(arg('--jobs', 2)), model = arg('--model', '');
   const draw = arg('--chart', '');
-  if (draw) { const picks = {}; for (const pair of draw.split(',')) { const [setup, folder] = pair.split('='); picks[setup] = JSON.parse(readFileSync(join(HERE, 'evidence', folder, 'results.json'), 'utf8')).rows.filter((r) => r.mode === setup); } const out = arg('--out', join(HERE, '..', 'docs', 'benchmark.svg')); writeFileSync(out, chartSvg(picks)); console.log('Wrote ' + out); process.exit(0); }
+  if (draw) { const picks = {}; for (const pair of draw.split(',')) { const [setup, folders] = pair.split('='); const rows = {}; for (const folder of folders.split('+')) for (const r of JSON.parse(readFileSync(join(HERE, 'evidence', folder, 'results.json'), 'utf8')).rows) if (r.mode === setup) rows[r.task] = r; picks[setup] = Object.values(rows); } const out = arg('--out', join(HERE, '..', 'docs', 'benchmark.svg')); writeFileSync(out, chartSvg(picks)); console.log('Wrote ' + out); process.exit(0); }
   const redo = arg('--pictures', '');
   const again = arg('--regrade', '');
   if (again) { setup(); const keep = join(HERE, 'evidence', again); const rows = await regrade(keep); await picture(keep, rows, modes); summary(keep, rows, modes); console.log('Regraded ' + keep); process.exit(0); }

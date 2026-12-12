@@ -1,0 +1,32 @@
+Skill dispatch
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6" && ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -type f -print | grep -v 
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6" && for f in index.html tsconfig.json vite.config.ts src/App.tsx src/index.css src/main.tsx .claude/setting
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\data\orders.ts
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6/.claude/skills/dispatch" && ls library; ls library/ui-quality; grep -iE "table|테이블|mobile|모바일|responsive|fi
+Read C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\.claude\skills\dispatch\library\ui-quality\data-display-and-tables.md
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6/.claude/skills/dispatch/library/ui-quality" && grep -n -i -B2 -A8 "cva\|tailwind-merge\|twMerge" tailwind-v
+Bash node --version; ls "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "/c/Program Files/Google/Chrome/Application/chrome.exe" 2>&1; ls "C:/Users/LG/
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\lib\cn.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\components\StatusBadge.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\query.ts
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\query.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\useOrderQuery.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\useOrderQuery.ts
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\useOrderQuery.ts
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\OrdersPage.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\OrdersPage.tsx
+Edit C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\orders\OrdersPage.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\App.tsx
+Write C:\Users\LG\AppData\Local\Temp\aas-visual-J6XMv6\src\index.css
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6" && npm run typecheck 2>&1 | tail -20; npm run build 2>&1 | tail -15
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6\bd5bae9e-f26e-4d57-b104-4cdcd198d6d0\scratchpad\query.test.ts
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6/bd5bae9e-f26e-4d57-b104-4cdcd198d6d0/scratchpad" && TZ=America/Los_An
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6" && npx vite preview --port 4317 --strictPort
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6\bd5bae9e-f26e-4d57-b104-4cdcd198d6d0\scratchpad\cdp.mjs
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6/bd5bae9e-f26e-4d57-b104-4cdcd198d6d0/scratchpad"; mkdir -p "$S/shots";
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6\bd5bae9e-f26e-4d57-b104-4cdcd198d6d0\scratchpad\shots\320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6\bd5bae9e-f26e-4d57-b104-4cdcd198d6d0\scratchpad\shots\1280.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-visual-J6XMv6\bd5bae9e-f26e-4d57-b104-4cdcd198d6d0\scratchpad\shots\1280-empty.png
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-visual-J6XMv6" && rm -rf dist && ls
+ToolSearch 
+TaskStop 
