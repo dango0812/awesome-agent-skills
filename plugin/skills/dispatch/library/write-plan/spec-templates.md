@@ -50,7 +50,7 @@ Test seams, as few as possible, at the highest level that works.
 - Never: ...
 
 ## Success criteria
-Numbered, each one pass or fail.
+Numbered with stable ids, such as SC-001, each one pass or fail.
 
 ## Out of scope (deferred)
 One line each: the idea and why it waits.
@@ -92,6 +92,8 @@ such as a state machine or a type shape, may be kept, trimmed and labeled.)
 ```
 
 Example story. As a bank customer on my phone, I want to see the balance of each account, so that I can decide what I can afford to spend.
+
+When the stories will be planned and built soon, number them and give each a priority, an independent test and given, when, then scenarios, and number the requirements and success criteria too. See `traceability-ids.md` for the scheme and a story block you can copy.
 
 ## Backlog issue
 
@@ -243,6 +245,7 @@ Only the differences from the original spec's boundaries. Everything else is inh
 - [spec-writing.md](spec-writing.md), spec, the questions that fill these templates.
 - [spec-quality-gate.md](spec-quality-gate.md), issue quality, the standards a filled template is checked against.
 - [tickets-and-vertical-slices.md](tickets-and-vertical-slices.md), ticket template, the per-slice format after the spec.
+- [traceability-ids.md](traceability-ids.md), user stories, stable ids, priorities and independent tests for stories and requirements.
 - [plan-templates.md](plan-templates.md), plan template, the format for the plan that argues from the spec.
 - [definition-of-done.md](definition-of-done.md), definition of done, the standing bar on top of each issue's criteria.
 - [../work-writing.md](../work-writing.md), issue writing, writing for a reader who was not in the room.

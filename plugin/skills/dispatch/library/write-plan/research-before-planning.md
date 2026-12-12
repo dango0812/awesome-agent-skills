@@ -90,3 +90,4 @@ Evidence
 - [../root-cause.md](../root-cause.md), recent history, checking what changed when something broke.
 - [../research/source-evaluation.md](../research/source-evaluation.md), primary sources, weighing each source and tracing claims to their origin.
 - [../research/evidence-review-and-code-exploration.md](../research/evidence-review-and-code-exploration.md), codebase exploration, finding where something lives before planning.
+- [../retro/learning-loop.md](../retro/learning-loop.md), prior lessons, searching the project's solved problems before the plan is written.

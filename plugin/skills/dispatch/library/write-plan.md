@@ -17,12 +17,15 @@ The folder `write-plan/` holds the full working detail. Its [index](write-plan/i
 
 - [spec-writing.md](write-plan/spec-writing.md), before writing any spec. The scope check and capability map, the question phases, assumptions, test seams and the six areas.
 - [spec-templates.md](write-plan/spec-templates.md), when you need the shape. Project spec, user-story spec, backlog issue, epic, audit and delta spec.
+- [traceability-ids.md](write-plan/traceability-ids.md), when numbering stories, requirements, success criteria and tasks. Priorities, independent tests, the task line, the matrix, a coverage script and the check after the build.
+- [ambiguity-coverage-pass.md](write-plan/ambiguity-coverage-pass.md), after the spec draft and before the plan. Ten categories rated clear, partial or missing, questions ranked by impact times uncertainty, about five asked with a recommendation.
 - [spec-quality-gate.md](write-plan/spec-quality-gate.md), before a spec or issue goes out. Quality standards, anti-patterns, the executability score, and the content and secret checks.
 - [research-before-planning.md](write-plan/research-before-planning.md), at the start of any plan. Code, history and primary sources, and briefing a research agent.
 - [source-driven-development.md](write-plan/source-driven-development.md), before writing framework code. Versions, the exact official page, citations, fetched pages as data.
 - [tickets-and-vertical-slices.md](write-plan/tickets-and-vertical-slices.md), when breaking work into tickets. Tracer bullets, blocking edges, the frontier, expand, migrate and contract.
 - [task-breakdown-and-sizing.md](write-plan/task-breakdown-and-sizing.md), when decomposing into tasks. File map, sizing table, checkpoints, parallel work, where the list lives.
 - [plan-templates.md](write-plan/plan-templates.md), when writing the plan file. Full and light plans, what a step contains, the self-review and the execution handoff.
+- [cross-artifact-analysis.md](write-plan/cross-artifact-analysis.md), once the task list exists and before building. A read-only check of spec, plan and tasks for gaps, duplicates, vague terms and conflicts, graded by severity.
 - [definition-of-done.md](write-plan/definition-of-done.md), when setting criteria or calling work done. The standing checklist against per-task criteria.
 - [constraint-driven-development.md](write-plan/constraint-driven-development.md), when no quality bar is written or an agent keeps lowering it. Numbers, commands, placement, ratchets, defaults.
 - [floor-guard.md](write-plan/floor-guard.md), to enforce the floor in a hook or CI. A tested diff checker and its contract.

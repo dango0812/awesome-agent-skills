@@ -153,6 +153,7 @@ Before writing, check whether a plan or task list already exists with unchecked 
 ## Related
 
 - [tickets-and-vertical-slices.md](tickets-and-vertical-slices.md), vertical slice, cutting tasks through every layer.
+- [traceability-ids.md](traceability-ids.md), task list, task ids, story phases and the line format that cites requirements.
 - [plan-templates.md](plan-templates.md), plan template, the header and task format the breakdown fills.
 - [definition-of-done.md](definition-of-done.md), definition of done, the bar every task clears.
 - [executing-a-plan.md](executing-a-plan.md), checkpoints, how the tasks are carried out and recorded.

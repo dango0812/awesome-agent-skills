@@ -31,6 +31,8 @@ The work moves through four stages, and each one waits for approval before the n
 
 Before Specify there is a scope check that only applies to some requests (next section).
 
+Two checks sit between the stages and run every time. After Specify and before Plan, the ambiguity coverage pass rates the draft category by category and asks the few questions that matter most. Run it on the draft before you ask for approval, so the owner approves a spec that already holds the answers. See `ambiguity-coverage-pass.md`. After Tasks and before Implement, the cross-artifact analysis reads the spec, the plan and the tasks together without editing them and reports gaps by severity. See `cross-artifact-analysis.md`. Give stories, requirements, success criteria and tasks stable ids from the first draft, so both checks can match them exactly. See `traceability-ids.md`.
+
 Stop after writing the spec. Save it, summarize it, list the open questions, ask for approval and end your turn. Do not start the plan or the code in the same turn. Planning starts only after approval arrives in a later turn. In a headless run with nobody to approve, write the spec, mark every assumption, record that approval was not available, and continue, saying so in the report.
 
 ## Scope check, one capability or several
@@ -240,6 +242,8 @@ If the project already uses a spec system or format, keep its format and storage
 
 - [spec-templates.md](spec-templates.md), spec template, the formats to write the spec in once the questions are answered.
 - [spec-quality-gate.md](spec-quality-gate.md), spec review, the quality standards and the executability check before the spec goes out.
+- [ambiguity-coverage-pass.md](ambiguity-coverage-pass.md), clarifying questions, the category sweep on the draft before planning.
+- [traceability-ids.md](traceability-ids.md), requirements, numbering stories, requirements and success criteria so they can be traced.
 - [research-before-planning.md](research-before-planning.md), research, reading the code and the docs that the technical phase relies on.
 - [tickets-and-vertical-slices.md](tickets-and-vertical-slices.md), tickets, the next step after an approved spec.
 - [goal-driven-execution.md](goal-driven-execution.md), success criteria, turning vague asks into checks with worked examples.

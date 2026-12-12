@@ -125,6 +125,7 @@ When the work needs a key or an account on a third-party site, ask one explicit 
 - [spec-writing.md](spec-writing.md), spec, the questions that produce what this gate checks.
 - [spec-templates.md](spec-templates.md), issue template, the sections the standards refer to.
 - [definition-of-done.md](definition-of-done.md), acceptance criteria, how per-issue criteria sit on top of the standing bar.
+- [ambiguity-coverage-pass.md](ambiguity-coverage-pass.md), ambiguity, the category sweep and ranked questions that run before this gate.
 - [constraint-driven-development.md](constraint-driven-development.md), secret scan, gitleaks and the other scanners as standing checks.
 - [implementing-from-spec.md](implementing-from-spec.md), spec handoff, handing a filed spec to an agent to build.
 - [../code-review.md](../code-review.md), fresh reviewer, the same outside-read discipline applied to code.

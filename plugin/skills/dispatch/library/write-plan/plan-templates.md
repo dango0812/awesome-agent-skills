@@ -48,7 +48,9 @@ the code. An empty section means you checked and found none.>
 
 ---
 
-### Task 1: <behavior it delivers, in the user's words>
+### T001: <behavior it delivers, in the user's words>
+
+Covers: <the requirement, story and success criterion ids it serves, such as FR-003, US1/AC2>
 
 Files
 - Create: `src/export/csv.ts`
@@ -119,25 +121,25 @@ One paragraph.
 ## Tasks
 
 ### Phase 1: Foundation
-- [ ] Task 1: <title>
+- [ ] T001 <title> (<the ids it serves, such as FR-001, US1>)
   - Acceptance: <what must be true>
   - Verify: <test command, build, or manual check>
   - Files: <paths>
   - Depends on: none
   - Size: S
-- [ ] Task 2: ...
+- [ ] T002 ...
 
 ### Checkpoint: foundation
 - [ ] Tests pass, build is clean
 
 ### Phase 2: Core features
-- [ ] Task 3: ...
+- [ ] T003 ...
 
 ### Checkpoint: core
 - [ ] The end-to-end flow works
 
 ### Phase 3: Polish
-- [ ] Task 5: ...
+- [ ] T005 ...
 
 ### Checkpoint: complete
 - [ ] Every acceptance criterion met
@@ -153,7 +155,8 @@ One paragraph.
 Task block for a tracker or a todo file.
 
 ```markdown
-## Task N: <short title>
+## T001: <short title>
+Covers: <the ids it serves, such as FR-001, US1/AC2>
 Description: one paragraph on what it achieves.
 Acceptance criteria:
 - [ ] <specific, testable>
@@ -161,7 +164,7 @@ Verification:
 - [ ] Tests pass: <the repo's focused test command>
 - [ ] Build succeeds: <the repo's build command>
 - [ ] Manual check: <what to look at>
-Dependencies: <task numbers, or none>
+Dependencies: <task ids, or none>
 Files likely touched: <paths>
 Estimated scope: XS, S, M, L
 ```
@@ -172,13 +175,13 @@ For a small change that needs no file at all, state a brief plan in the reply, o
 
 Run this yourself with the spec open. It is a checklist, not a second agent.
 
-1. Spec coverage. For each requirement in the spec, point to the task that implements it. Add a task for every gap.
+1. Spec coverage. For each requirement in the spec, point to the task that implements it, by id. Add a task for every gap. A task whose covers line is empty serves nothing, so cut it or name what it serves. See `traceability-ids.md`.
 2. Step scan. Every step lets the builder write exactly one reasonable thing. A line that decides nothing is a gap. A function body the signature and tests already determine is a transcript. Fix both.
 3. Names and types. The names, signatures and property names used in later tasks match what earlier tasks define. `clearLayers()` in task 3 and `clearFullLayers()` in task 7 is a bug.
 4. Review focus. For each input class or failure mode the spec implies, some task's tests exercise it. The five most likely to hurt a user that nothing covers go in the Review focus section, each with its test added to the owning task.
 5. Proportion. Compare the plan's length with the spec's. Several times longer, or mostly code blocks, means it is a transcript. Replace bodies with signatures, test names and assertions, and check each step is still unambiguous.
 
-Fix what you find in place and move on. No second pass is needed for these fixes. The deeper review, with an outside reader, is described in the plan review topics listed in [index.md](index.md).
+Fix what you find in place and move on. No second pass is needed for these fixes. Once the task list exists, run the read-only check across the spec, the plan and the tasks before building. See `cross-artifact-analysis.md`. The deeper review, with an outside reader, is described in the plan review topics listed in [index.md](index.md).
 
 ## Hand the plan over
 
@@ -197,6 +200,8 @@ Headless, pick one using the same reasoning and state the choice and the reason 
 ## Related
 
 - [task-breakdown-and-sizing.md](task-breakdown-and-sizing.md), task sizing, how big each task in the template should be.
+- [traceability-ids.md](traceability-ids.md), task ids, the id scheme behind the task heading and the covers line.
+- [cross-artifact-analysis.md](cross-artifact-analysis.md), self-review, the fuller read-only check once the task list exists.
 - [executing-a-plan.md](executing-a-plan.md), execution, running the plan written here.
 - [definition-of-done.md](definition-of-done.md), acceptance criteria, the bar under each task's criteria.
 - [spec-templates.md](spec-templates.md), spec, the document the plan argues from.
