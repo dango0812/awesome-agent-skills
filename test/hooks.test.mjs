@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { load, message, rank, stem, tokens } from '../plugin/skills/dispatch/hooks/find-topics.mjs';
-import { MARK, decide, kindOf } from '../plugin/skills/dispatch/hooks/require-topics.mjs';
+import { MARK, decide, kindOf, loaded } from '../plugin/skills/dispatch/hooks/require-topics.mjs';
 
 const HOOKS = join(dirname(fileURLToPath(import.meta.url)), '..', 'plugin', 'skills', 'dispatch', 'hooks');
 const index = load();
@@ -87,7 +87,10 @@ const line = (o) => JSON.stringify(o);
 const request = (text) => line({ type: 'user', message: { role: 'user', content: text } });
 const use = (name, input) => line({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 't', name, input }] } });
 const result = (text) => line({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't', content: text }] } });
-const transcript = (...lines) => lines.join('\n') + '\n';
+// A session where the dispatch skill was loaded at the start. bare() is one where it never was.
+const skill = use('Skill', { skill: 'dispatch' });
+const bare = (...lines) => lines.join('\n') + '\n';
+const transcript = (...lines) => bare(skill, ...lines);
 const edit = (file) => ({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: file } });
 const pre = edit('src/app.js');
 const stop = { hook_event_name: 'Stop', stop_hook_active: false };
@@ -195,8 +198,10 @@ test('a background task notification, a compaction summary or a local command do
   const note = line({ type: 'user', origin: { kind: 'task-notification' }, message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
   const bare = line({ type: 'user', message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
   const compact = line({ type: 'user', isCompactSummary: true, message: { role: 'user', content: 'This session is being continued...' } });
+  // Claude Code carries an invoked skill across a compaction, right after the summary.
+  const compact2 = compact + '\n' + line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch' }] } });
   const local = line({ type: 'user', message: { role: 'user', content: '<local-command-stdout>model set</local-command-stdout>' } });
-  for (const mid of [note, bare, compact, local]) {
+  for (const mid of [note, bare, compact2, local]) {
     assert.equal(decide(edit('src/app/login/page.tsx'), transcript(request('build the login form'), ui, panel, mid)), null);
   }
 });
@@ -212,4 +217,26 @@ test('a very long pasted prompt is ranked quickly', () => {
   const start = Date.now();
   rank('엑셀 피벗 테이블 '.repeat(100000), index);
   assert.ok(Date.now() - start < 3000, 'took ' + (Date.now() - start) + ' ms');
+});
+
+test('every file change is stopped until the dispatch skill is loaded, even with a topic open and on a second try', () => {
+  const t = bare(request('fix the bug'), topic, result('text'));
+  const out = decide(pre, t).hookSpecificOutput;
+  assert.equal(out.permissionDecision, 'deny');
+  assert.match(out.permissionDecisionReason, /dispatch topic gate: skill/);
+  assert.match(out.permissionDecisionReason, /SKILL[.]md/);
+  const again = bare(request('fix the bug'), topic, use('Edit', { file_path: 'src/app.js' }), result('PreToolUse:Edit hook error: [' + MARK + ': skill] ...'));
+  assert.equal(decide(pre, again).hookSpecificOutput.permissionDecision, 'deny');
+  assert.equal(decide(pre, bare(request('fix the bug'), topic, use('Skill', { skill: 'dispatch' }), result('loaded'))), null);
+});
+
+test('the skill counts as loaded by a plugin name, by reading SKILL.md or when carried across a compaction', () => {
+  assert.ok(loaded(bare(use('Skill', { skill: 'awesome-agent-skills:dispatch' }))));
+  assert.ok(loaded(bare(use('Skill', { skill: '.claude/worktrees/integ:dispatch' }))));
+  assert.ok(loaded(bare(use('Read', { file_path: 'C:\\x\\.claude\\skills\\dispatch\\SKILL.md' }))));
+  assert.ok(!loaded(bare(use('Skill', { skill: 'dispatcher' }))));
+  const compacted = line({ type: 'user', isCompactSummary: true, message: { role: 'user', content: 'summary' } });
+  assert.ok(!loaded(bare(skill, compacted, request('go on'))));
+  const carried = line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch', content: '# dispatch' }] } });
+  assert.ok(loaded(bare(skill, compacted, carried, request('go on'))));
 });

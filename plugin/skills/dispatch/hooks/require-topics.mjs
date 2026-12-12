@@ -1,12 +1,15 @@
-// Holds the agent to step 1 of dispatch: the topic files for the kind of work are opened before the work changes
-// files. Runs before Edit, Write, MultiEdit and NotebookEdit. It reads the session transcript from the last request on.
+// Holds the agent to dispatch before it changes files. First the dispatch skill itself must be loaded in this
+// session since the last compaction, and until it is, every file change is stopped. Then, as step 1 of dispatch asks,
+// the topic files for the kind of work are opened before the work changes files. Runs before Edit, Write, MultiEdit and NotebookEdit. It reads the session transcript from the last request on.
 // A change to a UI file needs a ui-quality topic, a change to other code needs a topic from a code card, and any other
 // change needs at least one topic. When that is missing it stops the change once for that kind and says why. A second
-// try of the same kind goes through, so the agent is never stuck. Any failure lets the action through.
+// try of the same kind goes through. The skill load has no such way around it, but it can always be done by reading
+// SKILL.md, whose path the message gives, so the agent is never stuck. Any failure lets the action through.
 // It no longer stops the end of a request: in real use that check fired on status replies and short answers, and
 // rewriting the whole answer cost time without a measured gain.
 
 import { readFileSync, realpathSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const MARK = 'dispatch topic gate';
@@ -61,6 +64,33 @@ export const since = (text) => {
   return seen;
 };
 
+// The skill counts as loaded when, since the last compaction, the agent called the Skill tool on dispatch (the name may
+// carry a plugin or folder prefix, such as awesome-agent-skills:dispatch), read dispatch's SKILL.md, or Claude Code
+// carried the invoked skill across the compaction. In a real session the agent skipped the skill on 19 of 21 requests
+// that changed files when it was only asked to use it, so this check stops the change instead of asking.
+const DISPATCH = /(^|[:/\\])dispatch$/i;
+export const loaded = (text) => {
+  const lines = text.split('\n');
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (!lines[i].startsWith('{')) continue;
+    let o;
+    try { o = JSON.parse(lines[i]); } catch { continue; }
+    if (o.isSidechain) continue;
+    if (o.attachment && o.attachment.type === 'invoked_skills' && (o.attachment.skills || []).some((s) => DISPATCH.test(String(s.name || '')))) return true;
+    if (o.isCompactSummary || (o.type === 'system' && o.subtype === 'compact_boundary')) return false;
+    const c = o.message && Array.isArray(o.message.content) ? o.message.content : [];
+    for (const b of c) {
+      if (b.type !== 'tool_use' || !b.input) continue;
+      if (b.name === 'Skill' && DISPATCH.test(String(b.input.skill || b.input.command || b.input.name || '').trim())) return true;
+      if (/[/\\]dispatch[/\\]SKILL[.]md$/i.test(String(b.input.file_path || b.input.command || '').trim().replace(/["']/g, ''))) return true;
+    }
+  }
+  return false;
+};
+
+const SKILL_MD = join(dirname(fileURLToPath(import.meta.url)), '..', 'SKILL.md');
+const unloaded = (file) => `[${MARK}: skill] You are about to change a file${file ? ' (' + String(file).split(/[/\\]/).pop() + ')' : ''}, and the dispatch skill is not loaded in this session. The rules of this project say to run dispatch on every request, so load it now with the Skill tool (skill: dispatch), or read ${SKILL_MD} in full. Then follow its steps for this request: open the topic files that fit, plan, and only then change files. Every file change is stopped until the skill is loaded.`;
+
 const has = (seen, cards) => (cards ? cards.some((c) => seen.cards.has(c)) : seen.cards.size > 0);
 
 const why = (k, file) => `[${MARK}: ${k.kind}] You are about to change ${k.what}${file ? ' (' + String(file).split(/[/\\]/).pop() + ')' : ''}, and no topic file for this kind of work has been opened for this request yet. Do step 1 of dispatch first: open ${k.open}, in full (paths are under the dispatch skill folder; the request hook listed candidates, and keywords.md finds more). Use what they say, then go on. If none fits, say so in one line and go on; this check will not stop this kind of change again for this request.`;
@@ -74,8 +104,9 @@ export const decide = (input, transcript) => {
     const file = input.tool_input && (input.tool_input.file_path || input.tool_input.notebook_path);
     const k = kindOf(file, input.scratchpad_dir);
     if (!k) return null;
-    const s = since(transcript);
     const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
+    if (!loaded(transcript)) return deny(unloaded(file));
+    const s = since(transcript);
     if (!has(s, k.cards) && !s.gated.has(k.kind)) return deny(why(k, file));
     return null;
   }
