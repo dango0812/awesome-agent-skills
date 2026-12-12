@@ -254,3 +254,10 @@ test('the request hook hands over the Check list of the best topics, and the gat
   assert.equal(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), hooked)), null);
   assert.notEqual(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), line({ attachment: { type: 'hook_success', hookEvent: 'UserPromptSubmit', content: '- library/ui-quality/frontend-forms-engineering.md: purpose only' } }))), null);
 });
+
+test('a request about a screen reaches the ui-quality topic before a card that only shares a word', () => {
+  assert.equal(rank('쇼핑몰 어드민의 주문 관리 화면을 만들어줘. 상태 필터, 검색, 정렬, 페이지 나누기', index)[0].file, 'library/ui-quality/data-display-and-tables.md');
+  assert.equal(rank('삭제 누르면 확인 모달을 띄우고 삭제 후에는 토스트로 되돌리기', index)[0].file, 'library/ui-quality/components-and-states.md');
+  assert.equal(rank('배포한 PR이 문제라 롤백해줘', index)[0].file, 'library/ship-it/canary-and-rollback.md');
+  assert.match(message('계정 설정 폼 만들어줘', index), /From the card library\/ui-quality[.]md/);
+});

@@ -22,6 +22,9 @@ const COMMON = new Set('a about after again all also an and any are as at be bef
 // Pairs that only come from request endings and particles are left out.
 const KOREAN_COMMON = new Set('해줘 어줘 줘요 주세 세요 해요 하고 해서 에서 으로 하는 있는 니다 습니 는데 은데 한데 이랑 하게 되는 이거 저거 그거 다시 같이 어떻 어떤 게요 할까 볼까 까요'.split(' '));
 
+// One-letter words that say nothing about the topic.
+const KOREAN_SINGLE = new Set('좀 다 또 잘 더 꼭 왜 뭐 이 그 저 것 수 등 및 후 전 때 안 못 줘 해 한 할 거 게 걸 네 내 나 너 제 좋 새 각 위 앞 뒤 중 간 곳 번 개 건 장 명 분 초 시 일 월 년'.split(' '));
+
 // A name joined by hyphens, dots or a leading underscore, such as react-hook-form, next.js or _components,
 // counts as one word as well as its parts, so a library name finds the file about that library.
 export const tokens = (text) => {
@@ -31,6 +34,8 @@ export const tokens = (text) => {
       out.push(w);
       out.push(...tokens(w.replace(/[-._]+/g, ' ')));
     } else if (HANGUL.test(w)) {
+      // A one-letter word such as 폼 or 표 has no pair, so it counts as itself.
+      if (w.length === 1 && !KOREAN_SINGLE.has(w)) out.push(w);
       for (let i = 0; i + 2 <= w.length; i++) if (!KOREAN_COMMON.has(w.slice(i, i + 2))) out.push(w.slice(i, i + 2));
     } else {
       const s = stem(w);
@@ -65,9 +70,16 @@ export const load = (skill = SKILL) => {
       docs.push({ file: `library/${card}/${f}`, card, purpose: parts.purpose, check, tf, len, phrases });
     }
   }
+  // The short sections of each card, handed over with the best topics so the agent need not read the whole card.
+  const cards = {};
+  for (const f of readdirSync(lib).filter((f) => f.endsWith('.md'))) {
+    const text = readFileSync(join(lib, f), 'utf8').replace(/\r\n/g, '\n');
+    const part = (name) => { const m = text.match(new RegExp('^## ' + name + '\\s*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))', 'm')); return m ? m[1].trim() : ''; };
+    cards[f.slice(0, -3)] = [['Core', part('Core')], ['Cases to cover', part('Cases to cover')], ['Check', part('Check')]].filter(([, body]) => body).map(([name, body]) => '### ' + name + '\n' + body).join('\n\n');
+  }
   const df = new Map();
   for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-  return { docs, df, avg: docs.reduce((a, d) => a + d.len, 0) / Math.max(1, docs.length) };
+  return { docs, df, cards, avg: docs.reduce((a, d) => a + d.len, 0) / Math.max(1, docs.length) };
 };
 
 // BM25 over the fields above, plus a bonus for whole keyword phrases. Only files of the two best cards are kept,
@@ -79,8 +91,11 @@ const MIN = 12;
 const KEEP = 0.45;
 const CARDS = 2;
 const LIMIT = 3;
+const SCREEN = / (화면|모달|팝업|폼|버튼|토스트|뱃지|배지|컴포넌트)| (screen|modal|dialog|form|button|toast|badge|component|ui)s? /;
+const SCREEN_BOOST = 1.5;
 const CHECKS = 2;
 export const CHECKED = 'Check list of ';
+export const CARD = 'From the card library/';
 
 export const rank = (prompt, index) => {
   // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
@@ -100,6 +115,8 @@ export const rank = (prompt, index) => {
     for (const p of d.phrases) if (text.includes(HANGUL.test(p) ? p.trimEnd() : p)) score += PHRASE;
     if (score > 0) scored.push({ file: d.file, card: d.card, purpose: d.purpose, check: d.check, score });
   }
+  // A request that names a screen, a page or a part of one is UI work, so ui-quality files count for more there.
+  if (SCREEN.test(text)) for (const s of scored) if (s.card === 'ui-quality') s.score *= SCREEN_BOOST;
   scored.sort((a, b) => b.score - a.score);
   if (!scored.length || scored[0].score < MIN) return [];
   // A card counts by its best file, so a card with many files does not win on size alone.
@@ -117,6 +134,9 @@ export const message = (prompt, index) => {
     'Topic files that best match the words of this request, best first. The match is by words, so judge each by its purpose (paths are under the dispatch skill folder). If none fits, search keywords.md with other words and open what fits there.',
     ...hits.map((h) => '- ' + h.file + ': ' + h.purpose),
   ];
+  // The Core, cases and checks of the best card, then the Check list of the two best files that have one.
+  const card = index.cards && index.cards[hits[0].card];
+  if (card) lines.push('', CARD + hits[0].card + '.md (its rules for this request; open the card only for its procedure):', card.slice(0, 4000));
   // The Check list of the two best files that have one. Apply these rules; open the file itself only for the detail the change needs.
   for (const h of hits.filter((x) => x.check).slice(0, CHECKS)) lines.push('', CHECKED + h.file + ' (apply these; open the file only for the detail a rule needs):', h.check.slice(0, 1600));
   return lines.join('\n');

@@ -2,7 +2,7 @@
 
 How to watch production right after a deploy, compare it with a baseline, raise only confirmed alerts, and roll back safely when the change is bad, including how to revert a merged pull request of any merge shape.
 
-Keywords: canary, canary check, post-deploy monitoring, post-deploy verification, smoke test, baseline, console errors, load time, broken links, deploy health, rollback, roll back, revert merge, git revert, revert pr, rollback pending, 카나리, 배포 후 모니터링, 배포 후 확인, 스모크 테스트, 롤백, 되돌리기, 리버트, 배포 롤백
+Keywords: canary, canary check, post-deploy monitoring, post-deploy verification, smoke test, baseline, console errors, load time, broken links, deploy health, rollback, roll back, revert merge, git revert, revert pr, rollback pending, 카나리, 배포 후 모니터링, 배포 후 확인, 스모크 테스트, 롤백, 배포 되돌리기, 리버트, 배포 롤백
 
 ## When to open this
 

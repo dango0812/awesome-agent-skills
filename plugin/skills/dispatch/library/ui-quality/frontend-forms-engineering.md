@@ -2,7 +2,7 @@
 
 How to build forms in React and Next.js on one zod schema, pick between Server Actions with `useActionState` and react-hook-form, map server errors back to fields, and wire errors and pending state so the form is correct and accessible.
 
-Keywords: react-hook-form, zod, zodresolver, useactionstate, useformstatus, server action form, login form, form validation, schema validation, z.infer, flattenerror, seterror, usefieldarray, controller, progressive enhancement, double submit, field errors, textfield, 폼 검증, 로그인 폼, 유효성 검사, 폼 라이브러리, 서버 액션, 에러 메시지
+Keywords: react-hook-form, zod, zodresolver, useactionstate, useformstatus, server action form, login form, form validation, schema validation, z.infer, flattenerror, seterror, usefieldarray, controller, progressive enhancement, double submit, field errors, textfield, 폼 검증, 로그인 폼, 유효성 검사, 폼 라이브러리, 서버 액션, 에러 메시지, 계정 설정, 설정 폼, 회원 정보 수정
 
 ## When to open this
 
