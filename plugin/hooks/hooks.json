@@ -1,5 +1,5 @@
 {
-  "description": "On every request, lists the topic files whose keywords match it and reminds the agent to start with dispatch. Loads dispatch again after a compaction.",
+  "description": "On every request, lists the topic files that best match it and reminds the agent to start with dispatch. Before the first file change and before the end of a request that used tools, asks once for a topic file to be opened if none was. Loads dispatch again after a compaction.",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -7,6 +7,29 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/find-topics.mjs\" || echo Before anything else, use the dispatch skill on this request and follow its work process.",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-topics.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-topics.mjs\"",
             "timeout": 10
           }
         ]

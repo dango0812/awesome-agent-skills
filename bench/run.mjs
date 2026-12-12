@@ -422,7 +422,8 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
   const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
   for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
   install(dir, mode);
-  const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project', '--no-session-persistence'];
+  // The session is saved, because the topic gate hook reads the transcript to see which files were opened.
+  const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project'];
   if (model) args.push('--model', model);
   const child = spawn(CLI, args, { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], detached: process.platform !== 'win32' });
   active.add(child);
