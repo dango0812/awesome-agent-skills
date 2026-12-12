@@ -1,5 +1,5 @@
-// Holds the agent to steps 1 and 3 of dispatch: the topic files for the kind of work are opened, and the panel has run
-// as subagents, before the work changes files. The topic check also runs when the work ends. Runs before Edit, Write, MultiEdit and NotebookEdit, and when the agent stops. It reads the session
+// Holds the agent to step 1 of dispatch: the topic files for the kind of work are opened before the work changes
+// files. The check also runs when the work ends. Runs before Edit, Write, MultiEdit and NotebookEdit, and when the agent stops. It reads the session
 // transcript from the last request on. A change to a UI file needs a ui-quality topic, a change to other code needs a
 // topic from a code card, and any other change or the end of a request that used tools needs at least one topic.
 // When that is missing it stops the action once for that kind and says why. A second try of the same kind goes
@@ -42,9 +42,7 @@ const isRequest = (o) => {
 // and which kinds of change the gate already stopped once.
 export const since = (text) => {
   const lines = text.split('\n');
-  const seen = { cards: new Set(), tools: 0, agents: 0, gated: new Set() };
-  // Claude Code writes each block of one reply on its own line, with the same message id, so agents are counted per reply.
-  const perReply = new Map();
+  const seen = { cards: new Set(), tools: 0, gated: new Set() };
   for (let i = lines.length - 1; i >= 0; i--) {
     if (!lines[i].startsWith('{')) continue;
     let o;
@@ -54,11 +52,6 @@ export const since = (text) => {
     for (const b of o.message.content) {
       if (b.type === 'tool_use') {
         seen.tools++;
-        if (b.name === 'Agent' || b.name === 'Task') {
-          const id = o.message.id || 'line' + i;
-          perReply.set(id, (perReply.get(id) || 0) + 1);
-          seen.agents = Math.max(seen.agents, perReply.get(id));
-        }
         // A topic path written into a subagent brief is not a topic the agent itself has read.
         if (b.name !== 'Agent' && b.name !== 'Task') for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
       }
@@ -67,9 +60,6 @@ export const since = (text) => {
   }
   return seen;
 };
-
-// Step 3 of dispatch runs the four seats as subagents before files change.
-const PANEL = `[${MARK}: panel] The panel has not run as subagents for this request yet, and you are about to change files. A single helper agent, such as one that fetches a page, does not count. Do step 3 of dispatch first: launch the four seats (builder, breaker, receiver, expert) as subagents in one message, each with the request, the plan, the case list and the cards and topic files to apply, never your verdict, and fold their findings into the plan. Hand independent parts of the work to subagents too. If the harness has no subagent tool, write the four seat notes yourself and go on; this check will not stop you again for this request.`;
 
 const has = (seen, cards) => (cards ? cards.some((c) => seen.cards.has(c)) : seen.cards.size > 0);
 
@@ -80,8 +70,7 @@ const STOP = `[${MARK}: end] You are about to finish, and no topic file has been
 // At the end of a request the reader may see only the last reply, so the agent must write the whole answer again.
 const AGAIN = ' Your next reply replaces the one before it and may be the only one read, so write the whole answer again in full, with every finding and detail it had, changed by what the topic files add. Do not write only what changed.';
 
-// With --no-panel the hook does not ask for the panel, for setups that keep subagents for risky work only.
-export const decide = (input, transcript, { panel = true } = {}) => {
+export const decide = (input, transcript) => {
   const event = input.hook_event_name;
   // Inside a subagent the input carries agent_id, but transcript_path is still the main transcript, which holds none of the
   // subagent's own reads. The brief that launched it already holds the plan, so the gates are for the main agent only.
@@ -99,8 +88,6 @@ export const decide = (input, transcript, { panel = true } = {}) => {
     const s = since(transcript);
     const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
     if (!has(s, k.cards) && !s.gated.has(k.kind)) return deny(why(k, file));
-    // One helper agent, such as a page fetch, is not the panel. The seats are launched together in one reply.
-    if (panel && s.agents < 2 && !s.gated.has('panel')) return deny(PANEL);
     return null;
   }
   return null;
@@ -116,7 +103,7 @@ if (process.argv[1] && isMain()) {
   process.stdin.on('end', () => {
     try {
       const input = JSON.parse(raw);
-      const out = decide(input, readFileSync(input.transcript_path, 'utf8'), { panel: !process.argv.includes('--no-panel') });
+      const out = decide(input, readFileSync(input.transcript_path, 'utf8'));
       if (out) process.stdout.write(JSON.stringify(out) + '\n');
     } catch { /* let the action through */ }
   });

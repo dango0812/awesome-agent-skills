@@ -155,15 +155,9 @@ test('a name joined by hyphens counts as one word', () => {
   assert.ok(tokens('put it in _components').includes('_components'));
 });
 
-test('the gate asks once for the panel as subagents before files change', () => {
-  const alone = transcript(request('fix the bug'), topic, result('text'));
-  const r = decide(pre, alone);
-  assert.equal(r.hookSpecificOutput.permissionDecision, 'deny');
-  assert.match(r.hookSpecificOutput.permissionDecisionReason, new RegExp(MARK + ': panel'));
-  assert.equal(decide(pre, transcript(request('fix the bug'), topic, use('Edit', { file_path: 'src/app.js' }), result('[' + MARK + ': panel] ...'))), null);
-  assert.equal(decide(pre, transcript(request('fix the bug'), topic, seats('breaker', 'receiver'), result('text'))), null);
-  const oneFetch = transcript(request('fix the bug'), topic, use('Agent', { description: 'Fetch the docs' }), result('text'));
-  assert.equal(decide(pre, oneFetch).hookSpecificOutput.permissionDecision, 'deny');
+// The panel as subagents scored lower at three times the cost (bench/evidence/2026-12-12T04-36-01), so the gate no longer asks for it.
+test('once a topic is open, a file change goes through without any subagent', () => {
+  assert.equal(decide(pre, transcript(request('fix the bug'), topic, result('text'))), null);
 });
 
 test('a topic path named in a subagent brief does not count as a topic the agent opened', () => {
@@ -216,10 +210,4 @@ test('a very long pasted prompt is ranked quickly', () => {
   const start = Date.now();
   rank('엑셀 피벗 테이블 '.repeat(100000), index);
   assert.ok(Date.now() - start < 3000, 'took ' + (Date.now() - start) + ' ms');
-});
-
-test('with --no-panel the gate does not ask for the panel', () => {
-  const t = transcript(request('fix the bug'), topic, result('topic'));
-  assert.match(decide(pre, t).hookSpecificOutput.permissionDecisionReason, /: panel]/);
-  assert.equal(decide(pre, t, { panel: false }), null);
 });
