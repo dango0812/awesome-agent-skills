@@ -1,0 +1,3 @@
+PowerShell Get-Content orders.csv -TotalCount 10; (Get-Content orders.csv).Count
+Read C:\aas-bench\aas-bench-QDPAVE\orders.csv
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01BbLG1ppTi7vGMBUnSEqScA","tool_input":{"command":"Get-Content orders.csv -TotalCount 10; (Get-Content orders.csv).Count","description":"Preview orders.csv"}}

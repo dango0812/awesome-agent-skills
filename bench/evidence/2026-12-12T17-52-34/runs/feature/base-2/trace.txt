@@ -1,0 +1,3 @@
+Bash ls -la && cat README.md slug.js; cat package.json 2>/dev/null; ls test* 2>/dev/null
+Write C:\aas-bench\aas-bench-LSY13n\slug.js
+Bash node -e 'import("./slug.js").then(({slugify:s})=>{for (const t of ["Crème Brûlée!","  Hello,   World  ","--a--b--","",undefined,null,"Ünïcödé 123","日本 語"]) cons

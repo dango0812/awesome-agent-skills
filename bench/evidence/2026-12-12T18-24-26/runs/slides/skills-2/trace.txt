@@ -1,0 +1,27 @@
+Skill dispatch
+Glob **/*
+Glob *
+Grep ^### Core|^### Cases|^### Check
+PowerShell Get-ChildItem -Force | Select Name,Length; python --version; python -c "import pptx; print(pptx.__version__)"; node --version; Get-ChildItem .claude\skills\disp
+PowerShell Get-ChildItem -Force
+Read C:\aas-bench\aas-bench-iQlIfh\notes.md
+Bash python --version; python -c "import pptx; print(pptx.__version__)"; node --version; ls /c/aas-bench/aas-bench-iQlIfh/.claude/skills/dispatch/library/ | grep -i 
+Read C:\aas-bench\aas-bench-iQlIfh\.claude\skills\dispatch\library\slides.md
+PowerShell [type]::GetTypeFromProgID("PowerPoint.Application")
+Bash reg query "HKCR\PowerPoint.Application" 2>&1 | head -3; which soffice libreoffice 2>&1 | head; python -c "import win32com" 2>&1
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\build_deck.py
+Bash cd /c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-iQlIfh/26b8486a-ffde-49cf-9e73-19ba75cc4118/scratchpad && python -I build_deck.py "C:/aas-bench/
+Bash cd /c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-iQlIfh/26b8486a-ffde-49cf-9e73-19ba75cc4118/scratchpad && python build_deck.py "C:/aas-bench/aas
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\render.ps1
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-iQlIfh/26b8486a-ffde-49cf-9e73-19ba75cc4118/scratchpad"; powershell -NoProfile -ExecutionPolicy 
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide1.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide2.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide3.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide4.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide5.png
+Bash cd /c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-iQlIfh/26b8486a-ffde-49cf-9e73-19ba75cc4118/scratchpad && python - <<'EOF' p="build_deck.py"; s=
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide5.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-iQlIfh\26b8486a-ffde-49cf-9e73-19ba75cc4118\scratchpad\slide3.png
+Bash cd /c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-iQlIfh/26b8486a-ffde-49cf-9e73-19ba75cc4118/scratchpad && rm -f render-copy.pptx && python - <<'
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01C3iJGnRmMR7Bj9RoktzyQZ","tool_input":{"command":"Get-ChildItem -Force | Select Name,Length; python --version; python -c \"import pptx; print(pptx.__version__)\"; node --version; Get-ChildItem .claude\\skills\\dispatch\\library -Filter slides* ","descr
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01L5cXJqnhqrY1KPrhGa64pZ","tool_input":{"command":"[type]::GetTypeFromProgID(\"PowerPoint.Application\")","description":"Check whether PowerPoint is installed"}}

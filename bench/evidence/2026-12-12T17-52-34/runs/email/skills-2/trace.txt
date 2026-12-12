@@ -1,0 +1,5 @@
+Skill dispatch
+Glob **/*
+Glob **/*.txt
+Read C:\aas-bench\aas-bench-uojaU3\notes.txt
+Read C:\aas-bench\aas-bench-uojaU3\.claude\skills\dispatch\library\work-writing\status-updates.md

@@ -1,0 +1,38 @@
+Skill dispatch
+PowerShell Get-ChildItem -Force; Get-ChildItem .claude\skills\dispatch\library\slides; python --version; python -c "import pptx;print(pptx.__version__)"; node --version
+Glob *
+Glob .claude/skills/dispatch/library/slides*/**
+Glob *.*
+Read C:\aas-bench\aas-bench-HJegAS\.claude\skills\dispatch\library\slides.md
+Glob **/notes.md
+Grep quarterly|leadership|presentation|deck|분기
+Read C:\aas-bench\aas-bench-HJegAS\notes.md
+Read C:\aas-bench\aas-bench-HJegAS\.claude\skills\dispatch\library\slides\automation.md
+Read C:\aas-bench\aas-bench-HJegAS\.claude\skills\dispatch\library\data-analysis\metrics-review.md
+Bash python -c "import pptx;print(pptx.__version__)"; node -e "require('pptxgenjs');console.log('pgx ok')" 2>&1 | head -2; powershell -NoProfile -Command '[type]::Ge
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\check.py
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render.ps1
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-HJegAS/a31d0064-ec0b-48d0-b1cd-b092bb7bdf83/scratchpad"; cd "$SP" && python -I build.py "C:/aas
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-HJegAS/a31d0064-ec0b-48d0-b1cd-b092bb7bdf83/scratchpad"; cd "$SP" && python build.py "C:/aas-be
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-HJegAS/a31d0064-ec0b-48d0-b1cd-b092bb7bdf83/scratchpad"; cd "$SP" && python build.py "C:/aas-be
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-01.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-02.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-03.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-04.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-05.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-06.png
+PowerShell Get-Process EXCEL | Select-Object Id, StartTime, MainWindowTitle
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\build.py
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-HJegAS/a31d0064-ec0b-48d0-b1cd-b092bb7bdf83/scratchpad"; cd "$SP" && powershell -NoProfile -Com
+Bash date; ls -l --time-style=+%H:%M:%S "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-HJegAS/a31d0064-ec0b-48d0-b1cd-b092bb7bdf83/scratchpad/"*.py; p
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-06.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-HJegAS\a31d0064-ec0b-48d0-b1cd-b092bb7bdf83\scratchpad\render\render-04.png
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01DUGmrKWbzM9RvoiSKDG1Ls","tool_input":{"command":"Get-ChildItem -Force; Get-ChildItem .claude\\skills\\dispatch\\library\\slides; python --version; python -c \"import pptx;print(pptx.__version__)\"; node --version","description":"List project files, sl
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01KLeugz3LAibDW5fm3EsynL","tool_input":{"command":"Get-Process EXCEL | Select-Object Id, StartTime, MainWindowTitle","description":"Show when the Excel process started"}}

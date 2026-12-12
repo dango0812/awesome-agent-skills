@@ -1,0 +1,7 @@
+Bash ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -type f -print | head -50
+Bash for f in src/*.ts src/*.tsx src/index.css index.html tsconfig.json vite.config.ts; do echo "=== $f"; cat "$f"; done; ls node_modules | head -80; ls node_modules
+Bash for p in zod react-hook-form @hookform/resolvers typescript react; do node -p "'$p '+require('./node_modules/$p/package.json').version"; done; ls node_modules/@
+Write C:\aas-bench\aas-visual-jZpm9F\src\settings\schema.ts
+Write C:\aas-bench\aas-visual-jZpm9F\src\settings\AccountSettingsPage.tsx
+Bash f=src/settings/AccountSettingsPage.tsx && sed -i \  -e "s/import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';/import { useEffect, u
+Bash node -v && cat > src/__schema_check.ts <<'EOF' import { settingsSchema } from './settings/schema.ts'; const base = { name: ' Mia ', email: ' mia@example.com ', 

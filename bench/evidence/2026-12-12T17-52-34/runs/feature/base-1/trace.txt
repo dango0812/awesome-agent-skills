@@ -1,0 +1,4 @@
+Read C:\aas-bench\aas-bench-nfS6UB\README.md
+Read C:\aas-bench\aas-bench-nfS6UB\slug.js
+Write C:\aas-bench\aas-bench-nfS6UB\slug.js
+Bash cp slug.js "$TEMP/slug.mjs" 2>/dev/null; node --input-type=module -e ' import { slugify } from "file:///C:/aas-bench/aas-bench-nfS6UB/slug.js"; for (const s of 

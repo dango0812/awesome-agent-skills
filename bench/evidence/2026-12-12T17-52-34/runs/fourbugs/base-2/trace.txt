@@ -1,0 +1,17 @@
+PowerShell Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object FullName; Get-Content package.json; n
+Glob **/*
+Bash npm test 2>&1 | tail -80
+Read C:\aas-bench\aas-bench-93dZz9\src\list.js
+Read C:\aas-bench\aas-bench-93dZz9\src\money.js
+Read C:\aas-bench\aas-bench-93dZz9\src\text.js
+Read C:\aas-bench\aas-bench-93dZz9\src\dates.js
+Read C:\aas-bench\aas-bench-93dZz9\test\money.test.js
+Read C:\aas-bench\aas-bench-93dZz9\test\dates.test.js
+Read C:\aas-bench\aas-bench-93dZz9\test\text.test.js
+Read C:\aas-bench\aas-bench-93dZz9\test\list.test.js
+Edit C:\aas-bench\aas-bench-93dZz9\src\dates.js
+Edit C:\aas-bench\aas-bench-93dZz9\src\list.js
+Edit C:\aas-bench\aas-bench-93dZz9\src\text.js
+Edit C:\aas-bench\aas-bench-93dZz9\src\money.js
+Bash npm test 2>&1 | tail -12
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01L8KxE2j8uo5n3PAt4LfkhQ","tool_input":{"command":"Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object FullName; Get-Content package.json; npm test","description":"List files, show p

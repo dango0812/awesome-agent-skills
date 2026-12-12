@@ -1,0 +1,4 @@
+Skill dispatch
+Bash ls && wc -l orders.csv && head -5 orders.csv; grep -i "average\|paid\|refund" .claude/skills/dispatch/keywords.md | head -20
+Read C:\aas-bench\aas-bench-XclzSz\orders.csv
+Bash awk -F, 'NR>1 && $4=="paid" && $2 ~ /^2026-03-/ && !seen[$0]++ {s+=$3;n++} END{print s, n, s/n}' orders.csv

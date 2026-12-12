@@ -1,0 +1,7 @@
+Skill dispatch
+Read C:\aas-bench\aas-bench-JUAmVG\notes.txt
+Glob .claude/skills/dispatch/library/work-writing/**
+Glob *
+Read C:\aas-bench\aas-bench-JUAmVG\.claude\skills\dispatch\library\work-writing.md
+Read C:\aas-bench\aas-bench-JUAmVG\.claude\skills\dispatch\library\work-writing\status-updates.md
+Grep status update|email|approval|delay

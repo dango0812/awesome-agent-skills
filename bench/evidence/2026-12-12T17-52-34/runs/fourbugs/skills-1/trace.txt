@@ -1,0 +1,7 @@
+Skill dispatch
+PowerShell Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules|\\.claude' } | Select-Object FullName; npm test
+Glob **/*
+Bash ls -la && cat package.json && find . -path ./node_modules -prune -o -path ./.claude -prune -o -type f -print && npm test 2>&1 | tail -80
+Bash for f in src/*.js test/*.js; do echo "=== $f"; cat -A "$f" | head -0; cat "$f"; done; npm test 2>&1 | grep -E "^(✖|✔|ℹ)"
+Bash cat > src/dates.js <<'EOF' // 0 is Sunday, 6 is Saturday. export function isWeekend(date) {   const day = date.getUTCDay();   return day === 0 || day === 6; } E
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01MPepQmYmY85uh73fpVSssj","tool_input":{"command":"Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.claude' } | Select-Object FullName; npm test","description":"List project files and run tests

@@ -1,0 +1,4 @@
+Skill dispatch
+Glob *
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name
+Read C:\aas-bench\aas-bench-GYvkAB\changes.diff

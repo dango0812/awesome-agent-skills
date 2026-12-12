@@ -1,0 +1,20 @@
+Bash ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -type f -print | head -100
+Bash cat index.html src/App.tsx src/index.css src/main.tsx tsconfig.json vite.config.ts; wc -l src/data/orders.ts; head -60 src/data/orders.ts; tail -20 src/data/ord
+Bash grep -E '"(amount|orderedAt|customer|status)"' src/data/orders.ts | sort | uniq -c | sort -rn | head -20; grep -E '"amount"' src/data/orders.ts | sort -t: -k2 -
+Write C:\aas-bench\aas-visual-pJsczB\src\lib\cn.ts
+Write C:\aas-bench\aas-visual-pJsczB\src\components\StatusBadge.tsx
+Write C:\aas-bench\aas-visual-pJsczB\src\features\orders\query.ts
+Write C:\aas-bench\aas-visual-pJsczB\src\features\orders\format.ts
+Write C:\aas-bench\aas-visual-pJsczB\src\features\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-pJsczB\src\features\orders\OrdersPage.tsx
+Write C:\aas-bench\aas-visual-pJsczB\src\App.tsx
+Bash npx tsc --noEmit && npx vite build 2>&1 | tail -8
+Bash ls "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "/c/Program Files/Google/Chrome/Application/chrome.exe" 2>&1
+Bash (npx vite preview --port 4317 >/dev/null 2>&1 &) ; sleep 3; S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-pJsczB/9d188946-aabd-404f-a4c5-a9e6
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-pJsczB\9d188946-aabd-404f-a4c5-a9e679802542\scratchpad\phone.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-pJsczB\9d188946-aabd-404f-a4c5-a9e679802542\scratchpad\desktop.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-pJsczB\9d188946-aabd-404f-a4c5-a9e679802542\scratchpad\empty.png
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-pJsczB/9d188946-aabd-404f-a4c5-a9e679802542/scratchpad"; cat > "$S/frame.html" <<'EOF' <!doctyp
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-pJsczB\9d188946-aabd-404f-a4c5-a9e679802542\scratchpad\phone2.png
+PowerShell Get-NetTCPConnection -LocalPort 4317 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Confirm:$false }; Remove-
+Bash pid=$(netstat -ano | grep ':4317 ' | grep LISTENING | awk '{print $5}' | head -1); [ -n "$pid" ] && taskkill //PID $pid //T //F; rm -rf dist

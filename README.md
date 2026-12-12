@@ -15,13 +15,33 @@ Get AI to do the work right the first time with one skill set, without having to
 
 ## Measured
 
+The same 13 everyday tasks, run twice each by Claude Code alone, with v2.0.0 and with v2.1.0. A script scores every result.
+
+| Area | Claude Code alone | v2.0.0 | v2.1.0 |
+| --- | --- | --- | --- |
+| Code (bug fix, feature, spec, review) | 93%, $0.14 | 95%, $0.38 | 96%, $0.29 |
+| Documents (Excel, pivot table, slides, Word) | 81%, $0.24 | 98%, $0.81 | 100%, $0.61 |
+| Writing (status email) | 86%, $0.11 | 100%, $0.30 | 100%, $0.16 |
+| Data (CSV question with a trap) | 100%, $0.11 | 100%, $0.26 | 100%, $0.18 |
+| Marketing (SEO audit) | 100%, $0.11 | 100%, $0.32 | 100%, $0.30 |
+| Larger work (board pack of three files, four bugs) | 91%, $0.38 | 100%, $1.08 | 100%, $0.72 |
+| All 13 tasks | 89%, $0.20, 33 s | 98%, $0.60, 98 s | 99%, $0.44, 72 s |
+
+Checks passed, then cost and time per task.
+
+Three screens built from the same request and the same starting app, then clicked through in a browser: search, filters, sorting, form errors, keyboard focus, a phone-width screen and an accessibility scan.
+
 ![Benchmark](docs/benchmark.svg)
 
-- Three everyday screens, an order list, a settings form and a delete dialog with undo, built from the same request and the same starting app.
-- Each result was opened in a browser and checked by clicking through it: search, filters, sorting, form errors, keyboard focus, a phone-width screen and an accessibility scan.
-- With the skills, all 36 checks passed. Without them, 32. The base missed a phone layout, a color contrast rule, a save message and moving focus to the first wrong field.
-- The skills cost about 2.1 times as much, $4.49 against $2.10 for the three screens. One run each, so read it as an example.
-- Every run's code, screenshots and checks are in [bench/evidence](bench/evidence), and `node bench/visual.mjs` runs it again.
+| Screens | Claude Code alone | v2.0.0 | v2.1.0 |
+| --- | --- | --- | --- |
+| Checks passed | 34/36 | 35/36 | 35/36 |
+| Cost for all three | $2.50 | $5.15 | $5.23 |
+
+- v2.1.0 passes 99% of the checks against 89% without the skills, at about 2.2 times the cost.
+- Against v2.0.0 it costs 27% less and finishes 27% faster for the same score.
+- One run per screen is too few to tell v2.0.0 and v2.1.0 apart there.
+- Every run's files, screenshots and checks are in [bench/evidence](bench/evidence/README.md). `node bench/run.mjs` and `node bench/visual.mjs` run them again.
 
 ## Install
 

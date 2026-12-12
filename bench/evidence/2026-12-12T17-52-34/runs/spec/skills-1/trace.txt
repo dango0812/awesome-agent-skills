@@ -1,0 +1,5 @@
+Skill dispatch
+Bash ls -la && cat README.md && cat duration.js && cat package.json 2>/dev/null; ls test* *.test.* 2>/dev/null
+Write C:\aas-bench\aas-bench-BQJ7FA\duration.js
+Write C:\aas-bench\aas-bench-BQJ7FA\duration.test.js
+Bash node --test duration.test.js 2>&1 | tail -15

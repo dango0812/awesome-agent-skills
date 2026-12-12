@@ -1,0 +1,6 @@
+Skill dispatch
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name; Get-Content README.md; Get-Content slug.js
+Read C:\aas-bench\aas-bench-FUaEWI\package.json
+Read C:\aas-bench\aas-bench-FUaEWI\slug.js
+Write C:\aas-bench\aas-bench-FUaEWI\slug.js
+Bash cat > "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-FUaEWI/de4a8a90-28e4-463a-b64a-295ed7aa6cea/scratchpad/t.mjs" <<'EOF' import assert from "no

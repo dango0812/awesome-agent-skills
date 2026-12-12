@@ -1,0 +1,29 @@
+Skill dispatch
+PowerShell Get-ChildItem -Force; Get-ChildItem .claude\skills\dispatch\library\slides; python --version; node --version; python -c "import pptx;print(pptx.__version__)"
+Glob **/*
+Glob *
+Read C:\aas-bench\aas-bench-vlkjvZ\.claude\skills\dispatch\library\slides.md
+Glob *.{md,pptx,potx,xlsx,csv,png,json}
+Read C:\aas-bench\aas-bench-vlkjvZ\notes.md
+Grep leadership|quarterly|update deck|review deck|임원
+PowerShell python -c "import pptx;print(pptx.__version__)"
+PowerShell [bool][type]::GetTypeFromProgID("PowerPoint.Application")
+Bash python -c "import pptx;print(pptx.__version__)"; node -e "try{require('pptxgenjs');console.log('pptxgenjs ok')}catch(e){console.log('no pptxgenjs')}"; ls "/c/Pr
+Read C:\aas-bench\aas-bench-vlkjvZ\.claude\skills\dispatch\library\work-writing\stakeholder-updates.md
+Grep Export|pywin32|BoundHeight|Quit|win32com
+Read C:\aas-bench\aas-bench-vlkjvZ\.claude\skills\dispatch\library\slides\automation.md
+Bash python -c "import win32com.client;print('pywin32 ok')"; tasklist //FI "IMAGENAME eq POWERPNT.EXE" | head -5; ls /c/aas-bench/aas-bench-vlkjvZ
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-vlkjvZ\cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d\scratchpad\build_deck.py
+Bash cd "/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-vlkjvZ/cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d/scratchpad" && python - <<'EOF' p='build_deck.py'; 
+Bash python - <<'EOF' from pptx import Presentation from pptx.util import Emu p = Presentation("C:/aas-bench/aas-bench-vlkjvZ/q3-review.pptx") W, H = p.slide_width, 
+Bash python - <<'EOF' from pptx import Presentation p = Presentation("C:/aas-bench/aas-bench-vlkjvZ/q3-review.pptx") W, H = p.slide_width, p.slide_height for i, s in
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-vlkjvZ\cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d\scratchpad\render.ps1
+PowerShell & "C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-vlkjvZ\cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d\scratchpad\render.ps1"
+Bash python - <<'EOF' import math from pptx import Presentation p = Presentation("C:/aas-bench/aas-bench-vlkjvZ/q3-review.pptx") for i, s in enumerate(p.slides, 1): 
+Bash cd "/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-vlkjvZ/cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d/scratchpad" && python - <<'EOF' p='build_deck.py'; 
+Bash python - <<'EOF' from pptx import Presentation p = Presentation("C:/aas-bench/aas-bench-vlkjvZ/q3-review.pptx") W, H = p.slide_width, p.slide_height; M=int(0.6*
+Bash cd "/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-vlkjvZ/cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d/scratchpad" && sed -i 's/x, 4.9, cw, 1.8,/x, 4.8, c
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01E4WWLM4FF89VygYSrfSJBd","tool_input":{"command":"Get-ChildItem -Force; Get-ChildItem .claude\\skills\\dispatch\\library\\slides; python --version; node --version; python -c \"import pptx;print(pptx.__version__)\"","description":"List project files, sl
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01EDnjBkDvhGedZgHK6cDF9s","tool_input":{"command":"python -c \"import pptx;print(pptx.__version__)\"","description":"Check python-pptx availability"}}
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_017LwETi3Fgg5T3G5vPmZze9","tool_input":{"command":"[bool][type]::GetTypeFromProgID(\"PowerPoint.Application\")","description":"Check whether PowerPoint is installed"}}
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_015RJGPpdhU94yBtfxBaGbWL","tool_input":{"command":"& \"C:\\Users\\LG\\AppData\\Local\\Temp\\claude\\C--aas-bench-aas-bench-vlkjvZ\\cf0b59c9-6f9f-437c-8bda-a0e56ad29d0d\\scratchpad\\render.ps1\"","timeout":180000,"description":"Render slides to PNG and c

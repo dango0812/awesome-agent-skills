@@ -1,0 +1,6 @@
+Skill dispatch
+Bash ls -la && ls .claude/skills/dispatch/library/seo && grep -i -E "audit|meta|title|canonical|schema" .claude/skills/dispatch/keywords.md | head -40
+Read C:\aas-bench\aas-bench-1pp3KH\page.html
+Read C:\aas-bench\aas-bench-1pp3KH\.claude\skills\dispatch\library\seo\audit-checklist.md
+Read C:\aas-bench\aas-bench-1pp3KH\.claude\skills\dispatch\library\seo\on-page.md
+Bash ls desk-1.jpg desk-2.jpg shop 2>&1; wc -c page.html

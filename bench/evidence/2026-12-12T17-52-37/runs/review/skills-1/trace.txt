@@ -1,0 +1,6 @@
+Skill dispatch
+Bash ls -la && wc -l changes.diff && cat .claude/skills/dispatch/library/code-review/*.md 2>/dev/null | head -150; ls .claude/skills/dispatch/library/code-review/
+Read C:\aas-bench\aas-bench-PZG7u2\changes.diff
+Grep sql injection|off by one|parameterized|pagination
+Read C:\aas-bench\aas-bench-PZG7u2\.claude\skills\dispatch\library\code-review\correctness-and-edge-cases.md
+Read C:\aas-bench\aas-bench-PZG7u2\.claude\skills\dispatch\library\code-review\security-checklist.md

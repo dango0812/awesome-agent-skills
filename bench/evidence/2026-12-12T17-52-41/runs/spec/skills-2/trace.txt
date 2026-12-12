@@ -1,0 +1,9 @@
+Skill dispatch
+Glob **/*
+Glob *
+PowerShell Get-ChildItem -Force | Select-Object Name, Length
+Read C:\aas-bench\aas-bench-luBNAf\README.md
+Read C:\aas-bench\aas-bench-luBNAf\duration.js
+Read C:\aas-bench\aas-bench-luBNAf\package.json
+Write C:\aas-bench\aas-bench-luBNAf\duration.js
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-luBNAf/258b6066-b515-4758-a592-eff507eb7930/scratchpad" && cat > check.mjs <<'EOF' import { par

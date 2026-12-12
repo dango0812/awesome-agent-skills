@@ -1,0 +1,6 @@
+Skill dispatch
+Glob **/*
+Glob *.html
+Read C:\aas-bench\aas-bench-w0DQcw\.claude\skills\dispatch\library\seo\on-page.md
+Read C:\aas-bench\aas-bench-w0DQcw\page.html
+Glob *.{jpg,jpeg,png,webp,txt,xml}

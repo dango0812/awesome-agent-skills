@@ -1,0 +1,9 @@
+Skill dispatch
+Bash ls -a && cat package.json && ls -R src test tests 2>/dev/null | head -50; cat CLAUDE.md AGENTS.md 2>/dev/null | head -50
+Bash for f in src/*.js test/*.js; do echo "=== $f"; cat -n "$f"; done; npm test 2>&1 | tail -80
+Bash sed -i 's/day === 6 || day === 7/day === 0 || day === 6/' src/dates.js && sed -i 's/i + size <= items.length/i < items.length/' src/list.js && sed -i 's/text.sl
+Grep failing test|float|money|currency|off by one|truncat
+Grep ^- (floating point|float|money|rounding|off by one|test fails|edge case|boundary)[^:]*:
+Read C:\aas-bench\aas-bench-k7VTdB\.claude\skills\dispatch\library\root-cause\wrong-output.md
+Read C:\aas-bench\aas-bench-k7VTdB\.claude\skills\dispatch\library\code-review\correctness-and-edge-cases.md
+Bash node -e 'Promise.all([import("./src/money.js"),import("./src/text.js")]).then(([m,t])=>{console.log(m.sum(["-0.005"]),m.sum([""]),m.sum(["abc"]));console.log(JS

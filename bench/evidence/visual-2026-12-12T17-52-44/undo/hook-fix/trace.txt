@@ -1,0 +1,47 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -path ./.claude -prune -o -type f -print | head -100
+Bash for f in index.html tsconfig.json vite.config.ts src/App.tsx src/main.tsx src/index.css src/data/products.ts; do echo "=== $f"; cat "$f"; done; ls node_modules 
+Bash cd /c/aas-bench/aas-visual-EaBkKX/.claude/skills/dispatch && grep -iE "toast|undo|dialog|modal|confirm" keywords.md | head -20
+Read C:\aas-bench\aas-visual-EaBkKX\.claude\skills\dispatch\library\ui-quality\popover-dialog-and-invokers.md
+Bash node --version; ls "/c/Program Files/Google/Chrome/Application/chrome.exe" "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" 2>&1
+Write C:\aas-bench\aas-visual-EaBkKX\src\products\format.ts
+Write C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ConfirmDeleteDialog.tsx
+Write C:\aas-bench\aas-visual-EaBkKX\src\products\UndoToasts.tsx
+Write C:\aas-bench\aas-visual-EaBkKX\src\products\ProductListPage.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ProductListPage.tsx
+Bash cd /c/aas-bench/aas-visual-EaBkKX && python - <<'EOF' import re p='src/products/UndoToasts.tsx' s=open(p,encoding='utf-8').read() s=s.replace("""  toasts: UndoT
+Bash sed -i 's/^export const UNDO_WINDOW_MS/const UNDO_WINDOW_MS/' src/products/UndoToasts.tsx && cat > src/App.tsx <<'EOF' import { ProductListPage } from './produc
+Bash npx vite --port 5181 --strictPort > "$TEMP/vite-5181.log" 2>&1 & sleep 4; curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5181/
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\e2e.mjs
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; mkdir -p "$S/shots"; cd "$S" && node e
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && sed -i "s|^const check = (n
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && sed -i "s|const enter = () 
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\e2e.mjs
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && node -e "const fs=require('
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && sed -i "s|^const sleep = |c
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\07-dialog-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\05-list-320.png
+Read C:\aas-bench\aas-visual-EaBkKX\src\products\ProductListPage.tsx
+Bash node - <<'EOF' const fs = require('fs'); const p = 'src/products/ProductListPage.tsx'; let s = fs.readFileSync(p, 'utf8'); const start = s.indexOf('          <t
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && node - <<'EOF' const fs = r
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad"; cd "$S" && sed -i "s|tbody tr td:nth-c
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\03-toast-1440.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\02-dialog-1440.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\06-longname-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\07-dialog-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\05-list-640.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\09-empty-1440.png
+Bash node - <<'EOF' const fs = require('fs'); const p = 'src/products/ProductListPage.tsx'; let s = fs.readFileSync(p, 'utf8'); const before = s; s = s.split(`      
+Read C:\aas-bench\aas-visual-EaBkKX\src\products\ProductListPage.tsx
+Edit C:\aas-bench\aas-visual-EaBkKX\src\products\ProductListPage.tsx
+Bash npx tsc --noEmit && echo TSC OK && S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-EaBkKX/bc599549-f25a-497c-84fc-972e0129269c/scratchpad" && c
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\08-toast-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-EaBkKX\bc599549-f25a-497c-84fc-972e0129269c\scratchpad\shots\06-longname-320.png
+Bash for p in $(netstat -ano | grep ":5181 .*LISTENING" | awk '{print $5}' | sort -u); do taskkill //F //PID $p //T; done; rm -rf "$TEMP"/cdp-* "$TEMP/vite-5181.log"
+Bash rm -rf dist && ls

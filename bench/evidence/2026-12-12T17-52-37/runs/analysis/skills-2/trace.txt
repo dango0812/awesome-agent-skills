@@ -1,0 +1,6 @@
+Skill dispatch
+Bash ls -la && wc -l orders.csv && head -5 orders.csv; grep -i "average\|aov\|paid\|status" .claude/skills/dispatch/keywords.md | head -20
+Read C:\aas-bench\aas-bench-ag7YHw\orders.csv
+Bash cd /c/aas-bench/aas-bench-ag7YHw/.claude/skills/dispatch && grep -i "duplicate\|dedup\|중복\|metric\|평균" keywords.md | head -15
+Grep (?i)duplicate|dedup|average|cleaning|csv
+Read C:\aas-bench\aas-bench-ag7YHw\.claude\skills\dispatch\library\data-analysis\data-quality-audit-and-cleaning.md

@@ -1,0 +1,8 @@
+pass  parts with and without spaces
+pass  decimals and rounding
+pass  a plain number counts as seconds
+pass  upper case units
+pass  a repeated unit is invalid
+pass  empty and missing input are invalid
+pass  negative numbers, unknown units and other text are invalid
+pass  tests were added

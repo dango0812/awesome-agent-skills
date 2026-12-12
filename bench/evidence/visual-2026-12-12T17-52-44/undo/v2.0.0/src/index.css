@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+
+  --color-canvas: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-ink: #1d1c1a;
+  --color-ink-muted: #5c5a55;
+  --color-line: #e2e0da;
+  --color-accent: #24584d;
+  --color-accent-hover: #1b463d;
+  --color-accent-on-ink: #a7dccd;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-danger-soft: #fdecea;
+
+  --animate-toast-in: toast-in 180ms ease-out;
+  --animate-countdown: countdown linear forwards;
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  dialog::backdrop {
+    background: rgb(29 28 26 / 0.45);
+  }
+}

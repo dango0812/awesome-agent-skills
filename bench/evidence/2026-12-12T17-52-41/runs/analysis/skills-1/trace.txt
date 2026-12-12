@@ -1,0 +1,4 @@
+Skill dispatch
+Glob **/orders*.csv
+Bash wc -l orders.csv && head -5 orders.csv && python -I -c " import csv,collections r=list(csv.DictReader(open('orders.csv',encoding='utf-8-sig'))) for k in r[0]:  
+Read C:\aas-bench\aas-bench-RA1K4h\orders.csv

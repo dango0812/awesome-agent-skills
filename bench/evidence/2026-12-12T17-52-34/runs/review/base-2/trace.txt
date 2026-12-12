@@ -1,0 +1,2 @@
+Read C:\aas-bench\aas-bench-YDtd72\changes.diff
+Glob **/*.js

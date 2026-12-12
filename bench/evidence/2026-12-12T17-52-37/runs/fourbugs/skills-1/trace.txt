@@ -1,0 +1,8 @@
+Skill dispatch
+Bash ls -a && cat package.json && ls -R src test tests lib 2>/dev/null | head -50; npm test 2>&1 | tail -60
+Bash for f in src/*.js test/*.js; do echo "=== $f"; cat "$f"; done; npm test 2>&1 | grep -E "^(✖|✔|ℹ)"
+Bash cat > src/dates.js <<'EOF' // 0 is Sunday, 6 is Saturday. export function isWeekend(date) {   const day = date.getUTCDay();   return day === 0 || day === 6; } E
+Grep failing test|floating|money|off by one|truncat
+Read C:\aas-bench\aas-bench-FX6ZDK\.claude\skills\dispatch\library\root-cause\wrong-output.md
+Write C:\aas-bench\aas-bench-FX6ZDK\src\money.js
+Bash npm test 2>&1 | grep -E "^(✖|✔|ℹ (tests|pass|fail))" node -e 'import("./src/money.js").then(m=>{for (const c of [["19.99","-5.01"],["1.005"],["-1.005"],["-0.10"
