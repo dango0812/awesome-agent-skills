@@ -1,11 +1,11 @@
 // Checks the two hooks of the plugin. The request hook must find the topic files a request needs from the raw request
 // text, stay quiet on requests no topic is about, and never fail the request. The topic gate must stop a file change
-// or the end of a request once when no topic file was opened, and never stop it twice.
+// once when no topic file was opened, never stop it twice, and never stop the end of a request.
 // Run with: npm test
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -112,13 +112,11 @@ test('a topic file opened for an earlier request does not count', () => {
   assert.notEqual(decide(pre, transcript(request('first task'), topic, result('text'), request('second task'))), null);
 });
 
-test('the gate stops the end of a request that used tools, but not a plain reply or a second stop', () => {
-  const worked = transcript(request('review this'), use('Read', { file_path: 'changes.diff' }), result('diff'));
-  assert.equal(decide(stop, worked).decision, 'block');
-  assert.match(decide(stop, worked).reason, /write the whole answer again in full/);
-  assert.equal(decide({ ...stop, stop_hook_active: true }, worked), null);
+test('the gate never stops the end of a request, even one that used tools without a topic', () => {
+  const worked = transcript(request('언제 끝나?'), use('Bash', { command: 'gh pr list' }), result('#41 merged'));
+  assert.equal(decide(stop, worked), null);
   assert.equal(decide(stop, transcript(request('thanks'))), null);
-  assert.equal(decide(stop, transcript(request('review this'), topic, result('text'))), null);
+  assert.equal(JSON.parse(readFileSync(new URL('../plugin/hooks/hooks.json', import.meta.url), 'utf8')).hooks.Stop, undefined);
 });
 
 test('the gate script lets the action through when it cannot read the transcript', () => {

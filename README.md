@@ -11,7 +11,7 @@ Get AI to do the work right the first time with one skill set, without having to
 - Handles code work from writing and testing to debugging, review and release.
 - Handles slides, Excel, Word, PDF, SEO, marketing copy, research, meeting notes and data analysis.
 - Applies only the skills that match the role and keywords of the request.
-- 24 skills at 11848 KB in total, with 809 topic files linked by English and Korean keywords.
+- 24 skills at 11847 KB in total, with 809 topic files linked by English and Korean keywords.
 
 ## Install
 
@@ -28,7 +28,7 @@ npx skills add dango0812/awesome-agent-skills -g
 /plugin install awesome-agent-skills@dango0812
 ```
 
-The plugin also turns on its hooks. One lists the topic files that fit each request. Another stops the first file change of a request once until a fitting topic file is open, and stops the end of a request once if no topic file was opened. A third reloads dispatch after a compaction. With `npx skills` in Claude Code, copy the `hooks` block of [plugin/hooks/hooks.json](plugin/hooks/hooks.json) into `.claude/settings.json` and replace `${CLAUDE_PLUGIN_ROOT}` with `${CLAUDE_PROJECT_DIR}/.claude`. For a global install, copy it into `~/.claude/settings.json` and put the full path of your home folder's `.claude` folder there instead.
+The plugin also turns on its hooks. One lists the topic files that fit each request. Another stops the first file change of a request once until a fitting topic file is open. A third reloads dispatch after a compaction. With `npx skills` in Claude Code, copy the `hooks` block of [plugin/hooks/hooks.json](plugin/hooks/hooks.json) into `.claude/settings.json` and replace `${CLAUDE_PLUGIN_ROOT}` with `${CLAUDE_PROJECT_DIR}/.claude`. For a global install, copy it into `~/.claude/settings.json` and put the full path of your home folder's `.claude` folder there instead.
 
 ## Skills
 

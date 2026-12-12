@@ -1,10 +1,10 @@
 // Holds the agent to step 1 of dispatch: the topic files for the kind of work are opened before the work changes
-// files. The check also runs when the work ends. Runs before Edit, Write, MultiEdit and NotebookEdit, and when the agent stops. It reads the session
-// transcript from the last request on. A change to a UI file needs a ui-quality topic, a change to other code needs a
-// topic from a code card, and any other change or the end of a request that used tools needs at least one topic.
-// When that is missing it stops the action once for that kind and says why. A second try of the same kind goes
-// through, so the agent is never stuck, and a reply that used no tools is never stopped. Any failure lets the action
-// through.
+// files. Runs before Edit, Write, MultiEdit and NotebookEdit. It reads the session transcript from the last request on.
+// A change to a UI file needs a ui-quality topic, a change to other code needs a topic from a code card, and any other
+// change needs at least one topic. When that is missing it stops the change once for that kind and says why. A second
+// try of the same kind goes through, so the agent is never stuck. Any failure lets the action through.
+// It no longer stops the end of a request: in real use that check fired on status replies and short answers, and
+// rewriting the whole answer cost time without a measured gain.
 
 import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -65,22 +65,11 @@ const has = (seen, cards) => (cards ? cards.some((c) => seen.cards.has(c)) : see
 
 const why = (k, file) => `[${MARK}: ${k.kind}] You are about to change ${k.what}${file ? ' (' + String(file).split(/[/\\]/).pop() + ')' : ''}, and no topic file for this kind of work has been opened for this request yet. Do step 1 of dispatch first: open ${k.open}, in full (paths are under the dispatch skill folder; the request hook listed candidates, and keywords.md finds more). Use what they say, then go on. If none fits, say so in one line and go on; this check will not stop this kind of change again for this request.`;
 
-const STOP = `[${MARK}: end] You are about to finish, and no topic file has been opened for this request yet. Do step 1 of dispatch first: open the topic files that fit this task, in full (paths are under the dispatch skill folder; the request hook listed candidates, and keywords.md finds more). If none fits, say so in one line.`;
-
-// At the end of a request the reader may see only the last reply, so the agent must write the whole answer again.
-const AGAIN = ' Your next reply replaces the one before it and may be the only one read, so write the whole answer again in full, with every finding and detail it had, changed by what the topic files add. Do not write only what changed.';
-
 export const decide = (input, transcript) => {
   const event = input.hook_event_name;
   // Inside a subagent the input carries agent_id, but transcript_path is still the main transcript, which holds none of the
   // subagent's own reads. The brief that launched it already holds the plan, so the gates are for the main agent only.
   if (input.agent_id || event === 'SubagentStop') return null;
-  if (event === 'Stop') {
-    if (input.stop_hook_active) return null;
-    const s = since(transcript);
-    if (s.cards.size || s.gated.size || s.tools === 0) return null;
-    return { decision: 'block', reason: STOP + AGAIN };
-  }
   if (event === 'PreToolUse') {
     const file = input.tool_input && (input.tool_input.file_path || input.tool_input.notebook_path);
     const k = kindOf(file, input.scratchpad_dir);
