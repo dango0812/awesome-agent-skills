@@ -70,6 +70,7 @@ Checked against react-hook-form v7 docs. A v8 is in beta; check the installed ve
 
 - `useForm({ resolver: zodResolver(schema), defaultValues })`, with `zodResolver` from `@hookform/resolvers/zod`. Give every field a default value; avoid `undefined`.
 - `mode` defaults to `'onSubmit'`, then re-validates on change. `mode: 'onTouched'` validates on first blur and then on every change. It is the closest built-in mode to the timing in [forms.md](forms.md), with one difference: once a field is touched, typing can show a new error, not only clear one.
+- Trap with `onTouched` and `onBlur`. Pressing the submit button takes focus from the field, the field validates on that blur and its error line appears, and everything below moves down. The button is no longer under the pointer when the press ends, so the first click submits nothing and focus never reaches the field. Reserve the height of the error line under each field (an empty slot with a fixed minimum height), or keep the default `onSubmit` mode. Tested on 2026-12-13 with react-hook-form 7.93: the same form passed with `onSubmit` and failed with `onTouched`.
 - `shouldFocusError` is on by default. On a failed submit it focuses the first field with an error, in `register` order, but only if the field's `ref` reaches a real DOM element. Custom inputs must pass `ref` through.
 - `handleSubmit(onValid)` runs `onValid` only after validation passes. `formState.isSubmitting` stays true until the promise from `onValid` settles, so return or await your work.
 - `handleSubmit` does not block a second submit by itself. Disable the button while submitting.
@@ -313,7 +314,7 @@ export function LoginForm() {
 3. The approach matches the decision table, and the choice is stated in the plan.
 4. Errors from the server show on the right field, and form-level errors in a live region.
 5. Every errored input has `aria-invalid` and `aria-describedby` pointing at visible error text.
-6. A failed submit focuses the first invalid field.
+6. A failed submit focuses the first invalid field on the first click, even when that click is what took focus from the field. With `onTouched` or `onBlur`, the error line has reserved space so the button does not move.
 7. The submit button is disabled while pending, and a double click submits once.
 8. A failed submit keeps every value except the password.
 9. Login errors do not reveal whether the account exists, and attempts are rate limited.
