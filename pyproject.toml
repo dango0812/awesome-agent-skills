@@ -4,7 +4,7 @@ build-backend = 'hatchling.build'
 
 [project]
 name = 'awesome-agent-skills'
-version = '1.0.0'
+version = '2.0.0'
 description = 'Many well-known AI skill sets, searched and merged into one.'
 readme = 'README.md'
 license = 'MIT'

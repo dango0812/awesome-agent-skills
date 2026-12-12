@@ -1,6 +1,6 @@
 {
   "name": "awesome-agent-skills",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Many well-known AI skill sets, searched and merged into one. Get work right the first time without visiting each of them, with the latest trends already applied.",
   "bin": {
     "awesome-agent-skills": "cli/install.js"
