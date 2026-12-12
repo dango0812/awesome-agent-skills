@@ -66,6 +66,9 @@ The folder `ui-quality/` holds the full working detail, listed with keywords in 
 - `ui-quality/react-patterns-and-composition.md`. When a component API grows messy.
 - `ui-quality/frontend-naming-and-types.md`. When naming components, props, hooks or files, or typing state.
 - `ui-quality/frontend-project-structure.md`. When deciding where a file or folder goes.
+- `ui-quality/nextjs-app-router-conventions.md`. When adding error, loading or not-found files, typing a page, or checking auth in a layout.
+- `ui-quality/tailwind-v4-theme-and-lint.md`. When adding or using a Tailwind theme token, or a class seems to do nothing.
+- `ui-quality/korean-ui-copy.md`. When writing or reviewing Korean buttons, errors, toasts or status lines.
 - `ui-quality/frontend-component-boundaries.md`. When creating, splitting or reusing components.
 - `ui-quality/frontend-state-management.md`. When client state is shared or a store is considered.
 - `ui-quality/frontend-server-state-and-data.md`. When a screen loads or changes server data.

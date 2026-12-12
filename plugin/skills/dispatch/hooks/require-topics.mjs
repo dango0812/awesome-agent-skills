@@ -15,9 +15,10 @@ const TOPIC = /library[/\\]+([a-z-]+)[/\\]+([a-z0-9-]+)[.]md/g;
 const CODE_CARDS = ['lean-code', 'code-review', 'test-first', 'root-cause', 'ui-quality', 'write-plan', 'verify-work', 'ship-it', 'experiment-loop', 'split-work'];
 
 // What a change to this file needs: which cards count, and what to tell the agent to open.
-export const kindOf = (file) => {
-  const f = String(file || '').toLowerCase();
-  if (/[/\\]\.claude[/\\]|[/\\](tmp|temp)[/\\]|^\/var\/folders\//.test(f)) return null;
+export const kindOf = (file, scratch) => {
+  const norm = (p) => String(p || '').toLowerCase().replace(/\\/g, '/');
+  const f = norm(file);
+  if (/\/\.claude\//.test(f) || (scratch && f.startsWith(norm(scratch)))) return null;
   if (/[.](tsx|jsx|vue|svelte|astro|css|scss|sass|less|html)$/.test(f)) {
     return { kind: 'ui', cards: ['ui-quality'], what: 'a UI file', open: 'the ui-quality topics that fit. For React or Next.js code that is at least frontend-engineering.md, react-patterns-and-composition.md, frontend-naming-and-types.md, frontend-component-boundaries.md and frontend-project-structure.md, plus the forms, state, data, motion or accessibility topics the change touches' };
   }
@@ -27,10 +28,13 @@ export const kindOf = (file) => {
   return { kind: 'any', cards: null, what: 'a file', open: 'the topic files that fit this task' };
 };
 
+// Only a line the person typed starts a request. Background task notifications, compaction summaries and local
+// commands such as /model are written as user lines too, and must not reset what the agent already did.
 const isRequest = (o) => {
-  if (o.type !== 'user' || o.isMeta || o.isSidechain || !o.message) return false;
+  if (o.type !== 'user' || o.isMeta || o.isSidechain || o.isCompactSummary || !o.message) return false;
+  if (o.origin && o.origin.kind && o.origin.kind !== 'human') return false;
   const c = o.message.content;
-  if (typeof c === 'string') return c.trim() !== '' && !c.startsWith('<command-') && !c.startsWith('<local-command');
+  if (typeof c === 'string') return c.trim() !== '' && !c.startsWith('<task-notification>') && !c.startsWith('<local-command');
   return Array.isArray(c) && c.length > 0 && !c.some((b) => b.type === 'tool_result');
 };
 
@@ -89,7 +93,7 @@ export const decide = (input, transcript) => {
   }
   if (event === 'PreToolUse') {
     const file = input.tool_input && (input.tool_input.file_path || input.tool_input.notebook_path);
-    const k = kindOf(file);
+    const k = kindOf(file, input.scratchpad_dir);
     if (!k) return null;
     const s = since(transcript);
     const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });

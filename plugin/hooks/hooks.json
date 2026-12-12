@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/find-topics.mjs\" || echo Before anything else, use the dispatch skill on this request and follow its work process.",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/find-topics.mjs\"",
             "timeout": 10
           }
         ]

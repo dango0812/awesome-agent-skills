@@ -192,3 +192,27 @@ test('the gates leave subagents alone, since the main transcript holds none of t
   assert.equal(decide({ ...pre, agent_id: 'a1', agent_type: 'general-purpose' }, bare), null);
   assert.equal(decide({ hook_event_name: 'SubagentStop', stop_hook_active: false }, bare), null);
 });
+
+test('a background task notification, a compaction summary or a local command does not start a new request', () => {
+  const ui = read('ui-quality', 'frontend-forms-engineering.md');
+  const note = line({ type: 'user', origin: { kind: 'task-notification' }, message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
+  const bare = line({ type: 'user', message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
+  const compact = line({ type: 'user', isCompactSummary: true, message: { role: 'user', content: 'This session is being continued...' } });
+  const local = line({ type: 'user', message: { role: 'user', content: '<local-command-stdout>model set</local-command-stdout>' } });
+  for (const mid of [note, bare, compact, local]) {
+    assert.equal(decide(edit('src/app/login/page.tsx'), transcript(request('build the login form'), ui, panel, mid)), null);
+  }
+});
+
+test('the gate covers temp folders but not the session scratchpad', () => {
+  assert.notEqual(kindOf('C:\\Users\\me\\AppData\\Local\\Temp\\bench-1\\src\\app.ts'), null);
+  assert.notEqual(kindOf('/tmp/bench-1/src/app.ts'), null);
+  assert.equal(kindOf('C:\\Users\\me\\AppData\\Local\\Temp\\claude\\s\\1\\scratchpad\\x.ts', 'C:\\Users\\me\\AppData\\Local\\Temp\\claude\\s\\1\\scratchpad'), null);
+  assert.equal(kindOf('C:/work/.claude/settings.json'), null);
+});
+
+test('a very long pasted prompt is ranked quickly', () => {
+  const start = Date.now();
+  rank('엑셀 피벗 테이블 '.repeat(100000), index);
+  assert.ok(Date.now() - start < 3000, 'took ' + (Date.now() - start) + ' ms');
+});

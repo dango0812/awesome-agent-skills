@@ -78,6 +78,8 @@ const CARDS = 2;
 const LIMIT = 6;
 
 export const rank = (prompt, index) => {
+  // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
+  prompt = String(prompt).slice(0, 8000);
   const query = [...new Set(tokens(prompt))];
   const text = plain(prompt);
   const N = index.docs.length;
