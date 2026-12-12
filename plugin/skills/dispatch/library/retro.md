@@ -9,7 +9,7 @@ Turns mistakes, corrections and lessons into lasting changes, and writes and tes
 - Fix each at the strongest level that fits. A check, then a tool or pointer, then a skill, then a line in the instruction file.
 - One lesson, one line, saying what to do, when and why. Edit the existing line instead of adding a second.
 - No new skill and no skill edit without first watching an agent fail at the task without it.
-- Show the user the proposed changes before writing to shared files.
+- Never change an instruction file such as `CLAUDE.md` or `AGENTS.md`, agent settings or another shared file on your own. Show the exact diff and apply it only after the person approves it.
 
 ## Topics
 
