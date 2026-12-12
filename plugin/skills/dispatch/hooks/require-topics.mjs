@@ -23,7 +23,7 @@ export const kindOf = (file, scratch) => {
   const f = norm(file);
   if (/\/\.claude\//.test(f) || (scratch && f.startsWith(norm(scratch)))) return null;
   if (/[.](tsx|jsx|vue|svelte|astro|css|scss|sass|less|html)$/.test(f)) {
-    return { kind: 'ui', cards: ['ui-quality'], what: 'a UI file', open: 'the ui-quality topics that fit. For React or Next.js code that is at least frontend-engineering.md, react-patterns-and-composition.md, frontend-naming-and-types.md, frontend-component-boundaries.md and frontend-project-structure.md, plus the forms, state, data, motion or accessibility topics the change touches' };
+    return { kind: 'ui', cards: ['ui-quality'], what: 'a UI file', open: 'the one to three ui-quality topics that fit this change best, such as the forms, state, data, table, dialog, motion or accessibility topic it touches, or frontend-engineering.md for React or Next.js structure' };
   }
   if (/[.](ts|mts|cts|js|mjs|cjs|py|go|rs|java|kt|rb|php|cs|swift|sql|sh|ps1)$/.test(f)) {
     return { kind: 'code', cards: CODE_CARDS, what: 'a code file', open: 'the topics of the code cards that fit this change, such as lean-code, test-first, root-cause or code-review, and the ui-quality or backend topics when the code serves them' };
@@ -41,24 +41,27 @@ const isRequest = (o) => {
   return Array.isArray(c) && c.length > 0 && !c.some((b) => b.type === 'tool_result');
 };
 
-// Looks at the transcript from the last request on: which cards had a topic file opened, were tools used,
-// and which kinds of change the gate already stopped once.
+// Looks back through the session to the last compaction: which cards had a topic file opened. A file read for an
+// earlier request is still in the context, so asking for it again would only pay for it twice. Tool use and the kinds
+// of change the gate already stopped once count from the last request on.
 export const since = (text) => {
   const lines = text.split('\n');
   const seen = { cards: new Set(), tools: 0, gated: new Set() };
+  let current = true;
   for (let i = lines.length - 1; i >= 0; i--) {
     if (!lines[i].startsWith('{')) continue;
     let o;
     try { o = JSON.parse(lines[i]); } catch { continue; }
-    if (isRequest(o)) break;
+    if (o.isCompactSummary || (o.type === 'system' && o.subtype === 'compact_boundary')) break;
+    if (isRequest(o)) { current = false; continue; }
     if (o.isSidechain || !o.message || !Array.isArray(o.message.content)) continue;
     for (const b of o.message.content) {
       if (b.type === 'tool_use') {
-        seen.tools++;
+        if (current) seen.tools++;
         // A topic path written into a subagent brief is not a topic the agent itself has read.
         if (b.name !== 'Agent' && b.name !== 'Task') for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
       }
-      if (b.type === 'tool_result') for (const m of JSON.stringify(b.content || '').matchAll(/dispatch topic gate: ([a-z]+)/g)) seen.gated.add(m[1]);
+      if (b.type === 'tool_result' && current) for (const m of JSON.stringify(b.content || '').matchAll(/dispatch topic gate: ([a-z]+)/g)) seen.gated.add(m[1]);
     }
   }
   return seen;

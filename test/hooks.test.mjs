@@ -111,8 +111,11 @@ test('the gate lets a file change through once a topic file was opened', () => {
   assert.equal(decide(pre, transcript(request('fix the bug'), panel, use('Bash', { command: 'cat .claude/skills/dispatch/library/code-review/review-procedure.md' }), result('text'))), null);
 });
 
-test('a topic file opened for an earlier request does not count', () => {
-  assert.notEqual(decide(pre, transcript(request('first task'), topic, result('text'), request('second task'))), null);
+test('a topic file opened for an earlier request still counts, until a compaction', () => {
+  assert.equal(decide(pre, transcript(request('first task'), topic, result('text'), request('second task'))), null);
+  const compacted = line({ type: 'user', isCompactSummary: true, message: { role: 'user', content: 'summary' } });
+  const carried = line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch' }] } });
+  assert.notEqual(decide(pre, transcript(request('first task'), topic, result('text'), compacted, carried, request('second task'))), null);
 });
 
 test('the gate never stops the end of a request, even one that used tools without a topic', () => {
@@ -140,7 +143,7 @@ test('each kind of file needs a topic of its own kind', () => {
   assert.equal(kindOf('C:\\Users\\me\\.claude\\projects\\x\\memory\\note.md'), null);
   const leanOnly = transcript(request('build the login form'), read('lean-code', 'simplification.md'), panel, result('text'));
   assert.equal(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecision, 'deny');
-  assert.match(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecisionReason, /frontend-naming-and-types[.]md/);
+  assert.match(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecisionReason, /one to three ui-quality topics/);
   assert.equal(decide(edit('src/lib/auth.ts'), leanOnly), null);
   const ui = transcript(request('build the login form'), read('ui-quality', 'forms.md'), panel, result('text'));
   assert.equal(decide(edit('src/app/login/login-form.tsx'), ui), null);
@@ -193,7 +196,7 @@ test('the gates leave subagents alone, since the main transcript holds none of t
   assert.equal(decide({ hook_event_name: 'SubagentStop', stop_hook_active: false }, bare), null);
 });
 
-test('a background task notification, a compaction summary or a local command does not start a new request', () => {
+test('a background task notification or a local command does not start a new request, and a compaction asks for the topic again', () => {
   const ui = read('ui-quality', 'frontend-forms-engineering.md');
   const note = line({ type: 'user', origin: { kind: 'task-notification' }, message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
   const bare = line({ type: 'user', message: { role: 'user', content: '<task-notification>agent done</task-notification>' } });
@@ -201,9 +204,11 @@ test('a background task notification, a compaction summary or a local command do
   // Claude Code carries an invoked skill across a compaction, right after the summary.
   const compact2 = compact + '\n' + line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch' }] } });
   const local = line({ type: 'user', message: { role: 'user', content: '<local-command-stdout>model set</local-command-stdout>' } });
-  for (const mid of [note, bare, compact2, local]) {
+  for (const mid of [note, bare, local]) {
     assert.equal(decide(edit('src/app/login/page.tsx'), transcript(request('build the login form'), ui, panel, mid)), null);
   }
+  // After a compaction the topic text is gone from the context, so it has to be opened again, but the skill carried over.
+  assert.match(decide(edit('src/app/login/page.tsx'), transcript(request('build the login form'), ui, panel, compact2)).hookSpecificOutput.permissionDecisionReason, /topic gate: ui/);
 });
 
 test('the gate covers temp folders but not the session scratchpad', () => {

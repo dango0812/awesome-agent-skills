@@ -75,7 +75,7 @@ const PHRASE = 4;
 const MIN = 12;
 const KEEP = 0.45;
 const CARDS = 2;
-const LIMIT = 6;
+const LIMIT = 3;
 
 export const rank = (prompt, index) => {
   // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
