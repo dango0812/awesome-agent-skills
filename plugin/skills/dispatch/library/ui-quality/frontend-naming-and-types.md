@@ -30,7 +30,7 @@ Name components in PascalCase with a noun that says what it renders. React treat
 - Prefix with the domain, then the role. `OrderSummary`, `OrderSummaryRow`, `CheckoutForm`.
 - Name variants explicitly instead of adding mode props. `ThreadComposer` and `EditComposer` beat one `Composer` with `isThread` and `isEditing`. See [react-patterns-and-composition.md](react-patterns-and-composition.md).
 - Do not suffix with the implementation (`UserCardContainer`, `UserCardStyled`, `UserCardComponent`). If you split a data part from a view part, name them by role, such as `UserCard` and `UserCardView`, and only when both exist.
-- Next.js special files keep their fixed names (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `route.ts`) and need a default export. Give the default export a real name anyway, `export default function OrderDetailPage()`, so stack traces and React DevTools show something useful.
+- Next.js special files keep their fixed names. Component files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`) need a default export. Give it a real name anyway, `export default function OrderDetailPage()`, so stack traces and React DevTools show something useful. `route.ts` has no default export; it exports functions named after HTTP methods (see the route handler section below).
 
 ## Props types
 
@@ -61,14 +61,23 @@ The TypeScript handbook says the two are mostly interchangeable. The real differ
 
 Extending works with both. `type ButtonProps = ComponentProps<'button'> & { variant: Variant }` and `interface ButtonProps extends ComponentProps<'button'> { variant: Variant }` mean the same thing for callers.
 
+Some examples in [react-patterns-and-composition.md](react-patterns-and-composition.md) use `interface` for context contracts and props. That is the same choice made the other way. What matters is one rule per repo, not which keyword wins.
+
 ## Extending native element props
 
 When a component wraps one native element, accept the element's props so callers can pass `id`, `aria-*`, `disabled` and handlers without you listing them.
 
 ```tsx
 import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils'; // clsx plus tailwind-merge, see frontend-component-boundaries.md
 
 type ButtonVariant = 'primary' | 'secondary' | 'danger';
+
+const buttonVariants = {
+  primary: 'bg-blue-600 text-white',
+  secondary: 'bg-gray-100 text-gray-900',
+  danger: 'bg-red-600 text-white',
+} satisfies Record<ButtonVariant, string>;
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: ButtonVariant;
@@ -82,7 +91,7 @@ export function Button({ variant = 'primary', isLoading = false, disabled, class
       {...rest}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      className={cn(buttonVariants[variant], className)} // cn merges class names
+      className={cn(buttonVariants[variant], className)}
     />
   );
 }
@@ -151,7 +160,7 @@ The exceptions are native attribute names. Keep `disabled`, `checked`, `required
 
 ## File names
 
-- Use kebab-case for files and folders. `order-summary.tsx`, `use-order-filters.ts`, `format-price.ts`. Next.js special files are already lowercase, and kebab-case avoids case-only renames that break on case-insensitive file systems such as the default macOS and Windows setups.
+- Use kebab-case for files and folders. `order-summary.tsx`, `use-order-filters.ts`, `format-price.ts`. Next.js special files are already lowercase, and kebab-case avoids case-only renames that break on case-insensitive file systems such as the default macOS and Windows setups. If the repo already names component files in PascalCase (`OrderSummary.tsx`, as some examples in [components-and-states.md](components-and-states.md) do), follow the repo instead of mixing both.
 - One exported component per file. The file name is the export name in kebab-case, so `order-summary.tsx` exports `OrderSummary`. Small helpers used only in that file stay in it and are not exported.
 - A hook file is named after the hook. `use-order-filters.ts` exports `useOrderFilters`.
 - Prefer named exports outside Next.js special files. A named export keeps the same name at every import, and editors can rename it everywhere at once.
@@ -161,7 +170,7 @@ The exceptions are native attribute names. Keep `disabled`, `checked`, `required
 
 Do not model one request with several booleans. `isLoading`, `isError` and `data` can be true, true and set at the same time, which the UI was never designed for. Use one `status` field and attach data only to the state that has it.
 
-```ts
+```tsx
 type OrderListState =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -211,11 +220,11 @@ const statusLabels = {
   paid: '결제 완료',
   shipped: '배송 중',
   cancelled: '취소됨',
-} satisfies Record<OrderStatus, string>;
-// A missing or misspelled status is an error, and statusLabels.paid stays a string literal type.
+} as const satisfies Record<OrderStatus, string>;
+// A missing or misspelled status is an error, and with as const statusLabels.paid has the type '결제 완료'.
 ```
 
-Use `satisfies` for config maps, route tables and label maps. Use a plain annotation (`const x: T = ...`) when you want the wider type on purpose.
+Use `satisfies` for config maps, route tables and label maps. Without `as const`, `satisfies` still checks the keys, but string values widen to `string`. Use a plain annotation (`const x: T = ...`) when you want the wider type on purpose.
 
 ## Types from zod schemas
 
@@ -270,19 +279,26 @@ try {
 ```ts
 'use server';
 
+import * as z from 'zod';
+import { auth } from '@/lib/auth';
+import { db } from '@/lib/db';
+import { createPostSchema, type CreatePostValues } from './_lib/post-schema';
+
 type CreatePostResult =
-  | { status: 'success'; postId: string }
-  | { status: 'error'; fieldErrors: Partial<Record<keyof CreatePostValues, string[]>> };
+  | { ok: true; postId: string }
+  | { ok: false; fieldErrors: Partial<Record<keyof CreatePostValues, string[]>> };
 
 export async function createPost(_prev: CreatePostResult | null, formData: FormData): Promise<CreatePostResult> {
   const session = await auth();
   if (!session?.user) throw new Error('Unauthorized');
   const parsed = createPostSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { status: 'error', fieldErrors: z.flattenError(parsed.error).fieldErrors };
+  if (!parsed.success) return { ok: false, fieldErrors: z.flattenError(parsed.error).fieldErrors };
   const post = await db.post.create({ data: { ...parsed.data, authorId: session.user.id } });
-  return { status: 'success', postId: post.id };
+  return { ok: true, postId: post.id };
 }
 ```
+
+The `ok` discriminant matches the action examples in [frontend-server-state-and-data.md](frontend-server-state-and-data.md). Pick one discriminant name (`ok` or `status`) for action results across the repo.
 
 - Server actions are reachable by direct POST requests, so check authentication and authorization inside every action, as above.
 - Route handlers live in `route.ts`, and their exported functions must be named after the HTTP method, such as `GET` and `POST`. The folder path names the resource, so `app/api/orders/[orderId]/route.ts` handles one order. Name the folder with nouns, not verbs (`api/orders`, not `api/get-orders`).

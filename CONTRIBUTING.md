@@ -30,7 +30,7 @@ Only `dispatch` is a skill. Everything else is a card in `plugin/skills/dispatch
 6. Run `npm test`. It checks that the cards, the pick table and the skill lists carry the same names, and that the skill count and size in the readmes are current.
 7. Say in the PR which sets and skills the change was merged from.
 
-Keep only Markdown, JSON and images in the `plugin` folder. The one exception is a hook script in `plugin/skills/dispatch/hooks`, such as `find-topics.mjs`, which finds the topic files that best match each request, or `require-topics.mjs`, which asks once for a topic file that fits the kind of file before a change, and for any topic before the end of a request. They live in the skill folder so an install that copies only the skill gets them too, and `plugin/hooks/hooks.json` points at them. A hook script must run with plain Node, let the request go on when it fails, and have a test in `test/`.
+Keep only Markdown, JSON and images in the `plugin` folder. The one exception is a hook script in `plugin/skills/dispatch/hooks`, such as `find-topics.mjs`, which finds the topic files that best match each request, or `require-topics.mjs`, which asks once for a topic file that fits the kind of file before a change, for the panel seats to run as subagents, and for any topic before the end of a request. They live in the skill folder so an install that copies only the skill gets them too, and `plugin/hooks/hooks.json` points at them. A hook script must run with plain Node, let the request go on when it fails, and have a test in `test/`.
 
 ## Pull request description
 

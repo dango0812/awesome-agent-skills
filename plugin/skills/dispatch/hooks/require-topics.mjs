@@ -6,8 +6,7 @@
 // through, so the agent is never stuck, and a reply that used no tools is never stopped. Any failure lets the action
 // through.
 
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const MARK = 'dispatch topic gate';
@@ -18,7 +17,7 @@ const CODE_CARDS = ['lean-code', 'code-review', 'test-first', 'root-cause', 'ui-
 // What a change to this file needs: which cards count, and what to tell the agent to open.
 export const kindOf = (file) => {
   const f = String(file || '').toLowerCase();
-  if (/[/\\]\.claude[/\\]|[/\\](tmp|temp)[/\\]/.test(f)) return null;
+  if (/[/\\]\.claude[/\\]|[/\\](tmp|temp)[/\\]|^\/var\/folders\//.test(f)) return null;
   if (/[.](tsx|jsx|vue|svelte|astro|css|scss|sass|less|html)$/.test(f)) {
     return { kind: 'ui', cards: ['ui-quality'], what: 'a UI file', open: 'the ui-quality topics that fit. For React or Next.js code that is at least frontend-engineering.md, react-patterns-and-composition.md, frontend-naming-and-types.md, frontend-component-boundaries.md and frontend-project-structure.md, plus the forms, state, data, motion or accessibility topics the change touches' };
   }
@@ -56,7 +55,8 @@ export const since = (text) => {
           perReply.set(id, (perReply.get(id) || 0) + 1);
           seen.agents = Math.max(seen.agents, perReply.get(id));
         }
-        for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
+        // A topic path written into a subagent brief is not a topic the agent itself has read.
+        if (b.name !== 'Agent' && b.name !== 'Task') for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
       }
       if (b.type === 'tool_result') for (const m of JSON.stringify(b.content || '').matchAll(/dispatch topic gate: ([a-z]+)/g)) seen.gated.add(m[1]);
     }
@@ -78,7 +78,10 @@ const AGAIN = ' Your next reply replaces the one before it and may be the only o
 
 export const decide = (input, transcript) => {
   const event = input.hook_event_name;
-  if (event === 'Stop' || event === 'SubagentStop') {
+  // Inside a subagent the input carries agent_id, but transcript_path is still the main transcript, which holds none of the
+  // subagent's own reads. The brief that launched it already holds the plan, so the gates are for the main agent only.
+  if (input.agent_id || event === 'SubagentStop') return null;
+  if (event === 'Stop') {
     if (input.stop_hook_active) return null;
     const s = since(transcript);
     if (s.cards.size || s.gated.size || s.tools === 0) return null;
@@ -98,7 +101,10 @@ export const decide = (input, transcript) => {
   return null;
 };
 
-if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
+// npx skills links the skill folder by default. Node resolves the link for import.meta.url but not for argv[1], so compare real paths.
+const isMain = () => { try { return realpathSync(process.argv[1]).toLowerCase() === realpathSync(fileURLToPath(import.meta.url)).toLowerCase(); } catch { return false; } };
+
+if (process.argv[1] && isMain()) {
   let raw = '';
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', (d) => { raw += d; });

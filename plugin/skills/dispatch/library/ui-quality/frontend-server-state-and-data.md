@@ -73,19 +73,19 @@ A Server Action is a function marked `'use server'`. Call it from `<form action>
 ```ts
 // app/posts/actions.ts
 'use server';
-import { z } from 'zod';
+import * as z from 'zod';
 import { updateTag } from 'next/cache';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 
-const NewPost = z.object({ title: z.string().trim().min(1).max(200) });
+const newPostSchema = z.object({ title: z.string().trim().min(1).max(200) });
 export type NewPostResult = { ok: true; id: string } | { ok: false; error: string } | null;
 
 export async function createPost(_prev: NewPostResult, formData: FormData): Promise<NewPostResult> {
   const session = await auth();
   if (!session?.user) return { ok: false, error: 'Sign in to post.' };
 
-  const parsed = NewPost.safeParse({ title: formData.get('title') });
+  const parsed = newPostSchema.safeParse({ title: formData.get('title') });
   if (!parsed.success) return { ok: false, error: 'Enter a title up to 200 characters.' };
 
   const post = await db.post.create({ data: { title: parsed.data.title, authorId: session.user.id } });
@@ -201,7 +201,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ```
 
 - The often-seen `useState(() => new QueryClient())` is safe only when a `Suspense` boundary sits between it and anything that suspends. Without one, React throws the client away on the first render. The module-level browser client avoids that.
-- `environmentManager` exists in recent v5 releases. On older v5 versions, use `isServer` from the same package, or `typeof window === 'undefined'`.
+- `environmentManager` exists in recent v5 releases, where the old `isServer` boolean export is deprecated. On older v5 versions, use `if (isServer)` from the same package, or `typeof window === 'undefined'`, as the Next.js TanStack Query guide does.
 - Know the defaults. Data is stale at once (`staleTime` 0), stale queries refetch on mount, window focus and reconnect, inactive data is dropped after 5 minutes (`gcTime`), and failures retry 3 times with backoff. Raise `staleTime` per query instead of turning refetching off everywhere.
 
 ### Query keys and queryOptions
@@ -211,11 +211,11 @@ The key is the cache identity. It must contain every input the query function us
 ```ts
 // features/todos/queries.ts
 import { queryOptions } from '@tanstack/react-query';
-import { z } from 'zod';
+import * as z from 'zod';
 import { fetchJson } from '@/lib/fetch-json';
 
-export const Todo = z.object({ id: z.string(), title: z.string(), done: z.boolean() });
-export type Todo = z.infer<typeof Todo>;
+export const todoSchema = z.object({ id: z.string(), title: z.string(), done: z.boolean() });
+export type Todo = z.infer<typeof todoSchema>;
 type Filter = { status: 'all' | 'open' | 'done' };
 
 export const todoKeys = {
@@ -229,13 +229,13 @@ export const todoQueries = {
   list: (f: Filter) =>
     queryOptions({
       queryKey: todoKeys.list(f),
-      queryFn: ({ signal }) => fetchJson(`/api/todos?status=${f.status}`, z.array(Todo), { signal }),
+      queryFn: ({ signal }) => fetchJson(`/api/todos?status=${f.status}`, z.array(todoSchema), { signal }),
       staleTime: 30 * 1000,
     }),
   detail: (id: string) =>
     queryOptions({
       queryKey: todoKeys.detail(id),
-      queryFn: ({ signal }) => fetchJson(`/api/todos/${encodeURIComponent(id)}`, Todo, { signal }),
+      queryFn: ({ signal }) => fetchJson(`/api/todos/${encodeURIComponent(id)}`, todoSchema, { signal }),
     }),
 };
 ```
@@ -294,13 +294,13 @@ After a successful write, invalidate the keys whose data changed. For an optimis
 ```tsx
 import { useMutation } from '@tanstack/react-query';
 import { fetchJson } from '@/lib/fetch-json';
-import { Todo, todoKeys } from './queries';
+import { todoKeys, todoSchema, type Todo } from './queries';
 
 export function useToggleTodo(filter: { status: 'all' | 'open' | 'done' }) {
   const key = todoKeys.list(filter);
   return useMutation({
     mutationFn: (todo: Todo) =>
-      fetchJson(`/api/todos/${todo.id}`, Todo, { method: 'PATCH', body: JSON.stringify({ done: !todo.done }) }),
+      fetchJson(`/api/todos/${todo.id}`, todoSchema, { method: 'PATCH', body: JSON.stringify({ done: !todo.done }) }),
     onMutate: async (todo, ctx) => {
       await ctx.client.cancelQueries({ queryKey: key });
       const previous = ctx.client.getQueryData<Todo[]>(key);
@@ -331,7 +331,7 @@ A bare `fetch` resolves on 404 and 500, and `res.json()` returns `any`. Wrap it 
 
 ```ts
 // lib/fetch-json.ts
-import { z } from 'zod';
+import * as z from 'zod';
 
 export class HttpError extends Error {
   readonly status: number;

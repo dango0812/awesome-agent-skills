@@ -2,8 +2,8 @@
 // and tells the agent which files fit best, so finding them does not depend on the agent remembering to search.
 // Reads the hook input as JSON on stdin and prints plain text, which Claude Code adds to the context.
 
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -112,7 +112,10 @@ export const message = (prompt, index) => {
   ].join('\n');
 };
 
-if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
+// npx skills links the skill folder by default. Node resolves the link for import.meta.url but not for argv[1], so compare real paths.
+const isMain = () => { try { return realpathSync(process.argv[1]).toLowerCase() === realpathSync(fileURLToPath(import.meta.url)).toLowerCase(); } catch { return false; } };
+
+if (process.argv[1] && isMain()) {
   let input = '';
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', (d) => { input += d; });

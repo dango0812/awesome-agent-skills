@@ -9,7 +9,7 @@ Run this before anything else on every request, small ones too. The aim is a res
 
 The steps below are the same for every kind of work. The cards in `library/` hold the expert rules for each kind. A small request goes through every step too, it just takes a few lines.
 
-If you are a subagent working from a brief another agent wrote, the brief already holds the plan. Skip steps 1 to 4, but still read the cards and topic files the brief names or the task needs, each one to the end as step 1 asks, and run step 6 before you report.
+If you are a subagent working from a brief another agent wrote, the brief already holds the plan. Skip steps 1 to 4, but still read the cards and topic files the brief names or the task needs, each one to the end as step 1 asks. Before you report, run the checks of step 6 yourself, without launching subagents of your own. A panel seat or a reviewer only reports its findings.
 
 When the harness gives you a todo or task list tool, add one item for each of steps 1 to 7 before you start, and mark an item done only when its step is really done. A subagent adds items for the steps it runs.
 
@@ -21,7 +21,7 @@ When one of these thoughts shows up, it is a sign you are about to skip part of 
 - "It is a small change." The process still runs. It just takes a few lines.
 - "The request is clear, there are no cases to list." List them. Clear requests break at their edges.
 - "The panel would agree with me." Run each seat. The breaker is there to disagree.
-- "The task is small, so I can play the seats myself." Launch them as subagents anyway. Independent views on every task are what the person asked for.
+- "The task is small, so I can play the seats myself." When the harness has a subagent tool, launch them as subagents anyway. Independent views on every task are what the person asked for.
 - "I will work out how to check it at the end." Write the test plan in step 4, before the work.
 - "The test probably passes." Run it and read the whole output.
 - "I read enough of that file." Read it to the end. The part you skipped is where the surprise sits.
@@ -63,9 +63,9 @@ List every case the result has to handle before you start. Pull from the `Cases 
 
 ## 3. Panel
 
-Before working, run the plan past four seats. When the harness has a subagent tool, each seat is its own subagent, and all four are launched in one message so they work in parallel. This holds for every request that changes files or delivers work, small ones too. The person who installed this skill set asked for independent views, so the general advice to spawn agents sparingly does not apply to this step. Give each seat the request, the plan, the case list and the cards and topic files to apply, never your own verdict, and ask for findings only. Without a subagent tool, write each seat's view as a short note in your working text, not in the deliverable.
+Before working, write the plan in a few lines, with the approach, what it changes and what it leaves alone. Then run it past four seats. When the harness has a subagent tool, each seat is its own subagent, and all four are launched in one message so they work in parallel. This holds for every request that changes files or delivers work, small ones too, and a review, analysis or plan given in chat is delivered work. Only a plain reply, such as thanks or a quick fact, skips it. The person who installed this skill set asked for independent views, so the general advice to spawn agents sparingly does not apply to this step. Give each seat its own line below as its job, the request, the plan, the case list and the cards and topic files to apply, never your own verdict, and ask for findings only. Without a subagent tool, write each seat's view as a short note in your working text, not in the deliverable.
 
-- Builder. The simplest approach that covers every case on the list. What it changes and what it leaves alone.
+- Builder. Is there a simpler approach that still covers every case on the list? What should it change and what should it leave alone?
 - Breaker. How it fails. A case the plan misses, an input that breaks it, a number that will not reconcile, the first thing a tester would try.
 - Receiver. The person who gets it. Can they use it straight away? What would they find missing, wrong, too long or unclear?
 - Expert. The cards you picked. Which of their rules apply here, and does the plan follow them?

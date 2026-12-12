@@ -17,7 +17,7 @@ Keywords: project structure, folder structure, app router, colocation, private f
 Next.js does not force a layout. Its docs list three styles (everything outside `app`, shared folders inside `app`, or split by feature and route) and say to pick one and stay consistent. This file picks one for you.
 
 1. Code that one route uses lives next to that route, in private folders such as `_components`.
-2. Code that two or more routes really use moves up to `src/components`, `src/hooks` or `src/lib`.
+2. Code that two or more routes really use moves up to the lowest folder they share, which is `src/components`, `src/hooks` or `src/lib` when the routes are far apart.
 3. Nothing is written for a caller that does not exist yet.
 
 Why. Colocated code is easy to find, easy to delete with its route, and its blast radius is obvious. Shared folders are for code with several real callers, because every shared file is a contract that each caller depends on.
@@ -83,7 +83,7 @@ Why. Colocated code is easy to find, easy to delete with its route, and its blas
         └── format-price.test.ts
 ```
 
-Read it like this. `orders/_components/order-table.tsx` is used only by the orders page, so it sits there. `components/ui/button.tsx` exists because several routes render buttons today. `lib/db.ts` is server code that many routes call. `.env.example`, `next.config.ts` and `public/` stay at the project root even with a `src` folder, as the Next.js docs require. `proxy.ts` (called `middleware.ts` before Next.js 16) goes inside `src` when you use `src`.
+Read it like this. `orders/_components/order-table.tsx` is used only by the orders page, so it sits there. `components/ui/button.tsx` exists because several routes render buttons today. `lib/db.ts` is server code that many routes call. `next.config.ts`, `tsconfig.json`, `public/` and the `.env*` files stay at the project root even with a `src` folder, as the Next.js `src` folder docs require. `.env.example` is not read by Next.js; it sits at the root next to the real `.env` files by convention. `proxy.ts` (called `middleware.ts` before Next.js 16) goes inside `src` when you use `src`.
 
 ## Private folders
 
@@ -115,7 +115,7 @@ Watch for these.
 Move code to a shared folder when a second real caller exists, not before.
 
 - One caller. Keep it in the route's private folder.
-- Second caller appears. Move the file (do not copy it) to `src/components`, `src/hooks` or `src/lib`, and update both imports. Keep it as simple as both callers need.
+- Second caller appears. Move the file (do not copy it) to the lowest folder both callers share, and update both imports. For two routes in one group that is the group's private folder, such as `(app)/_components`. For callers far apart in the tree it is `src/components`, `src/hooks` or `src/lib`. Keep it as simple as both callers need.
 - Similar but not identical code in three places. Now look for the shared shape and extract it (the rule of three). With only two examples you usually guess the wrong abstraction.
 
 Where it goes when it moves.
@@ -134,6 +134,8 @@ Do not pre-build primitives. A `components/ui` folder with `Card`, `Badge`, `Tab
 A type folder groups by kind (`components/`, `hooks/`, `utils/`). A feature folder groups by product area (`orders/`, `billing/`). In the App Router the route tree already gives you feature folders, so colocated private folders are the feature folder. Use type folders only for truly shared code at `src/`.
 
 If one domain is used by many routes that are far apart in the tree (for example billing code used in settings, checkout and admin), a `src/features/billing/` folder with its own `components`, `lib` and `hooks` is reasonable. Do not create `features/` until that happens.
+
+[frontend-engineering.md](frontend-engineering.md) shows a general tree with `components/features/`. That is the framework-neutral overview. In a Next.js App Router project, this file's colocated layout is the default, and the project's existing layout beats both.
 
 ## Keep server code out of the client bundle
 

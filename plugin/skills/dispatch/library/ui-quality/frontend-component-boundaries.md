@@ -16,7 +16,7 @@ Keywords: component split, reusable component, component boundaries, use client,
 
 1. One component per file. The file name matches the component (`login-form.tsx` exports `LoginForm`, or whatever casing the project already uses). A private helper of a few lines that only this file uses may stay, until it grows or gets a second caller.
 2. Each file has one clear job. Split by responsibility, not by line count.
-3. Extract a component when a second real caller appears. Promote it to shared UI on the third.
+3. Extract a shared component when a second real caller appears, and move it to the lowest folder both callers share (see [frontend-project-structure.md](frontend-project-structure.md)).
 4. Start page-local, then promote. New components live next to the route that uses them.
 5. Search before you write. The component you need may already exist.
 6. Keep `'use client'` at the leaves. Pages and layouts stay Server Components where they can.
@@ -39,17 +39,17 @@ How to split by responsibility.
 | What you find | Where it goes |
 | --- | --- |
 | A distinct region of the screen | Its own component file, rendered by the parent |
-| Stateful logic (fetch, subscribe, derived values, handlers) | A custom hook, `use-orders.ts`, next to the component |
+| Stateful logic (fetch, subscribe, derived values, handlers) | A custom hook, `use-orders.ts`, in the route's `_hooks` folder |
 | Pure data shaping (sort, group, format) | A plain function in a `.ts` file, tested without React |
-| A validation schema | Its own `schema.ts`, shared by client and server (see [frontend-forms-engineering.md](frontend-forms-engineering.md)) |
+| A validation schema | Its own file in the route's `_lib`, such as `order-schema.ts`, shared by client and server (see [frontend-forms-engineering.md](frontend-forms-engineering.md)) |
 | Types used by several files of the feature | `types.ts` in the feature folder |
 | A widget repeated inside the same file | A component, once it has a name and its own props |
 
 ## When to extract and reuse
 
 - One caller. Keep the markup inline. A local name does not need its own abstraction yet, but it does need its own file once it is a component with props.
-- Two real callers in one feature. Extract it into the feature or route folder, with props shaped by those two uses.
-- Three callers across features, or one obvious design system part. Promote it to the shared UI folder (often `components/ui`).
+- Two real callers. Extract it, with props shaped by those two uses, into the lowest folder both callers share. Two pages of one route group share the group's `_components`. Callers far apart in the tree share `src/components`, and a design system primitive goes to `components/ui`.
+- Similar but not identical blocks. Wait for a third before designing a shared abstraction (the rule of three). With two examples you usually guess the wrong shape.
 - Never build a primitive "for later". A real caller is code in this change or already merged, not a guess about next month.
 - Two similar blocks that change for different reasons are not duplication. Keep them apart. A shared component with a growing `if (variant === ...)` list is worse than two simple ones.
 - When you extract, move one thing at a time and keep the old call sites working until each one is switched.
@@ -65,9 +65,10 @@ app/
     _components/
       order-table.tsx        // used only by this route
       order-filters.tsx
+    _hooks/
       use-order-filters.ts
 components/
-  ui/                        // shared primitives, three or more callers
+  ui/                        // design system primitives used across the app
     button.tsx
     text-field.tsx
 lib/
@@ -95,16 +96,13 @@ Say what you searched for in the plan or summary, so a reviewer can tell the aud
 Move fetching, state and handlers into a custom hook. The component that renders markup takes data and callbacks as props. Then each state can be rendered on its own in a test or story.
 
 ```tsx
-// _components/use-order-filters.ts
-import { useMemo, useState } from 'react';
+// _hooks/use-order-filters.ts
+import { useState } from 'react';
 import type { Order } from '../types';
 
 export function useOrderFilters(orders: Order[]) {
   const [status, setStatus] = useState<Order['status'] | 'all'>('all');
-  const visible = useMemo(
-    () => (status === 'all' ? orders : orders.filter((o) => o.status === status)),
-    [orders, status],
-  );
+  const visible = status === 'all' ? orders : orders.filter((o) => o.status === status); // derived, not stored
   return { status, setStatus, visible };
 }
 ```
@@ -174,7 +172,9 @@ const toneClasses = {
 
 type Tone = keyof typeof toneClasses;
 
-export function Badge({ tone = 'neutral', className, ...props }: React.ComponentProps<'span'> & { tone?: Tone }) {
+type BadgeProps = React.ComponentProps<'span'> & { tone?: Tone };
+
+export function Badge({ tone = 'neutral', className, ...props }: BadgeProps) {
   return <span className={cn('rounded px-2 py-0.5 text-sm', toneClasses[tone], className)} {...props} />;
 }
 ```
@@ -228,7 +228,7 @@ More technique is in [../lean-code/refactoring-safely.md](../lean-code/refactori
 ## Check
 
 1. Each file holds one component with one clear job, and its name says what it is.
-2. Every new component has at least one real caller in this change, and shared ones in `components/ui` have three callers or are agreed design system parts.
+2. Every new component has at least one real caller in this change, and shared ones have at least two real callers or are agreed design system parts.
 3. A reuse search ran before any new component, and the summary says what was found.
 4. New components live next to their route or feature unless they are shared.
 5. Stateful logic sits in custom hooks; presentational components take props.

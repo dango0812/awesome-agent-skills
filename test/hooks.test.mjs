@@ -5,6 +5,8 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -161,4 +163,32 @@ test('the gate asks once for the panel as subagents before files change', () => 
   assert.equal(decide(pre, transcript(request('fix the bug'), topic, seats('breaker', 'receiver'), result('text'))), null);
   const oneFetch = transcript(request('fix the bug'), topic, use('Agent', { description: 'Fetch the docs' }), result('text'));
   assert.equal(decide(pre, oneFetch).hookSpecificOutput.permissionDecision, 'deny');
+});
+
+test('a topic path named in a subagent brief does not count as a topic the agent opened', () => {
+  const brief = (n) => ({ description: n + ' seat', prompt: 'Apply library/ui-quality/frontend-forms-engineering.md' });
+  const briefs = line({ type: 'assistant', message: { id: 'm-b', role: 'assistant', content: ['builder', 'breaker'].map((n, k) => ({ type: 'tool_use', id: 'b' + k, name: 'Agent', input: brief(n) })) } });
+  assert.notEqual(decide(edit('src/app/login/page.tsx'), transcript(request('build the login form'), briefs, result('text'))), null);
+});
+
+test('both hooks run when the skill folder is reached through a link, as npx skills installs it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dispatch-link-'));
+  const link = join(dir, 'dispatch');
+  try {
+    symlinkSync(join(HOOKS, '..'), link, 'junction');
+    const found = spawnSync('node', [join(link, 'hooks', 'find-topics.mjs')], { input: '{"prompt":"엑셀 피벗 테이블"}', encoding: 'utf8', timeout: 20000 });
+    assert.match(found.stdout, /spreadsheet\/pivot[.]md/);
+    const file = join(dir, 't.jsonl');
+    writeFileSync(file, transcript(request('fix the bug'), use('Read', { file_path: 'src/app.js' }), result('code')));
+    const gate = spawnSync('node', [join(link, 'hooks', 'require-topics.mjs')], { input: JSON.stringify({ ...pre, transcript_path: file }), encoding: 'utf8', timeout: 20000 });
+    assert.match(gate.stdout, /"permissionDecision":"deny"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the gates leave subagents alone, since the main transcript holds none of their reads', () => {
+  const bare = transcript(request('fix the bug'), use('Read', { file_path: 'src/app.js' }), result('code'));
+  assert.equal(decide({ ...pre, agent_id: 'a1', agent_type: 'general-purpose' }, bare), null);
+  assert.equal(decide({ hook_event_name: 'SubagentStop', stop_hook_active: false }, bare), null);
 });

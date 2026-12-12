@@ -56,15 +56,15 @@ type WizardAction =
   | { type: 'back' }
   | { type: 'reset' };
 
-const order: Step[] = ['details', 'shipping', 'review'];
+const steps: Step[] = ['details', 'shipping', 'review'];
 
 function wizardReducer(state: WizardState, action: WizardAction): WizardState {
-  const i = order.indexOf(state.step);
+  const i = steps.indexOf(state.step);
   switch (action.type) {
     case 'next':
-      return { step: order[Math.min(i + 1, order.length - 1)], data: { ...state.data, ...action.patch } };
+      return { step: steps[Math.min(i + 1, steps.length - 1)], data: { ...state.data, ...action.patch } };
     case 'back':
-      return { ...state, step: order[Math.max(i - 1, 0)] };
+      return { ...state, step: steps[Math.max(i - 1, 0)] };
     case 'reset':
       return { step: 'details', data: {} };
   }
@@ -293,7 +293,7 @@ The `useState` initializer creates the store once per mount, which means once pe
 
 ## Jotai v3
 
-Jotai builds state from small atoms. A component subscribes to the atoms it reads, and derived atoms recompute when their inputs change. Current major is v3, which keeps the v2 hooks; `atomFamily` moved to the `jotai-family` package and `loadable` was removed in favor of `unwrap`.
+Jotai builds state from small atoms. A component subscribes to the atoms it reads, and derived atoms recompute when their inputs change. Current major is v3, which keeps the v2 hooks except the removed `delay` option; `atomFamily` moved to the `jotai-family` package and `loadable` was removed in favor of `unwrap`.
 
 ```tsx
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';

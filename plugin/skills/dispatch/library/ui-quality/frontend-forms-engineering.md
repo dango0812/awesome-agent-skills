@@ -16,10 +16,10 @@ What a form should ask for, how labels, autofill and error wording work, and whe
 
 ## Start from one schema
 
-Write the zod schema first, in a file both client and server can import, such as `app/(auth)/login/schema.ts` or `lib/schemas/login.ts`. Everything else comes from it.
+Write the zod schema first, in a file both client and server can import. Following [frontend-project-structure.md](frontend-project-structure.md), that is the route's `_lib` folder, such as `app/(auth)/login/_lib/login-schema.ts`, or `src/lib` once a second route uses it. Everything else comes from it.
 
 ```ts
-// schema.ts (no 'use client', no 'use server')
+// app/(auth)/login/_lib/login-schema.ts (no 'use client', no 'use server')
 import * as z from 'zod';
 
 export const loginSchema = z.object({
@@ -69,7 +69,7 @@ How the pieces fit, per react.dev and the Next.js forms guide.
 Checked against react-hook-form v7 docs. A v8 is in beta; check the installed version before copying APIs.
 
 - `useForm({ resolver: zodResolver(schema), defaultValues })`, with `zodResolver` from `@hookform/resolvers/zod`. Give every field a default value; avoid `undefined`.
-- `mode` defaults to `'onSubmit'`, then re-validates on change. `mode: 'onTouched'` validates on first blur and then on every change, which matches the timing in [forms.md](forms.md).
+- `mode` defaults to `'onSubmit'`, then re-validates on change. `mode: 'onTouched'` validates on first blur and then on every change. It is the closest built-in mode to the timing in [forms.md](forms.md), with one difference: once a field is touched, typing can show a new error, not only clear one.
 - `shouldFocusError` is on by default. On a failed submit it focuses the first field with an error, in `register` order, but only if the field's `ref` reaches a real DOM element. Custom inputs must pass `ref` through.
 - `handleSubmit(onValid)` runs `onValid` only after validation passes. `formState.isSubmitting` stays true until the promise from `onValid` settles, so return or await your work.
 - `handleSubmit` does not block a second submit by itself. Disable the button while submitting.
@@ -161,7 +161,7 @@ The schema is the one above. The action stays generic about why a login failed.
 
 import { redirect } from 'next/navigation';
 import * as z from 'zod';
-import { loginSchema } from './schema';
+import { loginSchema } from './_lib/login-schema';
 import { rateLimit } from '@/lib/rate-limit';           // the project's limiter
 import { verifyCredentials, createSession } from '@/lib/auth'; // the project's auth
 
@@ -214,7 +214,7 @@ export async function loginWithValues(input: unknown): Promise<LoginState> {
 
 import { useActionState, useEffect, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
-import { login, type LoginState } from '../actions';
+import { login } from '../actions';
 import { TextField } from '@/components/ui/text-field';
 
 const fieldOrder = ['email', 'password'] as const;
@@ -225,7 +225,7 @@ function SubmitButton() {
 }
 
 export function LoginForm() {
-  const [state, formAction] = useActionState(login, {} as LoginState);
+  const [state, formAction] = useActionState(login, {});
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -255,12 +255,13 @@ export function LoginForm() {
 Same schema, same action file. The client validates on blur and maps server results.
 
 ```tsx
+// app/(auth)/login/_components/login-form.tsx, Path B version
 'use client';
 
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { loginSchema, type LoginInput } from '../schema';
+import { loginSchema, type LoginInput } from '../_lib/login-schema';
 import { loginWithValues } from '../actions';
 import { TextField } from '@/components/ui/text-field';
 

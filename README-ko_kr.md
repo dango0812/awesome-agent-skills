@@ -11,7 +11,7 @@
 - 코드 작성, 테스트, 디버깅, 리뷰, 배포
 - PPT, 엑셀, 워드, PDF, SEO, 마케팅 문구, 자료 조사, 회의록, 데이터 분석
 - 요청의 역할과 키워드에 맞는 스킬만 선별해 적용
-- 스킬 24개, 전체 용량 11769KB, 영어와 한국어 키워드로 연결된 주제 파일 805개
+- 스킬 24개, 전체 용량 11773KB, 영어와 한국어 키워드로 연결된 주제 파일 805개
 
 ## 설치
 
@@ -28,7 +28,7 @@ npx skills add dango0812/awesome-agent-skills -g
 /plugin install awesome-agent-skills@dango0812
 ```
 
-플러그인 설치 시 hook 2개도 함께 켜짐. 요청마다 맞는 주제 파일 목록을 보여 주는 hook, 파일 수정 전에 그 주제 파일을 열게 하는 hook. Claude Code에서 `npx skills`로 설치했다면 [plugin/hooks/hooks.json](plugin/hooks/hooks.json)의 `hooks` 부분을 `.claude/settings.json`에 복사하고 `${CLAUDE_PLUGIN_ROOT}`를 `.claude`(전역 설치는 `~/.claude`)로 바꾸면 적용.
+플러그인 설치 시 hook도 함께 켜짐. 요청마다 맞는 주제 파일 목록을 보여 주는 hook, 요청의 첫 파일 수정 전에 맞는 주제 파일과 subagent 검토를 한 번 요구하고 주제 파일 없이 끝나는 요청을 한 번 멈추는 hook, compaction 후 dispatch를 다시 불러오는 hook. Claude Code에서 `npx skills`로 설치했다면 [plugin/hooks/hooks.json](plugin/hooks/hooks.json)의 `hooks` 부분을 `.claude/settings.json`에 복사하고 `${CLAUDE_PLUGIN_ROOT}`를 `${CLAUDE_PROJECT_DIR}/.claude`로 바꾸면 적용. 전역 설치는 `~/.claude/settings.json`에 복사하고 홈 폴더 `.claude`의 전체 경로로 교체.
 
 ## 스킬
 

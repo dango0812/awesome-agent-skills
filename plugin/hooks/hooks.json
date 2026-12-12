@@ -1,5 +1,5 @@
 {
-  "description": "On every request, lists the topic files that best match it and reminds the agent to start with dispatch. Before a file change, asks once for a topic file that fits the kind of file (ui-quality for UI files, a code card for other code), and before the end of a request that used tools, for any topic file. Loads dispatch again after a compaction.",
+  "description": "On every request, lists the topic files that best match it and reminds the agent to start with dispatch. Before a file change, asks once for a topic file that fits the kind of file (ui-quality for UI files, a code card for other code), and before the end of a request that used tools, for any topic file. Before the first file change of a request, also asks once for the panel seats to run as at least two subagents launched together. Leaves subagents alone. Loads dispatch again after a compaction.",
   "hooks": {
     "UserPromptSubmit": [
       {
