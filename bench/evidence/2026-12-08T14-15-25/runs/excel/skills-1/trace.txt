@@ -1,0 +1,5 @@
+Skill dispatch
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-0CfWLB\expenses.csv
+Bash mkdir -p "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-bench-0CfWLB/1440cd72-73b2-4fc2-911b-e6e9452b5a80/scratchpad"; python -c "imp
+Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-bench-0CfWLB\1440cd72-73b2-4fc2-911b-e6e9452b5a80\scratchpad\build.py
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-0CfWLB" && python "C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-bench-0CfWLB/1440cd72-7

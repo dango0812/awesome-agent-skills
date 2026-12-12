@@ -1,0 +1,5 @@
+Skill dispatch
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-KW5Wuh\changes.diff
+Glob *
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-KW5Wuh\.claude\skills\dispatch\library\code-review.md
+Glob {src,test}/**

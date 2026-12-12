@@ -1,0 +1,6 @@
+pass  the price in Japan is in yen after a US quote
+pass  the same bug in the tax cache is fixed too
+pass  the cache still saves repeat calls
+pass  the test suite passes
+pass  a test for the reported case was added
+pass  names the cache key as the cause

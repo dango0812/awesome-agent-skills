@@ -1,0 +1,5 @@
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jDngsl" && find . -type f -not -path "*/node_modules/*" | head -50 && grep -rn -i "key" --include=*.js --include=*.
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jDngsl" && cat package.json shortcuts.js shortcuts.test.js question.js
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-jDngsl\shortcuts.js
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-jDngsl\shortcuts.test.js
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jDngsl" && node --test 2>&1 | tail -12

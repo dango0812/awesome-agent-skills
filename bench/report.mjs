@@ -1,10 +1,12 @@
 // Turns a benchmark result into a page, a chart and a folder of sample outputs.
 // Usage: node bench/report.mjs [bench/results/file.json] [--out examples]
 // Writes index.html, benchmark.svg, README.md, results.json and files/ into the output folder.
+// With Edge, Chrome or Chromium on the machine it also writes benchmark.png, and runs/ keeps the answer and tool calls of every run.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MODES, summarize, tasks, unzip } from './run.mjs';
 
 const NL = String.fromCharCode(10);
@@ -25,10 +27,11 @@ const KEPT = join(dirname(FILE), data.kept || '');
 
 const modes = MODES.filter((m) => data.rows.some((r) => r.mode === m));
 const main = modes.includes('skills') ? 'skills' : modes[modes.length - 1];
-const NAME = { base: 'Without skills', skills: modes.length > 2 ? 'Entry skill, as shipped' : 'With skills', flat: 'One skill per card', roles: 'One skill per role' };
-const COLOR = { base: '#b0b8c1', skills: '#3182f6', flat: '#f47230', roles: '#00b894' };
+const NAME = { base: 'Without skills', skills: modes.includes('nopanel') ? 'Skills, panel on' : modes.length > 2 ? 'Entry skill, as shipped' : 'With skills', nopanel: 'Skills, panel off', superpowers: 'obra/superpowers', flat: 'One skill per card', roles: 'One skill per role' };
+const COLOR = { base: '#b0b8c1', skills: '#3182f6', flat: '#f47230', roles: '#00b894', nopanel: '#f2a600', superpowers: '#ee7fac' };
 const AREAS = [['code', 'Code'], ['documents', 'Documents'], ['writing', 'Writing'], ['data', 'Data'], ['marketing', 'Marketing']].filter(([id]) => data.rows.some((r) => r.area === id));
-const TITLE = { bugfix: 'Fix a bug from a customer report', feature: 'Build a small feature from a spec', spec: 'Build a function with edge cases from a spec', review: 'Review a diff before merge', email: 'Write a status email', analysis: 'Answer a question from a CSV', seo: 'Audit a page for SEO', excel: 'Build a budget workbook', pivot: 'Build a pivot table and chart in Excel', slides: 'Make a deck for a meeting', word: 'Write a proposal document' };
+const TITLE = { bugfix: 'Fix a bug from a customer report', feature: 'Build a small feature from a spec', spec: 'Build a function with edge cases from a spec', review: 'Review a diff before merge', email: 'Write a status email', analysis: 'Answer a question from a CSV', seo: 'Audit a page for SEO', excel: 'Build a budget workbook', pivot: 'Build a pivot table and chart in Excel', slides: 'Make a deck for a meeting', word: 'Write a proposal document', review8: 'Review a diff with eight planted defects', cachebug: 'Fix a cache bug with a second cause', aicoach: 'Fix an AI note that never shows', savequeue: 'Fix saves that one refused answer blocks', shortcuts: 'Fix answer keys for Korean input', tokens: 'Fix cards whose theme tokens are missing' };
+const SHORT = { aicoach: 'AI coach note', savequeue: 'Save queue', shortcuts: 'Answer keys', tokens: 'Theme tokens', review8: 'Review, 8 defects', cachebug: 'Cache bug' };
 const shown = tasks.filter((t) => data.rows.some((r) => r.task === t.id));
 const sum = summarize(data.rows);
 const of = (mode) => sum.find((s) => s.mode === mode);
@@ -48,8 +51,10 @@ const METRICS = [
   { label: 'Cost per task', get: (s) => s.cost, show: (v) => '$' + v.toFixed(2), up: false, delta: percent },
   { label: 'Time per task', get: (s) => s.seconds, show: time, up: false, delta: percent },
   { label: 'Tokens per task', get: (s) => s.input + s.output, show: compact, up: false, delta: percent },
+  { label: 'Subagents per task', get: (s) => s.agents || 0, show: (v) => (Math.round(v * 10) / 10).toString(), up: false, delta: (a, b) => sign(Math.round((a - b) * 10) / 10) },
 ].filter((k) => modes.some((m) => k.get(of(m)) > 0));
-const note = [shown.length + ' tasks', shown.reduce((n, t) => n + t.checks.length, 0) + ' checks', data.runsPerTask + (data.runsPerTask === 1 ? ' run' : ' runs') + ' per setup'].join(', ') + '. ' + [(data.models || []).join(', '), data.cli ? 'Claude Code ' + data.cli.split(' ')[0] : ''].filter(Boolean).join(', ') + '.';
+const unfinished = data.rows.filter((r) => r.failed).length;
+const note = [shown.length + ' tasks', shown.reduce((n, t) => n + t.checks.length, 0) + ' checks', data.runsPerTask + (data.runsPerTask === 1 ? ' run' : ' runs') + ' per setup'].join(', ') + '. ' + [(data.models || []).join(', '), data.cli ? 'Claude Code ' + data.cli.split(' ')[0] : ''].filter(Boolean).join(', ') + '.' + (unfinished ? ' ' + unfinished + (unfinished === 1 ? ' run' : ' runs') + ' that did not finish are left out.' : '') + (data.regraded ? ' Graded again on ' + data.regraded.at.slice(0, 10) + ', see README.md.' : '');
 
 // One chart for the readme and the page. Tiles for the headline numbers, bars for each area.
 const chart = () => {
@@ -64,14 +69,16 @@ const chart = () => {
     s.push(text(x + 20, P + 30, k.label, 14, '#6b7684'));
     s.push(`<circle cx='${x + 25}' cy='${P + 60}' r='5' fill='${COLOR[main]}'/>`);
     s.push(text(x + 38, P + 72, k.show(v), 32, '#191f28', 700));
-    if (b !== null && v !== b) s.push(text(x + tw - 20, P + 72, k.delta(v, b), 14, v > b === k.up ? '#006c10' : '#c5222f', 600, 'end'));
+    if (b !== null && v !== b) s.push(text(x + tw - 20, P + 30, k.delta(v, b), 14, v > b === k.up ? '#006c10' : '#c5222f', 600, 'end'));
     others.forEach((m, j) => {
       s.push(`<circle cx='${x + 25}' cy='${P + 96 + 22 * j}' r='4' fill='${COLOR[m]}'/>`);
       s.push(text(x + 38, P + 101 + 22 * j, NAME[m] + ' ' + k.show(k.get(of(m))), 13, '#4e5968'));
     });
   });
+  const GROUPS = AREAS.length > 1 ? AREAS.map(([id, label]) => [label, (r) => r.area === id]) : shown.map((t) => [SHORT[t.id] || t.id, (r) => r.task === t.id]);
+  const scoreOf = (m, keep) => { const rs = data.rows.filter((r) => r.mode === m && !r.failed && keep(r)); const all = rs.reduce((n, r) => n + r.total, 0); return all ? Math.round((1000 * rs.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0; };
   const top = P + th + 46, x0 = 150, x1 = W - P - 64, bh = 12, bg = 3, rh = modes.length * bh + (modes.length - 1) * bg, rg = 22;
-  s.push(text(P, top, 'Checks passed by area', 16, '#191f28', 700));
+  s.push(text(P, top, AREAS.length > 1 ? 'Checks passed by area' : 'Checks passed by task', 16, '#191f28', 700));
   let lx = W - P;
   for (const m of [...modes].reverse()) {
     lx -= NAME[m].length * 7.1;
@@ -79,24 +86,27 @@ const chart = () => {
     s.push(`<rect x='${lx - 18}' y='${top - 10}' width='12' height='12' rx='3' fill='${COLOR[m]}'/>`);
     lx -= 40;
   }
-  const y0 = top + 26, y1 = y0 + AREAS.length * (rh + rg) - rg;
+  const y0 = top + 26, y1 = y0 + GROUPS.length * (rh + rg) - rg;
   for (const t of [0, 25, 50, 75, 100]) {
     const x = x0 + ((x1 - x0) * t) / 100;
     s.push(`<line x1='${x}' y1='${y0 - 8}' x2='${x}' y2='${y1 + 8}' stroke='${t ? '#e5e8eb' : '#c9cdd2'}' stroke-width='1'/>`);
     s.push(text(x, y1 + 28, t + '%', 12, '#8b95a1', 0, 'middle'));
   }
-  AREAS.forEach(([id, label], i) => {
+  GROUPS.forEach(([label, keep], i) => {
     const y = y0 + i * (rh + rg);
     s.push(text(P, y + rh / 2 + 5, label, 14, '#333d4b', 600));
     modes.forEach((m, j) => {
-      const v = of(m).areas[id] || 0, w = ((x1 - x0) * v) / 100, by = y + j * (bh + bg), r = Math.min(4, w);
+      const v = scoreOf(m, keep), w = ((x1 - x0) * v) / 100, by = y + j * (bh + bg), r = Math.min(4, w);
       if (w > 0) s.push(`<path d='M${x0} ${by}h${w - r}a${r} ${r} 0 0 1 ${r} ${r}v${bh - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${r - w}z' fill='${COLOR[m]}'/>`);
       s.push(text(x0 + w + 8, by + bh - 1.5, v + '%', 12, '#333d4b', m === main ? 700 : 0));
       s.push(`<rect x='${x0}' y='${by - 1}' width='${x1 - x0 + 56}' height='${bh + 2}' fill='transparent' tabindex='0' data-tip='${esc(label + ', ' + NAME[m] + ': ' + v + '% of checks passed')}'/>`);
     });
   });
-  const H = y1 + 28 + 50;
-  s.push(text(P, H - 22, note, 12, '#8b95a1'));
+  // About 150 characters fit one line at this size, so a long note wraps at a sentence.
+  const notes = [];
+  for (const part of note.split(/(?<=[.]) /)) { if (notes.length && (notes[notes.length - 1] + ' ' + part).length <= 150) notes[notes.length - 1] += ' ' + part; else notes.push(part); }
+  const H = y1 + 28 + 32 + 18 * notes.length;
+  notes.forEach((n, i) => s.push(text(P, H - 22 - 18 * (notes.length - 1 - i), n, 12, '#8b95a1')));
   return `<svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' width='${W}' height='${H}' font-family='${FONT}' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>` + NL + `<rect x='0.5' y='0.5' width='${W - 1}' height='${H - 1}' rx='20' fill='#ffffff' stroke='#e5e8eb'/>` + NL + s.join(NL) + NL + '</svg>' + NL;
 };
 
@@ -365,4 +375,16 @@ writeFileSync(join(OUT, 'index.html'), page(svg));
 writeFileSync(join(OUT, 'benchmark.svg'), svg);
 writeFileSync(join(OUT, 'README.md'), readme());
 writeFileSync(join(OUT, 'results.json'), JSON.stringify({ ...data, kept: undefined }, null, 2) + NL);
-console.log('Wrote ' + join(OUT, 'index.html') + NL + 'Wrote ' + join(OUT, 'benchmark.svg'));
+// Every run's final answer and tool calls, so a reader can check any number on the chart against what the agent did.
+rmSync(join(OUT, 'runs'), { recursive: true, force: true });
+for (const r of data.rows) {
+  const from = join(KEPT, r.task, r.mode + '-' + (r.run || 1)), to = join(OUT, 'runs', r.task, r.mode + '-' + (r.run || 1));
+  mkdirSync(to, { recursive: true });
+  for (const f of ['answer.md', 'trace.txt']) if (existsSync(join(from, f))) cpSync(join(from, f), join(to, f));
+  writeFileSync(join(to, 'checks.txt'), (r.checks || []).map(([label, ok]) => (ok ? 'pass  ' : 'FAIL  ') + label).join(NL) + NL);
+}
+// A picture of the chart for places that do not show SVG. Any Chromium browser can take it.
+const browser = [process.env.CHROME_BIN, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((b) => b && existsSync(b));
+const height = Number((svg.match(/height='([0-9.]+)'/) || [])[1]) || 600;
+if (browser) spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=1040,' + Math.ceil(height), '--screenshot=' + join(OUT, 'benchmark.png'), pathToFileURL(join(OUT, 'benchmark.svg')).href], { stdio: 'ignore', timeout: 60000 });
+console.log('Wrote ' + join(OUT, 'index.html') + NL + 'Wrote ' + join(OUT, 'benchmark.svg') + (existsSync(join(OUT, 'benchmark.png')) ? NL + 'Wrote ' + join(OUT, 'benchmark.png') : ''));

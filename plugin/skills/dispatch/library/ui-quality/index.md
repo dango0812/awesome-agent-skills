@@ -72,12 +72,8 @@ Open the file that matches the part of the interface work in front of you; each 
 
 ## React and front-end engineering
 
-- [frontend-engineering.md](frontend-engineering.md). Rendering model, state, data fetching and structure decisions. Open it when shaping a front-end app. Keywords: frontend architecture, front-end engineering, rendering strategy, ssr, ssg, spa, csr, react server components, 프론트엔드 아키텍처, 렌더링 전략
-- [react-patterns-and-composition.md](react-patterns-and-composition.md). Compound components, context interfaces, variants and React 19 APIs. Open it when a component API grows messy. Keywords: composition, compound components, boolean props, render props, children, context, provider, lift state, 컴포넌트 설계, 합성 컴포넌트
-- [react-perf-waterfalls-and-server.md](react-perf-waterfalls-and-server.md). Request waterfalls, Suspense, server components and caching. Open it when data loads slowly or in sequence. Keywords: waterfall, request waterfall, promise.all, parallel fetching, suspense, streaming, react server components, rsc, 워터폴, 병렬 요청
-- [react-perf-bundle-and-loading.md](react-perf-bundle-and-loading.md). Bundle size, barrel imports, dynamic imports and script loading. Open it when the bundle is too big. Keywords: bundle size, barrel file, barrel imports, optimizepackageimports, tree shaking, code splitting, dynamic import, next/dynamic, 번들 크기, 코드 분할
-- [react-perf-rerender.md](react-perf-rerender.md). Derived state, memo, transitions, refs and effect events. Open it when components render too often. Keywords: rerender, re-render, unnecessary renders, derived state, react.memo, usememo, usecallback, functional setstate, 리렌더링, 불필요한 렌더링
-- [react-perf-rendering-and-js.md](react-perf-rendering-and-js.md). Hydration, content visibility, listeners, storage and hot-path JavaScript. Open it when rendering or scripts are slow. Keywords: hydration, hydration mismatch, suppresshydrationwarning, content-visibility, activity, conditional rendering, svg animation, usetransition, 하이드레이션, 렌더링 성능
+- [index-frontend-engineering.md](index-frontend-engineering.md). Covers React and Next.js architecture, naming, structure, components, state, server data, forms, tooling, modern CSS and web APIs, in-browser ML and React and React Native performance. Open it when the task is in this area.
+- Files: frontend-engineering, react-patterns-and-composition, frontend-naming-and-types, frontend-project-structure, nextjs-app-router-conventions, tailwind-v4-theme-and-lint, korean-ui-copy, frontend-forms-engineering, frontend-component-boundaries, frontend-state-management, frontend-server-state-and-data, frontend-tooling-setup, library-pairings, modern-css-platform, popover-dialog-and-invokers, modern-web-apis-and-javascript, in-browser-ml-and-audio, react-perf-waterfalls-and-server, react-perf-bundle-and-loading, react-perf-rerender, react-perf-rendering-and-js.
 
 ## Mobile and native
 

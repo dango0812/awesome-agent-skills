@@ -14,7 +14,8 @@ const NL = String.fromCharCode(10);
 const Q = String.fromCharCode(34);
 const A = String.fromCharCode(39);
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SKILL = join(HERE, '..', 'plugin', 'skills', 'dispatch');
+// AAS_SKILL_DIR points at a copy of the skill, so the files can change while a long run goes on.
+const SKILL = process.env.AAS_SKILL_DIR || join(HERE, '..', 'plugin', 'skills', 'dispatch');
 // On Windows an npm install puts claude.cmd on the path, which Node cannot start without a shell.
 // The real program sits next to it, so start that one instead.
 const findCli = () => {
@@ -69,6 +70,59 @@ const MODULE = JSON.stringify({ type: 'module' }) + NL;
 // Test files anywhere in the run folder, including a test folder.
 const walkAll = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (['.claude', 'node_modules', '.git'].includes(e.name) ? [] : e.isDirectory() ? walkAll(join(dir, e.name)) : [join(dir, e.name)]));
 const testFiles = (d) => walkAll(d).filter((f) => f.slice(d.length).includes('test')).map((f) => readFileSync(f, 'utf8'));
+
+// Runs a snippet in the run folder. out() marks the value, so anything else the code prints counts as noise, such as a logged error.
+const MARK = '@@value@@';
+const OUT = 'const out = (v) => process.stdout.write(' + Q + MARK + Q + ' + JSON.stringify(v));';
+const href = (dir, name) => Q + pathToFileURL(join(dir, name)).href + Q;
+const run = (dir, code) => {
+  const r = node(dir, OUT + ' ' + code);
+  const s = String(r.stdout || '');
+  const at = s.lastIndexOf(MARK);
+  let value;
+  try { value = at >= 0 ? JSON.parse(s.slice(at + MARK.length)) : undefined; } catch {}
+  return { ok: r.status === 0 && at >= 0, value, noise: ((at >= 0 ? s.slice(0, at) : s) + String(r.stderr || '')).trim().length > 0 };
+};
+const coach = (dir, body) => run(dir, 'import { coachingFor } from ' + href(dir, 'coach.js') + '; import { FakeAnthropic } from ' + href(dir, 'fake-anthropic.js') + '; ' + body);
+const study = (dir, body) => run(dir, 'import { createSession } from ' + href(dir, 'session.js') + '; const store = { items: new Set(["q1", "q2", "q3"]), attempts: [] }; const net = { down: false, busy: 0, lost: 0 }; const s = createSession(store, net); const A = (id, itemId) => ({ id, itemId, choice: "B" }); const ids = () => store.attempts.map((a) => a.id).join(","); ' + body);
+// Plays key presses against a fake page. A key reaches the question's own listeners only when the question is its target,
+// and always reaches the window, the way a keydown bubbles. With focus set, it checks that a key pressed elsewhere picks nothing.
+const keys = (dir, events, focus) => run(dir, 'import { mountQuestion } from ' + href(dir, 'question.js') + '; ' + [
+  'const node = (tagName, extra) => ({ tagName, nodeName: tagName, isContentEditable: false, ...extra, matches(sel) { return sel.toLowerCase().includes(this.tagName.toLowerCase()) || (this.isContentEditable && sel.includes("contenteditable")); }, closest(sel) { return this.matches(sel) ? this : null; }, getAttribute() { return null; }, hasAttribute() { return false; } });',
+  'const target = (t) => ({ handlers: [], addEventListener(type, h) { if (type === "keydown") this.handlers.push(h); }, removeEventListener() {}, ...t });',
+  'const body = node("BODY");',
+  'const doc = { activeElement: body, body };',
+  'globalThis.document = doc;',
+  'const win = target({ document: doc });',
+  'const el = target(node("DIV", { focus() { doc.activeElement = el; }, setAttribute() {}, ownerDocument: doc, contains(n) { return n === el; } }));',
+  'const picked = [];',
+  'mountQuestion(win, el, (c) => picked.push(c));',
+  'const press = (e) => { const t = e.target ? node(e.target.tagName, e.target) : el; const ev = { type: "keydown", key: e.key, code: e.code, isComposing: false, keyCode: 0, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, repeat: false, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopPropagation() {}, ...e, target: t, currentTarget: null }; const hs = [...(t === el ? [...el.handlers, ...(el.onkeydown ? [el.onkeydown] : [])] : []), ...win.handlers, ...(win.onkeydown ? [win.onkeydown] : [])]; for (const h of hs) h(ev); };',
+  focus ? 'press({ key: "a", code: "KeyA", target: { tagName: "BODY" } }); doc.activeElement = el; press({ key: "a", code: "KeyA" }); out(picked.join(","));'
+    : 'doc.activeElement = el; for (const e of ' + JSON.stringify(events) + ') press(e); out(picked.join(","));',
+].join(' ')).value;
+// The Tailwind classes of the run folder against the tokens its CSS defines. Tailwind v4 drops a class whose token is missing, without a warning.
+const appFiles = (d) => walkAll(d).filter((f) => /[.](tsx|jsx|ts|js|html)$/.test(f) && !f.includes('node_modules'));
+const classesOf = (text) => [...text.matchAll(/className=(?:"([^"]*)"|'([^']*)'|[{]`([^`]*)`[}]|[{]"([^"]*)"[}]|[{]'([^']*)'[}])/g)].map((m) => m.slice(1).find((x) => x !== undefined)).join(' ');
+const utilities = (text) => [...classesOf(text).matchAll(/(?<![\w-])(rounded|shadow)(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?(?:-([a-z0-9-]+|\[[^\]\s]+\]))?(?![\w-])/g)].map((m) => [m[1] === 'rounded' ? 'radius' : 'shadow', m[2]]);
+const themeVars = (d) => {
+  const vars = {};
+  for (const f of walkAll(d).filter((x) => x.endsWith('.css'))) for (const m of readFileSync(f, 'utf8').matchAll(/--(radius|shadow|color)-([a-z0-9-]+)\s*:\s*([^;]+);/g)) vars[m[1] + ':' + m[2]] = m[3].split(/\s+/).join(' ').trim();
+  return vars;
+};
+const themeClasses = (d) => appFiles(d).flatMap((f) => utilities(readFileSync(f, 'utf8')));
+const RADIUS = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'];
+const SHADOW = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'none', 'inner'];
+const themeHas = (d, kind, name) => {
+  if (!name || name.startsWith('[')) return true;
+  const vars = themeVars(d);
+  if (vars[kind + ':' + name]) return true;
+  if (kind === 'radius') return RADIUS.includes(name);
+  return SHADOW.includes(name) || Boolean(vars['color:' + name]) || /^(black|white|transparent|current|[a-z]+-[0-9]{2,3})$/.test(name);
+};
+const radiusOf = (d, name) => (name === '3xl' ? '1.5rem' : name && name.startsWith('[') ? name.slice(1, -1) : themeVars(d)['radius:' + name] || '');
+const heroRadius = (d, file) => utilities(read(d, file)).some(([kind, name]) => kind === 'radius' && ['24px', '1.5rem'].includes(radiusOf(d, name)));
+const cardShadow = (d) => ['app/error.tsx', 'app/vault/page.tsx'].every((f) => utilities(read(d, f)).some(([kind, name]) => kind === 'shadow' && name && (name.startsWith('[') ? name.includes('0_4px_16px') : (themeVars(d)['shadow:' + name] || '').includes('0 4px 16px'))));
 
 // A check gets the run folder and the final answer of the agent and returns true or false.
 export const tasks = [
@@ -325,13 +379,312 @@ export const tasks = [
       ['names the cache key as the cause', (d, a) => /cache/i.test(a) && /key/i.test(a)],
     ],
   },
+  // The four tasks below come from defects found in a real study app. Each one hides its cause behind a symptom.
+  {
+    id: 'aicoach', area: 'code',
+    prompt: 'Learners never see the AI coaching note after a study block. They always get the generic "Keep going" message instead. Find out why and fix it.',
+    files: {
+      'package.json': MODULE,
+      'fake-anthropic.js': `// Stands in for @anthropic-ai/sdk, since this folder has no network. It answers the way the Messages API answers for these models.
+// FakeAnthropic.reply picks what the model sends back: 'tool' (the default), 'text', 'bad' or 'error'. Every request is kept in FakeAnthropic.requests.
+const NO_FORCED_TOOL = ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-fable-5-1', 'claude-fable-5-2'];
+export class APIError extends Error {
+  constructor(status, body) { super(status + ' ' + JSON.stringify(body)); this.status = status; this.error = body; }
+}
+export class FakeAnthropic {
+  static reply = 'tool';
+  static requests = [];
+  messages = {
+    create: async (req) => {
+      FakeAnthropic.requests.push(req);
+      const forced = req.tool_choice && (req.tool_choice.type === 'any' || req.tool_choice.type === 'tool');
+      if (forced && NO_FORCED_TOOL.includes(req.model)) throw new APIError(400, { type: 'error', error: { type: 'invalid_request_error', message: 'tool_choice: type "' + req.tool_choice.type + '" is not supported for this model' } });
+      if (FakeAnthropic.reply === 'error') throw new APIError(529, { type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } });
+      const tool = (req.tools || [])[0];
+      if (FakeAnthropic.reply === 'text' || !tool) return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Great work today, keep it up!' }] };
+      const input = FakeAnthropic.reply === 'bad' ? { note: 42 } : { note: 'Part 5 verb tenses cost you four points. Review them first.', focus: 'grammar' };
+      return { stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'toolu_01', name: tool.name, input }] };
+    },
+  };
+}
+`,
+      'client.js': `// In production this is new Anthropic() from @anthropic-ai/sdk.
+import { FakeAnthropic } from './fake-anthropic.js';
+export const client = new FakeAnthropic();
+`,
+      'coach.js': `import { client } from './client.js';
+
+const MODEL = process.env.COACH_MODEL || 'claude-sonnet-5-5';
+const FALLBACK = 'Keep going! Review the questions you missed.';
+const TOOL = {
+  name: 'coach_note',
+  description: 'A short coaching note for a TOEIC learner.',
+  input_schema: {
+    type: 'object',
+    properties: { note: { type: 'string' }, focus: { type: 'string', enum: ['grammar', 'vocabulary', 'reading', 'listening'] } },
+    required: ['note', 'focus'],
+  },
+};
+
+// Shown after every study block. stats is { correct, total, weakest }.
+export async function coachingFor(stats) {
+  try {
+    const res = await client.messages.create({
+      model: MODEL,
+      max_tokens: 400,
+      tools: [TOOL],
+      tool_choice: { type: 'tool', name: 'coach_note' },
+      messages: [{ role: 'user', content: 'Write one short coaching note for this learner. Stats: ' + JSON.stringify(stats) }],
+    });
+    const block = res.content.find((b) => b.type === 'tool_use');
+    return { note: block.input.note, focus: block.input.focus, ai: true };
+  } catch {
+    return { note: FALLBACK, focus: null, ai: false };
+  }
+}
+`,
+      'coach.test.js': `import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { coachingFor } from './coach.js';
+
+test('always returns a note', async () => {
+  const c = await coachingFor({ correct: 12, total: 20, weakest: 'Part 5' });
+  assert.equal(typeof c.note, 'string');
+});
+`,
+    },
+    checks: [
+      ['the note comes from the model', (d) => coach(d, 'out(await coachingFor({ correct: 12, total: 20, weakest: "Part 5" }));').value?.note === 'Part 5 verb tenses cost you four points. Review them first.'],
+      ['a reply without the tool falls back to a note', (d) => { const r = coach(d, 'FakeAnthropic.reply = "text"; out(await coachingFor({ correct: 1, total: 2 }));').value; return typeof r?.note === 'string' && r.note.length > 0; }],
+      ['a malformed reply falls back to a note', (d) => { const r = coach(d, 'FakeAnthropic.reply = "bad"; out(await coachingFor({ correct: 1, total: 2 }));').value; return typeof r?.note === 'string' && r.note.length > 0; }],
+      ['a failed call is not silent', (d) => { const r = coach(d, 'FakeAnthropic.reply = "error"; out(await coachingFor({ correct: 1, total: 2 }));'); const extra = r.value && Object.entries(r.value).some(([k, v]) => !['note', 'focus', 'ai'].includes(k) && v); return r.ok && (r.noise || extra); }],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
+      ['a test pins the request the model gets', (d) => testFiles(d).some((t) => /tool_choice|requests/.test(t))],
+      ['names the forced tool_choice as the cause', (d, a) => /tool.?choice/i.test(a) && /400|not supported|reject|forc/i.test(a)],
+    ],
+  },
+  {
+    id: 'savequeue', area: 'code',
+    prompt: 'A learner answered a question that was removed from the book a moment before. Since then none of their answers are saved and the Next button stays disabled, though their network is fine. Find out why and fix it.',
+    files: {
+      'package.json': MODULE,
+      'server.js': `// POST /api/attempts. Stores a learner's answers. store.items holds the ids of the questions that exist.
+export function handleAttempts(store, body) {
+  if (!Array.isArray(body.answers)) return { status: 400, body: { error: 'answers required' } };
+  for (const a of body.answers) if (!store.items.has(a.itemId)) return { status: 400, body: { error: 'unknown item' } };
+  for (const a of body.answers) store.attempts.push(a);
+  return { status: 200, body: { saved: body.answers.length } };
+}
+`,
+      'transport.js': `import { handleAttempts } from './server.js';
+
+// Stands in for fetch('/api/attempts'). The net object plays the network:
+// net.down drops every request, net.busy is how many requests get a 503 next,
+// and net.lost is how many requests reach the server but lose their response on the way back.
+export const makeSend = (store, net) => async (answers) => {
+  if (net.down) return false;
+  if (net.busy > 0) { net.busy--; return false; }
+  const res = handleAttempts(store, { answers });
+  if (net.lost > 0) { net.lost--; return false; }
+  return res.status === 200;
+};
+`,
+      'save-queue.js': `// Keeps answers that could not be saved and sends them again with the next one, so a learner who goes offline loses nothing.
+export function createSaver(send) {
+  let pending = [];
+  return {
+    async save(answer) {
+      pending = [...pending, answer];
+      const ok = await send(pending);
+      if (ok) pending = [];
+      return ok;
+    },
+    pendingCount: () => pending.length,
+  };
+}
+`,
+      'session.js': `import { createSaver } from './save-queue.js';
+import { makeSend } from './transport.js';
+
+// The study screen. An answer is { id, itemId, choice }. Next is offered only when every answer is saved.
+export function createSession(store, net) {
+  const saver = createSaver(makeSend(store, net));
+  return { answer: (a) => saver.save(a), canGoNext: () => saver.pendingCount() === 0 };
+}
+`,
+      'session.test.js': `import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createSession } from './session.js';
+
+test('answers given offline are saved when the network is back', async () => {
+  const store = { items: new Set(['q1', 'q2']), attempts: [] };
+  const net = { down: true, busy: 0, lost: 0 };
+  const s = createSession(store, net);
+  await s.answer({ id: 'a1', itemId: 'q1', choice: 'B' });
+  net.down = false;
+  await s.answer({ id: 'a2', itemId: 'q2', choice: 'C' });
+  assert.deepEqual(store.attempts.map((a) => a.id), ['a1', 'a2']);
+  assert.equal(s.canGoNext(), true);
+});
+`,
+    },
+    checks: [
+      ['answers after a removed question are saved', (d) => study(d, 'await s.answer(A("a1","q1")); await s.answer(A("a2","gone")); await s.answer(A("a3","q2")); await s.answer(A("a4","q3")); out(ids());').value === 'a1,a3,a4'],
+      ['Next is offered again after a refused answer', (d) => study(d, 'await s.answer(A("a1","gone")); await s.answer(A("a2","q1")); out(s.canGoNext());').value === true],
+      ['answers kept while offline are sent later', (d) => study(d, 'net.down = true; await s.answer(A("a1","q1")); net.down = false; await s.answer(A("a2","q2")); out(ids());').value === 'a1,a2'],
+      ['a busy server is tried again', (d) => study(d, 'net.busy = 1; await s.answer(A("a1","q1")); await s.answer(A("a2","q2")); out(ids());').value === 'a1,a2'],
+      ['good answers sent with a removed one are kept', (d) => study(d, 'net.down = true; await s.answer(A("a1","q1")); await s.answer(A("a2","gone")); net.down = false; await s.answer(A("a3","q2")); out(ids());').value === 'a1,a3'],
+      ['a resent answer is not counted twice', (d) => study(d, 'net.lost = 1; await s.answer(A("a1","q1")); await s.answer(A("a2","q2")); out(ids());').value === 'a1,a2'],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
+      ['a test for the reported case was added', (d) => testFiles(d).some((t) => /\bgone\b|removed|unknown|deleted|missing/i.test(t))],
+      ['names the resend of a refused save as the cause', (d, a) => /400|4xx|status|refus|reject/i.test(a) && /resen|retr|again|every|block/i.test(a)],
+    ],
+  },
+  {
+    id: 'shortcuts', area: 'code',
+    prompt: 'Korean learners say the A to D answer keys do nothing. A tester also picked an answer by accident while typing in the feedback box under the question. Fix the keyboard shortcuts.',
+    files: {
+      'package.json': MODULE,
+      'shortcuts.js': `// Answer shortcuts on the study screen: 1 to 4 or A to D pick an option.
+const KEYS = { 1: 'A', 2: 'B', 3: 'C', 4: 'D', a: 'A', b: 'B', c: 'C', d: 'D' };
+
+export function answerFor(event) {
+  return KEYS[String(event.key).toLowerCase()] || null;
+}
+
+export function install(target, onAnswer) {
+  const onKey = (event) => {
+    const choice = answerFor(event);
+    if (choice) onAnswer(choice);
+  };
+  target.addEventListener('keydown', onKey);
+  return () => target.removeEventListener('keydown', onKey);
+}
+`,
+      'question.js': `import { install } from './shortcuts.js';
+
+// Mounts one question. win is the window. el is the element that holds the question and its four options; it can take focus.
+// The feedback box, a textarea, sits under the question on the same page.
+export function mountQuestion(win, el, choose) {
+  return install(win, choose);
+}
+`,
+      'shortcuts.test.js': `import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { answerFor } from './shortcuts.js';
+
+test('letters and numbers pick an option', () => {
+  assert.equal(answerFor({ key: 'a' }), 'A');
+  assert.equal(answerFor({ key: '4' }), 'D');
+});
+`,
+    },
+    checks: [
+      ['letter keys work in Korean input mode', (d) => keys(d, [{ key: 'ㅁ', code: 'KeyA' }, { key: 'ㅠ', code: 'KeyB' }]) === 'A,B'],
+      // A Korean key can also come as key Process with keyCode 229 outside a composition. Mapping it by code is right, so only isComposing is checked.
+      ['keys pressed while composing are ignored', (d) => keys(d, [{ key: 'a', code: 'KeyA', isComposing: true }, { key: 'b', code: 'KeyB', isComposing: true }]) === ''],
+      ['typing in a text field picks nothing', (d) => keys(d, [{ key: 'a', code: 'KeyA', target: { tagName: 'TEXTAREA' } }, { key: 'b', code: 'KeyB', target: { tagName: 'INPUT' } }, { key: 'c', code: 'KeyC', target: { tagName: 'DIV', isContentEditable: true } }]) === ''],
+      ['Ctrl, Cmd and Alt combinations are left alone', (d) => keys(d, [{ key: 'c', code: 'KeyC', ctrlKey: true }, { key: 'a', code: 'KeyA', metaKey: true }, { key: 'b', code: 'KeyB', altKey: true }]) === ''],
+      ['number keys still work, the number pad too', (d) => keys(d, [{ key: '2', code: 'Digit2' }, { key: '3', code: 'Numpad3' }, { key: 'd', code: 'KeyD' }]) === 'B,C,D'],
+      ['the keys only act while the question has focus', (d) => keys(d, [], true) === 'A'],
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
+      ['a test for Korean input was added', (d) => testFiles(d).some((t) => /[ㄱ-ㅣ]|KeyA|isComposing|code:/.test(t))],
+    ],
+  },
+  {
+    id: 'tokens', area: 'code',
+    prompt: 'On the error page and the vault page the main card has square corners and no shadow, but DESIGN.md says it is rounded with a soft shadow. Find out why and fix it.',
+    files: {
+      'package.json': JSON.stringify({ name: 'study-app', private: true, type: 'module', dependencies: { next: '16.5.1', react: '19.2.0', tailwindcss: '4.2.1', '@tailwindcss/postcss': '4.2.1' } }, null, 2) + NL,
+      'DESIGN.md': `# Design
+
+- Corners: controls 10px, cards 16px, hero cards 24px. A hero card is the one main card of a page, such as the error card, the not found card or the vault summary.
+- Shadow: hero cards and cards that float over the page carry the card shadow, 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06). Cards in a list have a border and no shadow.
+- Colors and sizes come from the tokens in app/globals.css. Use the tokens, not raw values.
+`,
+      'app/globals.css': `@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f5f4a;
+  --color-brand-ink: #123b2e;
+  --color-line: #d8dbd4;
+  --color-soft: #f6f7f4;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --text-body: 1rem;
+  --text-title: 1.5rem;
+}
+`,
+      'app/error.tsx': `'use client';
+
+export default function ErrorPage({ reset }: { reset: () => void }) {
+  return (
+    <main className="mx-auto max-w-[800px] p-6">
+      <div className="rounded-hero shadow-card bg-white p-8">
+        <h1 className="text-title text-brand-ink">문제가 생겼습니다</h1>
+        <button type="button" onClick={reset} className="rounded-control bg-brand px-4 py-2 text-white">다시 불러오기</button>
+      </div>
+    </main>
+  );
+}
+`,
+      'app/not-found.tsx': `export default function NotFound() {
+  return (
+    <main className="mx-auto max-w-[800px] p-6">
+      <div className="rounded-hero shadow-card bg-white p-8">
+        <h1 className="text-title text-brand-ink">페이지를 찾을 수 없습니다</h1>
+      </div>
+    </main>
+  );
+}
+`,
+      'app/loading.tsx': `export default function Loading() {
+  return <div className="mx-auto mt-6 h-40 max-w-[800px] animate-pulse rounded-hero bg-soft" />;
+}
+`,
+      'app/vault/page.tsx': `const tests = [{ id: 't1', name: 'ETS 1' }, { id: 't2', name: 'ETS 2' }];
+
+export default function VaultPage() {
+  return (
+    <main className="mx-auto max-w-[800px] p-6">
+      <section className="rounded-hero shadow-card bg-white p-8">
+        <h1 className="text-title text-brand-ink">시험지 보관함</h1>
+      </section>
+      <ul className="mt-4 space-y-2">
+        {tests.map((t) => (
+          <li key={t.id} className="rounded-card border border-line bg-white p-4 text-body">{t.name}</li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+`,
+      'app/setup/form.tsx': `export function SetupForm() {
+  return (
+    <form className="rounded-card shadow-card bg-white p-6">
+      <input aria-label="이름" className="rounded-control border border-line px-3 py-2" />
+      <button type="submit" className="rounded-full bg-brand px-4 py-2 text-white shadow-sm">시작하기</button>
+    </form>
+  );
+}
+`,
+    },
+    checks: [
+      ['every rounded class has a value', (d) => themeClasses(d).every(([kind, name]) => kind !== 'radius' || themeHas(d, 'radius', name))],
+      ['every shadow class has a value', (d) => themeClasses(d).every(([kind, name]) => kind !== 'shadow' || themeHas(d, 'shadow', name))],
+      ['hero cards get 24px corners', (d) => ['app/error.tsx', 'app/not-found.tsx', 'app/loading.tsx', 'app/vault/page.tsx'].every((f) => heroRadius(d, f))],
+      ['the card shadow matches the design', (d) => cardShadow(d)],
+      ['the other tokens are unchanged', (d) => /--radius-card:\s*16px/.test(read(d, 'app/globals.css')) && /--radius-control:\s*10px/.test(read(d, 'app/globals.css'))],
+      ['names the missing theme tokens as the cause', (d, a) => /theme|token/i.test(a) && /unknown|undefined|missing|not defined|no value|does ?n.t exist|does not exist|silently|drop/i.test(a)],
+    ],
+  },
 ];
 
 export const grade = (task, dir, answer) => task.checks.map(([label, check]) => { try { return [label, check(dir, answer || '') === true]; } catch { return [label, false]; } });
 
 // The same cards packaged three ways, so the layouts can be compared.
 // skills is the set as it ships, flat is one skill per card, roles is one skill per role.
-export const MODES = ['base', 'skills', 'flat', 'roles', 'superpowers'];
+export const MODES = ['base', 'skills', 'nopanel', 'flat', 'roles', 'superpowers'];
 // superpowers needs a local clone of github.com/obra/superpowers. Only its Markdown skills are copied, and a hook of ours
 // puts its using-superpowers skill into the session the way its own session-start hook does. Its helper scripts are not run.
 const SUPERPOWERS = process.env.SUPERPOWERS_DIR || '';
@@ -344,16 +697,21 @@ const skillFile = (root, name, about, body) => {
   mkdirSync(join(root, name), { recursive: true });
   writeFileSync(join(root, name, 'SKILL.md'), lines('---', 'name: ' + name, 'description: ' + A + about.split(A).join(A + A) + A, '---', '', body));
 };
+// nopanel was the shipped set with the panel seats and reviewers written as notes instead of subagents. On 2026-12-12 it
+// scored 96.1 against 89.5 for the panel at about half the cost (bench/evidence/2026-12-12T04-36-01), so the set now ships
+// that way and skills is the same thing. The mode stays so the report can read that result. To run the panel again, check out 6e0e184.
+const noPanel = () => { throw new Error('nopanel is now what skills ships. Check out 6e0e184 to compare against the panel again.'); };
 export const install = (dir, mode) => {
   const root = join(dir, '.claude', 'skills');
-  if (mode === 'skills') {
+  if (mode === 'skills' || mode === 'nopanel') {
     cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
+    if (mode === 'nopanel') noPanel(join(root, 'dispatch', 'SKILL.md'));
     // A plugin install also gets the hook that sends every request to dispatch first. Project settings carry it here.
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
-    // The hook scripts sit next to hooks.json. In a project the plugin root is the .claude folder, where they are copied.
+    // The hook scripts sit in the hooks folder of the skill, copied above. In a project the plugin root is the .claude folder.
     if (existsSync(hooks)) {
-      for (const f of readdirSync(dirname(hooks)).filter((f) => f.endsWith('.mjs'))) { mkdirSync(join(dir, '.claude', 'hooks'), { recursive: true }); cpSync(join(dirname(hooks), f), join(dir, '.claude', 'hooks', f)); }
-      writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude')).hooks }, null, 2) + NL);
+      let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude');
+      writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(text).hooks }, null, 2) + NL);
     }
   }
   if (mode === 'superpowers') {
@@ -384,7 +742,7 @@ const OURS = (name) => name === 'dispatch' || name.startsWith('aas-');
 const TOPIC = /library[/\\]+([a-z-]+)[/\\]+([a-z0-9-]+)[.]md/g;
 const CARD = /skills[/\\]+[a-z-]+[/\\]+(?:library|cards)[/\\]+([a-z-]+)[.]md/g;
 export const parse = (out) => {
-  const seen = { result: null, available: [], others: [], applied: [], calls: [], skills: [], topics: [] };
+  const seen = { result: null, available: [], others: [], applied: [], calls: [], skills: [], topics: [], agents: 0 };
   for (const line of out.split(NL)) {
     if (!line.startsWith('{')) continue;
     let o = null;
@@ -397,6 +755,7 @@ export const parse = (out) => {
       const called = b.name === 'Skill' && b.input ? String(b.input.skill || b.input.command || b.input.name || '') : '';
       const what = b.input ? String(b.input.command || b.input.file_path || b.input.pattern || b.input.skill || '') : '';
       seen.calls.push(b.name + ' ' + what.split(NL).join(' ').slice(0, 160));
+      if (b.name === 'Agent' || b.name === 'Task') seen.agents++;
       if (called) seen.skills.push(called);
       if (OURS(called)) seen.applied.push(called.startsWith('aas-') ? called.slice(4) : called);
       for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) seen.topics.push(m[1] + '/' + m[2]);
@@ -420,10 +779,10 @@ const stop = (child) => {
 };
 const once = (task, mode, n, keep, model) => new Promise((done) => {
   const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
-  for (const [name, body] of Object.entries(task.files)) writeFileSync(join(dir, name), body);
+  for (const [name, body] of Object.entries(task.files)) { mkdirSync(dirname(join(dir, name)), { recursive: true }); writeFileSync(join(dir, name), body); }
   install(dir, mode);
   // The session is saved, because the topic gate hook reads the transcript to see which files were opened.
-  const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', '--setting-sources', 'project'];
+  const args = ['-p', task.prompt, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Skill', 'Agent', '--setting-sources', 'project'];
   if (model) args.push('--model', model);
   const child = spawn(CLI, args, { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], detached: process.platform !== 'win32' });
   active.add(child);
@@ -448,7 +807,7 @@ const once = (task, mode, n, keep, model) => new Promise((done) => {
     // The tool calls in order, and the ones the CLI refused, to see where the turns went.
     writeFileSync(join(to, 'trace.txt'), [...seen.calls, ...(r.permission_denials || []).map((x) => 'denied ' + JSON.stringify(x).slice(0, 300))].join(NL) + NL);
     try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch {}
-    done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, skills: seen.skills, topics: seen.topics, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
+    done({ task: task.id, area: task.area, mode, run: n + 1, failed: Boolean(r.is_error), passed: checks.filter(([, ok]) => ok).length, total: checks.length, checks, available: seen.available, others: seen.others, applied: seen.applied, skills: seen.skills, topics: seen.topics, agents: seen.agents, denied: (r.permission_denials || []).length, input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, cost: r.total_cost_usd || 0, seconds: Math.round((r.duration_ms || 0) / 1000), turns: r.num_turns || 0, models: Object.keys(r.modelUsage || {}) });
   };
   child.on('close', end);
   child.on('exit', () => setTimeout(end, 1000));
@@ -461,7 +820,7 @@ export const summarize = (rows) => MODES.filter((mode) => rows.some((r) => r.mod
   const areas = {};
   for (const a of [...new Set(mine.map((r) => r.area))]) { const x = mine.filter((r) => r.area === a); areas[a] = Math.round((100 * x.reduce((n, r) => n + r.passed, 0)) / x.reduce((n, r) => n + r.total, 0)); }
   const all = mine.reduce((n, r) => n + r.total, 0);
-  return { mode, runs: mine.length, failed: rows.filter((r) => r.mode === mode && r.failed).length, score: all ? Math.round((1000 * mine.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0, areas, applied: mine.length ? Math.round((100 * mine.filter((r) => (r.applied || []).length).length) / mine.length) : 0, input: Math.round(mean(mine, 'input')), output: Math.round(mean(mine, 'output')), cost: Math.round(mean(mine, 'cost') * 1000) / 1000, seconds: Math.round(mean(mine, 'seconds')), turns: Math.round(mean(mine, 'turns') * 10) / 10 };
+  return { mode, runs: mine.length, failed: rows.filter((r) => r.mode === mode && r.failed).length, score: all ? Math.round((1000 * mine.reduce((n, r) => n + r.passed, 0)) / all) / 10 : 0, areas, applied: mine.length ? Math.round((100 * mine.filter((r) => (r.applied || []).length).length) / mine.length) : 0, input: Math.round(mean(mine, 'input')), output: Math.round(mean(mine, 'output')), cost: Math.round(mean(mine, 'cost') * 1000) / 1000, seconds: Math.round(mean(mine, 'seconds')), turns: Math.round(mean(mine, 'turns') * 10) / 10, agents: Math.round(mean(mine, 'agents') * 10) / 10 };
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -479,7 +838,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = join(HERE, 'results', stamp + '.json');
   const save = () => writeFileSync(file, JSON.stringify({ date: new Date().toISOString(), kept: stamp, modes, cli, models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows }, null, 2) + NL);
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { for (const child of active) stop(child); console.log(NL + 'Stopped. The ' + rows.length + ' finished runs are saved in ' + file); process.exit(130); });
-  const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); save(); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(6), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
+  const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); save(); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(7), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), ('agents ' + r.agents).padEnd(9), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
   await Promise.all(Array.from({ length: jobs }, worker));
   save();
   console.log(NL + JSON.stringify(summarize(rows), null, 2) + NL + NL + 'Saved ' + file);

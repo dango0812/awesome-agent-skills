@@ -65,8 +65,9 @@ test('the readmes state the current skill count and size', () => {
 
 test('the plugin folder holds only files the plugin directory accepts, plus hook scripts', () => {
   for (const file of walk(PLUGIN)) {
-    // Hook scripts are the one kind of code allowed, and only next to hooks.json.
-    const hook = extname(file) === '.mjs' && dirname(file) === join(PLUGIN, 'hooks');
+    // Hook scripts are the one kind of code allowed, and only in the hooks folder of the dispatch skill,
+    // so an install that copies only the skill still gets them.
+    const hook = extname(file) === '.mjs' && dirname(file) === join(PLUGIN, 'skills', 'dispatch', 'hooks');
     const ok = ['.md', '.json', '.png'].includes(extname(file)) || file.endsWith('LICENSE') || hook;
     assert.ok(ok, file);
     if (extname(file) !== '.png') assert.ok(!read(file).startsWith('#!'), file);

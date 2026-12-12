@@ -73,7 +73,7 @@ The longer table, with what only looks like proof, is in `verify-work/evidence-b
 
 1. Build the proof list. Take the done criteria and the case list from the entry process and write one line per item with the check that proves it. Use the smallest set that proves everything. Checks a plan named explicitly stay on the list.
 2. Check the ground. The working copy is clean, or you know exactly what is uncommitted, and it sits on the ref you are proving. Reuse an earlier result only when the code and its inputs have not changed since.
-3. Run narrow, then wide. First the focused tests for the changed area, then the full suite, the build, the type check and the linter, all with the project commands.
+3. Run narrow, then wide. First the focused tests for the changed area, then the full suite, the build, the type check and the linter, all with the project commands. Run the wide set once on the final code of the request, not after every edit. A check that passed on code that has not changed since is not run again.
 4. Exercise the real thing on every surface the change touches.
    - A function or library. Its tests.
    - A CLI. Typical input, bad input, missing arguments, and the exit codes.

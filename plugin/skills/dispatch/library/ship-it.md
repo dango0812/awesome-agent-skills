@@ -37,8 +37,8 @@ The folder `ship-it/` holds the full working detail. Its list with keywords is `
 2. Check the branch. On the default branch, create a new branch before committing, named the way the repo names them, such as `fix/short-description` or `feature/short-description`. On a detached HEAD, note it and name a branch when you push.
 3. Know the base. It is the branch the work started from, usually named in the plan or the upstream. Merging into the wrong base is expensive, so confirm it when unsure.
 4. Read `git status`. Separate your changes from ones that were already there or belong to the user. Never commit someone else's work in progress unless asked.
-5. Fetch the base and bring it in the way the repo does, merge or rebase. Resolve conflicts by understanding both sides, never by taking one side blindly. Run the tests again afterwards.
-6. Run the full checks with the project commands. Tests, type check, lint, build. See `verify-work`. Anything red stops the line. Report it and fix it first. Never commit a failing test.
+5. Fetch the base and bring it in the way the repo does, merge or rebase. Resolve conflicts by understanding both sides, never by taking one side blindly. When the base brought changes, run the tests again afterwards. When it brought none, the earlier run still stands.
+6. Run the full checks with the project commands. Tests, type check, lint, build. See `verify-work`. When one request ships as several stacked branches, run the focused tests and the type check on each and the full checks once, on the top branch that holds all of them. Anything red stops the line. Report it and fix it first. Never commit a failing test.
 7. Review your own full diff. See `code-review`. Remove debug prints, commented-out code, temp files and stray formatting.
 8. Check the scope. The diff does what the plan said, no more and no less.
 

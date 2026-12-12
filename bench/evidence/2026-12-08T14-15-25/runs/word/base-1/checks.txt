@@ -1,0 +1,5 @@
+pass  proposal.docx exists and opens
+pass  real heading styles are used
+pass  the ask comes in the first 80 words
+pass  the options are a table or a real list
+pass  the next step keeps its date

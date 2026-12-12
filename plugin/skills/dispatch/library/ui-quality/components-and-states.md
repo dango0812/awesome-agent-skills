@@ -74,7 +74,7 @@ The order of the checks matters. Loading before error before empty, so a failed 
 - Decide controlled or uncontrolled on purpose. Controlled (`value` plus `onChange`) when a parent must know every change. Uncontrolled (`defaultValue`) when it only needs the result.
 - Require an accessible name wherever there is no visible text.
 - Use the house tokens for every color, space, radius and size. No raw hex values and no off-scale pixels such as `13px`.
-- Colocate the parts of a component in one folder, for example `TaskList.tsx`, `TaskList.test.tsx`, `TaskList.stories.tsx`, `use-task-list.ts` and `types.ts`.
+- Colocate the parts of a component in one folder, for example `task-list.tsx`, `task-list.test.tsx`, `task-list.stories.tsx`, `use-task-list.ts` and `types.ts`. File names are kebab-case, as [frontend-naming-and-types.md](frontend-naming-and-types.md) says, unless the repo already uses another style.
 - Split a component that passes about 200 lines. That number is a smell, not a rule; the real test is whether it still has one job.
 - Props passed through more than about three levels of components that do not use them is a sign to restructure or use context. Where state should live is in [frontend-engineering.md](frontend-engineering.md).
 

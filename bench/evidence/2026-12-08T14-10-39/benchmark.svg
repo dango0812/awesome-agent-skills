@@ -1,0 +1,49 @@
+<svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 388' width='1040' height='388' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='387' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>100%</text>
+<rect x='277' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='302' cy='88' r='5' fill='#3182f6'/>
+<text x='315' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.11</text>
+<rect x='526' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='546' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='551' cy='88' r='5' fill='#3182f6'/>
+<text x='564' y='100' font-size='32' fill='#191f28' font-weight='700'>9 s</text>
+<rect x='775' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='795' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='800' cy='88' r='5' fill='#3182f6'/>
+<text x='813' y='100' font-size='32' fill='#191f28' font-weight='700'>82K</text>
+<text x='28' y='170' font-size='16' fill='#191f28' font-weight='700'>Checks passed by area</text>
+<text x='933.9' y='170' font-size='13' fill='#4e5968'>With skills</text>
+<rect x='915.9' y='160' width='12' height='12' rx='3' fill='#3182f6'/>
+<line x1='150' y1='188' x2='150' y2='318' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='338' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='188' x2='349.5' y2='318' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='338' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='188' x2='549' y2='318' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='338' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='188' x2='748.5' y2='318' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='338' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='188' x2='948' y2='318' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='338' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='207' font-size='14' fill='#333d4b' font-weight='600'>Code</text>
+<path d='M150 196h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='206.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='195' width='854' height='14' fill='transparent' tabindex='0' data-tip='Code, With skills: 100% of checks passed'/>
+<text x='28' y='241' font-size='14' fill='#333d4b' font-weight='600'>Writing</text>
+<path d='M150 230h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='240.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='229' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, With skills: 100% of checks passed'/>
+<text x='28' y='275' font-size='14' fill='#333d4b' font-weight='600'>Data</text>
+<path d='M150 264h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='274.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='263' width='854' height='14' fill='transparent' tabindex='0' data-tip='Data, With skills: 100% of checks passed'/>
+<text x='28' y='309' font-size='14' fill='#333d4b' font-weight='600'>Marketing</text>
+<path d='M150 298h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='308.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='297' width='854' height='14' fill='transparent' tabindex='0' data-tip='Marketing, With skills: 100% of checks passed'/>
+<text x='28' y='366' font-size='12' fill='#8b95a1'>4 tasks, 25 checks, 1 run per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296.</text>
+</svg>

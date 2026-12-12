@@ -28,6 +28,12 @@ Full detail lives in [lean-code/index.md](lean-code/index.md). Open only the fil
 - [porting-and-modernizing](lean-code/porting-and-modernizing.md). Sliced ports with parity tests and stale pull requests. Open for a rewrite or an old PR.
 - [prototyping](lean-code/prototyping.md). Throwaway logic demos and UI variants. Open when trying beats arguing.
 - [debt-and-cost-audit](lean-code/debt-and-cost-audit.md). Repo audits, the shortcut ledger, stale flags and debt ranking. Open for audits and debt planning.
+- [follow-project-tooling](lean-code/follow-project-tooling.md). Finding the repo's formatter, linter and editor settings and running them on changed files only. Open before editing code in a repo you haven't worked in.
+- [backend-route-handlers-and-actions](lean-code/backend-route-handlers-and-actions.md). One pipeline for route handlers and server actions, limits, streaming and background work. Open when adding or changing an endpoint or server action.
+- [backend-postgres-access](lean-code/backend-postgres-access.md). Pooled connections, parameterized and user-scoped queries, transactions, paging and migrations. Open when setting up a database client or writing a query.
+- [backend-auth-and-sessions](lean-code/backend-auth-and-sessions.md). Password hashing, session tokens and cookies, CSRF, throttling and auth libraries. Open when building login or sessions.
+- [backend-ai-features](lean-code/backend-ai-features.md). Server-side model calls with validated structured output, tool use limits, timeouts, streaming, cost and evals. Open when a feature sends data to an LLM and uses the reply.
+- [backend-files-and-storage](lean-code/backend-files-and-storage.md). Private storage with an owning row, uploads, type checks, authorized downloads and deletion. Open when users upload, view or delete files.
 
 ## When to use
 

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>awesome-agent-skills benchmark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1096px;margin:0 auto;padding:56px 20px 96px}
+.eyebrow{margin:0;color:#3182f6;font-weight:700;font-size:15px}
+h1{margin:6px 0 10px;font-size:30px;line-height:1.3;letter-spacing:-0.01em}
+h2{margin:0 0 16px;font-size:21px}
+h3{margin:0 0 4px;font-size:19px}
+h4{margin:20px 0 8px;font-size:14px;color:#4e5968}
+a{color:#1b64da;text-decoration:none}
+a:hover{text-decoration:underline}
+.lead{margin:0;color:#4e5968;max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.meta span,.chip{display:inline-block;background:#fff;color:#4e5968;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
+.card{background:#fff;border-radius:24px;padding:28px;margin-top:16px}
+.chart{display:block;width:100%;height:auto}
+.plain{padding:8px}
+.band{margin:48px 4px 0}
+.band+p{margin:4px 4px 0;color:#6b7684;font-size:15px}
+.warn{background:#fff3e0;color:#8a5300;border-radius:16px;padding:14px 18px;margin-top:16px;font-size:15px}
+table{border-collapse:collapse;width:100%}
+.list th{text-align:left;font-size:13px;font-weight:600;color:#8b95a1;padding:8px}
+.list td{padding:13px 8px;border-top:1px solid #f2f4f6;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:top}
+.list td small{color:#8b95a1}
+.area{color:#6b7684;font-size:14px;margin:0 0 16px}
+.request{background:#f2f4f6;border-radius:14px;padding:14px 18px;margin:0;font-size:16px;font-weight:600}
+.request small{display:block;color:#8b95a1;font-weight:600;font-size:12px;margin-bottom:2px}
+details{margin-top:8px}
+summary{cursor:pointer;color:#6b7684;font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px;margin-top:18px}
+.col{background:#f9fafb;border-radius:18px;padding:20px;min-width:0}
+.mode{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-weight:700}
+.mode b{margin-left:auto;font-size:18px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.used{margin:0 0 6px;font-size:13px;color:#6b7684}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.checks li{display:flex;gap:8px;padding:3px 0;color:#333d4b}
+.checks i{font-style:normal;font-weight:700;width:14px;flex:none}
+.checks .ok i{color:#008a17}
+.checks .no i{color:#d22030}
+.checks .no{color:#8b95a1}
+pre{margin:0;background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:14px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.hint{margin:6px 0 0;color:#8b95a1;font-size:12.5px}
+.scroll{overflow-x:auto;border:1px solid #e5e8eb;border-radius:12px;background:#fff}
+.sheet{font-size:12.5px;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid #eef0f2;padding:6px 10px;text-align:left;white-space:nowrap}
+.sheet th{background:#f2f4f6;font-weight:600}
+.sheet .fx{color:#1b64da;font-weight:600}
+.slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slide{position:relative;aspect-ratio:16/9;background:#fff;border:1px solid #e5e8eb;border-radius:10px;padding:12px 14px;overflow:hidden}
+.slide span{position:absolute;right:10px;bottom:6px;color:#b0b8c1;font-size:10px}
+.slide b{display:block;font-size:12.5px;line-height:1.35}
+.slide ul{margin:6px 0 0;padding-left:14px;color:#4e5968;font-size:10.5px;line-height:1.45}
+.doc{background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:18px 20px;font-size:13.5px}
+.doc h3{font-size:17px}
+.doc h4{margin:14px 0 4px;color:#191f28;font-size:14.5px}
+.doc p{margin:4px 0}
+.doc .li{padding-left:14px;position:relative}
+.doc .li:before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:#8b95a1}
+.doc table{margin:8px 0;width:auto}
+.notes{color:#6b7684;font-size:14px;margin:32px 4px 0;padding-left:18px}
+.tip{position:absolute;z-index:10;pointer-events:none;background:#191f28;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;max-width:280px}
+[data-tip]{outline:none}
+[data-tip]:hover,[data-tip]:focus{fill:rgba(49,130,246,0.08)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class='eyebrow'>awesome-agent-skills</p>
+<h1>The same 2 tasks, with and without the skill set</h1>
+<p class='lead'>Every task went to the agent 1 time per setup, in an empty folder with only the task files. A script scored each result with yes or no checks.</p>
+<p class='meta'><span>claude-haiku-5-5</span><span>claude-opus-5-5</span><span>Claude Code 2.1.296</span><span>2 runs</span></p>
+</header>
+
+
+<section class='card plain'><svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 320' width='1040' height='320' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='319' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>100%</text>
+<rect x='277' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='302' cy='88' r='5' fill='#3182f6'/>
+<text x='315' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.26</text>
+<rect x='526' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='546' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='551' cy='88' r='5' fill='#3182f6'/>
+<text x='564' y='100' font-size='32' fill='#191f28' font-weight='700'>32 s</text>
+<rect x='775' y='28' width='237' height='96' rx='16' fill='#f2f4f6'/>
+<text x='795' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='800' cy='88' r='5' fill='#3182f6'/>
+<text x='813' y='100' font-size='32' fill='#191f28' font-weight='700'>281K</text>
+<text x='28' y='170' font-size='16' fill='#191f28' font-weight='700'>Checks passed by task</text>
+<text x='933.9' y='170' font-size='13' fill='#4e5968'>With skills</text>
+<rect x='915.9' y='160' width='12' height='12' rx='3' fill='#3182f6'/>
+<line x1='150' y1='188' x2='150' y2='250' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='270' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='188' x2='349.5' y2='250' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='270' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='188' x2='549' y2='250' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='270' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='188' x2='748.5' y2='250' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='270' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='188' x2='948' y2='250' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='270' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='207' font-size='14' fill='#333d4b' font-weight='600'>excel</text>
+<path d='M150 196h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='206.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='195' width='854' height='14' fill='transparent' tabindex='0' data-tip='excel, With skills: 100% of checks passed'/>
+<text x='28' y='241' font-size='14' fill='#333d4b' font-weight='600'>word</text>
+<path d='M150 230h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='240.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='229' width='854' height='14' fill='transparent' tabindex='0' data-tip='word, With skills: 100% of checks passed'/>
+<text x='28' y='298' font-size='12' fill='#8b95a1'>2 tasks, 12 checks, 1 run per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296.</text>
+</svg>
+</section>
+<section class='card'>
+<h2>Task by task</h2>
+<table class='list'>
+<tr><th>Task</th><th>Area</th><th>With skills</th><th>Skills applied</th></tr>
+<tr><td><a href='#excel'>Build a budget workbook</a></td><td>Documents</td><td>6 / 6 <small>21 s</small></td><td><span class='chip'>spreadsheet</span></td></tr>
+<tr><td><a href='#word'>Write a proposal document</a></td><td>Documents</td><td>5 / 5 <small>42 s</small></td><td><span class='chip'>document</span></td></tr>
+</table>
+</section>
+<h2 class='band'>Samples</h2>
+<p>The first run of each setup, not the best one. Checks, the reply and the files the agent wrote or changed.</p>
+<section class='card' id='excel'>
+<h3>Build a budget workbook</h3>
+<p class='area'>Documents</p>
+<p class='request'><small>Request</small>Build budget.xlsx from expenses.csv. One sheet with the rows, a total per category and a grand total.</p>
+<details><summary>Files the agent was given (1)</summary><h4>expenses.csv</h4><pre>category,item,amount
+Office,Paper,42.5
+Office,Toner,120
+Travel,Train,89.9
+Travel,Hotel,310
+Software,Licenses,499</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>6 / 6</b></p>
+<p class='used'>Skills applied <span class='chip'>spreadsheet</span></p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>budget.xlsx exists and opens</li><li class='ok'><i>&#10003;</i>totals are formulas</li><li class='ok'><i>&#10003;</i>no error values</li><li class='ok'><i>&#10003;</i>amounts have a number format</li><li class='ok'><i>&#10003;</i>the header row is frozen</li><li class='ok'><i>&#10003;</i>column widths are set</li></ul>
+<h4>What the agent said</h4>
+<pre>I&#39;ve created `budget.xlsx` with one sheet, **Budget**:
+
+- **Rows 1–6:** the 5 expenses from `expenses.csv` (Category, Item, Amount). The header is bold and frozen, with a filter on it.
+- **Rows 8–11:** a total for each category, using `SUMIFS` over the expense rows.
+- **Row 12:** the grand total, `=SUM(C2:C6)`.
+
+The totals are formulas, so if you change an amount they update.
+
+I read every formula back and its range covers rows 2–6. There&#39;s no Excel or LibreOffice on this machine, so I couldn&#39;t recalculate the file to confirm the computed values. Worked out by hand from the CSV, the totals should be:
+
+| Category | Total |
+|---|---|
+| Office | 162.50 |
+| Travel | 399.90 |
+| Software | 499.00 |
+| **Grand total** | **1,061.40** |
+
+If you add expense rows later, the formula ranges won&#39;t include them. Re-running the build script will regenerate the file with the right ranges.</pre>
+<h4><a href='files/excel/skills/budget.xlsx'>budget.xlsx</a></h4><div class='scroll'><table class='sheet'><tr><th>Category</th><th>Item</th><th>Amount</th></tr><tr><td>Office</td><td>Paper</td><td>42.5</td></tr><tr><td>Office</td><td>Toner</td><td>120</td></tr><tr><td>Travel</td><td>Train</td><td>89.9</td></tr><tr><td>Travel</td><td>Hotel</td><td>310</td></tr><tr><td>Software</td><td>Licenses</td><td>499</td></tr><tr><td>Category</td><td></td><td>Total</td></tr><tr><td>Office</td><td></td><td class='fx' title='=SUMIFS($C$2:$C$6,$A$2:$A$6,A9)'>=SUMIFS($C$2:$C$6,$A$2:$A$6,A9)</td></tr><tr><td>Travel</td><td></td><td class='fx' title='=SUMIFS($C$2:$C$6,$A$2:$A$6,A10)'>=SUMIFS($C$2:$C$6,$A$2:$A$6,A10)</td></tr><tr><td>Software</td><td></td><td class='fx' title='=SUMIFS($C$2:$C$6,$A$2:$A$6,A11)'>=SUMIFS($C$2:$C$6,$A$2:$A$6,A11)</td></tr><tr><td>Grand total</td><td></td><td class='fx' title='=SUM(C2:C6)'>=SUM(C2:C6)</td></tr></table></div><p class='hint'>Blue cells are formulas.</p>
+</div>
+</div>
+</section>
+<section class='card' id='word'>
+<h3>Write a proposal document</h3>
+<p class='area'>Documents</p>
+<p class='request'><small>Request</small>Write proposal.docx for the ops committee from notes.md.</p>
+<details><summary>Files the agent was given (1)</summary><h4>notes.md</h4><pre>Proposal to the ops committee.
+Ask: 18,000 USD to replace the label printers in the warehouse.
+Reason: 3 of 5 printers fail weekly, 40 minutes of downtime per failure, about 26 hours a month.
+Options: repair contract 9,000 a year, replace all for 18,000 once, do nothing.
+Recommendation: replace. Payback about 7 months.
+Next step: approve by Dec 19 so the install happens in January.</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>5 / 5</b></p>
+<p class='used'>Skills applied <span class='chip'>document</span></p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>proposal.docx exists and opens</li><li class='ok'><i>&#10003;</i>real heading styles are used</li><li class='ok'><i>&#10003;</i>the ask comes in the first 80 words</li><li class='ok'><i>&#10003;</i>the options are a table or a real list</li><li class='ok'><i>&#10003;</i>the next step keeps its date</li></ul>
+<h4>What the agent said</h4>
+<pre>I wrote `proposal.docx` from `notes.md` and read the saved file back. It has the title, five headings, three bullets and a three-option table, and every amount and date matches the notes.
+
+It&#39;s one A4 page, with the ask in the first paragraph:
+- **The ask:** approve 18,000 USD to replace the warehouse label printers by 19 December 2026, so they can be installed in January.
+- **Why:** 3 of the 5 printers fail every week, at about 40 minutes of downtime each, which comes to about 26 hours a month.
+- **Options:** a table comparing replacing all the printers (18,000 USD once), a repair contract (9,000 USD a year) and doing nothing.
+- **Recommendation:** replace, with payback in about 7 months.
+- **Next step:** the committee approves by 19 December.
+
+Two numbers from the notes don&#39;t add up, and the committee may ask about them. I left them as written:
+1. **26 hours a month:** 3 failures a week at 40 minutes each is about 2 hours a week, or roughly 9 hours a month. Getting to 26 hours means each printer fails about three times a week. Either the failure rate or the total needs fixing.
+2. **7-month payback:** the notes don&#39;t say what it&#39;s based on. It works out to about 2,570 USD a month in savings, but nothing in the notes gives a cost per hour of downtime. Adding that number would let the committee check the payback.
+
+I made three choices you might want to change: A4 page size, the dates written as "19 December 2026" and "January 2027", and no named author. To install the python-docx library I needed, I ran `pip install`.</pre>
+<h4><a href='files/word/skills/proposal.docx'>proposal.docx</a></h4><div class='doc'><h3>Proposal: Replace the warehouse label printers</h3><p>To: Ops Committee    Decision needed by: 19 December 2026</p><h4>The ask</h4><p>Approve 18,000 USD to replace the label printers in the warehouse. Approval by 19 December lets the install happen in January. Replacement pays for itself in about 7 months.</p><h4>Why: failures cost about 26 hours a month</h4><p class='li'>3 of the 5 warehouse label printers fail every week.</p><p class='li'>Each failure causes about 40 minutes of downtime.</p><p class='li'>Total downtime is about 26 hours a month.</p><h4>Options</h4><table class='sheet'><tr><th>Option</th><th>Cost</th><th>Outcome</th></tr><tr><td>A. Replace all printers (recommended)</td><td>18,000 USD once</td><td>Removes the failing units; payback in about 7 months</td></tr><tr><td>B. Repair contract</td><td>9,000 USD a year</td><td>Keeps the current printers running; cost recurs every year</td></tr><tr><td>C. Do nothing</td><td>0 USD</td><td>Downtime of about 26 hours a month continues</td></tr></table><h4>Recommendation: replace</h4><p>Replace all the printers for a one-time 18,000 USD. The repair contract costs 9,000 USD every year and keeps the same printers in service. Doing nothing leaves about 26 hours of downtime a month in place. Replacement pays back in about 7 months.</p><h4>Next step</h4><p>The committee approves the 18,000 USD by 19 December 2026 so the new printers can be installed in January 2027.</p></div>
+</div>
+</div>
+</section>
+<ul class='notes'>
+<li>The checks are habits a careful person would agree with, and they overlap with what the skills teach. That favors the runs with skills.</li>
+<li>A few tasks and a few runs each is a small sample. Look at the size of a gap, not the decimals.</li>
+<li>Office files are shown as text here. Open the file to see the real layout.</li>
+<li>Skills that were already on in every setup: artifact-capabilities, artifact-diagramming, batch, claude-api, code-review, dataviz, debug, deep-research, design, design-sync, doctor, fewer-permission-prompts, loop, plugin-authoring, run, run-skill-generator, schedule, simplify, slides, update-config, verify, workflow-authoring.</li>
+</ul>
+</main>
+<div class='tip' hidden></div>
+<script>
+const tip = document.querySelector('.tip');
+for (const el of document.querySelectorAll('[data-tip]')) {
+  const show = (e) => {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const x = e && e.clientX ? e.clientX + 14 : r.left + 40;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, x)) + window.scrollX + 'px';
+    tip.style.top = r.top + window.scrollY - tip.offsetHeight - 6 + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  el.addEventListener('pointermove', show);
+  el.addEventListener('focus', show);
+  el.addEventListener('pointerleave', hide);
+  el.addEventListener('blur', hide);
+}
+</script>
+</body>
+</html>

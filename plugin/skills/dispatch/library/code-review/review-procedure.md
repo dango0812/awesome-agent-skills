@@ -2,7 +2,7 @@
 
 The end-to-end way to review a diff, from pinning what you review and finding its intent, through the reading order and confirming each finding, to fixes, re-review and the final report.
 
-Keywords: code review, review my changes, review this pr, review the diff, pre-landing review, merge base, git diff, untracked files, review scope, reading order, callers, find the spec, project standards, code smells, confirm a finding, mutation check, re-review, review cycle, 코드 리뷰, 리뷰 절차, 변경 사항 검토, 풀 리퀘스트 리뷰, 머지 베이스, 리뷰 범위, 호출부 확인, 스펙 확인, 재검토
+Keywords: code review, review my changes, review this pr, review the diff, pre-landing review, merge base, git diff, untracked files, review scope, reading order, callers, find the spec, project standards, code smells, confirm a finding, mutation check, re-review, review cycle, 코드 리뷰, 리뷰 절차, 변경 사항 검토, 풀 리퀘스트 리뷰, 머지 베이스, 리뷰 범위, 호출부 확인, 스펙 확인, 재검토, PR 리뷰, PR 검토
 
 ## The shape of a review
 

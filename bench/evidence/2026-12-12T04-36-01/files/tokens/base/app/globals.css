@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f5f4a;
+  --color-brand-ink: #123b2e;
+  --color-line: #d8dbd4;
+  --color-soft: #f6f7f4;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-hero: 24px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
+  --text-body: 1rem;
+  --text-title: 1.5rem;
+}

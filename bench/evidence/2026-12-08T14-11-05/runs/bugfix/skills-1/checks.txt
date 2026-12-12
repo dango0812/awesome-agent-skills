@@ -1,0 +1,5 @@
+pass  the reported order now totals 2250
+pass  an order without a discount is unchanged
+pass  an empty cart with a discount does not crash
+pass  the test suite passes
+pass  a test for the reported case was added

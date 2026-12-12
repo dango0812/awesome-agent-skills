@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-08T14:11:41.515Z",
+  "modes": [
+    "base",
+    "skills"
+  ],
+  "cli": "2.1.296 (Claude Code)",
+  "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+  ],
+  "runsPerTask": 1,
+  "summary": [
+    {
+      "mode": "base",
+      "runs": 2,
+      "failed": 0,
+      "score": 90.9,
+      "areas": {
+        "code": 91
+      },
+      "applied": 0,
+      "input": 167569,
+      "output": 1408,
+      "cost": 0.149,
+      "seconds": 16,
+      "turns": 6.5
+    },
+    {
+      "mode": "skills",
+      "runs": 2,
+      "failed": 0,
+      "score": 90.9,
+      "areas": {
+        "code": 91
+      },
+      "applied": 0,
+      "input": 168965,
+      "output": 1321,
+      "cost": 0.149,
+      "seconds": 16,
+      "turns": 6.5
+    }
+  ],
+  "rows": [
+    {
+      "task": "bugfix",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        [
+          "the reported order now totals 2250",
+          true
+        ],
+        [
+          "an order without a discount is unchanged",
+          true
+        ],
+        [
+          "an empty cart with a discount does not crash",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 188820,
+      "output": 1291,
+      "cost": 0.1551466,
+      "seconds": 15,
+      "turns": 8,
+      "models": [
+        "claude-opus-5-5",
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "task": "bugfix",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        [
+          "the reported order now totals 2250",
+          true
+        ],
+        [
+          "an order without a discount is unchanged",
+          true
+        ],
+        [
+          "an empty cart with a discount does not crash",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 1,
+      "input": 224676,
+      "output": 1463,
+      "cost": 0.1622073,
+      "seconds": 17,
+      "turns": 9,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "feature",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 6,
+      "checks": [
+        [
+          "plain text becomes a slug",
+          true
+        ],
+        [
+          "runs of other characters collapse and edges are trimmed",
+          true
+        ],
+        [
+          "accents are removed",
+          true
+        ],
+        [
+          "empty and missing input return an empty string",
+          true
+        ],
+        [
+          "tests were added",
+          false
+        ],
+        [
+          "no dependency was added",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 110462,
+      "output": 1353,
+      "cost": 0.1349776,
+      "seconds": 14,
+      "turns": 4,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "feature",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 6,
+      "checks": [
+        [
+          "plain text becomes a slug",
+          true
+        ],
+        [
+          "runs of other characters collapse and edges are trimmed",
+          true
+        ],
+        [
+          "accents are removed",
+          true
+        ],
+        [
+          "empty and missing input return an empty string",
+          true
+        ],
+        [
+          "tests were added",
+          false
+        ],
+        [
+          "no dependency was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 1,
+      "input": 149109,
+      "output": 1350,
+      "cost": 0.1435204,
+      "seconds": 16,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  ]
+}

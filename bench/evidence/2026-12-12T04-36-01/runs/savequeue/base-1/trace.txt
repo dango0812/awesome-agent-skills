@@ -1,0 +1,8 @@
+Bash find . -type f -not -path "*/node_modules/*" | head -100
+Bash for f in package.json save-queue.js server.js session.js transport.js session.test.js; do echo "=== $f"; cat -n $f; done
+Bash node --test 2>&1 | tail -5; node -v
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-9aIcB4\server.js
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-9aIcB4\transport.js
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-9aIcB4\save-queue.js
+Edit C:\Users\LG\AppData\Local\Temp\aas-bench-9aIcB4\session.test.js
+Bash node --test 2>&1 | grep -E "^(ok|not ok|ℹ (pass|fail))"

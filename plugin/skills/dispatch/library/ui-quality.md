@@ -64,6 +64,21 @@ The folder `ui-quality/` holds the full working detail, listed with keywords in 
 - `ui-quality/accessibility-by-framework.md`. When fixing accessibility in a framework.
 - `ui-quality/frontend-engineering.md`. When shaping a front-end app.
 - `ui-quality/react-patterns-and-composition.md`. When a component API grows messy.
+- `ui-quality/frontend-naming-and-types.md`. When naming components, props, hooks or files, or typing state.
+- `ui-quality/frontend-project-structure.md`. When deciding where a file or folder goes.
+- `ui-quality/nextjs-app-router-conventions.md`. When adding error, loading or not-found files, typing a page, or checking auth in a layout.
+- `ui-quality/tailwind-v4-theme-and-lint.md`. When adding or using a Tailwind theme token, or a class seems to do nothing.
+- `ui-quality/korean-ui-copy.md`. When writing or reviewing Korean buttons, errors, toasts or status lines.
+- `ui-quality/frontend-component-boundaries.md`. When creating, splitting or reusing components.
+- `ui-quality/frontend-state-management.md`. When client state is shared or a store is considered.
+- `ui-quality/frontend-server-state-and-data.md`. When a screen loads or changes server data.
+- `ui-quality/frontend-forms-engineering.md`. When wiring a form with validation and submission.
+- `ui-quality/frontend-tooling-setup.md`. When setting up lint, format, editor and type-check tooling for a front-end repo.
+- `ui-quality/library-pairings.md`. When a change touches libraries usually used together, such as Tailwind with cva, react-hook-form with zod, or Drizzle with zod.
+- `ui-quality/modern-css-platform.md`. When reaching for a positioning library, an animation helper or a custom select.
+- `ui-quality/popover-dialog-and-invokers.md`. When building a menu, tooltip, modal, drawer or accordion.
+- `ui-quality/modern-web-apis-and-javascript.md`. When about to add a package or hand-write router, timeout or cross-tab code.
+- `ui-quality/in-browser-ml-and-audio.md`. When running a model on the device or building audio playback.
 - `ui-quality/react-perf-waterfalls-and-server.md`. When data loads slowly or in sequence.
 - `ui-quality/react-perf-bundle-and-loading.md`. When the bundle is too big.
 - `ui-quality/react-perf-rerender.md`. When components render too often.

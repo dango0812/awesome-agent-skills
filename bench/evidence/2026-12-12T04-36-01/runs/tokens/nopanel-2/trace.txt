@@ -1,0 +1,6 @@
+Skill dispatch
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-2j4OsT" && ls -la && find . -path ./.claude -prune -o -type f -print | head -100
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-2j4OsT" && for f in DESIGN.md package.json app/*.tsx app/globals.css app/setup/form.tsx app/vault/page.tsx; do echo
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-2j4OsT\.claude\skills\dispatch\library\ui-quality\tailwind-v4-theme-and-lint.md
+Edit C:\Users\LG\AppData\Local\Temp\aas-bench-2j4OsT\app\globals.css
+Grep (rounded|shadow)-[a-z]+

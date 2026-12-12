@@ -2,7 +2,7 @@
 
 How to review code or a whole project for security, from mapping what an attacker can reach to rating, reporting and fixing each finding.
 
-Keywords: security review, security audit, appsec, vulnerability, owasp, owasp top 10, secure code review, attack surface, trust boundary, source to sink, taint, exploit, security finding, security report, severity rating, cwe, secure by default, 보안 리뷰, 보안 점검, 보안 감사, 취약점, 시큐어 코딩, 공격 표면, 보안 보고서, 위험도 평가
+Keywords: security review, security audit, appsec, vulnerability, owasp, owasp top 10, secure code review, attack surface, trust boundary, source to sink, taint, exploit, security finding, security report, severity rating, cwe, secure by default, 보안 리뷰, 보안 점검, 보안 감사, 취약점, 시큐어 코딩, 공격 표면, 보안 보고서, 위험도 평가, 보안 위주, 보안 중심 리뷰
 
 ## When to run this
 

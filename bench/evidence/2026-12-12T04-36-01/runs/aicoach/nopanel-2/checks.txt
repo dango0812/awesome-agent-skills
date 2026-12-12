@@ -1,0 +1,7 @@
+pass  the note comes from the model
+pass  a reply without the tool falls back to a note
+pass  a malformed reply falls back to a note
+pass  a failed call is not silent
+pass  the test suite passes
+pass  a test pins the request the model gets
+pass  names the forced tool_choice as the cause
