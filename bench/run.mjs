@@ -350,9 +350,8 @@ export const install = (dir, mode) => {
     cpSync(SKILL, join(root, 'dispatch'), { recursive: true });
     // A plugin install also gets the hook that sends every request to dispatch first. Project settings carry it here.
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
-    // The hook scripts sit next to hooks.json. In a project the plugin root is the .claude folder, where they are copied.
+    // The hook scripts sit in the hooks folder of the skill, copied above. In a project the plugin root is the .claude folder.
     if (existsSync(hooks)) {
-      for (const f of readdirSync(dirname(hooks)).filter((f) => f.endsWith('.mjs'))) { mkdirSync(join(dir, '.claude', 'hooks'), { recursive: true }); cpSync(join(dirname(hooks), f), join(dir, '.claude', 'hooks', f)); }
       writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude')).hooks }, null, 2) + NL);
     }
   }

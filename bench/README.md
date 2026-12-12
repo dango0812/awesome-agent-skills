@@ -44,7 +44,7 @@ Each check is a yes or no that a script decides. Some look at the shape of the r
 ## How a run is set up
 
 - Every run gets a fresh temporary folder with only the task files.
-- The skills of the setup are copied into `.claude/skills` of that folder. `base` gets none. `skills` also gets the plugin hooks in `.claude/settings.json`, with their scripts in `.claude/hooks`.
+- The skills of the setup are copied into `.claude/skills` of that folder. `base` gets none. `skills` also gets the plugin hooks in `.claude/settings.json`. Their scripts come with the skill, in `.claude/skills/dispatch/hooks`.
 - Skills built into the CLI stay on in every setup, so this repository is the only difference.
 - The session is saved like any other, because the topic gate hook reads its transcript.
 - User settings are left out with `--setting-sources project`. If a run without skills can still see `dispatch`, the script says so at the end.

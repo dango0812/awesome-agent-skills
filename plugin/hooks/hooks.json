@@ -1,12 +1,12 @@
 {
-  "description": "On every request, lists the topic files that best match it and reminds the agent to start with dispatch. Before the first file change and before the end of a request that used tools, asks once for a topic file to be opened if none was. Loads dispatch again after a compaction.",
+  "description": "On every request, lists the topic files that best match it and reminds the agent to start with dispatch. Before a file change, asks once for a topic file that fits the kind of file (ui-quality for UI files, a code card for other code), and before the end of a request that used tools, for any topic file. Loads dispatch again after a compaction.",
   "hooks": {
     "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/find-topics.mjs\" || echo Before anything else, use the dispatch skill on this request and follow its work process.",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/find-topics.mjs\" || echo Before anything else, use the dispatch skill on this request and follow its work process.",
             "timeout": 10
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-topics.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/require-topics.mjs\"",
             "timeout": 10
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-topics.mjs\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/require-topics.mjs\"",
             "timeout": 10
           }
         ]

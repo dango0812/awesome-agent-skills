@@ -8,10 +8,10 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { load, message, rank, stem } from '../plugin/hooks/find-topics.mjs';
-import { MARK, decide } from '../plugin/hooks/require-topics.mjs';
+import { load, message, rank, stem, tokens } from '../plugin/skills/dispatch/hooks/find-topics.mjs';
+import { MARK, decide, kindOf } from '../plugin/skills/dispatch/hooks/require-topics.mjs';
 
-const HOOKS = join(dirname(fileURLToPath(import.meta.url)), '..', 'plugin', 'hooks');
+const HOOKS = join(dirname(fileURLToPath(import.meta.url)), '..', 'plugin', 'skills', 'dispatch', 'hooks');
 const index = load();
 const top = (prompt) => rank(prompt, index).map((h) => h.file.replace(/^library\//, ''));
 
@@ -66,7 +66,8 @@ const request = (text) => line({ type: 'user', message: { role: 'user', content:
 const use = (name, input) => line({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 't', name, input }] } });
 const result = (text) => line({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't', content: text }] } });
 const transcript = (...lines) => lines.join('\n') + '\n';
-const pre = { hook_event_name: 'PreToolUse', tool_name: 'Edit' };
+const edit = (file) => ({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: file } });
+const pre = edit('src/app.js');
 const stop = { hook_event_name: 'Stop', stop_hook_active: false };
 const topic = use('Read', { file_path: 'C:\\x\\.claude\\skills\\dispatch\\library\\root-cause\\flaky-and-timing.md' });
 
@@ -74,7 +75,7 @@ test('the gate stops a file change once when no topic file was opened', () => {
   const t = transcript(request('fix the bug'), use('Read', { file_path: 'src/app.js' }), result('code'));
   assert.equal(decide(pre, t).hookSpecificOutput.permissionDecision, 'deny');
   assert.match(decide(pre, t).hookSpecificOutput.permissionDecisionReason, new RegExp(MARK));
-  const after = transcript(request('fix the bug'), use('Edit', { file_path: 'src/app.js' }), result('PreToolUse:Edit hook error: [' + MARK + '] ...'));
+  const after = transcript(request('fix the bug'), use('Edit', { file_path: 'src/app.js' }), result('PreToolUse:Edit hook error: [' + MARK + ': code] ...'));
   assert.equal(decide(pre, after), null);
 });
 
@@ -102,4 +103,34 @@ test('the gate script lets the action through when it cannot read the transcript
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.stdout, '');
   }
+});
+
+const read = (card, file) => use('Read', { file_path: 'C:\\x\\.claude\\skills\\dispatch\\library\\' + card + '\\' + file });
+
+test('each kind of file needs a topic of its own kind', () => {
+  assert.equal(kindOf('src/app/page.tsx').kind, 'ui');
+  assert.equal(kindOf('src/styles/globals.css').kind, 'ui');
+  assert.equal(kindOf('src/lib/db.ts').kind, 'code');
+  assert.equal(kindOf('README.md').kind, 'any');
+  assert.equal(kindOf('C:\\Users\\me\\.claude\\projects\\x\\memory\\note.md'), null);
+  const leanOnly = transcript(request('build the login form'), read('lean-code', 'simplification.md'), result('text'));
+  assert.equal(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecision, 'deny');
+  assert.match(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecisionReason, /frontend-naming-and-types[.]md/);
+  assert.equal(decide(edit('src/lib/auth.ts'), leanOnly), null);
+  const ui = transcript(request('build the login form'), read('ui-quality', 'forms.md'), result('text'));
+  assert.equal(decide(edit('src/app/login/login-form.tsx'), ui), null);
+  assert.equal(decide(edit('src/lib/auth.ts'), ui), null);
+});
+
+test('a card index is not a topic file, and a stop of one kind does not let another kind through', () => {
+  const indexOnly = transcript(request('build it'), read('ui-quality', 'index.md'), result('text'));
+  assert.notEqual(decide(edit('src/app/page.tsx'), indexOnly), null);
+  const gatedUi = transcript(request('build it'), use('Edit', { file_path: 'src/app/page.tsx' }), result('PreToolUse:Edit hook error: [' + MARK + ': ui] ...'));
+  assert.equal(decide(edit('src/app/page.tsx'), gatedUi), null);
+  assert.notEqual(decide(edit('src/lib/db.ts'), gatedUi), null);
+});
+
+test('a name joined by hyphens counts as one word', () => {
+  assert.ok(tokens('rewrite it with react-hook-form').includes('react-hook-form'));
+  assert.ok(tokens('put it in _components').includes('_components'));
 });

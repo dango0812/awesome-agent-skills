@@ -7,7 +7,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SKILL = process.env.DISPATCH_SKILL || join(HERE, '..', 'skills', 'dispatch');
+// The script lives in the hooks folder of the dispatch skill, so the skill is one folder up.
+const SKILL = process.env.DISPATCH_SKILL || join(HERE, '..');
 const REMINDER = 'Before anything else, use the dispatch skill on this request and follow its work process.';
 const HANGUL = /[가-힣]/;
 
@@ -21,10 +22,15 @@ const COMMON = new Set('a about after again all also an and any are as at be bef
 // Pairs that only come from request endings and particles are left out.
 const KOREAN_COMMON = new Set('해줘 어줘 줘요 주세 세요 해요 하고 해서 에서 으로 하는 있는 니다 습니 는데 은데 한데 이랑 하게 되는 이거 저거 그거 다시 같이 어떻 어떤 게요 할까 볼까 까요'.split(' '));
 
+// A name joined by hyphens, dots or a leading underscore, such as react-hook-form, next.js or _components,
+// counts as one word as well as its parts, so a library name finds the file about that library.
 export const tokens = (text) => {
   const out = [];
-  for (const w of String(text).toLowerCase().match(/[a-z0-9][a-z0-9+#]*|[가-힣]+/g) || []) {
-    if (HANGUL.test(w)) {
+  for (const w of String(text).toLowerCase().match(/_?[a-z0-9][a-z0-9+#]*(?:[-.][a-z0-9+#]+)*|[가-힣]+/g) || []) {
+    if (/[-._]/.test(w)) {
+      out.push(w);
+      out.push(...tokens(w.replace(/[-._]+/g, ' ')));
+    } else if (HANGUL.test(w)) {
       for (let i = 0; i + 2 <= w.length; i++) if (!KOREAN_COMMON.has(w.slice(i, i + 2))) out.push(w.slice(i, i + 2));
     } else {
       const s = stem(w);
