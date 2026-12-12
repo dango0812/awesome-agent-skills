@@ -1,5 +1,0 @@
-Skill dispatch
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-SMLgNE\notes.md
-Bash ls "C:/Users/LG/AppData/Local/Temp/aas-bench-SMLgNE"; python -c "import docx; print(docx.__version__ if hasattr(docx,'__version__') else 'ok')"; node -e "requir
-Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-bench-SMLgNE\8c3d9afb-9a03-425e-8cb0-bda880bf655b\scratchpad\make_proposal.py
-Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-bench-SMLgNE/8c3d9afb-9a03-425e-8cb0-bda880bf655b/scratchpad"; O="C:/Users/LG/AppDat

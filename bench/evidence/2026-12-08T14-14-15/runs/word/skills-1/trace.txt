@@ -1,8 +1,0 @@
-Skill dispatch
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-FiTzyk\notes.md
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-FiTzyk\.claude\skills\dispatch\library\document.md
-Glob **/*
-Bash python -c "import docx; print(docx.__version__)" 2>&1; node -e "require('docx'); console.log('node docx ok')" 2>&1 | head -1
-Bash python -m pip install --quiet python-docx 2>&1 | tail -2; python -c "import docx; print('ok')"
-Write C:\Users\LG\AppData\Local\Temp\claude\C--Users-LG-AppData-Local-Temp-aas-bench-FiTzyk\fc47a440-e2c0-4ee8-8763-7007c05342dc\scratchpad\build.py
-Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--Users-LG-AppData-Local-Temp-aas-bench-FiTzyk/fc47a440-e2c0-4ee8-8763-7007c05342dc/scratchpad"; python -I "$S/build.p

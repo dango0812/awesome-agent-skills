@@ -5,8 +5,8 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { homedir, tmpdir } from 'node:os';
+import { basename, dirname, join, parse as parsePath, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 
@@ -15,6 +15,13 @@ const Q = String.fromCharCode(34);
 const A = String.fromCharCode(39);
 const HERE = dirname(fileURLToPath(import.meta.url));
 // AAS_SKILL_DIR points at a copy of the skill, so the files can change while a long run goes on.
+// Claude Code reads CLAUDE.md from every folder above the working folder, so a run inside the home folder would get
+// the user's own instructions, such as a reply language. Runs go to a folder outside home. AAS_WORK_DIR picks another.
+const inHome = (p) => !relative(homedir(), p).startsWith('..');
+export const WORK = process.env.AAS_WORK_DIR || (inHome(tmpdir()) ? join(parsePath(homedir()).root, 'aas-bench') : tmpdir());
+mkdirSync(WORK, { recursive: true });
+// AAS_SKILL_LABEL names the version of the skill a run used, such as v2.0.0, so results of two versions can sit side by side.
+export const SKILL_LABEL = process.env.AAS_SKILL_LABEL || 'working tree';
 const SKILL = process.env.AAS_SKILL_DIR || join(HERE, '..', 'plugin', 'skills', 'dispatch');
 // On Windows an npm install puts claude.cmd on the path, which Node cannot start without a shell.
 // The real program sits next to it, so start that one instead.
@@ -712,6 +719,8 @@ export const install = (dir, mode) => {
     if (existsSync(hooks)) {
       let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude');
       writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(text).hooks }, null, 2) + NL);
+      // Up to v2.0.0 the hook scripts sat next to hooks.json instead of inside the skill.
+      for (const f of readdirSync(dirname(hooks)).filter((n) => n.endsWith('.mjs'))) { mkdirSync(join(dir, '.claude', 'hooks'), { recursive: true }); cpSync(join(dirname(hooks), f), join(dir, '.claude', 'hooks', f)); }
     }
   }
   if (mode === 'superpowers') {
@@ -778,7 +787,7 @@ const stop = (child) => {
   try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
 };
 const once = (task, mode, n, keep, model) => new Promise((done) => {
-  const dir = mkdtempSync(join(tmpdir(), 'aas-bench-'));
+  const dir = mkdtempSync(join(WORK, 'aas-bench-'));
   for (const [name, body] of Object.entries(task.files)) { mkdirSync(dirname(join(dir, name)), { recursive: true }); writeFileSync(join(dir, name), body); }
   install(dir, mode);
   // The session is saved, because the topic gate hook reads the transcript to see which files were opened.
@@ -836,7 +845,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rows = [];
   const cli = String(spawnSync(CLI, ['--version'], { encoding: 'utf8' }).stdout).trim();
   const file = join(HERE, 'results', stamp + '.json');
-  const save = () => writeFileSync(file, JSON.stringify({ date: new Date().toISOString(), kept: stamp, modes, cli, models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows }, null, 2) + NL);
+  const save = () => writeFileSync(file, JSON.stringify({ date: new Date().toISOString(), kept: stamp, skill: SKILL_LABEL, modes, cli, models: [...new Set(rows.flatMap((r) => r.models))], runsPerTask: runs, summary: summarize(rows), rows }, null, 2) + NL);
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { for (const child of active) stop(child); console.log(NL + 'Stopped. The ' + rows.length + ' finished runs are saved in ' + file); process.exit(130); });
   const worker = async () => { while (queue.length) { const [task, mode, i] = queue.shift(); const r = await once(task, mode, i, keep, model); rows.push(r); save(); console.log([String(rows.length).padStart(3), r.task.padEnd(9), r.mode.padEnd(7), r.passed + '/' + r.total, (r.seconds + 's').padEnd(5), ('agents ' + r.agents).padEnd(9), r.failed ? 'FAILED' : r.applied.join(' ')].join('  ')); } };
   await Promise.all(Array.from({ length: jobs }, worker));

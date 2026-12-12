@@ -1,6 +1,0 @@
-Skill dispatch
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-0akLJU" && ls -la && wc -l changes.diff && grep -i "review\|diff" .claude/skills/dispatch/keywords.md | head -30
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-0akLJU\changes.diff
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-0akLJU\.claude\skills\dispatch\library\code-review.md
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-0akLJU\.claude\skills\dispatch\library\code-review\test-gate-integrity.md
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-0akLJU\.claude\skills\dispatch\library\code-review\error-handling-review.md

@@ -55,9 +55,10 @@ const finds = [
   ['퀴즈 화면 키보드 단축키가 한글 입력 상태에서 안 먹어요', 'ui-quality/accessibility-keyboard-and-focus.md'],
 ];
 
-for (const [prompt, file] of finds) {
-  test('finds ' + file + ' for: ' + prompt, () => assert.ok(top(prompt).includes(file), 'got ' + top(prompt).join(', ')));
-}
+// Korean requests stay in Korean because Korean routing is what they test. Test names stay English.
+finds.forEach(([prompt, file], i) => {
+  test('finds ' + file + ' for request ' + (i + 1) + (/[가-힣]/.test(prompt) ? ' (Korean)' : ''), () => assert.ok(top(prompt).includes(file), 'got ' + top(prompt).join(', ')));
+});
 
 // Requests that no topic file is about. Listing files for them would only add noise.
 const quiet = ['Find out why and fix it after that.', 'write a haiku about autumn', 'thanks, that looks good', '고마워 잘했어', 'what time is it in Seoul', 'hi', '안녕'];

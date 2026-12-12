@@ -1,8 +1,0 @@
-pass  sales.xlsx exists and opens
-FAIL  a real pivot table is in the file
-FAIL  the pivot is built on the order data
-FAIL  the pivot lays out region and month
-FAIL  revenue is summed
-pass  there is a chart
-pass  every order row is kept
-pass  no error values
