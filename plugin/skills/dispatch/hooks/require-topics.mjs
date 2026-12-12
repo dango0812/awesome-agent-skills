@@ -40,6 +40,8 @@ const isRequest = (o) => {
 export const since = (text) => {
   const lines = text.split('\n');
   const seen = { cards: new Set(), tools: 0, agents: 0, gated: new Set() };
+  // Claude Code writes each block of one reply on its own line, with the same message id, so agents are counted per reply.
+  const perReply = new Map();
   for (let i = lines.length - 1; i >= 0; i--) {
     if (!lines[i].startsWith('{')) continue;
     let o;
@@ -49,7 +51,11 @@ export const since = (text) => {
     for (const b of o.message.content) {
       if (b.type === 'tool_use') {
         seen.tools++;
-        if (b.name === 'Agent' || b.name === 'Task') seen.agents++;
+        if (b.name === 'Agent' || b.name === 'Task') {
+          const id = o.message.id || 'line' + i;
+          perReply.set(id, (perReply.get(id) || 0) + 1);
+          seen.agents = Math.max(seen.agents, perReply.get(id));
+        }
         for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
       }
       if (b.type === 'tool_result') for (const m of JSON.stringify(b.content || '').matchAll(/dispatch topic gate: ([a-z]+)/g)) seen.gated.add(m[1]);
@@ -59,7 +65,7 @@ export const since = (text) => {
 };
 
 // Step 3 of dispatch runs the four seats as subagents before files change.
-const PANEL = `[${MARK}: panel] No subagent has run for this request yet, and you are about to change files. Do step 3 of dispatch first: launch the four seats (builder, breaker, receiver, expert) as subagents in one message, each with the request, the plan, the case list and the cards and topic files to apply, never your verdict, and fold their findings into the plan. Hand independent parts of the work to subagents too. If the harness has no subagent tool, write the four seat notes yourself and go on; this check will not stop you again for this request.`;
+const PANEL = `[${MARK}: panel] The panel has not run as subagents for this request yet, and you are about to change files. A single helper agent, such as one that fetches a page, does not count. Do step 3 of dispatch first: launch the four seats (builder, breaker, receiver, expert) as subagents in one message, each with the request, the plan, the case list and the cards and topic files to apply, never your verdict, and fold their findings into the plan. Hand independent parts of the work to subagents too. If the harness has no subagent tool, write the four seat notes yourself and go on; this check will not stop you again for this request.`;
 
 const has = (seen, cards) => (cards ? cards.some((c) => seen.cards.has(c)) : seen.cards.size > 0);
 
@@ -85,7 +91,8 @@ export const decide = (input, transcript) => {
     const s = since(transcript);
     const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
     if (!has(s, k.cards) && !s.gated.has(k.kind)) return deny(why(k, file));
-    if (!s.agents && !s.gated.has('panel')) return deny(PANEL);
+    // One helper agent, such as a page fetch, is not the panel. The seats are launched together in one reply.
+    if (s.agents < 2 && !s.gated.has('panel')) return deny(PANEL);
     return null;
   }
   return null;

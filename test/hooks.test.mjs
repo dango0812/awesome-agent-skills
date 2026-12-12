@@ -76,7 +76,8 @@ const transcript = (...lines) => lines.join('\n') + '\n';
 const edit = (file) => ({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: file } });
 const pre = edit('src/app.js');
 const stop = { hook_event_name: 'Stop', stop_hook_active: false };
-const panel = use('Agent', { description: 'breaker seat', prompt: 'find what the plan misses' });
+const seats = (...names) => line({ type: 'assistant', message: { id: 'm-seats', role: 'assistant', content: names.map((n, k) => ({ type: 'tool_use', id: 's' + k, name: 'Agent', input: { description: n + ' seat' } })) } });
+const panel = seats('builder', 'breaker', 'receiver', 'expert');
 const topic = use('Read', { file_path: 'C:\\x\\.claude\\skills\\dispatch\\library\\root-cause\\flaky-and-timing.md' });
 
 test('the gate stops a file change once when no topic file was opened', () => {
@@ -149,5 +150,7 @@ test('the gate asks once for the panel as subagents before files change', () => 
   assert.equal(r.hookSpecificOutput.permissionDecision, 'deny');
   assert.match(r.hookSpecificOutput.permissionDecisionReason, new RegExp(MARK + ': panel'));
   assert.equal(decide(pre, transcript(request('fix the bug'), topic, use('Edit', { file_path: 'src/app.js' }), result('[' + MARK + ': panel] ...'))), null);
-  assert.equal(decide(pre, transcript(request('fix the bug'), topic, use('Task', { description: 'receiver seat' }), result('text'))), null);
+  assert.equal(decide(pre, transcript(request('fix the bug'), topic, seats('breaker', 'receiver'), result('text'))), null);
+  const oneFetch = transcript(request('fix the bug'), topic, use('Agent', { description: 'Fetch the docs' }), result('text'));
+  assert.equal(decide(pre, oneFetch).hookSpecificOutput.permissionDecision, 'deny');
 });
