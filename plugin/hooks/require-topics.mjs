@@ -39,13 +39,16 @@ export const since = (text) => {
 
 const WHY = `[${MARK}] No topic file of the dispatch library has been opened for this request yet. Do step 1 of dispatch first: open the topic files the request hook listed that fit this task, or search keywords.md with the words of the task and open the best matches, in full (paths are under the dispatch skill folder). Use what they say, then go on. If no topic file fits this task, say so in one line and go on; this check will not stop you again for this request.`;
 
+// At the end of a request the reader may see only the last reply, so the agent must write the whole answer again.
+const AGAIN = ' Your next reply replaces the one before it and may be the only one read, so write the whole answer again in full, with every finding and detail it had, changed by what the topic files add. Do not write only what changed.';
+
 export const decide = (input, transcript) => {
   const event = input.hook_event_name;
   if (event === 'Stop' || event === 'SubagentStop') {
     if (input.stop_hook_active) return null;
     const s = since(transcript);
     if (s.topic || s.gated || s.tools === 0) return null;
-    return { decision: 'block', reason: WHY };
+    return { decision: 'block', reason: WHY + AGAIN };
   }
   if (event === 'PreToolUse') {
     const s = since(transcript);

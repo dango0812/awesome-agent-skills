@@ -90,6 +90,7 @@ test('a topic file opened for an earlier request does not count', () => {
 test('the gate stops the end of a request that used tools, but not a plain reply or a second stop', () => {
   const worked = transcript(request('review this'), use('Read', { file_path: 'changes.diff' }), result('diff'));
   assert.equal(decide(stop, worked).decision, 'block');
+  assert.match(decide(stop, worked).reason, /write the whole answer again in full/);
   assert.equal(decide({ ...stop, stop_hook_active: true }, worked), null);
   assert.equal(decide(stop, transcript(request('thanks'))), null);
   assert.equal(decide(stop, transcript(request('review this'), topic, result('text'))), null);
