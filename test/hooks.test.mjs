@@ -69,19 +69,20 @@ const transcript = (...lines) => lines.join('\n') + '\n';
 const edit = (file) => ({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: file } });
 const pre = edit('src/app.js');
 const stop = { hook_event_name: 'Stop', stop_hook_active: false };
+const panel = use('Agent', { description: 'breaker seat', prompt: 'find what the plan misses' });
 const topic = use('Read', { file_path: 'C:\\x\\.claude\\skills\\dispatch\\library\\root-cause\\flaky-and-timing.md' });
 
 test('the gate stops a file change once when no topic file was opened', () => {
   const t = transcript(request('fix the bug'), use('Read', { file_path: 'src/app.js' }), result('code'));
   assert.equal(decide(pre, t).hookSpecificOutput.permissionDecision, 'deny');
   assert.match(decide(pre, t).hookSpecificOutput.permissionDecisionReason, new RegExp(MARK));
-  const after = transcript(request('fix the bug'), use('Edit', { file_path: 'src/app.js' }), result('PreToolUse:Edit hook error: [' + MARK + ': code] ...'));
+  const after = transcript(request('fix the bug'), panel, use('Edit', { file_path: 'src/app.js' }), result('PreToolUse:Edit hook error: [' + MARK + ': code] ...'));
   assert.equal(decide(pre, after), null);
 });
 
 test('the gate lets a file change through once a topic file was opened', () => {
-  assert.equal(decide(pre, transcript(request('fix the bug'), topic, result('text'))), null);
-  assert.equal(decide(pre, transcript(request('fix the bug'), use('Bash', { command: 'cat .claude/skills/dispatch/library/code-review/review-procedure.md' }), result('text'))), null);
+  assert.equal(decide(pre, transcript(request('fix the bug'), topic, panel, result('text'))), null);
+  assert.equal(decide(pre, transcript(request('fix the bug'), panel, use('Bash', { command: 'cat .claude/skills/dispatch/library/code-review/review-procedure.md' }), result('text'))), null);
 });
 
 test('a topic file opened for an earlier request does not count', () => {
@@ -113,11 +114,11 @@ test('each kind of file needs a topic of its own kind', () => {
   assert.equal(kindOf('src/lib/db.ts').kind, 'code');
   assert.equal(kindOf('README.md').kind, 'any');
   assert.equal(kindOf('C:\\Users\\me\\.claude\\projects\\x\\memory\\note.md'), null);
-  const leanOnly = transcript(request('build the login form'), read('lean-code', 'simplification.md'), result('text'));
+  const leanOnly = transcript(request('build the login form'), read('lean-code', 'simplification.md'), panel, result('text'));
   assert.equal(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecision, 'deny');
   assert.match(decide(edit('src/app/login/login-form.tsx'), leanOnly).hookSpecificOutput.permissionDecisionReason, /frontend-naming-and-types[.]md/);
   assert.equal(decide(edit('src/lib/auth.ts'), leanOnly), null);
-  const ui = transcript(request('build the login form'), read('ui-quality', 'forms.md'), result('text'));
+  const ui = transcript(request('build the login form'), read('ui-quality', 'forms.md'), panel, result('text'));
   assert.equal(decide(edit('src/app/login/login-form.tsx'), ui), null);
   assert.equal(decide(edit('src/lib/auth.ts'), ui), null);
 });
@@ -125,7 +126,7 @@ test('each kind of file needs a topic of its own kind', () => {
 test('a card index is not a topic file, and a stop of one kind does not let another kind through', () => {
   const indexOnly = transcript(request('build it'), read('ui-quality', 'index.md'), result('text'));
   assert.notEqual(decide(edit('src/app/page.tsx'), indexOnly), null);
-  const gatedUi = transcript(request('build it'), use('Edit', { file_path: 'src/app/page.tsx' }), result('PreToolUse:Edit hook error: [' + MARK + ': ui] ...'));
+  const gatedUi = transcript(request('build it'), panel, use('Edit', { file_path: 'src/app/page.tsx' }), result('PreToolUse:Edit hook error: [' + MARK + ': ui] ...'));
   assert.equal(decide(edit('src/app/page.tsx'), gatedUi), null);
   assert.notEqual(decide(edit('src/lib/db.ts'), gatedUi), null);
 });
@@ -133,4 +134,13 @@ test('a card index is not a topic file, and a stop of one kind does not let anot
 test('a name joined by hyphens counts as one word', () => {
   assert.ok(tokens('rewrite it with react-hook-form').includes('react-hook-form'));
   assert.ok(tokens('put it in _components').includes('_components'));
+});
+
+test('the gate asks once for the panel as subagents before files change', () => {
+  const alone = transcript(request('fix the bug'), topic, result('text'));
+  const r = decide(pre, alone);
+  assert.equal(r.hookSpecificOutput.permissionDecision, 'deny');
+  assert.match(r.hookSpecificOutput.permissionDecisionReason, new RegExp(MARK + ': panel'));
+  assert.equal(decide(pre, transcript(request('fix the bug'), topic, use('Edit', { file_path: 'src/app.js' }), result('[' + MARK + ': panel] ...'))), null);
+  assert.equal(decide(pre, transcript(request('fix the bug'), topic, use('Task', { description: 'receiver seat' }), result('text'))), null);
 });

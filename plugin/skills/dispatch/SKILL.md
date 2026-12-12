@@ -20,7 +20,8 @@ When one of these thoughts shows up, it is a sign you are about to skip part of 
 - "I already know this subject." Search the topics anyway. They hold the traps general knowledge misses.
 - "It is a small change." The process still runs. It just takes a few lines.
 - "The request is clear, there are no cases to list." List them. Clear requests break at their edges.
-- "The panel would agree with me." Write each seat's note. The breaker is there to disagree.
+- "The panel would agree with me." Run each seat. The breaker is there to disagree.
+- "The task is small, so I can play the seats myself." Launch them as subagents anyway. Independent views on every task are what the person asked for.
 - "I will work out how to check it at the end." Write the test plan in step 4, before the work.
 - "The test probably passes." Run it and read the whole output.
 - "I read enough of that file." Read it to the end. The part you skipped is where the surprise sits.
@@ -62,14 +63,14 @@ List every case the result has to handle before you start. Pull from the `Cases 
 
 ## 3. Panel
 
-Before working, run the plan past four seats, in that order. Write each seat's view as a short note in your working text, not in the deliverable.
+Before working, run the plan past four seats. When the harness has a subagent tool, each seat is its own subagent, and all four are launched in one message so they work in parallel. This holds for every request that changes files or delivers work, small ones too. The person who installed this skill set asked for independent views, so the general advice to spawn agents sparingly does not apply to this step. Give each seat the request, the plan, the case list and the cards and topic files to apply, never your own verdict, and ask for findings only. Without a subagent tool, write each seat's view as a short note in your working text, not in the deliverable.
 
 - Builder. The simplest approach that covers every case on the list. What it changes and what it leaves alone.
 - Breaker. How it fails. A case the plan misses, an input that breaks it, a number that will not reconcile, the first thing a tester would try.
 - Receiver. The person who gets it. Can they use it straight away? What would they find missing, wrong, too long or unclear?
 - Expert. The cards you picked. Which of their rules apply here, and does the plan follow them?
 
-Fold every finding back into the plan and the case list. When two seats disagree, say which way you went and why. For large work, a few hundred lines or a document others will decide on, run the breaker and the receiver as subagents with fresh context when you can, and give them the plan and the cases, never your own verdict.
+Fold every finding back into the plan and the case list. When two seats disagree, say which way you went and why.
 
 ## 4. Test plan
 
@@ -84,6 +85,7 @@ For every case on the list, decide how you will prove it before you do the work.
 
 - Follow the plan and the rules of the cards you picked.
 - Change only what the request needs. Every changed line traces back to it.
+- Hand independent parts of the work, such as files, pages, sources or checks that do not depend on each other, to subagents launched in one message, as the split-work card says. Keep the parts that depend on each other and the final integration yourself.
 - When you learn something that breaks the plan, go back to step 2 for that part instead of patching around it.
 - Decide how to hide secrets before you run a command whose output might show one, such as a config or environment dump, a verbose `HTTP` trace or a connection string. Pass credentials through environment variables so they never sit in the command text. Write the output to a scratch file and quote only lines you have cleaned, with `<REDACTED>` where each secret was. When the cleaned lines no longer show what you need, tell the person so rather than revealing the secret.
 - When you hand work to subagents, pick each one's model on purpose when the harness lets you, instead of letting all of them inherit the most expensive one. A fast, cheap model for extraction and mechanical edits, a mid model for checking and review, the strongest model for synthesis, design and the final judgment. A subtle check gets the strongest model too, since accuracy comes before cost.
@@ -92,7 +94,7 @@ For every case on the list, decide how you will prove it before you do the work.
 
 - Run every check from step 4 now and read the whole output. If you did not run it in this session, you do not know it.
 - Walk the case list one item at a time and mark each as proven, handled by reasoning, or not handled.
-- Read the result once more as the breaker and once as the receiver. Fix what they find and run the checks again.
+- Give the result to a fresh breaker and a fresh receiver as subagents, launched together, with the case list and never your verdict. Without a subagent tool, read it once as each yourself. Fix what they find and run the checks again.
 - Stop when a round finds nothing new, or after three rounds. Anything still open goes in the report.
 
 ## 7. Report

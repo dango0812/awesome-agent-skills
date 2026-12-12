@@ -1,5 +1,5 @@
-// Holds the agent to step 1 of dispatch: the topic files for the kind of work are opened before the work changes
-// files or ends. Runs before Edit, Write, MultiEdit and NotebookEdit, and when the agent stops. It reads the session
+// Holds the agent to steps 1 and 3 of dispatch: the topic files for the kind of work are opened, and the panel has run
+// as subagents, before the work changes files. The topic check also runs when the work ends. Runs before Edit, Write, MultiEdit and NotebookEdit, and when the agent stops. It reads the session
 // transcript from the last request on. A change to a UI file needs a ui-quality topic, a change to other code needs a
 // topic from a code card, and any other change or the end of a request that used tools needs at least one topic.
 // When that is missing it stops the action once for that kind and says why. A second try of the same kind goes
@@ -39,7 +39,7 @@ const isRequest = (o) => {
 // and which kinds of change the gate already stopped once.
 export const since = (text) => {
   const lines = text.split('\n');
-  const seen = { cards: new Set(), tools: 0, gated: new Set() };
+  const seen = { cards: new Set(), tools: 0, agents: 0, gated: new Set() };
   for (let i = lines.length - 1; i >= 0; i--) {
     if (!lines[i].startsWith('{')) continue;
     let o;
@@ -49,6 +49,7 @@ export const since = (text) => {
     for (const b of o.message.content) {
       if (b.type === 'tool_use') {
         seen.tools++;
+        if (b.name === 'Agent' || b.name === 'Task') seen.agents++;
         for (const m of JSON.stringify(b.input || {}).matchAll(TOPIC)) if (!/^index(-|$)/.test(m[2])) seen.cards.add(m[1]);
       }
       if (b.type === 'tool_result') for (const m of JSON.stringify(b.content || '').matchAll(/dispatch topic gate: ([a-z]+)/g)) seen.gated.add(m[1]);
@@ -56,6 +57,9 @@ export const since = (text) => {
   }
   return seen;
 };
+
+// Step 3 of dispatch runs the four seats as subagents before files change.
+const PANEL = `[${MARK}: panel] No subagent has run for this request yet, and you are about to change files. Do step 3 of dispatch first: launch the four seats (builder, breaker, receiver, expert) as subagents in one message, each with the request, the plan, the case list and the cards and topic files to apply, never your verdict, and fold their findings into the plan. Hand independent parts of the work to subagents too. If the harness has no subagent tool, write the four seat notes yourself and go on; this check will not stop you again for this request.`;
 
 const has = (seen, cards) => (cards ? cards.some((c) => seen.cards.has(c)) : seen.cards.size > 0);
 
@@ -79,8 +83,10 @@ export const decide = (input, transcript) => {
     const k = kindOf(file);
     if (!k) return null;
     const s = since(transcript);
-    if (has(s, k.cards) || s.gated.has(k.kind)) return null;
-    return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: why(k, file) } };
+    const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
+    if (!has(s, k.cards) && !s.gated.has(k.kind)) return deny(why(k, file));
+    if (!s.agents && !s.gated.has('panel')) return deny(PANEL);
+    return null;
   }
   return null;
 };
