@@ -70,6 +70,7 @@ node bench/visual.mjs --regrade visual-<time>
 - Every check was tried on the empty app, which fails most of them, and on a reference build, which passes all of them.
 - The results go to `bench/evidence/visual-<time>/`, with the code each run wrote, screenshots of each state and one picture per task that puts the setups side by side.
 - `--regrade` grades the kept code again after a check changes, without running the agent.
+- `--modes skills` runs one setup only, and `--chart base=visual-<time>,skills=visual-<time>` draws `docs/benchmark.svg` for the README from kept results.
 - The first install needs `npm` and takes a few minutes. Playwright uses the Edge already on Windows. Set `BENCH_BROWSER=chromium` elsewhere.
 
 ## Read the numbers with care

@@ -422,9 +422,43 @@ const summary = (keep, rows, modes) => {
   writeFileSync(join(keep, 'README.md'), lines.join(NL) + NL);
 };
 
+// ---------- README chart ----------
+
+// Draws checks passed per task for each setup, with cost under each bar, from one or more kept results.
+// Usage: node bench/visual.mjs --chart base=visual-A,skills=visual-B --out docs/benchmark.svg
+const SETUP = { base: { name: 'Claude Code alone', color: '#b0b8c1' }, skills: { name: 'With awesome-agent-skills', color: '#3182f6' } };
+const TASK = { orders: 'Order list', settings: 'Settings form', undo: 'Delete dialog and undo' };
+export const chartSvg = (picks) => {
+  const setups = Object.keys(picks);
+  const W = 1040, H = 372, left = 64, top = 104, plot = 200, groupW = (W - left - 32) / tasks.length, barW = 56, gap = 12;
+  const y = (v) => top + plot - (v / 12) * plot;
+  const out = [`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>`, `<rect width='${W}' height='${H}' fill='#ffffff'/>`,
+    `<text x='32' y='40' font-size='18' font-weight='700' fill='#191f28'>Same request, same starting app, checked by clicking through it in a browser</text>`,
+    `<text x='32' y='64' font-size='13' fill='#4e5968'>Checks passed out of 12 per screen, one run each. Cost per run under each bar.</text>`];
+  setups.forEach((k, i) => { const x = 32 + i * 260; out.push(`<rect x='${x}' y='78' width='12' height='12' rx='3' fill='${SETUP[k].color}'/><text x='${x + 20}' y='89' font-size='13' fill='#191f28'>${SETUP[k].name}</text>`); });
+  for (const v of [0, 6, 12]) out.push(`<line x1='${left}' x2='${W - 32}' y1='${y(v)}' y2='${y(v)}' stroke='#e5e8eb'/><text x='${left - 10}' y='${y(v) + 4}' font-size='12' fill='#8b95a1' text-anchor='end'>${v}</text>`);
+  tasks.forEach((t, ti) => {
+    const total = setups.length * barW + (setups.length - 1) * gap, x0 = left + ti * groupW + (groupW - total) / 2;
+    setups.forEach((k, si) => {
+      const r = picks[k].find((row) => row.task === t.id);
+      if (!r) return;
+      const x = x0 + si * (barW + gap), h = y(0) - y(r.passed);
+      out.push(`<path d='M${x} ${y(0)}V${y(r.passed) + 4}Q${x} ${y(r.passed)} ${x + 4} ${y(r.passed)}H${x + barW - 4}Q${x + barW} ${y(r.passed)} ${x + barW} ${y(r.passed) + 4}V${y(0)}Z' fill='${SETUP[k].color}'><title>${SETUP[k].name}: ${r.passed} of ${r.total}, $${r.cost.toFixed(2)}, ${Math.round(r.seconds / 60)} min</title></path>`);
+      out.push(`<text x='${x + barW / 2}' y='${y(r.passed) - 8}' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>${r.passed}/${r.total}</text>`);
+      out.push(`<text x='${x + barW / 2}' y='${y(0) + 20}' font-size='12' fill='#4e5968' text-anchor='middle'>$${r.cost.toFixed(2)}</text>`);
+      void h;
+    });
+    out.push(`<text x='${left + ti * groupW + groupW / 2}' y='${y(0) + 46}' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>${TASK[t.id] || t.id}</text>`);
+  });
+  out.push('</svg>');
+  return out.join('\n') + '\n';
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
   const only = arg('--only', ''), modes = arg('--modes', 'base,skills').split(','), jobs = Number(arg('--jobs', 2)), model = arg('--model', '');
+  const draw = arg('--chart', '');
+  if (draw) { const picks = {}; for (const pair of draw.split(',')) { const [setup, folder] = pair.split('='); picks[setup] = JSON.parse(readFileSync(join(HERE, 'evidence', folder, 'results.json'), 'utf8')).rows.filter((r) => r.mode === setup); } const out = arg('--out', join(HERE, '..', 'docs', 'benchmark.svg')); writeFileSync(out, chartSvg(picks)); console.log('Wrote ' + out); process.exit(0); }
   const redo = arg('--pictures', '');
   const again = arg('--regrade', '');
   if (again) { setup(); const keep = join(HERE, 'evidence', again); const rows = await regrade(keep); await picture(keep, rows, modes); summary(keep, rows, modes); console.log('Regraded ' + keep); process.exit(0); }
