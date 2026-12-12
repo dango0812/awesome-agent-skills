@@ -88,6 +88,8 @@ python -c "from app.cart import total; print(total([{'price': 2, 'qty': 3}, {'pr
 
 You leave this phase when one mechanism explains every symptom you saw, including the odd ones. A cause that explains the main symptom but not a side detail is not finished. Either the detail has a second cause or the mechanism is not the real one.
 
+Then write that mechanism as a causal chain from the trigger to the symptom, with a file and line or a reproduced observation on each link, and only fix once no link is a guess. See `causal-chain-gate.md`.
+
 ## When you do not understand
 
 Say "I do not understand X" in the notes or the report. Do not pretend. Research it (documentation, the library source, the issue tracker of the dependency) or ask. A guess presented as an explanation is the costliest kind of error, because the next person builds on it.
@@ -107,5 +109,6 @@ Say "I do not understand X" in the notes or the report. Do not pretend. Research
 - [logging-and-probes.md](logging-and-probes.md): probe, tagged logs and boundary logging.
 - [tracing-backward.md](tracing-backward.md): root cause, following a bad value to its origin.
 - [when-stuck.md](when-stuck.md): hypothesis, what to do when every hypothesis fails.
+- [causal-chain-gate.md](causal-chain-gate.md): prediction, the chain a confirmed hypothesis must become before the fix.
 - [../research/rigorous-investigation.md](../research/rigorous-investigation.md): hypothesis testing, the same discipline for research questions.
 - [../experiment-loop/running-the-loop.md](../experiment-loop/running-the-loop.md): one change at a time, the matching rule for experiments.

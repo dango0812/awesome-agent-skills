@@ -2,7 +2,7 @@
 
 How to run a review cycle in Word, build fillable forms and templates, merge letters, set document properties and pass the accessibility checker, with the settings an office user expects.
 
-Keywords: track changes, redline, accept changes, comments, compare documents, restrict editing, protect document, content controls, fillable form, mail merge, template, dotx, building blocks, document properties, inspect document, accessibility checker, alt text, 변경 내용 추적, 메모, 문서 비교, 편집 제한, 콘텐츠 컨트롤, 양식, 편지 병합, 서식 파일, 상용구, 문서 속성, 접근성 검사, 대체 텍스트
+Keywords: track changes, redline, accept changes, w:ins w:del markup, comments, compare documents, restrict editing, protect document, content controls, fillable form, mail merge, template, dotx, building blocks, document properties, inspect document, accessibility checker, alt text, 변경 내용 추적, 메모, 문서 비교, 편집 제한, 콘텐츠 컨트롤, 양식, 편지 병합, 서식 파일, 상용구, 문서 속성, 접근성 검사, 대체 텍스트
 
 ## Track changes
 
@@ -15,7 +15,7 @@ Keywords: track changes, redline, accept changes, comments, compare documents, r
 - Before sending a final version, accept or reject everything and delete comments, then run Inspect Document. A "clean" file with hidden tracked changes is a classic leak.
 - Redline for a counterparty in legal work. Make every change under tracking, even small ones. Do not accept their changes silently, and keep formatting changes tracked only if they matter (Advanced Options can stop tracking formatting).
 - Moves are tracked as moves (green double underline) when a whole paragraph is cut and pasted with tracking on.
-- In the file, insertions are w:ins and deletions w:del with w:delText inside. A deleted paragraph mark merges two paragraphs when accepted.
+- In the file, insertions are w:ins and deletions w:del with w:delText inside. A deleted paragraph mark merges two paragraphs when accepted. The exact rules for writing this markup yourself are in "Writing review markup in the file" below.
 
 ## Comments
 
@@ -25,7 +25,42 @@ Keywords: track changes, redline, accept changes, comments, compare documents, r
 - Write comments as one clear question or request each, with the proposed fix: "Change to 18 percent to match Table 2?" rather than "check".
 - Print with or without comments from the print settings (Print Markup).
 - Delete All Comments in Document before sending the final file unless the comments are the deliverable.
-- In the file, comments need several parts (comments.xml, plus commentsExtended, commentsIds and commentsExtensible for threads and resolved state) and range markers in the text. Libraries that write only comments.xml produce comments without replies or resolved state.
+- In the file, comments need several parts (comments.xml, plus commentsExtended, commentsIds and commentsExtensible for threads and resolved state) and range markers in the text. Libraries that write only comments.xml produce comments without replies or resolved state. The details are in "Writing review markup in the file" below.
+
+## Writing review markup in the file
+
+When Word is installed, make tracked changes and comments through Word (recipes in [automation.md](automation.md)), because Word writes all of this correctly. When you must write the XML yourself, follow these rules. Each one marked verified was tested by building a small file with python-docx and raw XML, then opening it in Word 365 through COM.
+
+### Tracked changes
+
+- An insertion wraps whole runs in `<w:ins w:id="5" w:author="Name" w:date="2026-12-12T00:00:00Z">`. A deletion wraps runs in `<w:del>` with the same three attributes. Give each mark its own id and write the date in UTC.
+- Inside a deletion the text element is `<w:delText>`, never `<w:t>`. Verified. Word refused to open a file with `<w:t>` inside `<w:del>` and called it corrupt, even though the schema accepted it. A deleted field code uses `<w:delInstrText>` in the same way (not run here).
+- Set xml:space="preserve" on any `<w:t>` or `<w:delText>` that starts or ends with a space. Verified. Without it Word dropped the space and showed "Helloworld".
+- Removing a whole paragraph takes two marks, the deleted runs and the deleted paragraph mark. The mark is `<w:pPr><w:rPr><w:del w:id=".." w:author=".." w:date=".."/></w:rPr></w:pPr>`. Accepting it removes the paragraph break, so whatever text is left flows into the paragraph below.
+
+| What was marked deleted in the second list item | What Word showed after Accept All (verified) |
+| --- | --- |
+| Only its runs | An empty bullet stayed behind |
+| Only its paragraph mark | Its text joined the next item, "Item twoItem three" |
+| Both | The item was gone and the list read one, three |
+
+- Inside a paragraph mark's `<w:rPr>`, the `<w:ins>`, `<w:del>`, `<w:moveFrom>` and `<w:moveTo>` marks come first, in that order, before formatting such as `<w:b/>`. A `<w:rPrChange>` comes last. The schema enforces this order. Verified. A file with `<w:b/>` before `<w:del/>` failed schema validation. Word 365 opened it anyway, but other readers and validators need not.
+- A formatting change keeps the old properties in `<w:rPrChange>` or `<w:pPrChange>`, which is the last child of its `<w:rPr>` or `<w:pPr>`.
+- Leave other people's marks alone. Do not change text inside another author's `<w:ins>` or `<w:del>`. To remove words someone else inserted, the usual way is a `<w:del>` of your own around those runs inside their `<w:ins>` (not run here).
+- Check the result two ways. Rejecting every change must give back the original text exactly, which proves no edit slipped in untracked, and the accepted view must read as intended. [xml-editing.md](xml-editing.md) has a script that does the first check.
+
+### The empty bullet that is not in the document
+
+A list item whose runs and paragraph mark are both deleted should disappear on accept, and Word does that (verified above). Some converters do not. Accepting changes with pandoc's track changes option is reported to leave the emptied paragraph behind, and a LibreOffice based accept is reported to do the same when an empty spacer paragraph follows. Neither tool was installed here. When the list is numbered or bulleted, that leftover paragraph shows up as a bullet with nothing after it. The file is fine and only the converter's output is wrong, so look at the paragraph deletions in the XML or in Word before you change anything.
+
+### Comments
+
+- A comment with replies and a resolved state lives in four parts. comments.xml holds the text, author, date and initials, and each comment paragraph carries a w14:paraId. commentsExtended.xml has one w15:commentEx per comment with that paraId, a paraIdParent on replies pointing at the parent's paraId, and done="1" when resolved. commentsIds.xml maps each paraId to a w16cid:durableId. commentsExtensible.xml adds the UTC date per durableId. Each part also needs a relationship from word/_rels/document.xml.rels and an Override in [Content_Types].xml. Verified by reading a file in which Word 365 added a comment and a reply.
+- The text anchor is three markers in document.xml. `<w:commentRangeStart w:id="0"/>` before the commented words, `<w:commentRangeEnd w:id="0"/>` after them, then a run holding `<w:commentReference w:id="0"/>` with the CommentReference character style. A reply gets its own start, end and reference around the same words. Verified in the same file.
+- A comment without markers is invisible. Verified. A python-docx 1.2 comment with its markers removed still sat in comments.xml, and Word counted zero comments.
+- Every start needs its end, and every marker id must exist in comments.xml.
+- Ids have limits. A paraId is hexadecimal and must stay below 80000000, and a durableId must stay below 7FFFFFFF. Higher values are reported to make Word reject or repair the file (not run here).
+- python-docx 1.2 writes comments.xml only. Word showed such a comment (verified), but it cannot carry replies or a resolved state.
 
 ## Compare and combine
 
@@ -127,5 +162,6 @@ Review, Check Accessibility (or File, Info, Check for Issues). Fix every error a
 - [structure.md](structure.md) shares heading order, table headers and templates. The accessible structure is built there.
 - [references.md](references.md) shares fields. `MERGEFIELD`, `DOCPROPERTY` and form data relate to the field system described there.
 - [automation.md](automation.md) shares track changes, comments, compare, protection and content controls. It has the verified code for each.
+- [xml-editing.md](xml-editing.md) shares tracked change and comment markup. It unpacks, edits and repacks the file safely, and checks the result, including that every edit is tracked.
 - [../slides/content.md](../slides/content.md) shares alt text, contrast and accessibility for slides.
 - [../spreadsheet/data-tools.md](../spreadsheet/data-tools.md) shares protection and the shape of a clean data source, which is what a mail merge needs.

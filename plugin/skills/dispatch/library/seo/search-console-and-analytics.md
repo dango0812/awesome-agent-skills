@@ -2,7 +2,7 @@
 
 How to get and read the owner's own search and traffic data (Google Search Console, Bing Webmaster Tools, GA4 or a privacy-first analytics tool) without misreading what the numbers mean.
 
-Keywords: google search console, gsc, search analytics, performance report, url inspection, page indexing report, bing webmaster tools, ga4, google analytics 4, organic traffic, landing pages, clicks, impressions, ctr, average position, consent mode, matomo, posthog, 서치 콘솔, 구글 서치 콘솔, 빙 웹마스터, 구글 애널리틱스, 자연 검색 유입, 클릭률, 노출수, 평균 순위
+Keywords: google search console, gsc, search analytics, performance report, url inspection, page indexing report, bing webmaster tools, ga4, google analytics 4, organic traffic, landing pages, clicks, impressions, ctr, average position, consent mode, matomo, posthog, 서치 콘솔, 구글 서치 콘솔, 빙 웹마스터, 구글 애널리틱스, 자연 검색 유입, 클릭률, 노출수, 평균 순위, 검색 노출
 
 ## Access levels decide what you can claim
 

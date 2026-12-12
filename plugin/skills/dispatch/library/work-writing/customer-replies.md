@@ -2,7 +2,7 @@
 
 How to draft a reply to a customer that matches the situation, the relationship and the channel: answers, bug and billing replies, bad news, declined requests, follow-ups after silence, and when to escalate instead.
 
-Keywords: customer reply, customer email, support reply, support response, draft response, ticket reply, bad news email, decline request, feature request reply, billing issue, follow up, tone, empathy, 고객 응대, 고객 답장, 고객 메일, 문의 답변, 지원 답변, 거절 메일, 사과 메일, 후속 메일
+Keywords: customer reply, customer email, support reply, support response, draft response, ticket reply, bad news email, decline request, feature request reply, billing issue, follow up, tone, empathy, refund request, 고객 응대, 고객 답장, 고객 메일, 문의 답변, 지원 답변, 거절 메일, 사과 메일, 후속 메일, 환불 요청, 고객 문의
 
 ## Step 1. Read the situation
 

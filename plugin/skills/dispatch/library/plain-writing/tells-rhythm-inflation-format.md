@@ -2,7 +2,7 @@
 
 The weaker signs of generated text, which you act on when they cluster, plus the second-generation tells that survive a first rewrite.
 
-Keywords: ai tells, forced triads, rule of three, repeated openings, em dash, long dash, stacked qualifiers, hedging, hyphenation, passive voice, ai words, delve, inflated significance, sales language, borrowed authority, bold labels, title case headings, curly quotes, emoji headings, 과장 표현, 대시, 셋 나열, 수동태, 굵은 글씨, 번역투, 상투어
+Keywords: ai tells, forced triads, rule of three, repeated openings, em dash, long dash, stacked qualifiers, hedging, hyphenation, passive voice, ai words, delve, inflated significance, sales language, borrowed authority, bold labels, title case headings, curly quotes, emoji headings, sounds like ai, 과장 표현, 대시, 셋 나열, 수동태, 굵은 글씨, 번역투, 상투어
 
 ## When to act
 

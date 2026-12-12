@@ -2,7 +2,7 @@
 
 How to give every element the right name, role and state, build custom widgets with the WAI-ARIA authoring patterns, announce changes, and test with real screen readers.
 
-Keywords: aria, wai-aria, aria-label, aria-labelledby, aria-describedby, aria-live, live region, role, accessible name, landmarks, screen reader, nvda, jaws, voiceover, talkback, apg patterns, combobox, listbox, tabs, menu, alt text, sr-only, 스크린 리더, 스크린리더, 대체 텍스트, 보조기기, 아리아, 랜드마크
+Keywords: aria, wai-aria, aria-label, aria-labelledby, aria-describedby, aria-live, live region, role, accessible name, landmarks, screen reader, nvda, jaws, voiceover, talkback, apg patterns, combobox, listbox, tabs, menu, alt text, sr-only, screen reader accessibility, 스크린 리더, 스크린리더, 대체 텍스트, 보조기기, 아리아, 랜드마크
 
 ## Rules of ARIA
 

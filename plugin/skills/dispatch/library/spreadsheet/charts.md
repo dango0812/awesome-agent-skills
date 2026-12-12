@@ -62,7 +62,7 @@ Select the data including headers, Insert, pick the type. Row and column orienta
 
 - Insert, Statistic Chart, Histogram. Set bin width or number of bins in Format Axis. The automatic bins rarely match business bands.
 - Overflow and underflow bins collect outliers so the middle stays readable.
-- Before 2016, or when bins must be exact, count with FREQUENCY or COUNTIFS into a bin table and use a column chart with zero gap width.
+- Before 2016, or when bins must be exact, count with `FREQUENCY` or `COUNTIFS` into a bin table and use a column chart with zero gap width.
 - Box and whisker shows median, quartiles and outliers. Its quartile method can be inclusive or exclusive, see [functions-math-finance-stats.md](functions-math-finance-stats.md).
 
 ### Scatter and trendlines
@@ -88,7 +88,7 @@ See [pivot.md](pivot.md). They follow the pivot's filters and slicers. Scatter, 
 - Rows hidden by a filter or by hand drop out of the chart, because Show data in hidden rows and columns is off by default. Verified, PlotVisibleOnly was True. Turn it on when a filtered view must not change the chart.
 - Empty cells show as gaps by default. Verified, DisplayBlanksAs was gaps. A formula returning "" is not empty and plots as zero. Return NA() for a gap in a line.
 - A chart series cannot take a spill reference directly. Verified. Setting a series to =S!$D$1# failed. Define a name that refers to the spill (=S!$D$1#) and use the name as the series values. Verified. That series had all six points.
-- Old style dynamic ranges with OFFSET in a defined name still work but are volatile. Prefer a table or a spill name.
+- Old style dynamic ranges with `OFFSET` in a defined name still work but are volatile. Prefer a table or a spill name.
 - Charts linked to another workbook break when that file moves. Keep the data in the same workbook.
 
 ## Formatting a chart for print and slides
@@ -124,7 +124,36 @@ What the runs showed.
 - The waterfall's total point is set with IsTotal on the point. An index past the number of data points fails with an invalid parameter error, which first looked like IsTotal itself failing.
 - AddChart2 with -1 as style picks the default style for the type.
 
-openpyxl and xlsxwriter build column, bar, line, pie, area, scatter, bubble, radar, stock and combo charts with a secondary axis. xlsxwriter adds sparklines. Neither builds the newer types. openpyxl charts opened in Excel without repair in this lab. See [automation.md](automation.md) for their gotchas.
+openpyxl and xlsxwriter build column, bar, line, pie, area, scatter, bubble, radar, stock and combo charts with a secondary axis. xlsxwriter adds sparklines. Neither builds the newer types. See [automation.md](automation.md) for their other gotchas.
+
+### openpyxl chart settings Excel needs (verified)
+
+An openpyxl chart left on its defaults opens in Excel looking wrong, or does not open at all. Each line below was checked with openpyxl 3.1.5 by saving a chart, reading its XML, and opening the file in Excel 16 through COM.
+
+- Axes vanish. A default bar chart opened with zero axes, because openpyxl writes no delete setting and Excel then hides both axes. Setting `chart.x_axis.delete = False` and `chart.y_axis.delete = False` gave two axes. Do this on every chart that has axes. Pie and doughnut charts have none.
+- Rounded frame. The default chart had rounded corners in Excel. `chart.roundedCorners = False` gave square ones.
+- Title or legend drawn over the plot. Set `overlay = False` on the legend and on every title you set (chart title and axis titles). With it set, the XML held an overlay of 0 for each one and the file opened.
+- A date axis breaks the file. A line chart whose x axis was replaced by a `DateAxis` would not open at all. openpyxl gives a date axis the id 500, but the value axis still points at id 10 through its crossAx setting. Setting `chart.y_axis.crossAx = 500` fixed it.
+
+```python
+from openpyxl.chart import LineChart, Reference
+from openpyxl.chart.axis import DateAxis
+
+ch = LineChart()
+ch.add_data(Reference(ws, min_col=2, min_row=1, max_row=7), titles_from_data=True)
+ch.set_categories(Reference(ws, min_col=1, min_row=2, max_row=7))
+ch.x_axis = DateAxis(crossAx=100); ch.x_axis.number_format = 'yyyy-mm'; ch.x_axis.majorTimeUnit = 'months'
+ch.y_axis.crossAx = 500                      # only with a DateAxis; it has id 500
+ch.title = 'Sales held near plan'; ch.x_axis.title = 'Month'; ch.y_axis.title = 'Units'
+ch.roundedCorners = False
+ch.legend.overlay = False
+for t in (ch.title, ch.x_axis.title, ch.y_axis.title):
+    t.overlay = False
+ch.x_axis.delete = False; ch.y_axis.delete = False   # skip for pie and doughnut
+ws.add_chart(ch, 'E2')
+```
+
+After saving, open the file in Excel through COM as a gate and count the chart's axes (`Chart.Axes().Count`), or export the chart to PNG and look at it.
 
 ## Related
 

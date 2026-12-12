@@ -2,7 +2,7 @@
 
 What makes a test pass and fail on the same code, how to write tests that cannot flake, how to detect flakiness early, and the policy for a flake you cannot fix today.
 
-Keywords: flaky test, flake, intermittent failure, nondeterministic test, test order dependence, shuffle tests, random order, repeat each, retries, quarantine, fixed sleep, race in test, test pollution, time zone test, ci only failure, 플레이키 테스트, 불안정한 테스트, 간헐적 실패, 테스트 순서 의존, 랜덤 순서, 재시도, 격리
+Keywords: flaky test, flake, intermittent failure, nondeterministic test, test order dependence, shuffle tests, random order, repeat each, retries, quarantine, fixed sleep, race in test, test pollution, time zone test, ci only failure, 플레이키 테스트, 불안정한 테스트, 간헐적 실패, 테스트 순서 의존, 랜덤 순서, 재시도, 격리, 가끔 실패하는 테스트
 
 ## What a flake costs
 

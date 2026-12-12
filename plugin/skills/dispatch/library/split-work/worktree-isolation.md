@@ -2,7 +2,7 @@
 
 Give each editing agent its own working copy with git worktrees, detect isolation that already exists, keep the worktree folder out of commits, and start every copy from a clean, tested baseline.
 
-Keywords: git worktree, worktree add, isolated workspace, parallel writers, branch per agent, check-ignore, gitignore, submodule, clean baseline, sandbox, git-common-dir, worktree remove, isolation, 워크트리, 격리 작업 공간, 병렬 편집, 브랜치 분리, 작업 공간, 깃 워크트리
+Keywords: git worktree, worktree add, isolated workspace, parallel writers, branch per agent, check-ignore, gitignore, submodule, clean baseline, sandbox, git-common-dir, worktree remove, isolation, 워크트리, 격리 작업 공간, 병렬 편집, 브랜치 분리, 작업 공간, 깃 워크트리, 작업 충돌
 
 ## Why
 

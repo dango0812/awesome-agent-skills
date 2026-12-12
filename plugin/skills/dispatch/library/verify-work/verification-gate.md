@@ -108,23 +108,23 @@ Report the commands, the results and any risk left open, and nothing else.
 
 When the request is to make the checks green, loop.
 
-1. Find what the project declares. Its test script, its `Makefile` targets, its `CI` workflow, its contributing guide. Never invent a check the project does not declare; if there is none, say so plainly and stop, rather than reporting green from a command you made up. Offer once to record a check command in the project's instructions.
-2. When the commands come from a repository you have not run before, show the owner the list before running them in an interactive session. A headless run that was launched to run repo commands may go ahead and says so in the report.
-3. Run all the checks. Read one verdict per check.
-4. On a failure in the code under test, fix the code. A changed source file breaking an untouched test is your bug, not an old one. Call a failure possibly pre-existing only if it was already red on your first run in this session, before any edit.
-5. On a missing tool, service, secret, network or a timeout, stop and report it with the log line. Do not stub it, skip it or work around it. A test whose own error says a secret or service is missing belongs here too.
-6. When a touched file has no test that covers it, add a test or say so. When the selected tests ran nothing, fix the selection. When a change selects so many tests that only the full pipeline can run them, leave them to it and say so.
-7. While fixing one check, rerun only that check. After your last edit, run everything once more before you stop.
+1. Find the checks the project itself defines. Look at its test script, its `Makefile` targets, its `CI` workflow and its contributing guide. Run only those. If the project defines none, report that plainly and stop there, since green from a command you picked yourself proves nothing about the project's bar. Offer once to write a check command into the project's instructions.
+2. Commands from a repository you have never run before go to the owner as a list first, in an interactive session. A headless run started for the purpose of running repo commands can go ahead, and the report says it did.
+3. Run every check and give each one its own verdict.
+4. When a check fails on the code under test, the fix goes into that code. If your edit to a source file makes a test you never touched go red, the edit caused it. Only a check that was already red on your very first run this session, before you changed anything, may be called possibly older than your work.
+5. When the failure is in the setup, such as an absent tool, a service that is down, a secret you lack, no network or a timeout, stop and report it with the line from the log. Faking the missing piece, skipping the check or routing around it all hide the gap. A test that fails with its own message about a missing secret or service is a setup failure too.
+6. A touched file that no test reaches gets a new test, or a named gap in the report. A selection that ran zero tests gets a fixed selection. A change that pulls in more tests than this loop can run leaves them to the full pipeline, and the report says so.
+7. While working on one check, rerun just that check. After the last edit, run the whole set one final time before stopping.
 
-Never weaken, skip, delete or edit a test, a checker config or a script to get green. That is not a fix; see `../write-plan/floor-guard.md` for catching it in a diff.
+Getting to green by loosening the bar is not a fix. That covers turning off, removing or rewriting a test, a checker setting or a script. See `../write-plan/floor-guard.md` for spotting it in a diff.
 
-Stop after five full runs, when the same failure comes back twice after a fix, or on a missing environment piece. Report what is still red and why. Before one more attempt at a stubborn red in your own change, reproduce it in one focused test and trace its cause with `root-cause`.
+Give up the loop after five full runs, when a failure you already fixed returns for a second time, or when a piece of the environment is missing. Report each check that is still red and the reason. Before trying again on a red that your own change keeps causing, pin it down in a single focused test and find its cause with `root-cause`.
 
 Hand off with one line that says the result is green at this exact tree, with the revision, and names any lanes that did not run here, such as platform tests only the pipeline has.
 
 ### The quick pass before a commit
 
-When asked for a fast check before committing, run one command, the project's fastest meaningful gate, with a time limit, and do nothing else. If it passes or reports that it skipped and why, go on and quote that line. If it fails, do not commit over it. Quote the line and the failing output, and ask whether to fix first or commit anyway. A headless run does not commit over a failure; it reports it.
+When asked for a fast check before committing, run one command, the project's fastest meaningful gate, with a time limit, and do nothing else. A pass, or a run that explains why it skipped, lets the commit go ahead, and you quote its result line. A failure stops the commit. Show the person the result line and the failing output, then ask whether they want it fixed first or committed as it is. A headless run never commits on top of a failure, it reports it.
 
 ## Special cases
 
@@ -190,6 +190,8 @@ Bad    Lint is clean, so the build is fine.
 ## Related
 
 - [evidence-by-claim.md](evidence-by-claim.md), evidence, what counts as proof for each kind of claim.
+- [verification-verdicts.md](verification-verdicts.md), zero tests collected, the verdict for each check and the traps behind a false green.
+- [stop-conditions.md](stop-conditions.md), completion claim, the declared outputs that must exist before done.
 - [definition-of-done.md](definition-of-done.md), done, checking the work against the standing done list.
 - [code-health-checks.md](code-health-checks.md), exit code, running every checker with full logs and honest scores.
 - [qa-fix-loop.md](qa-fix-loop.md), make it green, the test, fix, retest loop after `QA` finds bugs.

@@ -75,3 +75,4 @@ When the instruction file is large, look at each line and ask whether it should 
 - [../lean-code.md](../lean-code.md), shares lint rule. Keeping the code and its tooling small.
 - [../split-work/postmortems-and-lessons.md](../split-work/postmortems-and-lessons.md), shares check or rule. Choosing a check over a rule after a bad merge.
 - [skill-anatomy.md](skill-anatomy.md), shares skill. What a skill holds once level 5 is chosen.
+- [learning-loop.md](learning-loop.md), cheapest durable form. Moving a lesson up the ladder when it comes back.

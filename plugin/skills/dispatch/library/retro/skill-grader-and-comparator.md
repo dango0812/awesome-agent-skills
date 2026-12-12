@@ -209,3 +209,4 @@ Each expectation uses exactly `text`, `passed` and `evidence`. A viewer built fo
 - [../code-review.md](../code-review.md), evidence, severity. The same evidence-first stance for reviewing code.
 - [../verify-work.md](../verify-work.md), evidence, claims. Checking claims against artifacts, not reports.
 - [../experiment-loop/eval-grader-integrity.md](../experiment-loop/eval-grader-integrity.md), grader, model judge. Proving the judge can tell good from bad.
+- [measuring-a-skill-change.md](measuring-a-skill-change.md), non-discriminating checks, placebo arm. Which checks to count and which arms to run.

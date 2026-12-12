@@ -2,7 +2,7 @@
 
 What goes on the slides and how, story and titles, text, native charts, tables, pictures, icons, SmartArt, video, speaker notes, links and accessibility, with the features an office user expects to find working.
 
-Keywords: storyline, action title, slide title, bullet points, native chart, edit data, table, picture, icons, smartart, video, audio, speaker notes, hyperlink, zoom, alt text, reading order, accessibility checker, 스토리라인, 슬라이드 제목, 글머리 기호, 차트, 표, 그림, 아이콘, 스마트아트, 발표자 노트, 대체 텍스트, 읽기 순서, 접근성 검사
+Keywords: storyline, action title, slide title, bullet points, native chart, edit data, table, picture, icons, smartart, video, audio, speaker notes, hyperlink, zoom, alt text, reading order, accessibility checker, ppt, 스토리라인, 슬라이드 제목, 글머리 기호, 차트, 그림, 아이콘, 스마트아트, 발표자 노트, 대체 텍스트, 읽기 순서, 접근성 검사
 
 ## Story before slides
 

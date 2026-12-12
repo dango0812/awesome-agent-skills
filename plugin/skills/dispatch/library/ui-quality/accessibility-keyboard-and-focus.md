@@ -2,7 +2,7 @@
 
 How to make every task work from the keyboard, keep focus visible, and move focus on purpose in dialogs, menus and route changes.
 
-Keywords: keyboard navigation, keyboard accessible, focus management, focus visible, focus-visible, focus ring, focus trap, tab order, tabindex, roving tabindex, aria-activedescendant, skip link, inert, dialog focus, focus restore, keyboard trap, 키보드 접근성, 키보드 탐색, 포커스, 포커스 관리, 탭 순서, 포커스 링
+Keywords: keyboard navigation, keyboard accessible, focus management, focus visible, focus-visible, focus ring, focus trap, tab order, tabindex, roving tabindex, aria-activedescendant, skip link, inert, dialog focus, focus restore, keyboard trap, keyboard accessibility, 키보드 접근성, 키보드 탐색, 포커스, 포커스 관리, 탭 순서, 포커스 링
 
 ## The baseline
 

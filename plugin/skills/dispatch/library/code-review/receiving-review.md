@@ -275,7 +275,8 @@ List each comment with its class, `path:line` or "top-level", a one-line summary
 
 - [requesting-review.md](requesting-review.md) shares "review feedback". How the review was asked for, and acting on its answer.
 - [severity-and-reporting.md](severity-and-reporting.md) shares "pushback". Severity and settling disagreements.
-- [independent-reviewers.md](independent-reviewers.md) shares "triage". Merging many reviewers' findings and the fix loop.
+- [independent-reviewers.md](independent-reviewers.md) shares "triage". Running many reviewer seats on one diff.
+- [finding-validation.md](finding-validation.md) shares "false positive". The same re-check, done on findings before you report them.
 - [second-opinion-and-doubt.md](second-opinion-and-doubt.md) shares "disagreement". Reconciling a reviewer you think is wrong.
 - [../ship-it/pull-requests.md](../ship-it/pull-requests.md) shares "pr". Opening, updating and describing the pull request.
 - [../ship-it/fixing-ci.md](../ship-it/fixing-ci.md) shares "pr checks". The other thing that fails on an open PR.

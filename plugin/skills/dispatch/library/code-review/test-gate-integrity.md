@@ -198,6 +198,7 @@ In the PR body, carry the same gate edits line under the review section, and eac
 - [severity-and-reporting.md](severity-and-reporting.md) shares "blocker". How gate findings fit the report and the fix-first rules.
 - [test-review.md](test-review.md) shares "test quality". What a test for this change should prove.
 - [spec-and-plan-conformance.md](spec-and-plan-conformance.md) shares "acceptance edits". Rewritten acceptance text and placeholders against the plan.
+- [../verify-work/verification-verdicts.md](../verify-work/verification-verdicts.md) shares "zero tests ran". The verdict each check gets at verify time, with commands for the zero run and relaxed gate traps.
 - [../verify-work/verification-gate.md](../verify-work/verification-gate.md) shares "zero tests". Reading a result so it does not lie.
 - [../split-work/flaky-test-ledger.md](../split-work/flaky-test-ledger.md) shares "flaky test". Fixing flakes at the cause instead of retrying them.
 - [../ship-it/ship-tests.md](../ship-it/ship-tests.md) shares "skipped test". The same scan at ship time.

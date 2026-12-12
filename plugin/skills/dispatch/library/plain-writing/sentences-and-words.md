@@ -2,7 +2,7 @@
 
 The sentence pass and the word pass that turn a correct draft into one a reader gets in one read.
 
-Keywords: plain language, plain english, readability, sentence length, active voice, word choice, filler words, weasel words, jargon, acronyms, simplified technical english, ste, asd-ste100, concise, wordy, formatting choices, lists vs prose, 쉬운 글, 쉬운 말, 간결한 문장, 문장 길이, 능동태, 불필요한 말, 군더더기 빼기, 약어
+Keywords: plain language, plain english, readability, sentence length, active voice, word choice, filler words, weasel words, jargon, acronyms, simplified technical english, ste, asd-ste100, concise, wordy, formatting choices, lists vs prose, 쉬운 글, 쉬운 말, 간결한 문장, 문장 길이, 능동태, 불필요한 말, 군더더기 빼기, 약어, 쉽게 쓰기
 
 ## The sentence pass
 

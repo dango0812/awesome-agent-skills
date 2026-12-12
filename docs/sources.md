@@ -69,26 +69,29 @@ The library adapts material from the projects below, rewritten and extended. The
 | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | no license file at the root |
 | [expo/skills](https://github.com/expo/skills) | MIT |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT |
+| [affaan-m/ecc](https://github.com/affaan-m/ecc) | MIT |
+| [github/spec-kit](https://github.com/github/spec-kit) | MIT |
 | [designbookmark.com](https://designbookmark.com) motion and inspirations | no license stated |
 
 ## What each skill merges
 
 | Skill | Same theme in |
 | --- | --- |
-| `dispatch` | superpowers using-superpowers. addyosmani using-agent-skills. gstack router. mattpocock ask-matt |
+| `dispatch` | superpowers using-superpowers. addyosmani using-agent-skills. gstack router. mattpocock ask-matt. compound-engineering ce-debug, ce-brainstorm. knowledge-work-plugins untrusted-content |
 | `brainstorm` | superpowers brainstorming. gstack office-hours, plan-ceo-review. mattpocock grilling, grill-me. addyosmani interview-me, idea-refine. karpathy guidelines |
 | `split-work` | superpowers dispatching-parallel-agents, subagent-driven-development. gstack captain. caveman cavecrew. mattpocock chief-of-staff |
-| `write-plan` | superpowers writing-plans. gstack plan-eng-review, spec, autoplan. mattpocock to-spec, to-tickets, research. addyosmani spec-driven-development, planning-and-task-breakdown, source-driven-development |
+| `write-plan` | superpowers writing-plans. gstack plan-eng-review, spec, autoplan. mattpocock to-spec, to-tickets, research. addyosmani spec-driven-development, planning-and-task-breakdown, source-driven-development. spec-kit clarify, specify, analyze, tasks, converge |
 | `lean-code` | ponytail. karpathy guidelines. caveman lean-build, surgical-patch, safe-refactor. addyosmani incremental-implementation, code-simplification |
 | `test-first` | superpowers test-driven-development. mattpocock tdd. addyosmani test-driven-development. gstack test-audit |
-| `root-cause` | superpowers systematic-debugging. mattpocock diagnosing-bugs. addyosmani debugging-and-error-recovery. caveman investigate-first |
-| `code-review` | gstack review. ponytail-review. caveman-review. mattpocock code-review. addyosmani code-review-and-quality, doubt-driven-development, security-and-hardening. superpowers requesting-code-review, receiving-code-review |
-| `verify-work` | superpowers verification-before-completion. caveman verify-and-stop. gstack qa, browse. addyosmani browser-testing-with-devtools. anthropics webapp-testing |
+| `root-cause` | superpowers systematic-debugging. mattpocock diagnosing-bugs. addyosmani debugging-and-error-recovery. caveman investigate-first. compound-engineering ce-debug |
+| `code-review` | gstack review. ponytail-review. caveman-review. mattpocock code-review. addyosmani code-review-and-quality, doubt-driven-development, security-and-hardening. superpowers requesting-code-review, receiving-code-review. compound-engineering ce-code-review. ecc springboot-security, java-reviewer |
+| `verify-work` | superpowers verification-before-completion. caveman verify-and-stop. gstack qa, browse. addyosmani browser-testing-with-devtools. anthropics webapp-testing. gstack build-check, verify-gate |
 | `ui-quality` | anthropics frontend-design. vercel web-design-guidelines, react-best-practices, composition-patterns, react-view-transitions. gstack design-review. addyosmani frontend-ui-engineering, accessibility-engineering, web-quality accessibility. emilkowalski animate, choreograph, gestures, break-ui, review-animations, mobile-native. jakubkrehel better-ui, better-motion, better-typography, better-layout, make-interfaces-feel-better. ibelick baseline-ui, fixing-motion-performance. userinterface-wiki. impeccable. ui-ux-pro-max. refero design. gsap core. figma use-motion, implement-motion. expo native-ui, animation. shadcn chat. designbookmark motion, inspirations |
 | `ship-it` | gstack ship, document-release, careful. superpowers finishing-a-development-branch. mattpocock pr, git-guardrails-claude-code. addyosmani git-workflow-and-versioning, shipping-and-launch. caveman-commit |
 | `plain-writing` | humanizer. caveman. ponytail. vercel writing-guidelines. mattpocock writing-shape. anthropics doc-coauthoring |
 | `experiment-loop` | karpathy autoresearch. gstack benchmark, eval-plan. addyosmani performance-optimization |
-| `retro` | gstack retro, learn, write-skill. mattpocock retro, writing-for-agents. superpowers writing-skills. anthropics skill-creator |
+| `retro` | gstack retro, learn, write-skill. mattpocock retro, writing-for-agents. superpowers writing-skills. anthropics skill-creator. compound-engineering ce-compound, ce-retune. superpowers diagnosing-superpowers. ecc continuous-learning-v2, agent-eval, skill-comply. addyosmani evals |
 | `handoff` | gstack context-save, context-restore. mattpocock handoff. addyosmani context-engineering. caveman-compress |
 | `slides` | anthropics pptx. OfficeCLI officecli-pptx, officecli-pitch-deck. tivojn PowerPoint |
 | `spreadsheet` | anthropics xlsx. OfficeCLI officecli-xlsx. tivojn Excel |

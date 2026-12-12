@@ -26,12 +26,12 @@ Keywords: power query, get and transform, get data, m language, merge queries, a
 - Using Locale on Change Type reads dates and decimals in the source's country format. This fixes 03/04 ambiguity and comma decimals.
 - Unpivot Other Columns turns wide data (one column per month) into long data (Month, Value). Select the ID columns and unpivot the others, so new month columns are picked up next time. Verified in the lab with Table.UnpivotOtherColumns.
 - Merge Queries is a join. Left Outer keeps every row of the first table, Inner keeps matches only, Left Anti finds rows with no match (great for checks). Duplicate keys in the second table multiply rows. Check row counts before and after.
-- Power Query compares text case sensitively, unlike Excel formulas. "Seoul" and "SEOUL" do not merge. Lowercase and trim both keys first, or use fuzzy matching on purpose.
+- Power Query compares text case sensitively, unlike Excel formulas. "Seoul" and "`SEOUL`" do not merge. Lowercase and trim both keys first, or use fuzzy matching on purpose.
 - Key columns must have the same type on both sides. A number key will not match a text key.
 - Append Queries stacks tables and matches columns by name. A column missing on one side fills with null. Fix differing header spellings first.
 - From Folder combines every file with the same layout. Filter out temporary files (~$ names) and non data files before combining.
 - Group By summarizes, Pivot Column makes wide again, Split Column by delimiter splits into columns or rows, Fill Down repeats group labels, Remove Top Rows skips export banners.
-- Number.Round rounds half to even by default, unlike Excel's ROUND. Use Number.Round(x, 2, RoundingMode.AwayFromZero) when totals must match Excel.
+- Number.Round rounds half to even by default, unlike Excel's `ROUND`. Use Number.Round(x, 2, RoundingMode.AwayFromZero) when totals must match Excel.
 
 ### Refresh rules and traps
 
@@ -75,10 +75,10 @@ Files with queries must be edited only by Excel. An openpyxl load and save of a 
 - The data model is a compressed column store inside the workbook. It holds millions of rows, relates several tables and powers distinct count.
 - Add tables with Add this data to the Data Model when creating a pivot or loading a query, or from the Power Pivot tab. Verified by COM with Connections.Add2 and its create model connection flag.
 - Relationships link a key column in a lookup table (one row per key, such as Customers) to a fact table (many rows, such as Sales). One column per key. Data, Relationships, or the Power Pivot diagram view. Without a relationship, a pivot mixing both tables shows the same total on every row.
-- Measures are DAX formulas evaluated in the pivot's filter context. SUM(Sales[Amount]), DISTINCTCOUNT(Sales[Customer]), DIVIDE([Profit],[Revenue]) which handles divide by zero, CALCULATE([Revenue], Sales[Region]="North") to change the filter. Verified. A DAX measure added with Model.ModelMeasures.Add showed the expected totals in a pivot.
+- Measures are DAX formulas evaluated in the pivot's filter context. SUM(Sales[Amount]), `DISTINCTCOUNT(Sales[Customer])`, `DIVIDE([Profit],[Revenue])` which handles divide by zero, `CALCULATE([Revenue], Sales[Region]="North")` to change the filter. Verified. A DAX measure added with Model.ModelMeasures.Add showed the expected totals in a pivot.
 - Prefer measures to calculated columns. Calculated columns are computed per row and stored, measures are computed for each cell of the pivot.
-- Time intelligence (SAMEPERIODLASTYEAR, TOTALYTD) needs a separate date table with one row per day, marked as the date table and related to the fact table.
-- Data model pivots have no calculated fields and no calculated items, and GETPIVOTDATA becomes CUBEVALUE. CUBEVALUE and CUBEMEMBER formulas can build fixed layout reports from the model.
+- Time intelligence (`SAMEPERIODLASTYEAR`, `TOTALYTD`) needs a separate date table with one row per day, marked as the date table and related to the fact table.
+- Data model pivots have no calculated fields and no calculated items, and `GETPIVOTDATA` becomes `CUBEVALUE`. `CUBEVALUE` and `CUBEMEMBER` formulas can build fixed layout reports from the model.
 - The Power Pivot window is part of Windows desktop Excel. Excel for Mac and for the web cannot edit the model. Readers there can usually use its pivots but not change measures.
 - File libraries cannot read or write the model. openpyxl drops it on save. Verified.
 
@@ -94,7 +94,7 @@ $pk = $wb.Model.ModelTables.Item('Customers').ModelTableColumns.Item('CustomerID
 
 ### When to use one
 
-- Use a macro for repeated UI work that formulas, tables, Power Query and LAMBDA cannot do. Building many files, emailing, events such as a change on a sheet, custom buttons.
+- Use a macro for repeated UI work that formulas, tables, Power Query and `LAMBDA` cannot do. Building many files, emailing, events such as a change on a sheet, custom buttons.
 - Prefer no macro when the file goes to many people. Macros are blocked by default on downloaded files, do not run in Excel for the web, and scare security teams.
 - For Excel on the web with Power Automate, use Office Scripts (TypeScript) instead.
 - For Python inside cells, Microsoft 365 has the PY function, which runs in Microsoft's cloud. Its availability depends on the license and the region.
@@ -142,7 +142,7 @@ On a Mac, AppleScript has run VB macro "Book.xlsm!BuildReport" in Excel's dictio
 - [pivot.md](pivot.md): data model pivot, distinct count. Pivots that use the model.
 - [data-tools.md](data-tools.md): consolidate, remove duplicates, text to columns, external links. One off versions of query steps.
 - [functions-text-date.md](functions-text-date.md): CSV import, text dates. Why import through Power Query.
-- [functions-math-finance-stats.md](functions-math-finance-stats.md): ROUND, banker's rounding. Rounding differences between tools.
+- [functions-math-finance-stats.md](functions-math-finance-stats.md): `ROUND`, banker's rounding. Rounding differences between tools.
 - [automation-windows-com.md](automation-windows-com.md): RefreshAll, AutomationSecurity. Refreshing queries and running macros from code.
 - [automation.md](automation.md): openpyxl, keep_vba, query loss. What file libraries do to queries, models and macros.
 - [../data-analysis/data-strategy.md](../data-analysis/data-strategy.md): data pipeline, source of truth. When a workbook query should become a real pipeline.

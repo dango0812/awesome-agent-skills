@@ -74,3 +74,4 @@ Show the candidates to the user ordered by severity. For each give the kind or c
 - [../handoff.md](../handoff.md), shares session log. Carrying unfinished work forward is a handoff, not a lesson.
 - [../split-work/postmortems-and-lessons.md](../split-work/postmortems-and-lessons.md), shares lessons learned and reverts. The same harvest after an agent's merged change went wrong.
 - [../handoff/rebuild-from-transcripts.md](../handoff/rebuild-from-transcripts.md), shares transcript. Reading session logs to rebuild state rather than to learn.
+- [session-forensics.md](session-forensics.md), transcript, what went wrong. The line-cited review of what the agent did against its skills and plan.

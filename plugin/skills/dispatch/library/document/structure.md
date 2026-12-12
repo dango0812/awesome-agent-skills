@@ -2,7 +2,7 @@
 
 How to build the skeleton of a Word document the way an experienced office user does it, with styles, real lists, proper tables, sections, page setup, headers, footers and page numbers.
 
-Keywords: styles, heading styles, outline level, navigation pane, multilevel list, numbered headings, bullets and numbering, restart numbering, table, repeat header row, merged cells, section break, landscape, margins, paper size, columns, header, footer, page number, different first page, 스타일, 개요 수준, 다단계 목록, 번호 매기기, 표, 머리글 행 반복, 구역 나누기, 가로 방향, 머리글, 쪽 번호
+Keywords: styles, heading styles, outline level, navigation pane, multilevel list, dot leader, bullets and numbering, restart numbering, table, repeat header row, merged cells, section break, landscape, margins, paper size, tab stop, header, footer, page number, different first page, 스타일, 개요 수준, 다단계 목록, 번호 매기기, 표, 머리글 행 반복, 구역 나누기, 가로 방향, 머리글, 쪽 번호
 
 ## Why structure comes first
 
@@ -165,6 +165,34 @@ A section is a run of pages that shares page setup, headers and footers, columns
 - The cover page usually shows no number. Use Different First Page, or a separate section with an empty footer, and decide whether the cover counts as page 1 (common) or the numbering starts after it.
 - Page numbers that look wrong in print preview often need a field update (select all, F9, and the same in headers by printing or switching to Print Layout).
 
+## Dot leaders and text pinned to the right margin
+
+A price list, a signature line, a menu or a hand-made contents line puts text on the left and a number at the right margin, joined by dots. Never fake it with typed dots or spaces. They end at a different place on every line, and they move when the font or the text changes. Use one of these two instead.
+
+- A right tab stop with a dot leader. Home, Paragraph, Tabs, set the position, Right, Leader 2, then type the left text, press Tab and type the number. Put the tab stop in the paragraph style when many lines share it. Set the position to the text width exactly, which is the page width minus both margins. Verified. A tab stop at 16 cm on a Letter page with 1.25 inch margins (15.24 cm of text width) put the numbers past the right margin.
+- A positional tab (`w:ptab`) aligned to the margin. It measures from the margin itself, so it stays right when the margins change and needs no position. Verified. It put the number exactly at the right margin on the same page where the 16 cm tab stop overshot. In Word's interface it is Insert Alignment Tab on the Header and Footer tab, so in body text it mostly comes from code.
+
+The contents page has its own leader setting in the table of contents dialog, see [references.md](references.md).
+
+```python
+from docx.shared import Cm
+from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+from docx.oxml import parse_xml
+
+p = doc.add_paragraph()
+p.paragraph_format.tab_stops.add_tab_stop(Cm(15.24), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+p.add_run('Chapter one\t12')                     # the \t in the run text jumps to the tab stop
+
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+p2 = doc.add_paragraph(); p2.add_run('Chapter two')
+p2._p.append(parse_xml(f'<w:r {W}><w:ptab w:relativeTo="margin" w:alignment="right" w:leader="dot"/></w:r>'))
+p2.add_run('27')
+```
+
+With the docx package for Node, put a `PositionalTab` inside the `TextRun` children: `new TextRun({ children: ['Chapter one', new PositionalTab({ alignment: PositionalTabAlignment.RIGHT, relativeTo: PositionalTabRelativeTo.MARGIN, leader: PositionalTabLeader.DOT }), '12'] })`. Verified with docx 9.16.2. It wrote the same `w:ptab` element, and Word's PDF showed the dots running to the number at the right margin.
+
+Word's Range.Text showed the positional tab as a "0" character in this test ("Chapter two027"), so expect that when you read the paragraph back through COM.
+
 ## A checklist before you call the structure done
 
 - Every heading paragraph uses a heading style, levels in order, visible in the navigation pane.
@@ -179,5 +207,6 @@ A section is a run of pages that shares page setup, headers and footers, columns
 - [references.md](references.md) shares heading styles, captions and page numbers. The table of contents and cross references depend on the structure built here.
 - [review-and-forms.md](review-and-forms.md) shares accessibility and templates. Heading order and table headers are accessibility checks, and styles live in templates.
 - [automation.md](automation.md) shares styles, numbering and sections. It shows how to apply built-in styles, multilevel lists and section breaks from code.
+- [xml-editing.md](xml-editing.md) shares paragraph properties and style ids. The order Word's schema demands inside paragraph properties, and why a style defined twice changes the look silently.
 - [../slides/design.md](../slides/design.md) shares themes, fonts and the idea of building on structure (styles in Word, placeholders and layouts in PowerPoint).
 - [../spreadsheet/formatting.md](../spreadsheet/formatting.md) shares page setup, headers and footers and print layout for Excel sheets.

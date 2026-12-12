@@ -192,6 +192,8 @@ A candidate becomes a finding only when you can do all of these.
 3. Write the trigger. This input or sequence of events leads to this wrong result, step by step.
 4. Check the guards. Read the callers, validators, type guards, error boundaries, middleware and framework config around it. Does a guard in scope already rule it out? Does the caller or the framework already own the error?
 
+When the hunt is finished, run the validation pass in [finding-validation.md](finding-validation.md) over every candidate from every source. It writes down each one's best false-positive case, ends in confirmed, rejected or unresolved, and never adds a finding, so a clean diff stays clean.
+
 Also do these.
 
 - For a missing test, check by experiment when it is cheap. Copy the file, flip one condition the change added (drop a negation, `>` to `>=`, `&&` to `||`), run the tests, then restore the file from the copy. If the suite stays green, the finding is the missing test, and you can name the case it lacks.
@@ -239,7 +241,7 @@ When the user asked for fixes, follow the fix-first rules in [severity-and-repor
 
 1. Wait until every reviewer you started has returned or is confirmed stopped before you edit anything. A late result racing your edits describes code that no longer exists.
 2. After an editing pass, start a new pass from step 3 of this file. You may narrow the next pass to the fix range, but the final pass must be a full pass over the whole diff.
-3. Allow at most three editing passes. If the third still edits, stop, report that the review did not converge and list the open findings and gaps. Do not start a fourth pass.
+3. Allow at most three editing passes. If the third still edits, make no more fixes. Run one read-only full review of the final head, and if it finds anything, report that the review did not converge and list the open findings and gaps. Do not start a fourth editing pass. Only confirmed findings at or above the severity floor earn another pass. Below-floor findings are reported and fixed in the first pass at most. The floor, the stop rules and the round record are in [review-loop-budget.md](review-loop-budget.md).
 4. The review is converged only when a full pass made no edits.
 5. On that last pass, reconcile your record. Every fix you claimed is still in place, every skip still matches unchanged code, and the current findings, not earlier ones, decide what is unresolved.
 
@@ -298,8 +300,11 @@ State every default you took in the report.
 - [severity-and-reporting.md](severity-and-reporting.md) shares "code review". How to rate, dedupe and report what this procedure finds.
 - [spec-and-plan-conformance.md](spec-and-plan-conformance.md) shares "find the spec". The full plan audit behind step 2.
 - [test-gate-integrity.md](test-gate-integrity.md) shares "review the diff". The gate scan run before the deep read.
+- [finding-validation.md](finding-validation.md) shares "confirm a finding". The validation pass that closes step 5.
+- [review-loop-budget.md](review-loop-budget.md) shares "re-review". The severity floor and stop rules behind step 8.
 - [requesting-review.md](requesting-review.md) shares "code review". The same procedure from the side of the person asking.
 - [independent-reviewers.md](independent-reviewers.md) shares "review this pr". Fresh-context reviewers for large or risky diffs.
 - [correctness-and-edge-cases.md](correctness-and-edge-cases.md) shares "callers". The first risk area and the sideways sweep.
 - [../split-work/final-review-and-merge.md](../split-work/final-review-and-merge.md) shares "merge base". The whole-branch review after parallel work.
 - [../verify-work/verification-gate.md](../verify-work/verification-gate.md) shares "re-review". Evidence before any claim that the review is done.
+- [../retro/learning-loop.md](../retro/learning-loop.md) shares "review context". Past lessons on the changed areas, read before reviewing the diff.

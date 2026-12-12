@@ -32,9 +32,9 @@ The phases are gates, not a checklist. You may not enter a phase until its condi
 | 3. Reproduce and shrink | Confirm it is the reported failure, cut everything not needed | Every remaining part is needed. Removing any one turns it green |
 | 4. Localize | Find the layer, trace the bad value back, compare with a working case | You can point at the boundary where good turns bad |
 | 5. Hypothesize | Write three to five ranked, falsifiable hypotheses | Each one has a prediction that could prove it wrong |
-| 6. Probe | Test one prediction at a time, undo failed probes | One mechanism explains every symptom you saw |
-| 7. Fix | Failing test at the right seam, one fix at the cause | Test red before, green after, full suite and build green |
-| 8. Clean up | Remove probes and harnesses, check siblings, write the report | A search for the probe tag comes back empty |
+| 6. Probe | Test one prediction at a time, undo failed probes | One mechanism explains every symptom you saw, written as a causal chain from trigger to symptom with no gaps and evidence on every link |
+| 7. Fix | Sweep for the same mistake elsewhere, failing tests at the right seam, one fix at the cause and every other instance | Tests red before, green after, full suite and build green |
+| 8. Clean up | Remove probes and harnesses, rerun the sweep searches, write the report | A search for the probe tag comes back empty |
 
 The single most important gate is the second. With a fast loop that goes red on this bug, the rest is routine. Without one, reading code and theorizing will not save you. If you notice you are building a theory before that command exists, stop and build the command. Details are in `feedback-loops.md`.
 
@@ -82,13 +82,16 @@ Write three to five ranked hypotheses before testing any. One idea alone anchors
 
 Test one prediction at a time with the cheapest probe that can tell the hypotheses apart. Prefer a debugger or a `REPL`, then targeted tagged logs. Undo every probe that proved you wrong before the next one. When you do not understand something, write "I do not understand X" rather than guess. See `hypotheses-and-probes.md` and `logging-and-probes.md`.
 
+The phase ends at the causal chain gate. Write the chain from the trigger through every step to the symptom, with a file and line or a reproduced observation on each link. While any link is a guess, no product code changes. Only the person who asked can waive that, after seeing the gap. Then write the findings before the fix. See `causal-chain-gate.md`.
+
 ## Phase 7. Fix
 
-1. Turn the shrunk repro into a failing test at a seam where the real bug pattern happens. Watch it fail. See `test-first` for the test itself.
-2. Make one change at the cause, in the layer that owns the wrong behavior, so every caller gets the fix. No cleanup, no refactoring, no improvements bundled with it.
-3. Ask why it happened until you reach the cause, not just where it shows. Duplicate rows in a list are hidden by a dedupe in the component. They are fixed in the query or data model that produces them.
-4. When bad data flows through several layers, add a guard at each one that matters. See `defense-in-depth.md`.
-5. Run the new test, the original unshrunk loop, the full suite and the build with the project's own commands. A manual spot check of the real scenario when there is one, such as the page in a browser. See `verify-work`.
+1. Sweep for the same mistake elsewhere before writing any test. Name the mistake as a pattern, search sibling call sites, copies in other modules and other caches or keys built the same way, and sort every hit. Every real instance is part of this fix. See `same-bug-elsewhere.md`.
+2. Turn the shrunk repro into a failing test at a seam where the real bug pattern happens, plus a test for each other instance the sweep found. Watch each one fail. See `test-first` for the test itself.
+3. Make one change at the cause, in the layer that owns the wrong behavior, so every caller gets the fix, and apply it at every instance from the sweep. No cleanup, no refactoring, no improvements bundled with it. The one allowed follow-on is closing the class, such as routing every site through one shared helper, and it comes only after this fix is green, as its own step. See step 5 of `same-bug-elsewhere.md`.
+4. Ask why it happened until you reach the cause, not just where it shows. Duplicate rows in a list are hidden by a dedupe in the component. They are fixed in the query or data model that produces them.
+5. When bad data flows through several layers, add a guard at each one that matters. See `defense-in-depth.md`.
+6. Run the new tests, the original unshrunk loop, the full suite and the build with the project's own commands. A manual spot check of the real scenario when there is one, such as the page in a browser. Then run the sweep searches again and confirm no instance is left. See `verify-work`.
 
 If no seam exists where a test can reproduce the real pattern, do not write a shallow test that gives false confidence. Record the missing seam as a finding. The design is preventing the bug from being locked down, and that is worth reporting.
 
@@ -98,8 +101,9 @@ If no seam exists where a test can reproduce the real pattern, do not write a sh
 - [ ] The regression test passes, and fails with the fix reverted (or the missing seam is recorded).
 - [ ] Every tagged probe is gone, proven by a search for the tag.
 - [ ] Throwaway harnesses and prototypes are deleted, or moved to a clearly marked debug location.
-- [ ] Sibling code with the same pattern was searched, and fixed or named.
+- [ ] Sibling code with the same pattern was searched, every instance fixed, and each hit left alone named with its reason (`same-bug-elsewhere.md`).
 - [ ] The commit or pull request message names the hypothesis that turned out correct, so the next person learns the mechanism.
+- [ ] The report carries the causal chain with file and line per link, or names the link the person agreed to leave unproved.
 
 The report says the cause in one or two lines as a mechanism, the proof as commands with before and after results, where the fix lives, and what you did not verify.
 
@@ -131,6 +135,8 @@ When the request is to find out why, without a fix, gather evidence and change n
 | It works on my machine | Environments differ. Check `CI`, config and dependency versions |
 | I will fix it in the next commit | The next commit lands on top of it. Fix it now |
 | It is just a flaky test | Flaky tests hide real bugs. Find out why it is intermittent |
+| The cause is obvious, no need to write the chain | Then the chain takes a minute. Write it with the file and line for each link before the fix |
+| The report only mentions this one place | The person saw one symptom. Sweep for the same mistake before writing the test |
 
 ## Signs from the person that you are off track
 
@@ -141,6 +147,8 @@ When someone asks "is that not happening?", you assumed without checking. "Will 
 - [feedback-loops.md](feedback-loops.md): reproduce, the loop is phase 2 and the most important gate.
 - [hypotheses-and-probes.md](hypotheses-and-probes.md): hypothesis, phases 5 and 6 in detail.
 - [when-stuck.md](when-stuck.md): three fix rule, what to do when fixes keep failing.
+- [causal-chain-gate.md](causal-chain-gate.md): root cause, the chain with evidence that must exist before any fix.
+- [same-bug-elsewhere.md](same-bug-elsewhere.md): regression, the sweep that turns a patch into a fix.
 - [../experiment-loop/performance-workflow.md](../experiment-loop/performance-workflow.md): measure first, the matching method for making something faster.
 - [../write-plan/definition-of-done.md](../write-plan/definition-of-done.md): done criteria, the standing bar a bug fix also clears.
 - [../test-first/bug-regression-tests.md](../test-first/bug-regression-tests.md): regression test, writing the failing test before the fix.

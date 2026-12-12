@@ -63,9 +63,11 @@ test('the readmes state the current skill count and size', () => {
   assert.ok(read(ROOT, 'README.md').includes(en), 'README.md should say ' + en);
 });
 
-test('the plugin folder holds only files the plugin directory accepts', () => {
+test('the plugin folder holds only files the plugin directory accepts, plus hook scripts', () => {
   for (const file of walk(PLUGIN)) {
-    const ok = ['.md', '.json', '.png'].includes(extname(file)) || file.endsWith('LICENSE');
+    // Hook scripts are the one kind of code allowed, and only next to hooks.json.
+    const hook = extname(file) === '.mjs' && dirname(file) === join(PLUGIN, 'hooks');
+    const ok = ['.md', '.json', '.png'].includes(extname(file)) || file.endsWith('LICENSE') || hook;
     assert.ok(ok, file);
     if (extname(file) !== '.png') assert.ok(!read(file).startsWith('#!'), file);
   }

@@ -2,7 +2,7 @@
 
 How to prepare a measured improvement loop before the first run, so every later result compares fairly and nobody can fool the metric.
 
-Keywords: experiment loop, autoresearch, autonomous research, optimization loop, hill climbing, metric, objective, editable surface, guardrail, time budget, fixed budget, run tag, experiment branch, baseline run, setup checklist, overnight run, success criteria, stop condition, 실험 루프, 자동 연구, 최적화 루프, 지표, 가드레일, 시간 예산, 기준선, 실험 브랜치, 실험 설정
+Keywords: experiment loop, autoresearch, autonomous research, optimization loop, hill climbing, metric, objective, editable surface, guardrail, time budget, fixed budget, run tag, experiment branch, baseline run, setup checklist, overnight run, success criteria, stop condition, optimize, 실험 루프, 자동 연구, 최적화 루프, 지표, 가드레일, 시간 예산, 기준선, 실험 브랜치, 실험 설정
 
 ## What the setup is for
 
