@@ -1,8 +1,8 @@
 # Independent reviewers
 
-How to run specialist and fresh-context reviewers on one diff, pick which ones a change needs, brief them, run an adversarial pass, and merge what they return into one result you can trust.
+How to run specialist and fresh-context reviewer seats on one diff as subagents, pick which ones a change needs, keep them independent, brief them for structured findings, and run an adversarial pass before the merge.
 
-Keywords: independent reviewers, specialist reviewers, review army, fresh context review, subagent review, parallel review, fan out review, adversarial review, red team, cross-cutting review, chaos review, merge findings, dedupe findings, multi-reviewer, reviewer selection, missing coverage, 병렬 리뷰, 전문 리뷰어, 서브에이전트 리뷰, 적대적 리뷰, 레드팀, 교차 리뷰, 리뷰 결과 병합, 중복 제거
+Keywords: independent reviewers, reviewer seats, specialist reviewers, review army, fresh context review, subagent review, parallel review, fan out review, adversarial review, red team, cross-cutting review, chaos review, structured findings, merge findings, dedupe findings, multi-reviewer, reviewer selection, missing coverage, 병렬 리뷰, 전문 리뷰어, 서브에이전트 리뷰, 적대적 리뷰, 레드팀, 교차 리뷰, 리뷰 결과 병합, 중복 제거
 
 ## Why more than one reader
 
@@ -84,7 +84,17 @@ Dispatching 3 reviewers: testing, security, api-contract. Skipped: performance (
 
 ## 4. Brief each reviewer
 
-Hand each reviewer the inputs, never your conclusion. A reviewer told what you think tends to agree with it. The general method for briefs is in [requesting-review.md](requesting-review.md) and [../split-work/writing-briefs.md](../split-work/writing-briefs.md). A review brief holds these parts.
+Hand each reviewer the inputs, never your conclusion. A reviewer told what you think tends to agree with it.
+
+### Keep the seats independent
+
+Each reviewer is a seat with one lens, running as its own subagent.
+
+- Every seat gets the same raw inputs, the diff, the spec and the standards, plus its own checklist. No seat sees another seat's output or your own candidate findings. Seeding them creates agreement that proves nothing.
+- The adversarial seat in section 6 is the one deliberate exception. It sees the earlier findings so it can hunt what they missed, and for that reason its matches never count as agreement.
+- Your own read in the main thread is a seat too, labelled `core`. It is not independent of you, so its matches never count as agreement either.
+- Seats on the same model share blind spots even with fresh contexts. Note which model each seat ran on, since [merging-reviewer-findings.md](merging-reviewer-findings.md) weighs agreement by it.
+- No seat edits files, commits or changes state. A seat reads and reports. The general method for briefs is in [requesting-review.md](requesting-review.md) and [../split-work/writing-briefs.md](../split-work/writing-briefs.md). A review brief holds these parts.
 
 1. The checklist path to read. Let the reviewer read it, rather than pasting it, so the brief stays small.
 2. The stack, in one line.
@@ -112,10 +122,15 @@ A clean diff gets the two words NO FINDINGS and nothing else. Never invent an it
 Otherwise write one JSON object per line, 400 words at most in all:
 {"severity":"CRITICAL|INFORMATIONAL","confidence":1-10,"path":"file","line":N,
  "category":"short-slug","summary":"what goes wrong and its trigger",
+ "quote":"exact source text at path:line","trigger":"input that reaches it",
  "fix":"smallest fix","fingerprint":"path:line:category","reviewer":"<name>"}
 
 CRITICAL means a test that would fail, a production break, or a security or
 data-loss defect. Everything else is INFORMATIONAL.
+Open the file before you report. A CRITICAL finding needs the quote and the
+trigger; if you cannot quote the line, it is not CRITICAL.
+If the defect sits in code this diff did not change and does not newly expose,
+add "pre_existing":true.
 If the defect shows up elsewhere, such as a caller broken by a changed signature,
 put the victim in path and the changed line in "cause":{"path":"..","line":N}.
 Mark structural advice "advisory":true. A demonstrated defect is never advice,
@@ -125,7 +140,7 @@ Skip the stub for design-only findings.
 No preamble, no summary, no commentary.
 ```
 
-Required fields are severity, confidence, path, category, summary and reviewer. Without `cause`, a broken caller reads as old code and gets dropped as pre-existing.
+Required fields are severity, confidence, path, category, summary and reviewer, plus quote and trigger on a `CRITICAL` finding. Without `cause`, a broken caller reads as old code and gets dropped as pre-existing. The full field list and what the merge does with each is in [merging-reviewer-findings.md](merging-reviewer-findings.md).
 
 ## 5. Dispatch and wait
 
@@ -164,92 +179,24 @@ How to read its answer.
 - Queue its fixes. Do not edit while it or anything else is still running.
 - If it fails or times out, the adversarial coverage is missing. Say so and keep going with the rest.
 
-## 7. Merge the findings
+## 7. Merge, validate, report
 
-Work in this order. Keep every finding's source label throughout.
+When every seat has returned or is confirmed stopped, the rest happens in your context, in this order.
 
-1. Parse. Collect each reviewer's output. Skip lines that are not valid JSON. An empty or unusable output is missing coverage, not zero findings.
-2. Fix contradictions. A finding marked both critical and advisory is a defect. Drop the advisory mark and keep the severity. Never lower severity to make the labels agree.
-3. Split defects from advice before grouping. Never merge a defect into a piece of advice, even when their fingerprints collide, and never let advice replace, lower or hide a defect.
-4. Group by identity. Use the given fingerprint, else `path:line:category`, else `path:category`. Within a group keep the highest confidence and every reviewer name.
-5. Reward agreement. When distinct reviewers found the same thing, add one to its confidence, capped at 10, and note who agreed. Independent agreement is the strongest signal you have. Your own core findings get no such boost.
-6. Judge as the lead. Reviewers fill the space they are given. Read each merged finding against the code and drop or downgrade it, saying why, when it is one of these.
-   - Nit gravity. A reviewer whose whole return is style, naming and taste found nothing. Count no defect.
-   - Hypothetical. A defect names the input or call site that reaches it. Without one it is a note until someone traces it.
-   - Structure for a case that does not exist. Advice to abstract, generalize or guard a path nothing takes is advice.
-   - A different design. "I would have done it differently" with no failing case is dropped.
-   - Missing context. A finding that assumes a rule the repo documents otherwise is dropped, with a pointer to the rule.
-   - Already ruled. A class the project's review policy places below its floor stays a note, named by that ruling.
-   A reviewer that returned no findings was right until a traced defect proves otherwise.
-7. Apply the confidence gates from [severity-and-reporting.md](severity-and-reporting.md). Seven and up shows normally, five and six shows with a verify note, three and four goes to an appendix, one and two is dropped.
-8. Hand the result to the fix-first step, together with your own core findings.
+1. Merge. Collect the structured findings, check their shape, group by identity and root cause, record agreement and apply lead judgment, as [merging-reviewer-findings.md](merging-reviewer-findings.md) describes. Your own core findings join as one more source.
+2. Validate. Re-check every merged finding against the code, with its best false-positive case written down, as [finding-validation.md](finding-validation.md) describes. A clean diff stays clean. The pass never adds findings.
+3. Report. Rate, present and give a verdict with [severity-and-reporting.md](severity-and-reporting.md), listing which seats ran, which were skipped and why, and which failed.
 
-A small script does steps 1 to 5 and the gates when reviewers write their outputs to files. Tested with Node 24 on three sample outputs, one of them clean and one with a broken line.
+The merged list is input, not a verdict. Every kept finding still needs its line quoted from the code.
 
-```js
-// node merge.mjs out/*.txt   (one file per reviewer)
-import { readFileSync } from 'node:fs';
-const merged = new Map();
-for (const file of process.argv.slice(2)) {
-  const text = readFileSync(file, 'utf8').trim();
-  if (text === 'NO FINDINGS') { console.log(`${file}: clean`); continue; }
-  if (!text) { console.log(`${file}: empty, coverage missing`); continue; }
-  for (const line of text.split(/\r?\n/)) {
-    let f; try { f = JSON.parse(line); } catch { continue; }
-    if (f.severity === 'CRITICAL' && f.advisory) delete f.advisory;
-    const kind = f.advisory ? 'advice' : 'defect';
-    const id = `${kind}|${f.fingerprint ?? `${f.path}:${f.line ?? ''}:${f.category}`}`;
-    const seen = merged.get(id);
-    if (!seen) { merged.set(id, { ...f, kind, reviewers: [f.reviewer] }); continue; }
-    seen.confidence = Math.max(seen.confidence, f.confidence);
-    if (!seen.reviewers.includes(f.reviewer)) seen.reviewers.push(f.reviewer);
-  }
-}
-for (const f of merged.values()) {
-  if (f.reviewers.length > 1) f.confidence = Math.min(10, f.confidence + 1);
-  const show = f.confidence >= 7 ? 'show' : f.confidence >= 5 ? 'show, verify' : f.confidence >= 3 ? 'appendix' : 'drop';
-  console.log(`[${f.kind === 'advice' ? 'ADVISORY' : f.severity}] ${f.confidence}/10 ${f.path}:${f.line} ${f.summary} (${f.reviewers.join(' + ')}) ${show}`);
-}
-```
+## 8. Fix and re-review
 
-The script only sorts. Step 6, the lead judgment, is yours, and every kept finding still needs the line quoted from the code.
+Finish the whole read, seats and probes included, before you apply any fix. Then the floor and the round rules in [review-loop-budget.md](review-loop-budget.md) decide what gets fixed and whether another round runs. The points that matter for a review with seats are these.
 
-### Present the reviewers' result
-
-```text
-REVIEWERS: 4 findings (1 critical, 3 informational) from 3 reviewers
-
-[CRITICAL] (confidence 9/10, security + testing) api/users.js:42  Query built from a string, a name with a quote breaks it
-  Fix: pass the name as a bound parameter
-  Confirmed by two reviewers
-[INFORMATIONAL] (confidence 6/10, performance) jobs/sync.js:88  One query per account in a loop, verify the account count
-  Fix: load accounts in one query
-[ADVISORY] (simplification) lib/retry.js:1  Wrapper with one caller, inline it
-```
-
-Critical first, then informational, each sorted by confidence, advice last and labelled as advice. Advice never counts toward the defect totals or blocks a clean result, and it is never applied without asking.
-
-Some teams like a single number. One used formula is ten minus two per critical minus half per informational, floored at zero, over the reviewers' non-advisory findings only. It is a rough signal of how much the reviewers found, not a count of what is still unresolved. If the simplification reviewer ran, add the lines it says could go, or say the code is already lean when it found nothing.
-
-## 8. Findings across passes and sources
-
-A change often gets several passes and several sources, such as your checklist, the reviewers, exploratory probes, a second model and review bots. Before you classify anything, deduplicate across all of them by the same identity rules.
-
-- An explicit skip from the owner, saved with its identity and the code it was about, suppresses asking again. It does not erase the defect. Keep it in the counts and the final report, and report once how many were suppressed.
-- A skip holds only while its evidence holds. Compare the code it was about, committed, staged, unstaged and untracked, not only `HEAD`. If the inputs, the proposed fix, the behavior or the risk changed, the finding is open again and needs a fresh decision. Unrelated edits elsewhere do not reopen it.
-- Only an explicit skip counts. A fix, an auto-fix or an unanswered question is not a skip.
-- Advice from several sources about the same shared helper is one proposal. Count overlapping line savings once.
-
-## 9. Fix and re-review
-
-Finish the whole read, reviewers and probes included, before you apply any fix. Then follow the fix-first rules in [severity-and-reporting.md](severity-and-reporting.md) and the loop in [review-procedure.md](review-procedure.md). The points that matter for a multi-reviewer review are these.
-
-1. Sort each finding by where it lives. A blocker is the intended case gone wrong and is fixed on every pass. A should is a real bug a caller will hit, fixed when it is in the diff, otherwise deferred and named in the PR. A nit is a named note and never starts another pass.
+1. Only confirmed findings at or above the floor earn another round. Below-floor findings are reported, fixed in round 1 at most, and never start a round.
 2. Findings that weaken a gate, such as a skipped test or a loosened assertion, are never fixed on your own. Ask, as [test-gate-integrity.md](test-gate-integrity.md) says. In a headless run, leave them open.
-3. After fixes, review again. Later passes may read only the range since the last pass, with that commit's hash written into every brief. If the base branch was merged in since then, use the merge base again, or the range carries the whole merge.
-4. If the fixes grew the change past what the request needs, such as a new helper, a guard or a case nothing takes, cut that growth before anything else.
-5. Stop after three fixing passes. Report the findings that keep coming back, unfixed and named, with the review marked not converged. The cap is a stop, not an approval.
-6. Commit review fixes with the files named, not `git add -A`, and name the finding each one fixes in the message, so the record shows which finding each commit closed.
+3. A later round briefs every seat with the range since the last round, that commit's hash written in literally. The last read before you call the review converged covers the whole diff.
+4. Commit review fixes with the files named, not `git add -A`, and name the finding number each one fixes in the message, so the record shows which finding each commit closed.
 
 Close with one summary line.
 
@@ -259,7 +206,7 @@ Review: incomplete. Missing reviewers: security (timed out).
 Review: no issues found.
 ```
 
-## 10. Shapes beyond one diff
+## 9. Shapes beyond one diff
 
 - Parallel fan-out with a merge, the shape above, gives a verdict on a known artifact. Use it when the reviewers' jobs are independent, each produces a different kind of finding, and the merge fits in your context.
 - When the question is which of several theories is true, such as an intermittent hang after a release, independent reports never meet, so nothing rules out the wrong theories. Investigators that challenge each other's theories directly fit better. See [../root-cause/hypotheses-and-probes.md](../root-cause/hypotheses-and-probes.md).
@@ -280,14 +227,19 @@ The full catalog of shapes and anti-patterns is in [../split-work/orchestration-
 - A shell variable in a brief instead of a literal hash.
 - Reading a failed or silent reviewer as clean.
 - Editing while a reviewer is still running.
-- Counting the same root cause three times because three reviewers found it. It is one finding with higher confidence.
+- Counting the same root cause three times because three reviewers found it. It is one finding with every name recorded.
+- Feeding one seat's findings into another seat's brief, then reading their agreement as proof.
 - Merging advice into a defect and losing the defect.
+- Reporting the merged list without the validation pass.
 - Taking every reviewer finding as true. Their output is input you check against the code.
 - Dispatching ten reviewers for a 30-line change.
 
 ## Related
 
 - [review-procedure.md](review-procedure.md) shares "fresh eyes". The core review these reviewers extend.
+- [merging-reviewer-findings.md](merging-reviewer-findings.md) shares "merge findings". The structured finding shape, dedupe by root cause and the merge script.
+- [finding-validation.md](finding-validation.md) shares "false positive". The pass every merged finding goes through before it is reported.
+- [review-loop-budget.md](review-loop-budget.md) shares "re-review". The severity floor and when another round runs.
 - [severity-and-reporting.md](severity-and-reporting.md) shares "confidence". The scale, blocker gate and report shapes used after the merge.
 - [requesting-review.md](requesting-review.md) shares "reviewer brief". How to write a brief for any reviewer.
 - [second-opinion-and-doubt.md](second-opinion-and-doubt.md) shares "adversarial review". A different model as the outside voice.

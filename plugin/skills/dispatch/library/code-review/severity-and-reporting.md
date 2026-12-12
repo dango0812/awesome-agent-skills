@@ -88,7 +88,7 @@ guards checked   yes, no caller converts the zone, no test covers it
 confidence       9
 ```
 
-Re-read every cited line on disk just before the report goes out. Drop any record whose premise failed.
+Re-read every cited line on disk just before the report goes out. Drop any record whose premise failed. The full pass, with the false-positive catalog and the confirmed, rejected or unresolved verdicts, is in [finding-validation.md](finding-validation.md). Must fix is also the default floor that decides which findings earn another fix round, see [review-loop-budget.md](review-loop-budget.md).
 
 ## What never becomes a blocker
 
@@ -332,6 +332,9 @@ A finished item moves to the Completed section unchanged, with a line saying the
 ## Related
 
 - [review-procedure.md](review-procedure.md) shares "confirm a finding". The steps that produce what this file rates.
+- [finding-validation.md](finding-validation.md) shares "false positive". The validation pass every finding goes through before it is rated and reported.
+- [review-loop-budget.md](review-loop-budget.md) shares "blocker". The severity floor and how many fix rounds a review gets.
+- [merging-reviewer-findings.md](merging-reviewer-findings.md) shares "deduplicate findings". Merging findings from several reviewer seats.
 - [test-gate-integrity.md](test-gate-integrity.md) shares "blocker". Gate findings and the gate edits line.
 - [requesting-review.md](requesting-review.md) shares "review report". The reviewer report shape from the requester's side.
 - [receiving-review.md](receiving-review.md) shares "should fix". Acting on a report you received.
