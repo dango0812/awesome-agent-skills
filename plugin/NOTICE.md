@@ -32,6 +32,9 @@ Each source keeps its own copyright. Our own work is under the MIT license in `L
 | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | Copyright (c) the andrej-karpathy-skills authors (MIT, stated in its README) |
 | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | Copyright (c) Andrej Karpathy (MIT, stated in its README) |
 | [tivojn/Office](https://github.com/tivojn/Office) | Copyright (c) the tivojn/Office authors (MIT, stated in its README) |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | Copyright (c) 2025 Every |
+| [affaan-m/ecc](https://github.com/affaan-m/ecc) | Copyright (c) 2026 Affaan Mustafa |
+| [github/spec-kit](https://github.com/github/spec-kit) | Copyright GitHub, Inc. |
 
 Each of these is distributed under the MIT license:
 
