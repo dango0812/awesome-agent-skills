@@ -383,7 +383,7 @@ const regrade = async (keep) => {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 // Results of two skill versions can be merged into one folder, with each version as its own mode, such as v2.0.0.
-const LABEL = { base: 'Claude Code alone', skills: 'With awesome-agent-skills', superpowers: 'obra/superpowers' };
+const LABEL = { base: 'Claude Code alone', skills: 'With awesome-agent-skills', superpowers: 'obra/superpowers', 'hook-fix': 'v2.1.0 draft, hook fix only', lean: 'v2.1.0 draft, short SKILL.md' };
 const label = (m) => LABEL[m] || (/^v\d/.test(m) ? 'awesome-agent-skills ' + m : m);
 const page = (task, rows, modes) => {
   const cell = (r) => r ? `<div class="head"><b>${esc(label(r.mode))}</b><span class="score">${r.passed}/${r.total}</span><span class="meta">$${r.cost.toFixed(2)} · ${Math.round(r.seconds / 60)} min</span></div><ul>${r.checks.map(([n, ok]) => `<li class="${ok ? 'ok' : 'no'}">${ok ? 'Pass' : 'Fail'} ${esc(n)}</li>`).join('')}</ul>` : '<div class="head">No result</div>';
@@ -439,7 +439,7 @@ const TASK = { orders: 'Order list', settings: 'Settings form', undo: 'Delete di
 export const chartSvg = (picks) => {
   const setups = Object.keys(picks);
   const SETUP = Object.fromEntries(setups.map((k, i) => [k, setupOf(k, i, setups)]));
-  const W = 1040, H = 372, left = 64, top = 104, plot = 200, groupW = (W - left - 32) / tasks.length, barW = 56, gap = 12;
+  const W = 1040, H = 396, left = 64, top = 128, plot = 200, groupW = (W - left - 32) / tasks.length, barW = 56, gap = 12;
   const y = (v) => top + plot - (v / 12) * plot;
   const out = [`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>`, `<rect width='${W}' height='${H}' fill='#ffffff'/>`,
     `<text x='32' y='40' font-size='18' font-weight='700' fill='#191f28'>Same request, same starting app, checked by clicking through it in a browser</text>`,
