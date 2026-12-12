@@ -121,6 +121,7 @@ Rules that keep claims honest.
 ## Related
 
 - [verification-gate.md](verification-gate.md), fresh evidence, the gate every claim passes through.
+- [verification-verdicts.md](verification-verdicts.md), claim types, tying each check to a claim and catching unmapped checks and unproven claims.
 - [api-cli-and-job-checks.md](api-cli-and-job-checks.md), api works, the full checks for `APIs`, `CLIs`, jobs and data effects.
 - [browser-checks.md](browser-checks.md), ui works, proving a screen in a real browser.
 - [screenshots-and-visual-evidence.md](screenshots-and-visual-evidence.md), evidence, screenshots as proof of what a screen showed.

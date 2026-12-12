@@ -13,9 +13,11 @@ Proves the work does what was asked before anyone says it is done, with fresh ev
 
 ## Topics
 
-The full detail lives in the topic files. `verify-work/index.md` lists each one with its keywords. Open only the ones the work needs.
+The full detail lives in the topic files. `verify-work/index.md` lists each one with its keywords. Open every one whose keywords match the work.
 
 - `verify-work/verification-gate.md`. Before any claim of done, fixed or passing. Exit code traps, freshness, the smallest proof set, the run, fix, run loop, status words.
+- `verify-work/verification-verdicts.md`. Before trusting any green result. The verdict for each check, and the unmapped, zero run, relaxed gate and moved tree traps.
+- `verify-work/stop-conditions.md`. When planning a task, and again before the final message. Declared outputs and the stop check that blocks done until they exist.
 - `verify-work/evidence-by-claim.md`. When unsure whether a check proves a claim. Proof by claim type, evidence tiers, observed against expected.
 - `verify-work/definition-of-done.md`. Before ticking off a task, a feature or a release. The proof each done item needs.
 - `verify-work/qa-process.md`. When asked to `QA`, test the site or find bugs. Surfaces, safety, scope, modes, charters, the probe loop.

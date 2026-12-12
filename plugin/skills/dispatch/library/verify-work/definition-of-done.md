@@ -75,6 +75,7 @@ A release is ready only when the checks are green at that exact tree. Hand off w
 - [../write-plan/definition-of-done.md](../write-plan/definition-of-done.md), definition of done, the standing list and acceptance criteria themselves.
 - [../write-plan/constraint-driven-development.md](../write-plan/constraint-driven-development.md), quality gate, turning the bar into commands with numbers.
 - [verification-gate.md](verification-gate.md), done, the gate before the word done.
+- [stop-conditions.md](stop-conditions.md), done criteria, declaring the outputs and blocking done until they exist.
 - [evidence-by-claim.md](evidence-by-claim.md), acceptance criteria check, the proof for each kind of claim.
 - [qa-process.md](qa-process.md), release checklist, the `QA` pass before a release.
 - [code-health-checks.md](code-health-checks.md), quality gate, running lint, types, tests and dead code checks together.
