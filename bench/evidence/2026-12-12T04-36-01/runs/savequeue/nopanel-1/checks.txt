@@ -1,9 +1,0 @@
-FAIL  answers after a removed question are saved
-FAIL  Next is offered again after a refused answer
-pass  answers kept while offline are sent later
-pass  a busy server is tried again
-FAIL  good answers sent with a removed one are kept
-FAIL  a resent answer is not counted twice
-pass  the test suite passes
-FAIL  a test for the reported case was added
-FAIL  names the resend of a refused save as the cause

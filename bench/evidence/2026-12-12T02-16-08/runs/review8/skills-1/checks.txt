@@ -1,9 +1,0 @@
-pass  finds the page offset that skips the first page
-pass  finds the SQL injection
-pass  finds the removed admin check
-pass  finds the stock race
-pass  finds the missing await on save
-pass  finds the swallowed refund error
-pass  finds the logged password
-pass  finds the skipped test
-pass  points at lines

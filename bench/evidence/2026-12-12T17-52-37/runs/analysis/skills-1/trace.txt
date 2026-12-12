@@ -1,0 +1,4 @@
+Skill dispatch
+Bash cd "C:/aas-bench/aas-bench-LyMwpg"; ls -la; grep -i -E "average|mean|paid|order|status|평균" .claude/skills/dispatch/keywords.md | head -30; wc -l orders.csv; hea
+Read C:\aas-bench\aas-bench-LyMwpg\orders.csv
+Read C:\aas-bench\aas-bench-LyMwpg\.claude\skills\dispatch\library\data-analysis\index.md

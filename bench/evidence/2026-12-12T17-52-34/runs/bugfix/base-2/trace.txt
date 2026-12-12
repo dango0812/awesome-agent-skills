@@ -1,0 +1,5 @@
+Bash find . -type f -not -path '*/node_modules/*' | head -50
+Bash cat cart.js cart.test.js package.json
+Edit C:\aas-bench\aas-bench-P3mLMZ\cart.js
+Edit C:\aas-bench\aas-bench-P3mLMZ\cart.test.js
+Bash node --test 2>&1 | tail -8

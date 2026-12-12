@@ -2,7 +2,7 @@
 
 How to show data in an interface so people can scan it, compare it and act on it: tables, lists, cards, stat tiles, filters, sorting, paging, numbers, dates and charts on a screen.
 
-Keywords: data table, table design, sortable table, aria-sort, sticky header, list, card grid, dashboard layout, kpi tile, stat tile, filter, filter chips, sorting, pagination, infinite scroll, load more, number formatting, tabular-nums, information density, realtime, export csv, 테이블, 표 디자인, 정렬, 필터, 페이지네이션, 대시보드 레이아웃, 숫자 표기, 정보 밀도
+Keywords: data table, table design, sortable table, aria-sort, sticky header, list, card grid, dashboard layout, kpi tile, stat tile, filter, filter chips, sorting, pagination, infinite scroll, load more, number formatting, tabular-nums, export csv, 테이블, 표 디자인, 정렬, 필터, 페이지네이션, 대시보드 레이아웃, 숫자 표기, 정보 밀도, 관리 화면, 목록 화면
 
 ## Start from the question
 

@@ -1,0 +1,56 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -path ./.claude -prune -o -type f -print | head -100
+Bash for f in index.html tsconfig.json vite.config.ts src/App.tsx src/main.tsx src/index.css src/data/products.ts; do echo "=== $f"; cat $f; done; ls .claude; ls nod
+Bash node --version; ls node_modules/.bin | head -30; cat .claude/settings.json; ls "/c/Program Files (x86)/Microsoft/Edge/Application/" 2>/dev/null | head; ls "/c/P
+Read C:\aas-bench\aas-visual-QwQA8u\.claude\skills\dispatch\library\ui-quality\components-and-states.md
+Bash sed -n 1,80p .claude/skills/dispatch/hooks/require-topics.mjs
+Write C:\aas-bench\aas-visual-QwQA8u\src\products\use-product-deletion.ts
+Write C:\aas-bench\aas-visual-QwQA8u\src\products\confirm-delete-dialog.tsx
+Write C:\aas-bench\aas-visual-QwQA8u\src\products\undo-toasts.tsx
+Write C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Write C:\aas-bench\aas-visual-QwQA8u\src\products\products-page.tsx
+Write C:\aas-bench\aas-visual-QwQA8u\src\App.tsx
+Write C:\aas-bench\aas-visual-QwQA8u\src\index.css
+Edit C:\aas-bench\aas-visual-QwQA8u\index.html
+Bash npx tsc --noEmit; echo tsc=$?; npx vite build 2>&1 | tail -8
+Bash rm -rf dist && (npx vite --port 5199 --strictPort > "$TEMP/claude-vite.log" 2>&1 &) ; S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/32
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; mkdir -p "$S/shots"; node "$S/drive.mj
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\01-1440.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\02-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\03-dialog.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\04-toast.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\07-long-320.png
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\product-table.tsx
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; cd "$S" && node - <<'EOF' const fs=req
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; node "$S/drive.mjs" "$S/shots"
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; "/c/Program Files/Google/Chrome/Applic
+Bash curl -s -o /dev/null -w "%{http_code}\n" localhost:5199/ || npx vite --port 5199 --strictPort
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; "/c/Program Files/Google/Chrome/Applic
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Bash curl -s -o /dev/null -w "vite %{http_code}\n" 127.0.0.1:5199/; curl -s 127.0.0.1:9334/json/version | head -2
+Bash curl -s -o /dev/null -w "vite %{http_code}\n" http://localhost:5199/
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; node "$S/drive.mjs" "$S/shots"
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\drive.mjs
+Bash S="/c/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-QwQA8u/321df40c-c501-45a8-9cb1-5991cddb0dfb/scratchpad"; node "$S/drive.mjs" "$S/shots" 2>&1 | 
+Bash curl -s -o /dev/null -w "favicon %{http_code}\n" http://localhost:5199/favicon.ico
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\07-long-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\05-two-toasts.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\09-dialog-long-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\11-empty-320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\02-768.png
+Edit C:\aas-bench\aas-visual-QwQA8u\src\products\products-page.tsx
+Bash npx tsc --noEmit && echo tsc-ok && npx vite build --outDir "$TEMP/claude-build-check" --emptyOutDir 2>&1 | grep -E "built|error" ; S="/c/Users/LG/AppData/Local/
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-QwQA8u\321df40c-c501-45a8-9cb1-5991cddb0dfb\scratchpad\shots\06-focus-ring.png
+PowerShell Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'chrome.exe' -and $_.CommandLine -like '*remote-debugging-port=933*') -or ($_.Name -eq 'node.exe' -a
+Bash powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe' OR Name='node.exe'\" | Where-Object CommandLine -Match 'remote-deb

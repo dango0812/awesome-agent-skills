@@ -22,6 +22,9 @@ const COMMON = new Set('a about after again all also an and any are as at be bef
 // Pairs that only come from request endings and particles are left out.
 const KOREAN_COMMON = new Set('해줘 어줘 줘요 주세 세요 해요 하고 해서 에서 으로 하는 있는 니다 습니 는데 은데 한데 이랑 하게 되는 이거 저거 그거 다시 같이 어떻 어떤 게요 할까 볼까 까요'.split(' '));
 
+// One-letter words that say nothing about the topic.
+const KOREAN_SINGLE = new Set('좀 다 또 잘 더 꼭 왜 뭐 이 그 저 것 수 등 및 후 전 때 안 못 줘 해 한 할 거 게 걸 네 내 나 너 제 좋 새 각 위 앞 뒤 중 간 곳 번 개 건 장 명 분 초 시 일 월 년'.split(' '));
+
 // A name joined by hyphens, dots or a leading underscore, such as react-hook-form, next.js or _components,
 // counts as one word as well as its parts, so a library name finds the file about that library.
 export const tokens = (text) => {
@@ -31,6 +34,8 @@ export const tokens = (text) => {
       out.push(w);
       out.push(...tokens(w.replace(/[-._]+/g, ' ')));
     } else if (HANGUL.test(w)) {
+      // A one-letter word such as 폼 or 표 has no pair, so it counts as itself.
+      if (w.length === 1 && !KOREAN_SINGLE.has(w)) out.push(w);
       for (let i = 0; i + 2 <= w.length; i++) if (!KOREAN_COMMON.has(w.slice(i, i + 2))) out.push(w.slice(i, i + 2));
     } else {
       const s = stem(w);
@@ -53,19 +58,36 @@ export const load = (skill = SKILL) => {
     for (const f of readdirSync(join(lib, card)).filter((f) => f.endsWith('.md') && !/^index(-.*)?[.]md$/.test(f))) {
       const lines = readFileSync(join(lib, card, f), 'utf8').replace(/\r\n/g, '\n').split('\n');
       const keywords = (lines[4] || '').replace(/^Keywords:\s*/, '');
+      // The Check list at the end of a topic holds its rules in a few lines, so the hook can hand those over directly.
+      const at = lines.findIndex((l) => /^## Check\s*$/.test(l));
+      const check = at < 0 ? '' : lines.slice(at + 1, lines.findIndex((l, i) => i > at && /^## /.test(l)) >>> 0).join('\n').trim();
       const parts = { title: (lines[0] || '').replace(/^#+\s*/, ''), keywords, purpose: lines[2] || '', headings: lines.filter((l) => /^#{2,4} /.test(l) && !l.startsWith('## Related')).join(' ') };
       const tf = new Map();
       let len = 0;
       for (const [field, weight] of Object.entries(FIELDS)) for (const t of tokens(parts[field])) { tf.set(t, (tf.get(t) || 0) + weight); len += weight; }
       // A keyword of two or more words that appears whole in the request is a strong sign.
       const phrases = keywords.split(',').map((s) => s.trim()).filter((s) => s.includes(' ') || (HANGUL.test(s) && s.length >= 3)).map(plain);
-      docs.push({ file: `library/${card}/${f}`, card, purpose: parts.purpose, tf, len, phrases });
+      docs.push({ file: `library/${card}/${f}`, card, purpose: parts.purpose, check, tf, len, phrases });
     }
+  }
+  // The short sections of each card, handed over with the best topics so the agent need not read the whole card.
+  const cards = {};
+  for (const f of readdirSync(lib).filter((f) => f.endsWith('.md'))) {
+    const text = readFileSync(join(lib, f), 'utf8').replace(/\r\n/g, '\n');
+    const part = (name) => { const m = text.match(new RegExp('^## ' + name + '\\s*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))', 'm')); return m ? m[1].trim() : ''; };
+    cards[f.slice(0, -3)] = [['Core', part('Core')], ['Cases to cover', part('Cases to cover')], ['Check', part('Check')]].filter(([, body]) => body).map(([name, body]) => '### ' + name + '\n' + body).join('\n\n');
   }
   const df = new Map();
   for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-  return { docs, df, avg: docs.reduce((a, d) => a + d.len, 0) / Math.max(1, docs.length) };
+  return { docs, df, cards, avg: docs.reduce((a, d) => a + d.len, 0) / Math.max(1, docs.length) };
 };
+
+// Reading about 870 topic files on every request took 4 to 70 seconds on a busy machine, past the hook's time limit,
+// so nothing reached the agent. The same index is kept prebuilt in topics.json, one file the hook parses in milliseconds.
+// npm run keywords writes it, and a test fails when it is out of date.
+export const INDEX_FILE = join(SKILL, 'topics.json');
+export const serialize = (index) => JSON.stringify({ avg: index.avg, df: Object.fromEntries(index.df), cards: index.cards, docs: index.docs.map((d) => ({ ...d, tf: [...d.tf] })) });
+export const parse = (text) => { const j = JSON.parse(text); return { avg: j.avg, df: new Map(Object.entries(j.df)), cards: j.cards, docs: j.docs.map((d) => ({ ...d, tf: new Map(d.tf) })) }; };
 
 // BM25 over the fields above, plus a bonus for whole keyword phrases. Only files of the two best cards are kept,
 // and only those close to the best score, so a lone loose word does not pull in an unrelated card.
@@ -76,6 +98,11 @@ const MIN = 12;
 const KEEP = 0.45;
 const CARDS = 2;
 const LIMIT = 3;
+const SCREEN = / (화면|모달|팝업|폼|버튼|토스트|뱃지|배지|컴포넌트)| (screen|modal|dialog|form|button|toast|badge|component|ui)s? /;
+const SCREEN_BOOST = 1.5;
+const CHECKS = 2;
+export const CHECKED = 'Check list of ';
+export const CARD = 'From the card library/';
 
 export const rank = (prompt, index) => {
   // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
@@ -93,8 +120,10 @@ export const rank = (prompt, index) => {
       score += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * (f * (K1 + 1)) / (f + K1 * (1 - B + B * d.len / index.avg));
     }
     for (const p of d.phrases) if (text.includes(HANGUL.test(p) ? p.trimEnd() : p)) score += PHRASE;
-    if (score > 0) scored.push({ file: d.file, card: d.card, purpose: d.purpose, score });
+    if (score > 0) scored.push({ file: d.file, card: d.card, purpose: d.purpose, check: d.check, score });
   }
+  // A request that names a screen, a page or a part of one is UI work, so ui-quality files count for more there.
+  if (SCREEN.test(text)) for (const s of scored) if (s.card === 'ui-quality') s.score *= SCREEN_BOOST;
   scored.sort((a, b) => b.score - a.score);
   if (!scored.length || scored[0].score < MIN) return [];
   // A card counts by its best file, so a card with many files does not win on size alone.
@@ -107,11 +136,17 @@ export const rank = (prompt, index) => {
 export const message = (prompt, index) => {
   const hits = rank(prompt, index);
   if (!hits.length) return REMINDER + ' No topic file stood out for the words of this request, so search keywords.md with the words and synonyms of the task in step 1 and open the files that fit.';
-  return [
+  const lines = [
     REMINDER,
-    'Topic files that best match the words of this request, best first. The match is by words, so judge each by its purpose: open the ones that fit, in full, before you plan (paths are under the dispatch skill folder). If none fits, search keywords.md with other words and open what fits there.',
+    'Topic files that best match the words of this request, best first. The match is by words, so judge each by its purpose (paths are under the dispatch skill folder). If none fits, search keywords.md with other words and open what fits there.',
     ...hits.map((h) => '- ' + h.file + ': ' + h.purpose),
-  ].join('\n');
+  ];
+  // The Core, cases and checks of the best card, then the Check list of the two best files that have one.
+  const card = index.cards && index.cards[hits[0].card];
+  if (card) lines.push('', CARD + hits[0].card + '.md (its rules for this request; open the card only for its procedure):', card.slice(0, 4000));
+  // The Check list of the two best files that have one. Apply these rules; open the file itself only for the detail the change needs.
+  for (const h of hits.filter((x) => x.check).slice(0, CHECKS)) lines.push('', CHECKED + h.file + ' (apply these; open the file only for the detail a rule needs):', h.check.slice(0, 1600));
+  return lines.join('\n');
 };
 
 // npx skills links the skill folder by default. Node resolves the link for import.meta.url but not for argv[1], so compare real paths.
@@ -125,7 +160,7 @@ if (process.argv[1] && isMain()) {
     let prompt = '';
     try { prompt = String(JSON.parse(input).prompt || ''); } catch { prompt = input; }
     let index = { docs: [], df: new Map(), avg: 1 };
-    try { index = load(); } catch { /* no library, only the reminder */ }
+    try { index = parse(readFileSync(INDEX_FILE, 'utf8')); } catch { try { index = load(); } catch { /* no library, only the reminder */ } }
     process.stdout.write(message(prompt, index) + '\n');
   });
 }

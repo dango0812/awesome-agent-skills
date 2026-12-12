@@ -1,0 +1,6 @@
+Skill dispatch
+PowerShell Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object -ExpandProperty FullName; Get-Content
+Bash find . -path ./node_modules -prune -o -type f -print | grep -v '^./.claude' ; cat package.json; npm test 2>&1 | tail -80
+Bash for f in src/*.js test/*.js; do echo "== $f"; cat -n $f; done; npm test 2>&1 | grep -E '^(ℹ|✖|✔)'
+Bash sed -i 's/day === 6 || day === 7/day === 0 || day === 6/' src/dates.js && sed -i 's/i + size <= items.length/i < items.length/' src/list.js && sed -i 's/text.sl
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_012bsMAoTj2r8j5WMtdTvwde","tool_input":{"command":"Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object -ExpandProperty FullName; Get-Content package.json; npm test 2>&1 | Select-Obje

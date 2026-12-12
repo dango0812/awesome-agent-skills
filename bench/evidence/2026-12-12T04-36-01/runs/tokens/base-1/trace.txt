@@ -1,4 +1,0 @@
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-G9yyZw" && find . -type f -not -path "*/node_modules/*" | head -100 && cat DESIGN.md
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-G9yyZw" && for f in app/globals.css app/error.tsx app/vault/page.tsx app/not-found.tsx app/loading.tsx app/setup/fo
-Edit C:\Users\LG\AppData\Local\Temp\aas-bench-G9yyZw\app\globals.css
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-G9yyZw" && ls node_modules 2>&1 | head -3

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-toast-countdown: toast-countdown linear forwards;
+
+  @keyframes toast-countdown {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* Native modal dialogs don't lock page scroll on their own. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}

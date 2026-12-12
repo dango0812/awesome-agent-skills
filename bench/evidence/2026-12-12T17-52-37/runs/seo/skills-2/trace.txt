@@ -1,0 +1,5 @@
+Skill dispatch
+Bash ls -la && ls .claude/skills/dispatch/library/seo && grep -i -E "audit|meta|title|canonical|schema|헤딩|감사" .claude/skills/dispatch/keywords.md | head -50
+Read C:\aas-bench\aas-bench-qdSMCh\page.html
+Read C:\aas-bench\aas-bench-qdSMCh\.claude\skills\dispatch\library\seo.md
+Read C:\aas-bench\aas-bench-qdSMCh\.claude\skills\dispatch\library\seo\on-page.md

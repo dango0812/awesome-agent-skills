@@ -1,10 +1,12 @@
 // Builds plugin/skills/dispatch/keywords.md from the Keywords line of every topic file in the card folders.
 // The entry skill looks request words up there to find the topic files to open.
+// It also writes topics.json, the prebuilt index the request hook reads.
 // Run with: npm run keywords. The test in keywords.test.mjs fails when the index is out of date.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INDEX_FILE, load, serialize } from '../plugin/skills/dispatch/hooks/find-topics.mjs';
 
 const NL = String.fromCharCode(10);
 export const SKILL = join(dirname(fileURLToPath(import.meta.url)), '..', 'plugin', 'skills', 'dispatch');
@@ -36,4 +38,6 @@ export const build = () => {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(INDEX, build());
   console.log('Wrote ' + INDEX);
+  writeFileSync(INDEX_FILE, serialize(load(SKILL)) + NL);
+  console.log('Wrote ' + INDEX_FILE);
 }

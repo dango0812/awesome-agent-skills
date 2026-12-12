@@ -11,6 +11,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CHECKED } from './find-topics.mjs';
 
 export const MARK = 'dispatch topic gate';
 // Paths may use either slash. In the JSON of a Windows path each backslash comes doubled.
@@ -53,6 +54,8 @@ export const since = (text) => {
     let o;
     try { o = JSON.parse(lines[i]); } catch { continue; }
     if (o.isCompactSummary || (o.type === 'system' && o.subtype === 'compact_boundary')) break;
+    // The request hook's output sits in an attachment. A Check list it handed over counts as that topic read.
+    if (o.attachment && o.attachment.hookEvent === 'UserPromptSubmit') for (const m of String(o.attachment.content || '').matchAll(new RegExp(CHECKED + 'library[/\\\\]+([a-z-]+)[/\\\\]+[a-z0-9-]+[.]md', 'g'))) seen.cards.add(m[1]);
     if (isRequest(o)) { current = false; continue; }
     if (o.isSidechain || !o.message || !Array.isArray(o.message.content)) continue;
     for (const b of o.message.content) {

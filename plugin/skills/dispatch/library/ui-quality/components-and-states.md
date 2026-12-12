@@ -2,7 +2,7 @@
 
 How to shape a component so it does one job well, and how to design, build and prove every state it can be in, from hover to empty to failed.
 
-Keywords: component, component api, props, composition, interaction states, hover, focus, active, disabled, loading, skeleton, empty state, error state, partial state, success state, optimistic update, toast, snackbar, confirmation dialog, undo, state matrix, 컴포넌트, 상태, 로딩 상태, 빈 상태, 에러 상태, 비활성화, 스켈레톤, 토스트, 확인 대화상자
+Keywords: component, component api, props, composition, interaction states, focus, disabled, loading, skeleton, empty state, error state, partial state, success state, optimistic update, toast, snackbar, confirmation dialog, undo, state matrix, 컴포넌트, 상태, 로딩 상태, 빈 상태, 에러 상태, 비활성화, 스켈레톤, 토스트, 확인 대화상자, 되돌리기 토스트, 삭제 확인
 
 ## Why states, not screens
 

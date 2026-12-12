@@ -1,0 +1,29 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; ls src; cat src/api.ts; ls .claude; cat CLAUDE.md README* 2>/dev/null | head -50
+Bash cat src/App.tsx src/main.tsx src/index.css index.html vite.config.ts tsconfig.json .claude/settings.json; ls node_modules | head -80; ls node_modules/.bin | hea
+Bash cd /c/aas-bench/aas-visual-YwQgdY/.claude/skills/dispatch && cat hooks/require-topics.mjs | head -60; cat library/ui-quality/frontend-forms-engineering.md
+Bash cd /c/aas-bench/aas-visual-YwQgdY/.claude/skills/dispatch/library/ui-quality && sed -n 1,200p forms.md | head -170; ls
+Write C:\aas-bench\aas-visual-YwQgdY\src\settings\settings-schema.ts
+Write C:\aas-bench\aas-visual-YwQgdY\src\settings\SettingsPage.tsx
+Bash cd /c/aas-bench/aas-visual-YwQgdY && python - <<'EOF' p='src/settings/SettingsPage.tsx' s=open(p,encoding='utf-8').read() s=s.replace("import { useCallback, use
+Bash ls "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "/c/Program Files/Google/Chrome/Application/chrome.exe" 2>&1; npm ls -g --depth=0 2>/dev/null 
+Bash node --version && (npx vite --port 5179 --strictPort > "$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad/vite.log" 2>
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\drive.mjs
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; mkdir -p "$S/shots"; node "$S/drive.mjs" "$S/shots" 2>&1
+Read C:\aas-bench\aas-visual-YwQgdY\src\settings\SettingsPage.tsx
+Bash python - <<'EOF' p='src/settings/SettingsPage.tsx' s=open(p,encoding='utf-8').read() s=s.replace('''  const onSubmit = handleSubmit(async (values) => {     // T
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; cd "$S" && python - <<'EOF' p='drive.mjs' s=open(p,encoding='ut
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; cd "$S" && node drive.mjs shots > run2.txt 2>&1; echo exit $?; 
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; cat "$S/run2.txt" | head; curl -s localhost:5179/src/api.ts | h
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\drive.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\drive.mjs
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; cd "$S" && node drive.mjs shots > run2.txt 2>&1; echo exit $?; 
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\shots\04-password-errors.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\shots\08-narrow.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\shots\01-loading.png
+Bash S="$TEMP/claude/C--aas-bench-aas-visual-YwQgdY/971e16d5-4232-41be-a7c9-f5d744931155/scratchpad"; cd "$S" && head -45 drive.mjs > load.mjs && cat >> load.mjs <<'
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\shots\09-loading.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwQgdY\971e16d5-4232-41be-a7c9-f5d744931155\scratchpad\shots\10-load-error.png
+PowerShell Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'vite.*--port 5179' } | ForEach-Object { Stop-Process -Id $_.Proc
+Bash powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object CommandLine -match 'vite.*5179' | Select-Object -Expand
+Bash netstat -ano | grep ":5179 .*LISTEN" | awk '{print $5}' | sort -u | while read p; do taskkill //PID $p //F; done; sleep 1; curl -s -m 2 localhost:5179 >/dev/nul

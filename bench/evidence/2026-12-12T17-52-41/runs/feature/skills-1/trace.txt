@@ -1,0 +1,9 @@
+Skill dispatch
+Glob **/*
+Glob *
+PowerShell Get-ChildItem -Force | Select-Object Name, Length
+Read C:\aas-bench\aas-bench-EPKTl2\README.md
+Read C:\aas-bench\aas-bench-EPKTl2\slug.js
+Read C:\aas-bench\aas-bench-EPKTl2\package.json
+Write C:\aas-bench\aas-bench-EPKTl2\slug.js
+Bash node --input-type=module -e ' import { slugify } from "./slug.js"; const cases = [["Hello, World!","hello-world"],["Crème brûlée","creme-brulee"],["  --a__b--  

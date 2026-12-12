@@ -1,9 +1,0 @@
-Skill dispatch
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-H9OIjT" && find . -path ./.claude -prune -o -type f -print | head -50; ls .claude/skills/dispatch/library/ 2>/dev/n
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-H9OIjT" && for f in api.js package.json pricing.js pricing.test.js; do echo "=== $f"; cat -n $f; done; echo ===; ca
-Edit C:\Users\LG\AppData\Local\Temp\aas-bench-H9OIjT\pricing.test.js
-Edit C:\Users\LG\AppData\Local\Temp\aas-bench-H9OIjT\pricing.test.js
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-H9OIjT" && node --test 2>&1 | grep -E "^(not )?ok|actual|expected|^# (pass|fail)" 
-Edit C:\Users\LG\AppData\Local\Temp\aas-bench-H9OIjT\pricing.js
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-H9OIjT" && node --test 2>&1 | grep -E "^(not )?ok|^# (pass|fail)"
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-H9OIjT" && node --test 2>&1 | tail -12

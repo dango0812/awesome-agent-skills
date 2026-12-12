@@ -1,0 +1,6 @@
+Skill dispatch
+Glob **/*
+Glob *.*
+Read C:\aas-bench\aas-bench-Tdidoa\.claude\skills\dispatch\library\work-writing\status-updates.md
+PowerShell Get-ChildItem -Force -Name; Get-ChildItem -Recurse -Filter notes.txt -Name -ErrorAction SilentlyContinue
+Read C:\aas-bench\aas-bench-Tdidoa\notes.txt

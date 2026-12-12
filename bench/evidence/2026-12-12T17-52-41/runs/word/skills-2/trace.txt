@@ -1,0 +1,5 @@
+Skill dispatch
+Read C:\aas-bench\aas-bench-rbASCR\notes.md
+Bash cd "C:/aas-bench/aas-bench-rbASCR/.claude/skills/dispatch" && sed -n '1,200p' library/document.md; ls library/document/ 2>/dev/null; python -c "import docx; pri
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-rbASCR\c0b21656-a30f-4e4e-a667-f7a692f2b5c8\scratchpad\build.py
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-rbASCR/c0b21656-a30f-4e4e-a667-f7a692f2b5c8/scratchpad"; OUT="C:/aas-bench/aas-bench-rbASCR/prop

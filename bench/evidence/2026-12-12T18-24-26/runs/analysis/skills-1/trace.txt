@@ -1,0 +1,4 @@
+Skill dispatch
+PowerShell Get-ChildItem; Get-Content orders.csv -TotalCount 15; (Get-Content orders.csv | Measure-Object -Line).Lines
+Bash ls -la; wc -l orders.csv; head -20 orders.csv
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01CARANtbsjxw8Rbgbyq2yg4","tool_input":{"command":"Get-ChildItem; Get-Content orders.csv -TotalCount 15; (Get-Content orders.csv | Measure-Object -Line).Lines","description":"List files and preview orders.csv"}}

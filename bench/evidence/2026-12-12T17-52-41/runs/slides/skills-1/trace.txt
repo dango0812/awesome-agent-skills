@@ -1,0 +1,16 @@
+Skill dispatch
+Bash ls -la && cat notes.md && ls .claude/skills/dispatch/library/ .claude/skills/dispatch/library/slides 2>/dev/null; python -c "import pptx;print(pptx.__version__)
+Read C:\aas-bench\aas-bench-IksjMu\.claude\skills\dispatch\library\slides.md
+PowerShell [type]::GetTypeFromProgID("PowerPoint.Application") -ne $null; python -c "import win32com; print('pywin32')"; Get-Command soffice -ErrorAction SilentlyContinue
+Bash reg query "HKCR\PowerPoint.Application" 2>&1 | head -3; python -c "import win32com; print('pywin32')"; which soffice pdftoppm
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\build.py
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\render.ps1
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-IksjMu/026963af-9de6-4ce0-a627-38781320b98b/scratchpad"; python "$S/build.py" "C:/aas-bench/aas-
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide1.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide2.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide3.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide4.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide5.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-IksjMu\026963af-9de6-4ce0-a627-38781320b98b\scratchpad\png\slide6.png
+Bash python -c " from pptx import Presentation p=Presentation('q3-review.pptx');W,H=p.slide_width,p.slide_height print(W,H) for i,s in enumerate(p.slides,1):     t=[
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_016aH8HrX7q3RcHMU4pEb5eh","tool_input":{"command":"[type]::GetTypeFromProgID(\"PowerPoint.Application\") -ne $null; python -c \"import win32com; print('pywin32')\"; Get-Command soffice -ErrorAction SilentlyContinue","description":"Check PowerPoint, pywi

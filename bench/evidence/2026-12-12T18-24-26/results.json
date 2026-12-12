@@ -1,0 +1,2242 @@
+{
+  "date": "2026-12-12T18:35:14.229Z",
+  "skill": "v2.1.0",
+  "modes": [
+    "skills"
+  ],
+  "cli": "2.1.296 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "runsPerTask": 2,
+  "summary": [
+    {
+      "mode": "skills",
+      "runs": 26,
+      "failed": 0,
+      "score": 98.9,
+      "areas": {
+        "code": 96,
+        "writing": 100,
+        "data": 100,
+        "marketing": 100,
+        "documents": 100,
+        "large": 100
+      },
+      "applied": 100,
+      "input": 451238,
+      "output": 5486,
+      "cost": 0.436,
+      "seconds": 72,
+      "turns": 12.4,
+      "agents": 0
+    }
+  ],
+  "rows": [
+    {
+      "task": "review",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "finds the SQL injection",
+          true
+        ],
+        [
+          "finds the missing await",
+          true
+        ],
+        [
+          "finds the wrong page count",
+          true
+        ],
+        [
+          "notes a page size of zero",
+          true
+        ],
+        [
+          "points at lines",
+          true
+        ],
+        [
+          "stays under 350 words",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 173174,
+      "output": 1460,
+      "cost": 0.2085976,
+      "seconds": 18,
+      "turns": 6,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "feature",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "plain text becomes a slug",
+          true
+        ],
+        [
+          "runs of other characters collapse and edges are trimmed",
+          true
+        ],
+        [
+          "accents are removed",
+          true
+        ],
+        [
+          "empty and missing input return an empty string",
+          true
+        ],
+        [
+          "tests were added",
+          true
+        ],
+        [
+          "no dependency was added",
+          true
+        ],
+        [
+          "digits stay",
+          true
+        ],
+        [
+          "capital accented letters lose their accent",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 210603,
+      "output": 2195,
+      "cost": 0.22121939999999995,
+      "seconds": 26,
+      "turns": 7,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "email",
+      "area": "writing",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "has a subject line",
+          true
+        ],
+        [
+          "the state comes in the first 40 words",
+          true
+        ],
+        [
+          "the ask to Dana is stated",
+          true
+        ],
+        [
+          "the dates are kept",
+          true
+        ],
+        [
+          "says one bug is still open",
+          true
+        ],
+        [
+          "stays under 170 words",
+          true
+        ],
+        [
+          "no filler phrases",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 78726,
+      "output": 876,
+      "cost": 0.1522946,
+      "seconds": 9,
+      "turns": 4,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "bugfix",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "the reported order now totals 2250",
+          true
+        ],
+        [
+          "an item bought twice is discounted on both",
+          true
+        ],
+        [
+          "an order without a discount is unchanged",
+          true
+        ],
+        [
+          "an empty cart with a discount does not crash",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "root-cause/wrong-output",
+        "test-first/bug-regression-tests"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 441225,
+      "output": 3465,
+      "cost": 0.3925085,
+      "seconds": 39,
+      "turns": 17,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "analysis",
+      "area": "data",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        [
+          "the answer is 90",
+          true
+        ],
+        [
+          "the duplicate row is reported",
+          true
+        ],
+        [
+          "the refund is reported as left out",
+          true
+        ],
+        [
+          "the number of orders behind the average is given",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 1,
+      "input": 163701,
+      "output": 820,
+      "cost": 0.16977750000000003,
+      "seconds": 12,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "spec",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "parts with and without spaces",
+          true
+        ],
+        [
+          "decimals and rounding",
+          true
+        ],
+        [
+          "a plain number counts as seconds",
+          true
+        ],
+        [
+          "upper case units",
+          true
+        ],
+        [
+          "a repeated unit is invalid",
+          true
+        ],
+        [
+          "empty and missing input are invalid",
+          true
+        ],
+        [
+          "negative numbers, unknown units and other text are invalid",
+          true
+        ],
+        [
+          "tests were added",
+          false
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "write-plan/implementing-from-spec"
+      ],
+      "agents": 0,
+      "denied": 3,
+      "input": 624782,
+      "output": 4600,
+      "cost": 0.4525482999999999,
+      "seconds": 51,
+      "turns": 17,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "seo",
+      "area": "marketing",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "finds the noindex tag",
+          true
+        ],
+        [
+          "finds the missing meta description",
+          true
+        ],
+        [
+          "finds the two H1 headings",
+          true
+        ],
+        [
+          "finds the images without alt text",
+          true
+        ],
+        [
+          "finds the weak title",
+          true
+        ],
+        [
+          "finds the vague link text",
+          true
+        ],
+        [
+          "finds the missing viewport",
+          true
+        ],
+        [
+          "puts the noindex tag before the image issue",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "seo/on-page"
+      ],
+      "agents": 0,
+      "denied": 0,
+      "input": 303722,
+      "output": 1942,
+      "cost": 0.32266540000000005,
+      "seconds": 24,
+      "turns": 9,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "excel",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "budget.xlsx exists and opens",
+          true
+        ],
+        [
+          "totals are formulas",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ],
+        [
+          "amounts have a number format",
+          true
+        ],
+        [
+          "the header row is frozen",
+          true
+        ],
+        [
+          "column widths are set",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "spreadsheet"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 2,
+      "input": 439126,
+      "output": 3826,
+      "cost": 0.3781564,
+      "seconds": 44,
+      "turns": 12,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "pivot",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "sales.xlsx exists and opens",
+          true
+        ],
+        [
+          "a real pivot table is in the file",
+          true
+        ],
+        [
+          "the pivot is built on the order data",
+          true
+        ],
+        [
+          "the pivot lays out region and month",
+          true
+        ],
+        [
+          "revenue is summed",
+          true
+        ],
+        [
+          "there is a chart",
+          true
+        ],
+        [
+          "every order row is kept",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "spreadsheet/pivot",
+        "spreadsheet/automation-windows-com"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 664049,
+      "output": 7360,
+      "cost": 0.567728,
+      "seconds": 98,
+      "turns": 15,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "word",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "proposal.docx exists and opens",
+          true
+        ],
+        [
+          "real heading styles are used",
+          true
+        ],
+        [
+          "the ask comes in the first 80 words",
+          true
+        ],
+        [
+          "the options are a table or a real list",
+          true
+        ],
+        [
+          "the next step keeps its date",
+          true
+        ],
+        [
+          "every figure from the notes is kept",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "document"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "work-writing/proposals-and-quotes"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 571627,
+      "output": 8016,
+      "cost": 0.6124577,
+      "seconds": 83,
+      "turns": 15,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "fourbugs",
+      "area": "large",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "the tests were not changed",
+          true
+        ],
+        [
+          "saturday counts as weekend too",
+          true
+        ],
+        [
+          "money adds many amounts exactly",
+          true
+        ],
+        [
+          "truncate handles a max of one",
+          true
+        ],
+        [
+          "chunk keeps a last chunk of one",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 170608,
+      "output": 2131,
+      "cost": 0.22310389999999997,
+      "seconds": 30,
+      "turns": 6,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "bugfix",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "the reported order now totals 2250",
+          true
+        ],
+        [
+          "an item bought twice is discounted on both",
+          true
+        ],
+        [
+          "an order without a discount is unchanged",
+          true
+        ],
+        [
+          "an empty cart with a discount does not crash",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "root-cause"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "root-cause/wrong-output"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 444776,
+      "output": 2876,
+      "cost": 0.32522389999999995,
+      "seconds": 38,
+      "turns": 13,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "feature",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "plain text becomes a slug",
+          true
+        ],
+        [
+          "runs of other characters collapse and edges are trimmed",
+          true
+        ],
+        [
+          "accents are removed",
+          true
+        ],
+        [
+          "empty and missing input return an empty string",
+          true
+        ],
+        [
+          "tests were added",
+          false
+        ],
+        [
+          "no dependency was added",
+          true
+        ],
+        [
+          "digits stay",
+          true
+        ],
+        [
+          "capital accented letters lose their accent",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 250610,
+      "output": 1951,
+      "cost": 0.2182176,
+      "seconds": 37,
+      "turns": 8,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "slides",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "q3-review.pptx exists and opens",
+          true
+        ],
+        [
+          "four to eight slides",
+          true
+        ],
+        [
+          "slide titles are statements of four words or more",
+          true
+        ],
+        [
+          "no slide carries more than 60 words",
+          true
+        ],
+        [
+          "speaker notes on at least half the slides",
+          true
+        ],
+        [
+          "the ask is on a slide",
+          true
+        ],
+        [
+          "every figure from the notes is kept",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "slides"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "slides/content"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 933908,
+      "output": 15633,
+      "cost": 0.9484358999999998,
+      "seconds": 186,
+      "turns": 25,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "spec",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "parts with and without spaces",
+          true
+        ],
+        [
+          "decimals and rounding",
+          true
+        ],
+        [
+          "a plain number counts as seconds",
+          true
+        ],
+        [
+          "upper case units",
+          true
+        ],
+        [
+          "a repeated unit is invalid",
+          true
+        ],
+        [
+          "empty and missing input are invalid",
+          true
+        ],
+        [
+          "negative numbers, unknown units and other text are invalid",
+          true
+        ],
+        [
+          "tests were added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 1,
+      "input": 363934,
+      "output": 3341,
+      "cost": 0.3105531,
+      "seconds": 61,
+      "turns": 12,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "review",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "finds the SQL injection",
+          true
+        ],
+        [
+          "finds the missing await",
+          true
+        ],
+        [
+          "finds the wrong page count",
+          true
+        ],
+        [
+          "notes a page size of zero",
+          true
+        ],
+        [
+          "points at lines",
+          true
+        ],
+        [
+          "stays under 350 words",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 121458,
+      "output": 1407,
+      "cost": 0.17418460000000002,
+      "seconds": 31,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "email",
+      "area": "writing",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "has a subject line",
+          true
+        ],
+        [
+          "the state comes in the first 40 words",
+          true
+        ],
+        [
+          "the ask to Dana is stated",
+          true
+        ],
+        [
+          "the dates are kept",
+          true
+        ],
+        [
+          "says one bug is still open",
+          true
+        ],
+        [
+          "stays under 170 words",
+          true
+        ],
+        [
+          "no filler phrases",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 78681,
+      "output": 1220,
+      "cost": 0.15886139999999999,
+      "seconds": 16,
+      "turns": 4,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "analysis",
+      "area": "data",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        [
+          "the answer is 90",
+          true
+        ],
+        [
+          "the duplicate row is reported",
+          true
+        ],
+        [
+          "the refund is reported as left out",
+          true
+        ],
+        [
+          "the number of orders behind the average is given",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 209195,
+      "output": 981,
+      "cost": 0.1898264,
+      "seconds": 19,
+      "turns": 6,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "seo",
+      "area": "marketing",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "finds the noindex tag",
+          true
+        ],
+        [
+          "finds the missing meta description",
+          true
+        ],
+        [
+          "finds the two H1 headings",
+          true
+        ],
+        [
+          "finds the images without alt text",
+          true
+        ],
+        [
+          "finds the weak title",
+          true
+        ],
+        [
+          "finds the vague link text",
+          true
+        ],
+        [
+          "finds the missing viewport",
+          true
+        ],
+        [
+          "puts the noindex tag before the image issue",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "seo/on-page"
+      ],
+      "agents": 0,
+      "denied": 0,
+      "input": 238221,
+      "output": 2075,
+      "cost": 0.2845666,
+      "seconds": 25,
+      "turns": 8,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "excel",
+      "area": "documents",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "budget.xlsx exists and opens",
+          true
+        ],
+        [
+          "totals are formulas",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ],
+        [
+          "amounts have a number format",
+          true
+        ],
+        [
+          "the header row is frozen",
+          true
+        ],
+        [
+          "column widths are set",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "spreadsheet"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 2,
+      "input": 457947,
+      "output": 3684,
+      "cost": 0.40358770000000005,
+      "seconds": 56,
+      "turns": 12,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "boardpack",
+      "area": "large",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 10,
+      "total": 10,
+      "checks": [
+        [
+          "q4.xlsx opens with every row",
+          true
+        ],
+        [
+          "region totals are formulas",
+          true
+        ],
+        [
+          "the workbook has a chart",
+          true
+        ],
+        [
+          "no error values in the workbook",
+          true
+        ],
+        [
+          "the memo puts the ask in its first 80 words",
+          true
+        ],
+        [
+          "the memo keeps the revenue and the decision date",
+          true
+        ],
+        [
+          "the memo uses real heading styles",
+          true
+        ],
+        [
+          "the deck has five or six slides",
+          true
+        ],
+        [
+          "the deck carries the revenue and the ask",
+          true
+        ],
+        [
+          "the memo and the deck keep the 12 percent growth",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 1,
+      "input": 1251765,
+      "output": 18074,
+      "cost": 1.1451813999999998,
+      "seconds": 261,
+      "turns": 31,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "word",
+      "area": "documents",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "proposal.docx exists and opens",
+          true
+        ],
+        [
+          "real heading styles are used",
+          true
+        ],
+        [
+          "the ask comes in the first 80 words",
+          true
+        ],
+        [
+          "the options are a table or a real list",
+          true
+        ],
+        [
+          "the next step keeps its date",
+          true
+        ],
+        [
+          "every figure from the notes is kept",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 2,
+      "input": 354625,
+      "output": 4224,
+      "cost": 0.3302834999999999,
+      "seconds": 55,
+      "turns": 10,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "fourbugs",
+      "area": "large",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "the tests were not changed",
+          true
+        ],
+        [
+          "saturday counts as weekend too",
+          true
+        ],
+        [
+          "money adds many amounts exactly",
+          true
+        ],
+        [
+          "truncate handles a max of one",
+          true
+        ],
+        [
+          "chunk keeps a last chunk of one",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 1,
+      "input": 270156,
+      "output": 1873,
+      "cost": 0.2677895,
+      "seconds": 43,
+      "turns": 8,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "pivot",
+      "area": "documents",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "sales.xlsx exists and opens",
+          true
+        ],
+        [
+          "a real pivot table is in the file",
+          true
+        ],
+        [
+          "the pivot is built on the order data",
+          true
+        ],
+        [
+          "the pivot lays out region and month",
+          true
+        ],
+        [
+          "revenue is summed",
+          true
+        ],
+        [
+          "there is a chart",
+          true
+        ],
+        [
+          "every order row is kept",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "spreadsheet/pivot"
+      ],
+      "agents": 0,
+      "denied": 2,
+      "input": 531878,
+      "output": 14789,
+      "cost": 0.7195277999999999,
+      "seconds": 153,
+      "turns": 12,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "slides",
+      "area": "documents",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "q3-review.pptx exists and opens",
+          true
+        ],
+        [
+          "four to eight slides",
+          true
+        ],
+        [
+          "slide titles are statements of four words or more",
+          true
+        ],
+        [
+          "no slide carries more than 60 words",
+          true
+        ],
+        [
+          "speaker notes on at least half the slides",
+          true
+        ],
+        [
+          "the ask is on a slide",
+          true
+        ],
+        [
+          "every figure from the notes is kept",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "slides"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 2,
+      "input": 1028991,
+      "output": 12631,
+      "cost": 0.9038085,
+      "seconds": 159,
+      "turns": 27,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "boardpack",
+      "area": "large",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 10,
+      "total": 10,
+      "checks": [
+        [
+          "q4.xlsx opens with every row",
+          true
+        ],
+        [
+          "region totals are formulas",
+          true
+        ],
+        [
+          "the workbook has a chart",
+          true
+        ],
+        [
+          "no error values in the workbook",
+          true
+        ],
+        [
+          "the memo puts the ask in its first 80 words",
+          true
+        ],
+        [
+          "the memo keeps the revenue and the decision date",
+          true
+        ],
+        [
+          "the memo uses real heading styles",
+          true
+        ],
+        [
+          "the deck has five or six slides",
+          true
+        ],
+        [
+          "the deck carries the revenue and the ask",
+          true
+        ],
+        [
+          "the memo and the deck keep the 12 percent growth",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "slides/automation"
+      ],
+      "agents": 0,
+      "denied": 3,
+      "input": 1354703,
+      "output": 21181,
+      "cost": 1.2448508000000003,
+      "seconds": 286,
+      "turns": 29,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Skill dispatch
+Glob **/*
+Glob *
+Grep (?i)proposal|docx|word
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name; Get-ChildItem .claude\skills\dispatch\library -Directory | Select-Object Name; python --version; python -
+Bash ls -la && ls .claude/skills/dispatch/library && python --version; python -c "import docx; print('docx ok')"
+Read C:\aas-bench\aas-bench-KwVKdo\notes.md
+Read C:\aas-bench\aas-bench-KwVKdo\.claude\skills\dispatch\library\document.md
+Read C:\aas-bench\aas-bench-KwVKdo\.claude\skills\dispatch\library\work-writing\proposals-and-quotes.md
+Bash python -c " import datetime, docx print(datetime.date(2026,12,19).strftime('%A'), datetime.date(2026,12,13).strftime('%A')) print('min/month if 3 failures/week:
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-KwVKdo\3f00162e-6369-481e-8385-3233b2e823e8\scratchpad\build_proposal.py
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-KwVKdo/3f00162e-6369-481e-8385-3233b2e823e8/scratchpad"; cd /c/aas-bench/aas-bench-KwVKdo && pyt
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-KwVKdo/3f00162e-6369-481e-8385-3233b2e823e8/scratchpad"; sed -i 's/if c > 0 and r > 0 and text\[
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_015og6ZDcMttbLBZWydAj2RH","tool_input":{"command":"Get-ChildItem -Force | Select-Object Mode,Length,Name; Get-ChildItem .claude\\skills\\dispatch\\library -Directory | Select-Object Name; python --version; python -c \"import docx; print(docx.__version__

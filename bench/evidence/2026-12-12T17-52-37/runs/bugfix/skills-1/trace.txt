@@ -1,0 +1,11 @@
+Skill dispatch
+Bash ls -la && find . -path ./.claude -prune -o -type f -print | head -50
+Read C:\aas-bench\aas-bench-rz2lYc\cart.js
+Read C:\aas-bench\aas-bench-rz2lYc\cart.test.js
+Read C:\aas-bench\aas-bench-rz2lYc\package.json
+Grep discount|rounding|money|cents
+Read C:\aas-bench\aas-bench-rz2lYc\.claude\skills\dispatch\library\root-cause\wrong-output.md
+Edit C:\aas-bench\aas-bench-rz2lYc\cart.test.js
+Bash node --test 2>&1 | grep -E "^(not ok|ok|# (pass|fail))|actual|expected"
+Edit C:\aas-bench\aas-bench-rz2lYc\cart.js
+Bash node --test 2>&1

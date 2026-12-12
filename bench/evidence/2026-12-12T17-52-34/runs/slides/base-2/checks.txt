@@ -1,0 +1,7 @@
+pass  q3-review.pptx exists and opens
+pass  four to eight slides
+FAIL  slide titles are statements of four words or more
+pass  no slide carries more than 60 words
+pass  speaker notes on at least half the slides
+pass  the ask is on a slide
+pass  every figure from the notes is kept

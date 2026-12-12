@@ -1,0 +1,11 @@
+Skill dispatch
+Glob *
+Glob *.{js,md,json,mjs}
+Read C:\aas-bench\aas-bench-HO1A9O\README.md
+Read C:\aas-bench\aas-bench-HO1A9O\duration.js
+Bash ls -a && grep -i -E "pars|duration|edge case|input valid" .claude/skills/dispatch/keywords.md | head -20; cat .claude/hooks/require-topics.mjs | head -60
+Read C:\aas-bench\aas-bench-HO1A9O\.claude\skills\dispatch\library\verify-work\worst-case-inputs.md
+Read C:\aas-bench\aas-bench-HO1A9O\package.json
+Write C:\aas-bench\aas-bench-HO1A9O\duration.js
+Write C:\aas-bench\aas-bench-HO1A9O\duration.test.js
+Bash node --test duration.test.js 2>&1 | tail -12

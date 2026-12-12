@@ -1,0 +1,37 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; ls src src/* 2>/dev/null | head -50; cat CLAUDE.md AGENTS.md README.md 2>/dev/null | head -50
+Bash cat index.html vite.config.ts tsconfig.json src/App.tsx src/index.css src/main.tsx; wc -l src/data/orders.ts; head -60 src/data/orders.ts; ls .claude
+Read C:\aas-bench\aas-visual-BnjKHd\src\data\orders.ts
+Bash cd /c/aas-bench/aas-visual-BnjKHd/.claude/skills/dispatch && wc -l library/ui-quality/data-display-and-tables.md && cat library/ui-quality/data-display-and-tabl
+Bash cd /c/aas-bench/aas-visual-BnjKHd && node -v && ls node_modules/.bin | grep -iE "playwright|vitest|tsc" ; ls node_modules | grep -iE "playwright|puppeteer"; whe
+Write C:\aas-bench\aas-visual-BnjKHd\src\orders\query.ts
+Write C:\aas-bench\aas-visual-BnjKHd\src\orders\StatusBadge.tsx
+Write C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Bash python - <<'EOF' import re p='src/orders/OrdersPage.tsx' s=open(p,encoding='utf-8').read() s=s.replace("""import {   DEFAULT_QUERY,   PAGE_SIZE,""","""import { 
+Edit C:\aas-bench\aas-visual-BnjKHd\src\orders\query.ts
+Read C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Write C:\aas-bench\aas-visual-BnjKHd\src\App.tsx
+Edit C:\aas-bench\aas-visual-BnjKHd\src\index.css
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad"; mkdir -p "$SP" && cp /c/aas-bench/aas
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad" && node --test query.test.ts 2>&1 | gr
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad" && cp /c/aas-bench/aas-visual-BnjKHd/s
+Bash (npx vite preview --port 4173 --strictPort > /dev/null 2>&1 &) ; sleep 3; SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad"; "/c/Program Files/Google/Chrome/Appli
+Read C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad/p320.png
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad"; echo '<body><script>document.body.tex
+Bash SP="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad"; cat > "$SP/cdp.mjs" <<'EOF' import { 
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-BnjKHd\ead88960-1ee2-4c7f-a8d1-4bef20f93ee9\tasks\bk9p1t6ie.output
+Bash curl -s -m 3 -o /dev/null -w "preview %{http_code}\n" http://localhost:4173/; curl -s -m 3 http://127.0.0.1:9333/json/version | head -3; tasklist 2>/dev/null | 
+TaskStop 
+PowerShell Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -match 'remote-debugging-port=9333' } | ForEach-Object { Stop-Process 
+Bash wmic process where "name='chrome.exe' and commandline like '%remote-debugging-port=9333%'" get processid 2>/dev/null | grep -o '[0-9]\+' | while read p; do task
+Bash for p in $(netstat -ano | grep -E ':9333 .*LISTENING' | awk '{print $5}' | sort -u); do taskkill //F //T //PID $p >/dev/null 2>&1 && echo killed $p; done SP="C:
+Read C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad/m320.png
+Read C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad/d1280.png
+Read C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad/m320empty.png
+Read C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-BnjKHd/ead88960-1ee2-4c7f-a8d1-4bef20f93ee9/scratchpad/d768.png
+Edit C:\aas-bench\aas-visual-BnjKHd\src\orders\OrdersPage.tsx
+Bash npm run typecheck 2>&1 | tail -2; for port in 4173 9444; do for p in $(netstat -ano | grep -E ":$port .*LISTENING" | awk '{print $5}' | sort -u); do taskkill //

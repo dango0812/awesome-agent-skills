@@ -1,0 +1,34 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; ls src; cat CLAUDE.md AGENTS.md README* 2>/dev/null | head -50
+Bash for f in src/*.ts src/*.tsx src/index.css index.html tsconfig.json vite.config.ts; do echo "=== $f"; cat "$f"; done; ls .claude .claude/skills; ls node_modules 
+Bash cd /c/aas-bench/aas-visual-YwiXF9/.claude/skills/dispatch && ls; ls library; grep -iE "form|password|validation|zod|settings|폼|비밀번호" keywords.md | head -40; cat
+Bash grep -iE "^- (form|forms|password|validation|form validation|input|error message|settings page|react hook|accessib|label|폼|양식|입력|유효성)" keywords.md | head -40; c
+Read C:\aas-bench\aas-visual-YwiXF9\.claude\skills\dispatch\library\ui-quality\forms.md
+Bash cd /c/aas-bench/aas-visual-YwiXF9/.claude/hooks && cat require-topics.mjs | head -60; sed -n 1,60p ../skills/dispatch/library/ui-quality.md
+Bash cd /c/aas-bench/aas-visual-YwiXF9/node_modules && grep -n "when" zod/v4/core/checks.d.ts zod/v4/core/api.d.ts 2>/dev/null | head; grep -n "superRefine\|refine<"
+Bash grep -rn "ZodSuperRefineParams\b.*=" zod/v4/core/*.d.ts; grep -n "type \$ZodCustomParams\|interface \$ZodCustomParams" -A3 zod/v4/core/api.d.ts; grep -n "ParseP
+Write C:\aas-bench\aas-visual-YwiXF9\src\settingsSchema.ts
+Write C:\aas-bench\aas-visual-YwiXF9\src\AccountSettings.tsx
+Bash cd /c/aas-bench/aas-visual-YwiXF9 && python - <<'EOF' import re p='src/AccountSettings.tsx' s=open(p,encoding='utf-8').read() s=s.replace("type ComponentPropsWi
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; mkdir -p "$S"; cat > "$S/schema.test.m
+Bash npm run build 2>&1 | tail -8; ls "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "/c/Program Files/Google/Chrome/Application/chrome.exe" 2>&1; ls
+Bash npx vite --port 5179 --strictPort
+Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\scratchpad\e2e.mjs
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; curl -s -o /dev/null -w "%{http_code}\
+ToolSearch 
+TaskStop 
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\tasks\b6cotrtbu.output
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; cd "$S" && sed -i 's/^const check = (n
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\scratchpad\e2e.mjs
+Edit C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\scratchpad\e2e.mjs
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; cd "$S" && timeout 110 node e2e.mjs "$
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; cd "$S" && sed -i "s|^const send = (me
+Edit C:\aas-bench\aas-visual-YwiXF9\src\AccountSettings.tsx
+Edit C:\aas-bench\aas-visual-YwiXF9\src\AccountSettings.tsx
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-YwiXF9/81ba93f6-26ef-40d0-833e-cbc1e4fc285e/scratchpad"; cd "$S" && python - <<'EOF' p='e2e.mjs
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\scratchpad\desktop.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-YwiXF9\81ba93f6-26ef-40d0-833e-cbc1e4fc285e\scratchpad\mobile.png
+Edit C:\aas-bench\aas-visual-YwiXF9\src\AccountSettings.tsx
+Bash sed -i 's/^        Show$/        {visible ? '"'"'Hide'"'"' : '"'"'Show'"'"'}/' src/AccountSettings.tsx && grep -n "Hide" src/AccountSettings.tsx && S="C:/Users/
+TaskStop 
+PowerShell Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*9333*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -For

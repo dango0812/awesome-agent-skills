@@ -19,22 +19,30 @@ for (const s of stamps) {
   if (existsSync(join(RESULTS, s + '.json.orig'))) copyFileSync(join(RESULTS, s + '.json.orig'), join(OUT, s, 'results-first-grading.json'));
 }
 
-// The index lists every kept result, newest first, with the headline numbers of each setup.
+// The index is tables only: one row per kept result, one column per setup, newest first.
+// A setup is base, or a version of the skills: the skills mode of a result carries its version in `skill`,
+// and merged screen results name the version as the mode, such as v2.0.0.
 const kept = (existsSync(OUT) ? readdirSync(OUT) : []).filter((d) => existsSync(join(OUT, d, 'results.json'))).sort().reverse();
-const lines = ['# Benchmark evidence', '', 'Each folder holds one benchmark run as it came out: `benchmark.png` and `benchmark.svg` are the chart, `results.json` has every run with each check, and `runs/` has each run\'s final answer, tool calls and checks. `index.html` shows the files each setup produced. Made by `node bench/evidence.mjs` from `bench/results`.', '', '| Run | Tasks | Setup | Checks passed | Cost per task | Time per task | Subagents per task |', '| --- | --- | --- | --- | --- | --- | --- |'];
+const sum = (rows, k) => rows.reduce((n, r) => n + (r[k] || 0), 0);
+// Drafts measured on the way to a release keep their own column.
+const DRAFT = { 'hook-fix': 'v2.1.0 draft, hook fix only', lean: 'v2.1.0 draft, short SKILL.md' };
+const setup = (j, mode) => { const v = mode === 'skills' ? j.skill || '' : mode; return mode === 'base' ? 'Claude Code alone' : DRAFT[v] || ('awesome-agent-skills ' + v).trim(); };
+const all = { tasks: [], screens: [] };
 for (const d of kept) {
   const j = JSON.parse(readFileSync(join(OUT, d, 'results.json'), 'utf8'));
-  const tasks = [...new Set(j.rows.map((r) => r.task))].join(', ');
-  for (const m of j.summary) {
-    // Older results did not record subagents, so they are counted from the tool calls each run kept.
-    const mine = j.rows.filter((r) => r.mode === m.mode && !r.failed);
-    const count = (r) => ('agents' in r ? r.agents : (() => { const t = join(OUT, d, 'runs', r.task, r.mode + '-' + (r.run || 1), 'trace.txt'); return existsSync(t) ? (readFileSync(t, 'utf8').match(/^(Agent|Task) /gm) || []).length : NaN; })());
-    const n = mine.map(count);
-    const agents = n.some(Number.isNaN) ? 'not recorded' : String(Math.round((10 * n.reduce((a, b) => a + b, 0)) / (n.length || 1)) / 10);
-    lines.push(`| [${d}](${d}/benchmark.png)${j.regraded ? ' (regraded, see below)' : ''} | ${tasks} | ${m.mode} | ${m.score}% (${m.runs} runs${m.failed ? ', ' + m.failed + ' failed' : ''}) | $${m.cost.toFixed(2)} | ${m.seconds} s | ${agents} |`);
+  const screen = d.startsWith('visual-');
+  const modes = [...new Set(j.rows.map((r) => r.mode))];
+  const cell = {};
+  for (const m of modes) {
+    if (screen) { const rows = j.rows.filter((r) => r.mode === m); cell[setup(j, m)] = sum(rows, 'passed') + '/' + sum(rows, 'total') + ', $' + sum(rows, 'cost').toFixed(2) + ', ' + Math.round(sum(rows, 'seconds') / 60) + ' min'; }
+    else { const x = j.summary.find((y) => y.mode === m); cell[setup(j, m)] = x.score + '%' + (x.failed ? ' (' + x.failed + ' failed)' : '') + ', $' + x.cost.toFixed(2) + ', ' + x.seconds + ' s'; }
   }
+  all[screen ? 'screens' : 'tasks'].push({ d, link: d + (screen ? '/README.md' : '/benchmark.png'), regraded: j.regraded, tasks: ((t) => (t.length > 5 ? t.length + ' tasks' : t.join(', ')))([...new Set(j.rows.map((r) => r.task))].sort()), runs: j.runsPerTask || 1, cell });
 }
-// A result graded again after a check was found unfair says so, with the reason. The first grading is kept next to it as results-first-grading.json.
-for (const d of kept) { const j = JSON.parse(readFileSync(join(OUT, d, 'results.json'), 'utf8')); if (j.regraded) lines.push('', '**' + d + '** was graded again on ' + j.regraded.at.slice(0, 10) + ' with the same checks for every setup; the first grading is in results-first-grading.json. ' + j.regraded.reason); }
+const table = (list) => {
+  const cols = [...new Set(list.flatMap((r) => Object.keys(r.cell)))].sort((a, b) => (a === 'Claude Code alone' ? -1 : b === 'Claude Code alone' ? 1 : a.localeCompare(b)));
+  return ['| Run | Tasks | Runs | ' + cols.join(' | ') + ' |', '| --- | --- | --- |' + cols.map(() => ' --- |').join(''), ...list.map((r) => `| [${r.d}](${r.link})${r.regraded ? ' r' : ''} | ${r.tasks} | ${r.runs} | ` + cols.map((c) => r.cell[c] || '').join(' | ') + ' |')];
+};
+const lines = ['# Benchmark evidence', '', '## Everyday tasks', '', 'Share of checks passed, then cost and time per task.', '', ...table(all.tasks), '', '## Screens checked in a browser', '', 'Checks passed, then cost and time for all screens together.', '', ...table(all.screens), '', 'r graded again after a check was fixed, first grading in results-first-grading.json. Runs before 2026-12-13 are in the git history. They ran inside the home folder, so the user\'s own CLAUDE.md reached every setup.'];
 writeFileSync(join(OUT, 'README.md'), lines.join(NL) + NL);
 console.log('Wrote ' + join(OUT, 'README.md'));

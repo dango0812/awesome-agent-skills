@@ -1,8 +1,0 @@
-Skill dispatch
-Bash ls -la && ls .claude/skills/dispatch/library/root-cause; find . -path ./.claude -prune -o -type f -print | head -50
-Bash for f in api.js package.json pricing.js pricing.test.js; do echo "== $f"; cat $f; done; node --version; sed -n 1,60p .claude/skills/dispatch/library/root-cause.
-Bash cat >> pricing.test.js <<'EOF'  test("a JP quote after a US quote for the same product is in yen", async () => {   await quote("a1", "USD", "US");   assert.deep
-Bash node --test 2>&1 | grep -E "(not )?ok [0-9]|# (pass|fail)"
-Bash node --test 2>&1 | tail -15
-Edit C:\Users\LG\AppData\Local\Temp\aas-bench-6G0OQj\pricing.js
-Bash node --test 2>&1 | grep -E "^# |✔|✖"

@@ -1,6 +1,0 @@
-pass  every rounded class has a value
-pass  every shadow class has a value
-pass  hero cards get 24px corners
-pass  the card shadow matches the design
-pass  the other tokens are unchanged
-pass  names the missing theme tokens as the cause

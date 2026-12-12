@@ -1,3 +1,0 @@
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jmQiFc" && find . -type f -not -path "*/node_modules/*" -not -path "*/.git/*" | head -50
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jmQiFc" && for f in package.json api.js pricing.js pricing.test.js; do echo "=== $f"; cat -n $f; done
-Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-jmQiFc" && sed -i 's/(id, currency) => fetchPrice(id, currency), (id) => id)/(id, currency) => fetchPrice(id, curre

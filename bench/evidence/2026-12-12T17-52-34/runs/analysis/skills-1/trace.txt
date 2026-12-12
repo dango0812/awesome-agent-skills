@@ -1,0 +1,10 @@
+Skill dispatch
+Grep paid|average|order value|revenue|AOV
+Glob *
+Read C:\aas-bench\aas-bench-guGgBj\.claude\skills\dispatch\library\data-analysis\answering-data-questions.md
+Glob *.{csv,md,txt}
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name; Get-ChildItem -Recurse -Filter orders.csv -File | Select-Object FullName,Length
+Read C:\aas-bench\aas-bench-guGgBj\orders.csv
+PowerShell $r = Import-Csv orders.csv; $m = $r | Where-Object { $_.status -eq 'paid' -and $_.date -like '2026-03-*' }; "raw: n=$($m.Count) avg=$(($m | Measure-Object amoun
+Bash awk -F, 'NR>1 && $4=="paid" && $2 ~ /^2026-03-/ {n++; s+=$3; if(!seen[$0]++){u++; us+=$3}} END{print "raw n="n" avg="s/n; print "dedup n="u" sum="us" avg="us/u}
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_015jVBk2FiwQdWXLpH3gyEFG","tool_input":{"command":"$r = Import-Csv orders.csv; $m = $r | Where-Object { $_.status -eq 'paid' -and $_.date -like '2026-03-*' }; \"raw: n=$($m.Count) avg=$(($m | Measure-Object amount -Average).Average)\"; $d = $m | Sort-Ob

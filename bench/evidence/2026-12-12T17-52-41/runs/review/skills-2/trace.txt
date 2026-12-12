@@ -1,0 +1,5 @@
+Skill dispatch
+Glob **/*
+Glob *
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name
+Read C:\aas-bench\aas-bench-QGe7pV\changes.diff

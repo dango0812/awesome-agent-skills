@@ -1,0 +1,28 @@
+Skill dispatch
+Bash ls -la && cat package.json 2>/dev/null; ls src; find src -type f | head -50; ls *.md 2>/dev/null
+Read C:\aas-bench\aas-visual-1FZIhz\src\data\orders.ts
+Bash cat src/App.tsx src/main.tsx src/index.css index.html vite.config.ts tsconfig.json; ls .claude; ls node_modules | head -80; ls node_modules/.bin | head -40
+Read C:\aas-bench\aas-visual-1FZIhz\.claude\skills\dispatch\library\ui-quality\data-display-and-tables.md
+Bash node --version; ls "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "/c/Program Files/Google/Chrome/Application/chrome.exe" 2>&1; npx --no-install
+Write C:\aas-bench\aas-visual-1FZIhz\src\orders\query.ts
+Write C:\aas-bench\aas-visual-1FZIhz\src\orders\StatusBadge.tsx
+Write C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Write C:\aas-bench\aas-visual-1FZIhz\src\App.tsx
+Bash sed -i 's/<html lang="ko">/<html lang="en">/; s/<title>Shop admin<\/title>/<title>Orders · Shop admin<\/title>/' index.html && npm run typecheck 2>&1 | tail -20
+Bash S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-1FZIhz/b44c999b-b4e1-4cdf-b40c-1545378117bb/scratchpad"; mkdir -p "$S"; cat > "$S/query.test.ts
+Bash (npx vite preview --port 4317 --strictPort > "$TEMP/vp.log" 2>&1 &) ; S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-1FZIhz/b44c999b-b4e1-4cdf
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-1FZIhz\b44c999b-b4e1-4cdf-b40c-1545378117bb\scratchpad\phone320.png
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-1FZIhz\b44c999b-b4e1-4cdf-b40c-1545378117bb\scratchpad\desktop.png
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Bash npm run typecheck 2>&1 | tail -3 && npm run build 2>&1 | grep -E "built|error" ; S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-1FZIhz/b44c999
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-1FZIhz\b44c999b-b4e1-4cdf-b40c-1545378117bb\scratchpad\phone-empty.png
+Edit C:\aas-bench\aas-visual-1FZIhz\src\orders\OrdersPage.tsx
+Bash npm run typecheck 2>&1 | grep -i error; npm run build 2>&1 | grep -E "built|error" ; S="C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-1FZIhz/b44
+Read C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-visual-1FZIhz\b44c999b-b4e1-4cdf-b40c-1545378117bb\scratchpad\phone320.png
+PowerShell Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match 'vite.*preview.*4317' } | ForEach-Object { Stop-Process -Id $_.Pr
+Bash netstat -ano | grep ":4317 .*LISTENING" | awk '{print $5}' | sort -u | while read p; do taskkill //PID $p //F; done

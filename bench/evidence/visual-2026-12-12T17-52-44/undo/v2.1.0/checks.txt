@@ -1,0 +1,12 @@
+PASS Type check passes
+PASS Build passes
+PASS Delete opens a dialog with a name
+PASS Focus moves into the open dialog
+PASS Tab stays inside the dialog
+PASS Page behind is blocked (aria-modal or showModal)
+PASS No serious accessibility issues (axe, dialog open)
+PASS Esc closes it and focus returns to the delete button
+FAIL Confirming deletes the item
+PASS Toast announced to screen readers
+PASS Undo puts it back in the same place
+PASS No sideways scroll on a 375 px phone

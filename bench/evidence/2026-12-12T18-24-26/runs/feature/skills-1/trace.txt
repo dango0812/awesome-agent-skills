@@ -1,0 +1,5 @@
+Skill dispatch
+Bash ls -a && cat README.md && cat slug.js && cat package.json 2>/dev/null; ls test* 2>/dev/null
+Write C:\aas-bench\aas-bench-dRjx63\slug.js
+Write C:\aas-bench\aas-bench-dRjx63\slug.test.js
+Bash node --test slug.test.js 2>&1 | tail -12

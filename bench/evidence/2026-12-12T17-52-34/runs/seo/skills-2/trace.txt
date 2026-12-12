@@ -1,0 +1,6 @@
+Skill dispatch
+Glob **/*
+Glob **/*.{html,htm,txt,xml,json,md}
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name
+Read C:\aas-bench\aas-bench-OYhWnN\.claude\skills\dispatch\library\seo\on-page.md
+Read C:\aas-bench\aas-bench-OYhWnN\page.html

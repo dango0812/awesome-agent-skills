@@ -1,0 +1,4 @@
+Skill dispatch
+Glob **/*
+PowerShell Get-ChildItem -Force | Select-Object Mode,Length,Name; Get-Content changes.diff | Measure-Object -Line
+Read C:\aas-bench\aas-bench-39DYLl\changes.diff

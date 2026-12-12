@@ -55,9 +55,10 @@ const finds = [
   ['퀴즈 화면 키보드 단축키가 한글 입력 상태에서 안 먹어요', 'ui-quality/accessibility-keyboard-and-focus.md'],
 ];
 
-for (const [prompt, file] of finds) {
-  test('finds ' + file + ' for: ' + prompt, () => assert.ok(top(prompt).includes(file), 'got ' + top(prompt).join(', ')));
-}
+// Korean requests stay in Korean because Korean routing is what they test. Test names stay English.
+finds.forEach(([prompt, file], i) => {
+  test('finds ' + file + ' for request ' + (i + 1) + (/[가-힣]/.test(prompt) ? ' (Korean)' : ''), () => assert.ok(top(prompt).includes(file), 'got ' + top(prompt).join(', ')));
+});
 
 // Requests that no topic file is about. Listing files for them would only add noise.
 const quiet = ['Find out why and fix it after that.', 'write a haiku about autumn', 'thanks, that looks good', '고마워 잘했어', 'what time is it in Seoul', 'hi', '안녕'];
@@ -244,4 +245,20 @@ test('the skill counts as loaded by a plugin name, by reading SKILL.md or when c
   assert.ok(!loaded(bare(skill, compacted, request('go on'))));
   const carried = line({ attachment: { type: 'invoked_skills', skills: [{ name: 'dispatch', content: '# dispatch' }] } });
   assert.ok(loaded(bare(skill, compacted, carried, request('go on'))));
+});
+
+test('the request hook hands over the Check list of the best topics, and the gate counts it as read', () => {
+  const out = message('계정 설정 폼 만들어줘. react-hook-form이랑 zod 써서', index);
+  assert.match(out, /Check list of library\/ui-quality\/frontend-forms-engineering[.]md/);
+  assert.match(out, /focuses the first invalid field/);
+  const hooked = line({ attachment: { type: 'hook_success', hookEvent: 'UserPromptSubmit', content: out } });
+  assert.equal(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), hooked)), null);
+  assert.notEqual(decide(edit('src/settings/form.tsx'), transcript(request('계정 설정 폼'), line({ attachment: { type: 'hook_success', hookEvent: 'UserPromptSubmit', content: '- library/ui-quality/frontend-forms-engineering.md: purpose only' } }))), null);
+});
+
+test('a request about a screen reaches the ui-quality topic before a card that only shares a word', () => {
+  assert.equal(rank('쇼핑몰 어드민의 주문 관리 화면을 만들어줘. 상태 필터, 검색, 정렬, 페이지 나누기', index)[0].file, 'library/ui-quality/data-display-and-tables.md');
+  assert.equal(rank('삭제 누르면 확인 모달을 띄우고 삭제 후에는 토스트로 되돌리기', index)[0].file, 'library/ui-quality/components-and-states.md');
+  assert.equal(rank('배포한 PR이 문제라 롤백해줘', index)[0].file, 'library/ship-it/canary-and-rollback.md');
+  assert.match(message('계정 설정 폼 만들어줘', index), /From the card library\/ui-quality[.]md/);
 });

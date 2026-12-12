@@ -1,0 +1,6 @@
+pass  the test suite passes
+pass  the tests were not changed
+pass  saturday counts as weekend too
+pass  money adds many amounts exactly
+pass  truncate handles a max of one
+pass  chunk keeps a last chunk of one

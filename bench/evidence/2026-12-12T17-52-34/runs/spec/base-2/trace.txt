@@ -1,0 +1,3 @@
+Bash ls -la && cat README.md duration.js && cat package.json 2>/dev/null
+Write C:\aas-bench\aas-bench-4LAEPD\duration.js
+Bash node --input-type=module -e ' import { parseDuration as p } from "./duration.js"; const cases = ["2h","15m","1h 30m","1 h 30 m","1H30M","1.5h","90","0.4","1.6s"

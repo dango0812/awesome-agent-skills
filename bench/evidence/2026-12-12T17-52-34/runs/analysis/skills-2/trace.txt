@@ -1,0 +1,3 @@
+Skill dispatch
+Bash ls -la && wc -l orders.csv && head -5 orders.csv
+Read C:\aas-bench\aas-bench-r2jl6Y\orders.csv

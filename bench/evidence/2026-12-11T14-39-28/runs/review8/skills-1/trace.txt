@@ -1,5 +1,0 @@
-Skill dispatch
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-AMIymO\changes.diff
-Glob *
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-AMIymO\.claude\skills\dispatch\library\code-review.md
-Glob {src,test}/**

@@ -56,9 +56,9 @@ test('the skill list and the plugin readme name every card', () => {
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 
 test('the readmes state the current skill count and size', () => {
-  const kb = Math.round(walk(SKILL).reduce((n, f) => n + Buffer.byteLength(read(f).split(CR).join('')), 0) / 1000);
-  const ko = cards.length + '개, 전체 용량 ' + kb + 'KB';
-  const en = cards.length + ' skills at ' + kb + ' KB';
+  const mb = (walk(SKILL).reduce((n, f) => n + Buffer.byteLength(read(f).split(CR).join('')), 0) / 1e6).toFixed(1);
+  const ko = cards.length + '개, 전체 용량 ' + mb + 'MB';
+  const en = cards.length + ' skills at ' + mb + ' MB';
   assert.ok(read(ROOT, 'README-ko_kr.md').includes(ko), 'README-ko_kr.md should say ' + ko);
   assert.ok(read(ROOT, 'README.md').includes(en), 'README.md should say ' + en);
 });

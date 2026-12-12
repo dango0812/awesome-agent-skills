@@ -1,3 +1,0 @@
-Skill dispatch
-PowerShell Get-ChildItem -Force | Select-Object Name,Length; Get-Content .claude\skills\dispatch\library\code-review.md -ErrorAction SilentlyContinue; Get-ChildItem .claud
-Read C:\Users\LG\AppData\Local\Temp\aas-bench-w4GbUW\changes.diff

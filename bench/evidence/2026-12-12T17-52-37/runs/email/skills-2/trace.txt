@@ -1,0 +1,8 @@
+Skill dispatch
+Glob **/*
+Glob *
+Read C:\aas-bench\aas-bench-LjwzbZ\.claude\skills\dispatch\library\work-writing.md
+Glob **/notes*.txt
+Grep status update|weekly update|stakeholder
+Read C:\aas-bench\aas-bench-LjwzbZ\notes.txt
+Read C:\aas-bench\aas-bench-LjwzbZ\.claude\skills\dispatch\library\work-writing\status-updates.md
