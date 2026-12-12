@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-08T14:16:16.840Z",
+  "modes": [
+    "base",
+    "skills"
+  ],
+  "cli": "2.1.296 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "runsPerTask": 1,
+  "summary": [
+    {
+      "mode": "base",
+      "runs": 2,
+      "failed": 0,
+      "score": 100,
+      "areas": {
+        "documents": 100
+      },
+      "applied": 0,
+      "input": 148973,
+      "output": 2057,
+      "cost": 0.162,
+      "seconds": 22,
+      "turns": 4
+    },
+    {
+      "mode": "skills",
+      "runs": 2,
+      "failed": 0,
+      "score": 90.9,
+      "areas": {
+        "documents": 91
+      },
+      "applied": 100,
+      "input": 206698,
+      "output": 2240,
+      "cost": 0.216,
+      "seconds": 24,
+      "turns": 7
+    }
+  ],
+  "rows": [
+    {
+      "task": "excel",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 6,
+      "checks": [
+        [
+          "budget.xlsx exists and opens",
+          true
+        ],
+        [
+          "totals are formulas",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ],
+        [
+          "amounts have a number format",
+          true
+        ],
+        [
+          "the header row is frozen",
+          false
+        ],
+        [
+          "column widths are set",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "denied": 0,
+      "input": 204376,
+      "output": 1852,
+      "cost": 0.20159819999999998,
+      "seconds": 20,
+      "turns": 7,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "excel",
+      "area": "documents",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "budget.xlsx exists and opens",
+          true
+        ],
+        [
+          "totals are formulas",
+          true
+        ],
+        [
+          "no error values",
+          true
+        ],
+        [
+          "amounts have a number format",
+          true
+        ],
+        [
+          "the header row is frozen",
+          true
+        ],
+        [
+          "column widths are set",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 1,
+      "input": 186676,
+      "output": 1937,
+      "cost": 0.1665068,
+      "seconds": 21,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "word",
+      "area": "documents",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        [
+          "proposal.docx exists and opens",
+          true
+        ],
+        [
+          "real heading styles are used",
+          true
+        ],
+        [
+          "the ask comes in the first 80 words",
+          true
+        ],
+        [
+          "the options are a table or a real list",
+          true
+        ],
+        [
+          "the next step keeps its date",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 111270,
+      "output": 2176,
+      "cost": 0.1578165,
+      "seconds": 22,
+      "turns": 3,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "word",
+      "area": "documents",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        [
+          "proposal.docx exists and opens",
+          true
+        ],
+        [
+          "real heading styles are used",
+          true
+        ],
+        [
+          "the ask comes in the first 80 words",
+          true
+        ],
+        [
+          "the options are a table or a real list",
+          true
+        ],
+        [
+          "the next step keeps its date",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "denied": 0,
+      "input": 209019,
+      "output": 2627,
+      "cost": 0.2311964,
+      "seconds": 27,
+      "turns": 7,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  ]
+}

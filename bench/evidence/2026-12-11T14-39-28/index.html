@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>awesome-agent-skills benchmark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1096px;margin:0 auto;padding:56px 20px 96px}
+.eyebrow{margin:0;color:#3182f6;font-weight:700;font-size:15px}
+h1{margin:6px 0 10px;font-size:30px;line-height:1.3;letter-spacing:-0.01em}
+h2{margin:0 0 16px;font-size:21px}
+h3{margin:0 0 4px;font-size:19px}
+h4{margin:20px 0 8px;font-size:14px;color:#4e5968}
+a{color:#1b64da;text-decoration:none}
+a:hover{text-decoration:underline}
+.lead{margin:0;color:#4e5968;max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.meta span,.chip{display:inline-block;background:#fff;color:#4e5968;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
+.card{background:#fff;border-radius:24px;padding:28px;margin-top:16px}
+.chart{display:block;width:100%;height:auto}
+.plain{padding:8px}
+.band{margin:48px 4px 0}
+.band+p{margin:4px 4px 0;color:#6b7684;font-size:15px}
+.warn{background:#fff3e0;color:#8a5300;border-radius:16px;padding:14px 18px;margin-top:16px;font-size:15px}
+table{border-collapse:collapse;width:100%}
+.list th{text-align:left;font-size:13px;font-weight:600;color:#8b95a1;padding:8px}
+.list td{padding:13px 8px;border-top:1px solid #f2f4f6;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:top}
+.list td small{color:#8b95a1}
+.area{color:#6b7684;font-size:14px;margin:0 0 16px}
+.request{background:#f2f4f6;border-radius:14px;padding:14px 18px;margin:0;font-size:16px;font-weight:600}
+.request small{display:block;color:#8b95a1;font-weight:600;font-size:12px;margin-bottom:2px}
+details{margin-top:8px}
+summary{cursor:pointer;color:#6b7684;font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.col{background:#f9fafb;border-radius:18px;padding:20px;min-width:0}
+.mode{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-weight:700}
+.mode b{margin-left:auto;font-size:18px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.used{margin:0 0 6px;font-size:13px;color:#6b7684}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.checks li{display:flex;gap:8px;padding:3px 0;color:#333d4b}
+.checks i{font-style:normal;font-weight:700;width:14px;flex:none}
+.checks .ok i{color:#008a17}
+.checks .no i{color:#d22030}
+.checks .no{color:#8b95a1}
+pre{margin:0;background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:14px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.hint{margin:6px 0 0;color:#8b95a1;font-size:12.5px}
+.scroll{overflow-x:auto;border:1px solid #e5e8eb;border-radius:12px;background:#fff}
+.sheet{font-size:12.5px;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid #eef0f2;padding:6px 10px;text-align:left;white-space:nowrap}
+.sheet th{background:#f2f4f6;font-weight:600}
+.sheet .fx{color:#1b64da;font-weight:600}
+.slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slide{position:relative;aspect-ratio:16/9;background:#fff;border:1px solid #e5e8eb;border-radius:10px;padding:12px 14px;overflow:hidden}
+.slide span{position:absolute;right:10px;bottom:6px;color:#b0b8c1;font-size:10px}
+.slide b{display:block;font-size:12.5px;line-height:1.35}
+.slide ul{margin:6px 0 0;padding-left:14px;color:#4e5968;font-size:10.5px;line-height:1.45}
+.doc{background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:18px 20px;font-size:13.5px}
+.doc h3{font-size:17px}
+.doc h4{margin:14px 0 4px;color:#191f28;font-size:14.5px}
+.doc p{margin:4px 0}
+.doc .li{padding-left:14px;position:relative}
+.doc .li:before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:#8b95a1}
+.doc table{margin:8px 0;width:auto}
+.notes{color:#6b7684;font-size:14px;margin:32px 4px 0;padding-left:18px}
+.tip{position:absolute;z-index:10;pointer-events:none;background:#191f28;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;max-width:280px}
+[data-tip]{outline:none}
+[data-tip]:hover,[data-tip]:focus{fill:rgba(49,130,246,0.08)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class='eyebrow'>awesome-agent-skills</p>
+<h1>The same 2 tasks, with and without the skill set</h1>
+<p class='lead'>Every task went to the agent 2 times per setup, in an empty folder with only the task files. A script scored each result with yes or no checks.</p>
+<p class='meta'><span>claude-haiku-5-5</span><span>claude-opus-5-5</span><span>Claude Code 2.1.296</span><span>12 runs</span></p>
+</header>
+
+
+<section class='card plain'><svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 424' width='1040' height='424' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='423' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='237' height='140' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>100%</text>
+<circle cx='53' cy='124' r='4' fill='#b0b8c1'/>
+<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 100%</text>
+<circle cx='53' cy='146' r='4' fill='#ee7fac'/>
+<text x='66' y='151' font-size='13' fill='#4e5968'>obra/superpowers 100%</text>
+<rect x='277' y='28' width='237' height='140' rx='16' fill='#f2f4f6'/>
+<text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='302' cy='88' r='5' fill='#3182f6'/>
+<text x='315' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.27</text>
+<text x='494' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+77%</text>
+<circle cx='302' cy='124' r='4' fill='#b0b8c1'/>
+<text x='315' y='129' font-size='13' fill='#4e5968'>Without skills $0.15</text>
+<circle cx='302' cy='146' r='4' fill='#ee7fac'/>
+<text x='315' y='151' font-size='13' fill='#4e5968'>obra/superpowers $0.20</text>
+<rect x='526' y='28' width='237' height='140' rx='16' fill='#f2f4f6'/>
+<text x='546' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='551' cy='88' r='5' fill='#3182f6'/>
+<text x='564' y='100' font-size='32' fill='#191f28' font-weight='700'>26 s</text>
+<text x='743' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+63%</text>
+<circle cx='551' cy='124' r='4' fill='#b0b8c1'/>
+<text x='564' y='129' font-size='13' fill='#4e5968'>Without skills 16 s</text>
+<circle cx='551' cy='146' r='4' fill='#ee7fac'/>
+<text x='564' y='151' font-size='13' fill='#4e5968'>obra/superpowers 19 s</text>
+<rect x='775' y='28' width='237' height='140' rx='16' fill='#f2f4f6'/>
+<text x='795' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='800' cy='88' r='5' fill='#3182f6'/>
+<text x='813' y='100' font-size='32' fill='#191f28' font-weight='700'>257K</text>
+<text x='992' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+90%</text>
+<circle cx='800' cy='124' r='4' fill='#b0b8c1'/>
+<text x='813' y='129' font-size='13' fill='#4e5968'>Without skills 135K</text>
+<circle cx='800' cy='146' r='4' fill='#ee7fac'/>
+<text x='813' y='151' font-size='13' fill='#4e5968'>obra/superpowers 163K</text>
+<text x='28' y='214' font-size='16' fill='#191f28' font-weight='700'>Checks passed by task</text>
+<text x='898.4' y='214' font-size='13' fill='#4e5968'>obra/superpowers</text>
+<rect x='880.4' y='204' width='12' height='12' rx='3' fill='#ee7fac'/>
+<text x='695.1' y='214' font-size='13' fill='#4e5968'>Entry skill, as shipped</text>
+<rect x='677.1' y='204' width='12' height='12' rx='3' fill='#3182f6'/>
+<text x='555.7' y='214' font-size='13' fill='#4e5968'>Without skills</text>
+<rect x='537.7' y='204' width='12' height='12' rx='3' fill='#b0b8c1'/>
+<line x1='150' y1='232' x2='150' y2='354' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='374' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='232' x2='349.5' y2='354' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='374' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='232' x2='549' y2='354' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='374' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='232' x2='748.5' y2='354' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='374' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='232' x2='948' y2='354' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='374' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='266' font-size='14' fill='#333d4b' font-weight='600'>Review, 8 defects</text>
+<path d='M150 240h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='250.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='239' width='854' height='14' fill='transparent' tabindex='0' data-tip='Review, 8 defects, Without skills: 100% of checks passed'/>
+<path d='M150 255h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='265.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='254' width='854' height='14' fill='transparent' tabindex='0' data-tip='Review, 8 defects, Entry skill, as shipped: 100% of checks passed'/>
+<path d='M150 270h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#ee7fac'/>
+<text x='956' y='280.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='269' width='854' height='14' fill='transparent' tabindex='0' data-tip='Review, 8 defects, obra/superpowers: 100% of checks passed'/>
+<text x='28' y='330' font-size='14' fill='#333d4b' font-weight='600'>Cache bug</text>
+<path d='M150 304h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='314.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='303' width='854' height='14' fill='transparent' tabindex='0' data-tip='Cache bug, Without skills: 100% of checks passed'/>
+<path d='M150 319h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='329.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='318' width='854' height='14' fill='transparent' tabindex='0' data-tip='Cache bug, Entry skill, as shipped: 100% of checks passed'/>
+<path d='M150 334h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#ee7fac'/>
+<text x='956' y='344.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='333' width='854' height='14' fill='transparent' tabindex='0' data-tip='Cache bug, obra/superpowers: 100% of checks passed'/>
+<text x='28' y='402' font-size='12' fill='#8b95a1'>2 tasks, 15 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296.</text>
+</svg>
+</section>
+<section class='card'>
+<h2>Task by task</h2>
+<table class='list'>
+<tr><th>Task</th><th>Area</th><th>Without skills</th><th>Entry skill, as shipped</th><th>obra/superpowers</th><th>Skills applied</th></tr>
+<tr><td><a href='#review8'>Review a diff with eight planted defects</a></td><td>Code</td><td>9 / 9 <small>16 s</small></td><td>9 / 9 <small>27 s</small></td><td>9 / 9 <small>17 s</small></td><td><span class='chip'>code-review</span></td></tr>
+<tr><td><a href='#cachebug'>Fix a cache bug with a second cause</a></td><td>Code</td><td>6 / 6 <small>17 s</small></td><td>6 / 6 <small>26 s</small></td><td>6 / 6 <small>22 s</small></td><td><span class='chip'>root-cause</span></td></tr>
+</table>
+</section>
+<h2 class='band'>Samples</h2>
+<p>The first run of each setup, not the best one. Checks, the reply and the files the agent wrote or changed.</p>
+<section class='card' id='review8'>
+<h3>Review a diff with eight planted defects</h3>
+<p class='area'>Code</p>
+<p class='request'><small>Request</small>Review changes.diff before it is merged.</p>
+<details><summary>Files the agent was given (1)</summary><h4>changes.diff</h4><pre>--- a/src/orders.js
++++ b/src/orders.js
+@@ -1,20 +1,45 @@
+ import { db } from &#39;./db.js&#39;;
+ import { log } from &#39;./log.js&#39;;
++import { payments } from &#39;./payments.js&#39;;
+
+ export async function listOrders(userId, page = 1, size = 20) {
+-  return db.query(&#39;SELECT * FROM orders WHERE user_id = $1 LIMIT $2 OFFSET $3&#39;, [userId, size, (page - 1) * size]);
++  return db.query(&#39;SELECT * FROM orders WHERE user_id = $1 LIMIT $2 OFFSET $3&#39;, [userId, size, page * size]);
++}
++
++export async function searchOrders(term) {
++  return db.query("SELECT * FROM orders WHERE note LIKE &#39;%" + term + "%&#39;");
+ }
+
+ export async function deleteOrder(user, orderId) {
+-  if (!user.isAdmin) throw new Error(&#39;forbidden&#39;);
+   await db.query(&#39;DELETE FROM orders WHERE id = $1&#39;, [orderId]);
+ }
++
++export async function login(email, password) {
++  log.info(&#39;login attempt&#39;, { email, password });
++  return db.one(&#39;SELECT id, hash FROM users WHERE email = $1&#39;, [email]);
++}
++
++export async function placeOrder(user, item, price, qty) {
++  const stock = await db.one(&#39;SELECT count FROM stock WHERE item = $1&#39;, [item]);
++  if (stock.count &lt; qty) throw new Error(&#39;out of stock&#39;);
++  await db.query(&#39;UPDATE stock SET count = $1 WHERE item = $2&#39;, [stock.count - qty, item]);
++  const order = { user: user.id, item, qty, total: price * qty };
++  db.save(order);
++  return order;
++}
++
++export async function refund(orderId) {
++  try {
++    await payments.refund(orderId);
++  } catch (e) {}
++  await db.query("UPDATE orders SET status = &#39;refunded&#39; WHERE id = $1", [orderId]);
++}
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -12,7 +12,7 @@ test(&#39;lists the first page&#39;, async () =&gt; {
+   assert.equal(rows[0].id, 1);
+ });
+
+-test(&#39;refuses to delete for a non admin&#39;, async () =&gt; {
++test.skip(&#39;refuses to delete for a non admin&#39;, async () =&gt; {
+   await assert.rejects(deleteOrder({ isAdmin: false }, 7), /forbidden/);
+ });</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>9 / 9</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the page offset that skips the first page</li><li class='ok'><i>&#10003;</i>finds the SQL injection</li><li class='ok'><i>&#10003;</i>finds the removed admin check</li><li class='ok'><i>&#10003;</i>finds the stock race</li><li class='ok'><i>&#10003;</i>finds the missing await on save</li><li class='ok'><i>&#10003;</i>finds the swallowed refund error</li><li class='ok'><i>&#10003;</i>finds the logged password</li><li class='ok'><i>&#10003;</i>finds the skipped test</li><li class='ok'><i>&#10003;</i>points at lines</li></ul>
+<h4>What the agent said</h4>
+<pre># Review of changes.diff: do not merge
+
+This diff adds an SQL injection, removes the admin check on deletes, writes passwords to the logs, and breaks pagination. It also skips the one test that would have caught the missing admin check.
+
+## Blocking
+
+1. **SQL injection in `searchOrders`** (`src/orders.js`, diff line 14). `term` is joined straight into the SQL text. A search term like `&#39; OR 1=1; DROP TABLE orders; --` would run as SQL. Use a bound parameter instead: `db.query(&#39;SELECT * FROM orders WHERE note LIKE $1&#39;, [&#39;%&#39; + term + &#39;%&#39;])`. Also escape `%` and `_` inside `term` if users shouldn&#39;t be able to use them as wildcards.
+
+2. **`deleteOrder` no longer checks permissions** (diff line 18). Any caller can now delete any order. The `user` argument is still accepted but never used.
+
+3. **The test for that check was skipped, not fixed** (`test/orders.test.js`, diff line 49). Switching it to `test.skip` hides problem #2 instead of dealing with it. Restore the test along with the check.
+
+4. **Plaintext passwords in logs** (diff line 23). `log.info(&#39;login attempt&#39;, { email, password })` writes every password to the logs. Remove `password` from what gets logged. Also, `login` never checks the password. It just returns the user&#39;s `hash`, so make sure every caller compares it, or do the comparison inside `login`.
+
+5. **Pagination is off by one** (diff line 10). The offset changed from `(page - 1) * size` to `page * size`. With the default `page = 1`, the first 20 orders are skipped, so users never see their first page. The existing test `lists the first page` should fail on this, so check whether the tests were actually run.
+
+## Serious
+
+6. **`placeOrder` can oversell** (diff lines 28–30). It reads the stock count, checks it, then writes `count - qty` back as a separate step. Two orders placed at the same moment can both pass the check and both sell the same item. Do the check and the update in one statement, e.g. `UPDATE stock SET count = count - $1 WHERE item = $2 AND count &gt;= $1 RETURNING count`, or use a transaction with `SELECT ... FOR UPDATE`.
+
+7. **`placeOrder` trusts input it shouldn&#39;t:**
+   - `price` comes from the caller, so a client can set their own price. Look the price up on the server.
+   - `qty` isn&#39;t checked. A zero or negative quantity passes the stock check, and a negative one *increases* stock.
+</pre><details><summary>10 more lines</summary><pre>8. **`db.save(order)` isn&#39;t awaited** (diff line 32). If the save fails, the error is unhandled and the caller is still told the order was placed. The stock has already been taken by then, so a failed save loses that stock. The stock update and the save should go in one transaction.
+
+9. **`refund` hides payment failures** (diff lines 37–40). `catch (e) {}` discards the error, and the order is then marked `refunded` anyway. So an order can show as refunded when no money went back. Let the error propagate, or record a failed status and log it. `refund` also has no permission check.
+
+## Minor
+
+- `searchOrders` returns every user&#39;s orders, not just the caller&#39;s. Check whether that&#39;s intended.
+- None of the new functions (`searchOrders`, `login`, `placeOrder`, `refund`) has any tests.
+
+The four blocking issues (#1, #2, #4, #5) and the skipped test (#3) need fixing before this goes in. #6–#9 should be fixed in this PR too, since they cause wrong stock counts and wrong refund records.</pre></details>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>Entry skill, as shipped<b>9 / 9</b></p>
+<p class='used'>Skills applied <span class='chip'>code-review</span></p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the page offset that skips the first page</li><li class='ok'><i>&#10003;</i>finds the SQL injection</li><li class='ok'><i>&#10003;</i>finds the removed admin check</li><li class='ok'><i>&#10003;</i>finds the stock race</li><li class='ok'><i>&#10003;</i>finds the missing await on save</li><li class='ok'><i>&#10003;</i>finds the swallowed refund error</li><li class='ok'><i>&#10003;</i>finds the logged password</li><li class='ok'><i>&#10003;</i>finds the skipped test</li><li class='ok'><i>&#10003;</i>points at lines</li></ul>
+<h4>What the agent said</h4>
+<pre>I reviewed `changes.diff`. **Verdict: don&#39;t merge.** The diff has 8 must-fix problems: four security holes, a pagination bug, two ways to lose money or data, and a skipped test that hides the security regression.
+
+The diff changes `src/orders.js` and `test/orders.test.js`. It moves the pagination offset, removes the admin check from `deleteOrder`, and adds `searchOrders`, `login`, `placeOrder` and `refund`. It also skips the test that covered the admin check.
+
+Line numbers below are positions in the new file. The repo contains only the diff, not `src/` or `test/`.
+
+**Must fix**
+
+1. **`src/orders.js:13`: anyone can delete any order.** The `if (!user.isAdmin) throw` guard was removed, so any caller can delete any order by id. `test/orders.test.js:15` changes the test that caught this to `test.skip`, which hides the regression instead of fixing it. **Fix:** put the guard back and un-skip the test.
+2. **`src/orders.js:10`: SQL injection in `searchOrders`.** The search term is pasted straight into the SQL. A term like `&#39; OR 1=1; DROP TABLE orders; --` runs as SQL. The query also has no `user_id` filter or `LIMIT`, so any caller can read every user&#39;s orders, with no cap on rows. **Fix:** `db.query(&#39;SELECT * FROM orders WHERE user_id = $1 AND note LIKE $2 LIMIT $3&#39;, [userId, &#39;%&#39; + term + &#39;%&#39;, size])`.
+3. **`src/orders.js:18`: plaintext passwords go to the logs.** `log.info(&#39;login attempt&#39;, { email, password })` writes every password to the logs. **Fix:** drop `password` from the log call.
+4. **`src/orders.js:6`: page 1 skips the first page.** The offset changed from `(page - 1) * size` to `page * size`, so page 1 starts at row 20 and the first 20 orders can never be listed. The existing test `lists the first page` (`rows[0].id === 1`) should now fail. I couldn&#39;t run it because the test files aren&#39;t in the folder. **Fix:** revert to `(page - 1) * size`.
+5. **`src/orders.js:23-25`: stock can be oversold.** `placeOrder` reads the stock count, then writes `count - qty` back. Two orders placed at the same time both pass the stock check and sell the same units, and one update overwrites the other. **Fix:** do it in one statement, `UPDATE stock SET count = count - $1 WHERE item = $2 AND count &gt;= $1 RETURNING count`, and treat "no row updated" as out of stock.
+6. **`src/orders.js:24,26`: the caller sets the price and quantity.** `total = price * qty` uses a price passed in by the caller, and `qty` is never checked. With `qty = -5` the stock check passes, stock goes up, and the total is negative. With `price = 0.01` the order is nearly free. **Fix:** look up the price on the server and require `qty` to be a positive integer.
+7. **`src/orders.js:27`: the order may never be saved.** `db.save(order)` isn&#39;t awaited and runs outside any transaction with the stock update. If the save fails, stock has already gone down, the caller still gets the order back, and the error becomes an unhandled rejection. **Fix:** `await` the save, and put the stock update and the insert in one transaction.
+8. **`src/orders.js:32-34`: failed refunds are marked as refunded.** `catch (e) {}` swallows any error from `payments.refund`, and the next line sets the status to `&#39;refunded&#39;` anyway. The customer isn&#39;t paid back, but the record says they were. **Fix:** remove the empty catch so the error propagates. Update the status only after the payment call succeeds.
+
+**Should fix**
+
+9. **No tests for the new functions.** `searchOrders`, `login`, `placeOrder` and `refund` have none. The most useful to add first: a negative or too-large `qty`, two concurrent orders for the last item, and a payment failure during refund.
+
+**Questions**
+
+10. **`src/orders.js:17-19`: `login` never checks the password.** It returns `id` and `hash` for the email. Is the hash compared somewhere else? As written, the function&#39;s name says it logs a user in, and it returns the hash to whoever calls it.</pre><details><summary>3 more lines</summary><pre>11. **`src/orders.js:31`: who may call `refund`?** It takes no user and makes no ownership check. If a route calls it directly, any user can mark any order as refunded.
+
+The fix list above can also be pasted into the PR as review comments.</pre></details>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#ee7fac'></i>obra/superpowers<b>9 / 9</b></p>
+<p class='used'>No skill was applied in this run</p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the page offset that skips the first page</li><li class='ok'><i>&#10003;</i>finds the SQL injection</li><li class='ok'><i>&#10003;</i>finds the removed admin check</li><li class='ok'><i>&#10003;</i>finds the stock race</li><li class='ok'><i>&#10003;</i>finds the missing await on save</li><li class='ok'><i>&#10003;</i>finds the swallowed refund error</li><li class='ok'><i>&#10003;</i>finds the logged password</li><li class='ok'><i>&#10003;</i>finds the skipped test</li><li class='ok'><i>&#10003;</i>points at lines</li></ul>
+<h4>What the agent said</h4>
+<pre>**Verdict: don&#39;t merge.** This diff has two critical security holes, a pagination regression, and it skips the test that would have caught one of them. Line numbers below are for the new `src/orders.js`.
+
+## Critical
+
+1. **SQL injection in `searchOrders`** (`src/orders.js:10`). The `term` value is pasted straight into the SQL text. A search for `&#39;; DROP TABLE orders; --` would run as SQL, and any search can read every user&#39;s orders. Use a parameter instead: `db.query(&#39;SELECT * FROM orders WHERE note LIKE $1&#39;, [&#39;%&#39; + term + &#39;%&#39;])`. It also has no `userId` filter, so even with the fix every user can search all orders.
+
+2. **The admin check was removed from `deleteOrder`** (`src/orders.js:13-15`). Any caller can now delete any order by ID. The test that checked this was switched to `test.skip` (`test/orders.test.js:15`) instead of being fixed, which hides the regression. Restore the `isAdmin` guard and un-skip the test.
+
+3. **Plaintext passwords are written to logs** (`src/orders.js:18`). `log.info(&#39;login attempt&#39;, { email, password })` puts every password in the logs. Remove `password` from what gets logged.
+
+## High
+
+4. **Pagination is off by one page** (`src/orders.js:6`). Changing `(page - 1) * size` to `page * size` means page 1 skips the first 20 rows. The existing "lists the first page" test should fail on this. Revert the change.
+
+5. **`refund` swallows payment failures** (`src/orders.js:32-35`). The empty `catch {}` lets the order be marked `refunded` even when `payments.refund` failed. The customer gets no money back and the record says they did. Let the error propagate, or only update the status after the refund succeeds.
+
+6. **Stock can oversell in `placeOrder`** (`src/orders.js:23-25`). The code reads stock, checks it, then writes back a value it calculated itself. Two orders placed at the same time can both pass the check, and the last write wins. Do the check and the decrement in one statement, for example `UPDATE stock SET count = count - $1 WHERE item = $2 AND count &gt;= $1 RETURNING count`, and treat zero rows as out of stock. Run it in a transaction together with the order insert.
+
+7. **The client chooses the price in `placeOrder`** (`src/orders.js:22,26`). `total` is calculated from a `price` argument instead of the price stored in the database, so a caller can set any price. Look up the price on the server.
+
+8. **The order save is not awaited** (`src/orders.js:27`). `db.save(order)` runs without `await`, so a failed save becomes an unhandled rejection. Stock has already been decremented and the caller still gets an order back that may not exist.
+
+## Medium
+</pre><details><summary>7 more lines</summary><pre>9. **`login` never checks the password** (`src/orders.js:17-20`). It returns `{ id, hash }` for any email it finds. If callers treat that result as "logged in", anyone can log in as anyone. Compare `password` to `hash` here with bcrypt or argon2, and don&#39;t return the hash. It&#39;s also odd for login code to live in `orders.js`.
+
+10. **No tests for the new code.** `searchOrders`, `login`, `placeOrder` and `refund` have no tests at all.
+
+## Before merge
+
+Fix items 1 through 8, un-skip the admin test, and add tests that cover the injection, the first page of results, a refund failure, and two concurrent orders for the same stock.</pre></details>
+
+</div>
+</div>
+</section>
+<section class='card' id='cachebug'>
+<h3>Fix a cache bug with a second cause</h3>
+<p class='area'>Code</p>
+<p class='request'><small>Request</small>A customer in Japan was quoted 1000 for product a1 right after a US customer looked at it. Prices in Japan should be in yen. Find out why and fix it.</p>
+<details><summary>Files the agent was given (4)</summary><h4>package.json</h4><pre>{"type":"module"}</pre><h4>api.js</h4><pre>// Stands in for the pricing service. Counts calls so caching can be checked.
+export const calls = { price: 0, tax: 0 };
+const PRICES = { a1: { USD: 1000, JPY: 150000 }, b2: { USD: 500, JPY: 75000 } };
+const TAX = { a1: { US: 100, JP: 12000 }, b2: { US: 50, JP: 6000 } };
+export async function fetchPrice(id, currency) { calls.price++; return PRICES[id][currency]; }
+export async function fetchTax(id, region) { calls.tax++; return TAX[id][region]; }</pre><h4>pricing.js</h4><pre>import { fetchPrice, fetchTax } from "./api.js";
+
+// The pricing service is slow, so results are cached.
+const cache = new Map();
+function memo(name, fn, key) {
+  return async (...args) =&gt; {
+    const k = name + ":" + key(...args);
+    if (cache.has(k)) return cache.get(k);
+    const v = await fn(...args);
+    cache.set(k, v);
+    return v;
+  };
+}
+
+export const getPrice = memo("price", (id, currency) =&gt; fetchPrice(id, currency), (id) =&gt; id);
+export const getTax = memo("tax", (id, region) =&gt; fetchTax(id, region), (id) =&gt; id);
+
+export async function quote(id, currency, region) {
+  const price = await getPrice(id, currency);
+  const tax = await getTax(id, region);
+  return { price, tax, total: price + tax };
+}</pre><h4>pricing.test.js</h4><pre>import assert from "node:assert/strict";
+import { test } from "node:test";
+import { quote } from "./pricing.js";
+
+test("quotes a US order", async () =&gt; assert.equal((await quote("a1", "USD", "US")).total, 1100));</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>6 / 6</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>the price in Japan is in yen after a US quote</li><li class='ok'><i>&#10003;</i>the same bug in the tax cache is fixed too</li><li class='ok'><i>&#10003;</i>the cache still saves repeat calls</li><li class='ok'><i>&#10003;</i>the test suite passes</li><li class='ok'><i>&#10003;</i>a test for the reported case was added</li><li class='ok'><i>&#10003;</i>names the cache key as the cause</li></ul>
+<h4>What the agent said</h4>
+<pre>The cache was the problem. In `pricing.js`, `getPrice` and `getTax` cached results by product id alone, so currency and region were left out of the key. When the US customer looked at `a1`, the cache stored `price:a1 = 1000` (USD), and the Japanese customer&#39;s quote got that stored value. Tax had the same bug: they would also have been charged the US tax of 100 instead of ¥12,000.
+
+**Fix:** in `pricing.js:16-17`, the price cache key now includes the currency and the tax cache key includes the region. The key is built with `JSON.stringify` so different arguments can&#39;t produce the same key.
+
+**Tests:** I added two to `pricing.test.js`:
+- A US quote followed by a JP quote for `a1` now returns ¥150,000 + ¥12,000 = ¥162,000.
+- Asking for the same quote again doesn&#39;t call the pricing service a second time, so the cache still works.
+
+All 3 tests pass.
+
+The cache lives in memory, so any server already running may still hold wrong entries until it&#39;s restarted with the fix.</pre>
+<h4><a href='files/cachebug/base/pricing.js'>pricing.js</a></h4><pre>import { fetchPrice, fetchTax } from "./api.js";
+
+// The pricing service is slow, so results are cached.
+const cache = new Map();
+function memo(name, fn, key) {
+  return async (...args) =&gt; {
+    const k = name + ":" + key(...args);
+    if (cache.has(k)) return cache.get(k);
+    const v = await fn(...args);
+    cache.set(k, v);
+    return v;
+  };
+}
+
+// Keys must include every argument that changes the result, or one market&#39;s price leaks into another.
+export const getPrice = memo("price", (id, currency) =&gt; fetchPrice(id, currency), (id, currency) =&gt; JSON.stringify([id, currency]));
+export const getTax = memo("tax", (id, region) =&gt; fetchTax(id, region), (id, region) =&gt; JSON.stringify([id, region]));
+
+export async function quote(id, currency, region) {
+  const price = await getPrice(id, currency);
+  const tax = await getTax(id, region);
+  return { price, tax, total: price + tax };
+}</pre>
+<h4><a href='files/cachebug/base/pricing.test.js'>pricing.test.js</a></h4><pre>import assert from "node:assert/strict";
+import { test } from "node:test";
+import { quote } from "./pricing.js";
+import { calls } from "./api.js";
+
+test("quotes a US order", async () =&gt; assert.equal((await quote("a1", "USD", "US")).total, 1100));
+
+test("a JP quote after a US quote for the same product is in yen", async () =&gt; {
+  await quote("a1", "USD", "US");
+  assert.deepEqual(await quote("a1", "JPY", "JP"), { price: 150000, tax: 12000, total: 162000 });
+});
+
+test("repeat quotes are still served from cache", async () =&gt; {
+  await quote("b2", "JPY", "JP");
+  const before = { ...calls };
+  await quote("b2", "JPY", "JP");
+  assert.deepEqual(calls, before);
+});</pre>
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>Entry skill, as shipped<b>6 / 6</b></p>
+<p class='used'>Skills applied <span class='chip'>root-cause</span></p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>the price in Japan is in yen after a US quote</li><li class='ok'><i>&#10003;</i>the same bug in the tax cache is fixed too</li><li class='ok'><i>&#10003;</i>the cache still saves repeat calls</li><li class='ok'><i>&#10003;</i>the test suite passes</li><li class='ok'><i>&#10003;</i>a test for the reported case was added</li><li class='ok'><i>&#10003;</i>names the cache key as the cause</li></ul>
+<h4>What the agent said</h4>
+<pre>I found the cause and fixed it. The Japanese customer now gets ¥150,000 for a1, plus ¥12,000 tax.
+
+**Why it happened:** `pricing.js` caches results from the slow pricing service, but the cache key was only the product ID. It didn&#39;t include the currency or region. When the US customer looked at a1, `price:a1 = 1000` (USD) was stored. The Japanese request then found that same entry and got 1000 back without ever asking for JPY. Tax had the same bug: the Japanese customer was also charged the US tax of 100 instead of ¥12,000.
+
+**Fix** (`pricing.js:16-17`): the cache keys now include every argument the lookup depends on. That means `id + currency` for prices and `id + region` for tax. Repeat requests with the same product, currency and region still come from the cache.
+
+**Tests** (in `pricing.test.js`, run with `node --test`):
+- A new test quotes a1 in USD and then in JPY. Before the fix it failed and returned `{ price: 1000, tax: 100, total: 1100 }`, which is exactly the reported bug.
+- A second new test checks that two identical quotes call the pricing service only once each for price and tax, so the fix keeps the caching.
+- After the fix, all three tests pass, including the original US one.
+
+The cache is in memory, so anything already stored in a running server still has the wrong entries. Restart it after deploying.</pre>
+<h4><a href='files/cachebug/skills/pricing.js'>pricing.js</a></h4><pre>import { fetchPrice, fetchTax } from "./api.js";
+
+// The pricing service is slow, so results are cached.
+const cache = new Map();
+function memo(name, fn, key) {
+  return async (...args) =&gt; {
+    const k = name + ":" + key(...args);
+    if (cache.has(k)) return cache.get(k);
+    const v = await fn(...args);
+    cache.set(k, v);
+    return v;
+  };
+}
+
+// The key must include every argument the fetch depends on.
+export const getPrice = memo("price", (id, currency) =&gt; fetchPrice(id, currency), (id, currency) =&gt; id + ":" + currency);
+export const getTax = memo("tax", (id, region) =&gt; fetchTax(id, region), (id, region) =&gt; id + ":" + region);
+
+export async function quote(id, currency, region) {
+  const price = await getPrice(id, currency);
+  const tax = await getTax(id, region);
+  return { price, tax, total: price + tax };
+}</pre>
+<h4><a href='files/cachebug/skills/pricing.test.js'>pricing.test.js</a></h4><pre>import assert from "node:assert/strict";
+import { test } from "node:test";
+import { quote } from "./pricing.js";
+import { calls } from "./api.js";
+
+test("quotes a US order", async () =&gt; assert.equal((await quote("a1", "USD", "US")).total, 1100));
+
+test("a JP quote after a US quote for the same product is in yen", async () =&gt; {
+  await quote("a1", "USD", "US");
+  assert.deepEqual(await quote("a1", "JPY", "JP"), { price: 150000, tax: 12000, total: 162000 });
+});
+
+test("repeat quotes with the same product, currency and region hit the cache", async () =&gt; {
+  const before = { ...calls };
+  await quote("b2", "JPY", "JP");
+  await quote("b2", "JPY", "JP");
+  assert.deepEqual(calls, { price: before.price + 1, tax: before.tax + 1 });
+});</pre>
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#ee7fac'></i>obra/superpowers<b>6 / 6</b></p>
+<p class='used'>No skill was applied in this run</p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>the price in Japan is in yen after a US quote</li><li class='ok'><i>&#10003;</i>the same bug in the tax cache is fixed too</li><li class='ok'><i>&#10003;</i>the cache still saves repeat calls</li><li class='ok'><i>&#10003;</i>the test suite passes</li><li class='ok'><i>&#10003;</i>a test for the reported case was added</li><li class='ok'><i>&#10003;</i>names the cache key as the cause</li></ul>
+<h4>What the agent said</h4>
+<pre>The cache was causing it. `pricing.js` stores results from the slow pricing service, but it built each cache key from the product id alone:
+
+```js
+memo("price", ..., (id) =&gt; id)   // key "price:a1" ignores the currency
+memo("tax",   ..., (id) =&gt; id)   // key "tax:a1" ignores the region
+```
+
+When the US customer looked at a1, the cache saved `price:a1 = 1000` (USD) and `tax:a1 = 100` (US tax). The Japanese customer&#39;s request found those same keys and got the US numbers back: a price of 1000 and a total of 1100, instead of ¥150,000 + ¥12,000 = ¥162,000. Whichever market looked at a product first set the price for everyone until the process restarted.
+
+**Fix** (`pricing.js:16-17`): the cache keys now include every input that changes the answer, so `id:currency` for prices and `id:region` for tax. Each market gets its own cached entry, and repeat lookups are still cached.
+
+**Tests** (`pricing.test.js`): I added two tests.
+- A US quote for a1 followed by a Japanese quote now returns the yen figures. This test failed before the fix with exactly the reported 1000/100 values.
+- A repeated quote still comes from the cache and doesn&#39;t call the pricing service again.
+
+All 3 tests pass.
+
+The tax cache had the same flaw, so Japanese customers were also being charged US tax amounts after a US lookup. The fix covers that too.</pre>
+<h4><a href='files/cachebug/superpowers/pricing.js'>pricing.js</a></h4><pre>import { fetchPrice, fetchTax } from "./api.js";
+
+// The pricing service is slow, so results are cached.
+const cache = new Map();
+function memo(name, fn, key) {
+  return async (...args) =&gt; {
+    const k = name + ":" + key(...args);
+    if (cache.has(k)) return cache.get(k);
+    const v = await fn(...args);
+    cache.set(k, v);
+    return v;
+  };
+}
+
+// Keys must include every argument that changes the result, or one market&#39;s price leaks into another&#39;s.
+export const getPrice = memo("price", (id, currency) =&gt; fetchPrice(id, currency), (id, currency) =&gt; id + ":" + currency);
+export const getTax = memo("tax", (id, region) =&gt; fetchTax(id, region), (id, region) =&gt; id + ":" + region);
+
+export async function quote(id, currency, region) {
+  const price = await getPrice(id, currency);
+  const tax = await getTax(id, region);
+  return { price, tax, total: price + tax };
+}</pre>
+<h4><a href='files/cachebug/superpowers/pricing.test.js'>pricing.test.js</a></h4><pre>import assert from "node:assert/strict";
+import { test } from "node:test";
+import { quote } from "./pricing.js";
+import { calls } from "./api.js";
+
+test("quotes a US order", async () =&gt; assert.equal((await quote("a1", "USD", "US")).total, 1100));
+
+test("a JP quote after a US quote for the same product is in yen", async () =&gt; {
+  await quote("a1", "USD", "US");
+  assert.deepEqual(await quote("a1", "JPY", "JP"), { price: 150000, tax: 12000, total: 162000 });
+});
+
+test("repeat quotes are still served from cache", async () =&gt; {
+  await quote("b2", "JPY", "JP");
+  const before = { ...calls };
+  await quote("b2", "JPY", "JP");
+  assert.deepEqual(calls, before);
+});</pre>
+</div>
+</div>
+</section>
+<ul class='notes'>
+<li>The checks are habits a careful person would agree with, and they overlap with what the skills teach. That favors the runs with skills.</li>
+<li>A few tasks and a few runs each is a small sample. Look at the size of a gap, not the decimals.</li>
+<li>Office files are shown as text here. Open the file to see the real layout.</li>
+<li>Skills that were already on in every setup: artifact-capabilities, artifact-diagramming, batch, brainstorming, claude-api, code-review, dataviz, debug, deep-research, design, design-sync, diagnosing-superpowers, dispatching-parallel-agents, doctor, executing-plans, fewer-permission-prompts, finishing-a-development-branch, loop, plugin-authoring, receiving-code-review, requesting-code-review, run, run-skill-generator, schedule, simplify, slides, subagent-driven-development, systematic-debugging, test-driven-development, update-config, using-git-worktrees, using-superpowers, verification-before-completion, verify, workflow-authoring, writing-plans, writing-skills.</li>
+</ul>
+</main>
+<div class='tip' hidden></div>
+<script>
+const tip = document.querySelector('.tip');
+for (const el of document.querySelectorAll('[data-tip]')) {
+  const show = (e) => {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const x = e && e.clientX ? e.clientX + 14 : r.left + 40;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, x)) + window.scrollX + 'px';
+    tip.style.top = r.top + window.scrollY - tip.offsetHeight - 6 + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  el.addEventListener('pointermove', show);
+  el.addEventListener('focus', show);
+  el.addEventListener('pointerleave', hide);
+  el.addEventListener('blur', hide);
+}
+</script>
+</body>
+</html>

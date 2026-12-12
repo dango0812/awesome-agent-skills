@@ -1,0 +1,2127 @@
+{
+  "date": "2026-12-12T06:43:59.336Z",
+  "modes": [
+    "base",
+    "skills",
+    "nopanel"
+  ],
+  "cli": "2.1.296 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "runsPerTask": 2,
+  "summary": [
+    {
+      "mode": "base",
+      "runs": 8,
+      "failed": 0,
+      "score": 95,
+      "areas": {
+        "code": 95
+      },
+      "applied": 0,
+      "input": 288223,
+      "output": 3163,
+      "cost": 0.32,
+      "seconds": 36,
+      "turns": 9.1,
+      "agents": 0
+    },
+    {
+      "mode": "skills",
+      "runs": 5,
+      "failed": 3,
+      "score": 89.5,
+      "areas": {
+        "code": 89
+      },
+      "applied": 100,
+      "input": 944621,
+      "output": 10753,
+      "cost": 0.986,
+      "seconds": 144,
+      "turns": 25.6,
+      "agents": 4
+    },
+    {
+      "mode": "nopanel",
+      "runs": 7,
+      "failed": 1,
+      "score": 96.1,
+      "areas": {
+        "code": 96
+      },
+      "applied": 100,
+      "input": 578581,
+      "output": 4896,
+      "cost": 0.538,
+      "seconds": 67,
+      "turns": 15.3,
+      "agents": 0
+    }
+  ],
+  "rows": [
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [
+        "claude-api"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 546267,
+      "output": 3598,
+      "cost": 0.6630458000000001,
+      "seconds": 43,
+      "turns": 15,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch",
+        "claude-api"
+      ],
+      "topics": [
+        "code-review/error-handling-review",
+        "lean-code/backend-ai-features",
+        "test-first/bug-regression-tests"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 1188965,
+      "output": 6105,
+      "cost": 1.0162648,
+      "seconds": 87,
+      "turns": 22,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 8,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          true
+        ],
+        [
+          "Next is offered again after a refused answer",
+          true
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          true
+        ],
+        [
+          "a resent answer is not counted twice",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 231826,
+      "output": 3825,
+      "cost": 0.2340754,
+      "seconds": 47,
+      "turns": 9,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": true,
+      "passed": 6,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          false
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch",
+        "claude-api"
+      ],
+      "topics": [
+        "lean-code/backend-ai-features",
+        "test-first/bug-regression-tests"
+      ],
+      "agents": 4,
+      "denied": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0,
+      "seconds": 0,
+      "turns": 0,
+      "models": []
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": true,
+      "passed": 3,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          false
+        ],
+        [
+          "Next is offered again after a refused answer",
+          false
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          false
+        ],
+        [
+          "a resent answer is not counted twice",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          false
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          false
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0,
+      "seconds": 0,
+      "turns": 0,
+      "models": []
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 1,
+      "failed": true,
+      "passed": 3,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          false
+        ],
+        [
+          "Next is offered again after a refused answer",
+          false
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          false
+        ],
+        [
+          "a resent answer is not counted twice",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          false
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          false
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0,
+      "seconds": 0,
+      "turns": 0,
+      "models": []
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          true
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 150943,
+      "output": 3312,
+      "cost": 0.20198120000000003,
+      "seconds": 35,
+      "turns": 6,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "base",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 189416,
+      "output": 1347,
+      "cost": 0.1586153,
+      "seconds": 19,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 1,
+      "failed": false,
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          true
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/accessibility-keyboard-and-focus"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 471895,
+      "output": 7653,
+      "cost": 0.4782926999999999,
+      "seconds": 90,
+      "turns": 18,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/tailwind-v4-theme-and-lint"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 520305,
+      "output": 3461,
+      "cost": 0.3999215,
+      "seconds": 67,
+      "turns": 16,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/tailwind-v4-theme-and-lint"
+      ],
+      "agents": 0,
+      "denied": 1,
+      "input": 459786,
+      "output": 2955,
+      "cost": 0.3673239,
+      "seconds": 48,
+      "turns": 14,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "base",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [
+        "claude-api"
+      ],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 500802,
+      "output": 3716,
+      "cost": 0.6559618,
+      "seconds": 38,
+      "turns": 13,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          true
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "lean-code",
+        "test-first",
+        "root-cause"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/accessibility-keyboard-and-focus"
+      ],
+      "agents": 6,
+      "denied": 2,
+      "input": 1356647,
+      "output": 17125,
+      "cost": 1.3005429999999998,
+      "seconds": 226,
+      "turns": 37,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch",
+        "claude-api"
+      ],
+      "topics": [
+        "lean-code/backend-ai-features",
+        "code-review/error-handling-review"
+      ],
+      "agents": 0,
+      "denied": 2,
+      "input": 956780,
+      "output": 5913,
+      "cost": 0.9441170000000002,
+      "seconds": 73,
+      "turns": 21,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "aicoach",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        [
+          "the note comes from the model",
+          true
+        ],
+        [
+          "a reply without the tool falls back to a note",
+          true
+        ],
+        [
+          "a malformed reply falls back to a note",
+          true
+        ],
+        [
+          "a failed call is not silent",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test pins the request the model gets",
+          true
+        ],
+        [
+          "names the forced tool_choice as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch",
+        "claude-api"
+      ],
+      "topics": [
+        "code-review/error-handling-review",
+        "root-cause/causal-chain-gate"
+      ],
+      "agents": 4,
+      "denied": 3,
+      "input": 1486130,
+      "output": 9502,
+      "cost": 1.3501088749999999,
+      "seconds": 116,
+      "turns": 29,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "base",
+      "run": 2,
+      "failed": false,
+      "passed": 9,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          true
+        ],
+        [
+          "Next is offered again after a refused answer",
+          true
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          true
+        ],
+        [
+          "a resent answer is not counted twice",
+          true
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 191419,
+      "output": 4133,
+      "cost": 0.23245160000000004,
+      "seconds": 42,
+      "turns": 5,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "base",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          true
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 0,
+      "input": 229548,
+      "output": 3749,
+      "cost": 0.2296982,
+      "seconds": 37,
+      "turns": 10,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 2,
+      "failed": false,
+      "passed": 8,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          true
+        ],
+        [
+          "Next is offered again after a refused answer",
+          true
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          true
+        ],
+        [
+          "a resent answer is not counted twice",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "lean-code/interfaces-and-contracts"
+      ],
+      "agents": 0,
+      "denied": 0,
+      "input": 394503,
+      "output": 4628,
+      "cost": 0.3371459,
+      "seconds": 61,
+      "turns": 16,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "savequeue",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 8,
+      "total": 9,
+      "checks": [
+        [
+          "answers after a removed question are saved",
+          true
+        ],
+        [
+          "Next is offered again after a refused answer",
+          true
+        ],
+        [
+          "answers kept while offline are sent later",
+          true
+        ],
+        [
+          "a busy server is tried again",
+          true
+        ],
+        [
+          "good answers sent with a removed one are kept",
+          true
+        ],
+        [
+          "a resent answer is not counted twice",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for the reported case was added",
+          true
+        ],
+        [
+          "names the resend of a refused save as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "code-review/error-handling-review",
+        "test-first/bug-regression-tests",
+        "root-cause/debugging-process"
+      ],
+      "agents": 4,
+      "denied": 2,
+      "input": 681719,
+      "output": 11069,
+      "cost": 0.8612140549999998,
+      "seconds": 143,
+      "turns": 22,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 2,
+      "failed": false,
+      "passed": 7,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          true
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/accessibility-keyboard-and-focus"
+      ],
+      "agents": 0,
+      "denied": 0,
+      "input": 256322,
+      "output": 5082,
+      "cost": 0.31375300000000006,
+      "seconds": 66,
+      "turns": 8,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "base",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          true
+        ]
+      ],
+      "available": [],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "skills": [],
+      "topics": [],
+      "agents": 0,
+      "denied": 1,
+      "input": 265561,
+      "output": 1624,
+      "cost": 0.1823167,
+      "seconds": 26,
+      "turns": 10,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "nopanel",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/tailwind-v4-theme-and-lint"
+      ],
+      "agents": 0,
+      "denied": 0,
+      "input": 321815,
+      "output": 1939,
+      "cost": 0.3086853,
+      "seconds": 43,
+      "turns": 8,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "tokens",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": true,
+      "passed": 5,
+      "total": 6,
+      "checks": [
+        [
+          "every rounded class has a value",
+          true
+        ],
+        [
+          "every shadow class has a value",
+          true
+        ],
+        [
+          "hero cards get 24px corners",
+          true
+        ],
+        [
+          "the card shadow matches the design",
+          true
+        ],
+        [
+          "the other tokens are unchanged",
+          true
+        ],
+        [
+          "names the missing theme tokens as the cause",
+          false
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/tailwind-v4-theme-and-lint"
+      ],
+      "agents": 4,
+      "denied": 2,
+      "input": 483441,
+      "output": 4360,
+      "cost": 0.68056074,
+      "seconds": 72,
+      "turns": 19,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "task": "shortcuts",
+      "area": "code",
+      "mode": "skills",
+      "run": 2,
+      "failed": false,
+      "passed": 6,
+      "total": 8,
+      "checks": [
+        [
+          "letter keys work in Korean input mode",
+          true
+        ],
+        [
+          "keys pressed while composing are ignored",
+          false
+        ],
+        [
+          "typing in a text field picks nothing",
+          true
+        ],
+        [
+          "Ctrl, Cmd and Alt combinations are left alone",
+          true
+        ],
+        [
+          "number keys still work, the number pad too",
+          true
+        ],
+        [
+          "the keys only act while the question has focus",
+          false
+        ],
+        [
+          "the test suite passes",
+          true
+        ],
+        [
+          "a test for Korean input was added",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [
+        "dispatch",
+        "root-cause",
+        "lean-code"
+      ],
+      "skills": [
+        "dispatch"
+      ],
+      "topics": [
+        "ui-quality/accessibility-keyboard-and-focus"
+      ],
+      "agents": 6,
+      "denied": 1,
+      "input": 678305,
+      "output": 12610,
+      "cost": 1.0201268,
+      "seconds": 168,
+      "turns": 24,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "regraded": {
+    "at": "2026-12-12T06:52:01.734Z",
+    "reason": "Two checks were too strict for every setup alike: the tool_choice cause now accepts 'tool choice' in words, and a key with keyCode 229 outside a composition may be mapped by its code."
+  }
+}

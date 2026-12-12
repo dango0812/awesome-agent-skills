@@ -1,0 +1,58 @@
+<svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 372' width='1040' height='372' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='371' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>91%</text>
+<circle cx='53' cy='124' r='4' fill='#b0b8c1'/>
+<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 91%</text>
+<rect x='277' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='302' cy='88' r='5' fill='#3182f6'/>
+<text x='315' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.15</text>
+<circle cx='302' cy='124' r='4' fill='#b0b8c1'/>
+<text x='315' y='129' font-size='13' fill='#4e5968'>Without skills $0.15</text>
+<rect x='526' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='546' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='551' cy='88' r='5' fill='#3182f6'/>
+<text x='564' y='100' font-size='32' fill='#191f28' font-weight='700'>16 s</text>
+<circle cx='551' cy='124' r='4' fill='#b0b8c1'/>
+<text x='564' y='129' font-size='13' fill='#4e5968'>Without skills 16 s</text>
+<rect x='775' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='795' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='800' cy='88' r='5' fill='#3182f6'/>
+<text x='813' y='100' font-size='32' fill='#191f28' font-weight='700'>170K</text>
+<text x='992' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+1%</text>
+<circle cx='800' cy='124' r='4' fill='#b0b8c1'/>
+<text x='813' y='129' font-size='13' fill='#4e5968'>Without skills 169K</text>
+<text x='28' y='192' font-size='16' fill='#191f28' font-weight='700'>Checks passed by task</text>
+<text x='933.9' y='192' font-size='13' fill='#4e5968'>With skills</text>
+<rect x='915.9' y='182' width='12' height='12' rx='3' fill='#3182f6'/>
+<text x='794.5' y='192' font-size='13' fill='#4e5968'>Without skills</text>
+<rect x='776.5' y='182' width='12' height='12' rx='3' fill='#b0b8c1'/>
+<line x1='150' y1='210' x2='150' y2='302' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='322' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='210' x2='349.5' y2='302' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='322' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='210' x2='549' y2='302' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='322' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='210' x2='748.5' y2='302' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='322' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='210' x2='948' y2='302' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='322' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='236.5' font-size='14' fill='#333d4b' font-weight='600'>bugfix</text>
+<path d='M150 218h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='228.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='217' width='854' height='14' fill='transparent' tabindex='0' data-tip='bugfix, Without skills: 100% of checks passed'/>
+<path d='M150 233h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='243.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='232' width='854' height='14' fill='transparent' tabindex='0' data-tip='bugfix, With skills: 100% of checks passed'/>
+<text x='28' y='285.5' font-size='14' fill='#333d4b' font-weight='600'>feature</text>
+<path d='M150 267h660.7339999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-660.7339999999999z' fill='#b0b8c1'/>
+<text x='822.7339999999999' y='277.5' font-size='12' fill='#333d4b'>83.3%</text>
+<rect x='150' y='266' width='854' height='14' fill='transparent' tabindex='0' data-tip='feature, Without skills: 83.3% of checks passed'/>
+<path d='M150 282h660.7339999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-660.7339999999999z' fill='#3182f6'/>
+<text x='822.7339999999999' y='292.5' font-size='12' fill='#333d4b' font-weight='700'>83.3%</text>
+<rect x='150' y='281' width='854' height='14' fill='transparent' tabindex='0' data-tip='feature, With skills: 83.3% of checks passed'/>
+<text x='28' y='350' font-size='12' fill='#8b95a1'>2 tasks, 14 checks, 1 run per setup. claude-opus-5-5, claude-haiku-5-5, Claude Code 2.1.296.</text>
+</svg>

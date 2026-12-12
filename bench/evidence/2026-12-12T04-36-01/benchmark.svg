@@ -1,0 +1,107 @@
+<svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 570' width='1040' height='570' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='569' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='187.2' height='140' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>90%</text>
+<text x='195.2' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>-5 pts</text>
+<circle cx='53' cy='124' r='4' fill='#b0b8c1'/>
+<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 95%</text>
+<circle cx='53' cy='146' r='4' fill='#f2a600'/>
+<text x='66' y='151' font-size='13' fill='#4e5968'>Skills, panel off 96%</text>
+<rect x='227.2' y='28' width='187.2' height='140' rx='16' fill='#f2f4f6'/>
+<text x='247.2' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='252.2' cy='88' r='5' fill='#3182f6'/>
+<text x='265.2' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.99</text>
+<text x='394.4' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+208%</text>
+<circle cx='252.2' cy='124' r='4' fill='#b0b8c1'/>
+<text x='265.2' y='129' font-size='13' fill='#4e5968'>Without skills $0.32</text>
+<circle cx='252.2' cy='146' r='4' fill='#f2a600'/>
+<text x='265.2' y='151' font-size='13' fill='#4e5968'>Skills, panel off $0.54</text>
+<rect x='426.4' y='28' width='187.2' height='140' rx='16' fill='#f2f4f6'/>
+<text x='446.4' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='451.4' cy='88' r='5' fill='#3182f6'/>
+<text x='464.4' y='100' font-size='32' fill='#191f28' font-weight='700'>2.4 min</text>
+<text x='593.5999999999999' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+300%</text>
+<circle cx='451.4' cy='124' r='4' fill='#b0b8c1'/>
+<text x='464.4' y='129' font-size='13' fill='#4e5968'>Without skills 36 s</text>
+<circle cx='451.4' cy='146' r='4' fill='#f2a600'/>
+<text x='464.4' y='151' font-size='13' fill='#4e5968'>Skills, panel off 67 s</text>
+<rect x='625.5999999999999' y='28' width='187.2' height='140' rx='16' fill='#f2f4f6'/>
+<text x='645.5999999999999' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='650.5999999999999' cy='88' r='5' fill='#3182f6'/>
+<text x='663.5999999999999' y='100' font-size='32' fill='#191f28' font-weight='700'>955K</text>
+<text x='792.8' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+228%</text>
+<circle cx='650.5999999999999' cy='124' r='4' fill='#b0b8c1'/>
+<text x='663.5999999999999' y='129' font-size='13' fill='#4e5968'>Without skills 291K</text>
+<circle cx='650.5999999999999' cy='146' r='4' fill='#f2a600'/>
+<text x='663.5999999999999' y='151' font-size='13' fill='#4e5968'>Skills, panel off 583K</text>
+<rect x='824.8' y='28' width='187.2' height='140' rx='16' fill='#f2f4f6'/>
+<text x='844.8' y='58' font-size='14' fill='#6b7684'>Subagents per task</text>
+<circle cx='849.8' cy='88' r='5' fill='#3182f6'/>
+<text x='862.8' y='100' font-size='32' fill='#191f28' font-weight='700'>4</text>
+<text x='992' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+4</text>
+<circle cx='849.8' cy='124' r='4' fill='#b0b8c1'/>
+<text x='862.8' y='129' font-size='13' fill='#4e5968'>Without skills 0</text>
+<circle cx='849.8' cy='146' r='4' fill='#f2a600'/>
+<text x='862.8' y='151' font-size='13' fill='#4e5968'>Skills, panel off 0</text>
+<text x='28' y='214' font-size='16' fill='#191f28' font-weight='700'>Checks passed by task</text>
+<text x='891.3' y='214' font-size='13' fill='#4e5968'>Skills, panel off</text>
+<rect x='873.3' y='204' width='12' height='12' rx='3' fill='#f2a600'/>
+<text x='737.6999999999999' y='214' font-size='13' fill='#4e5968'>Skills, panel on</text>
+<rect x='719.6999999999999' y='204' width='12' height='12' rx='3' fill='#3182f6'/>
+<text x='598.3' y='214' font-size='13' fill='#4e5968'>Without skills</text>
+<rect x='580.3' y='204' width='12' height='12' rx='3' fill='#b0b8c1'/>
+<line x1='150' y1='232' x2='150' y2='482' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='502' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='232' x2='349.5' y2='482' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='502' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='232' x2='549' y2='482' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='502' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='232' x2='748.5' y2='482' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='502' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='232' x2='948' y2='482' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='502' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='266' font-size='14' fill='#333d4b' font-weight='600'>AI coach note</text>
+<path d='M150 240h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='250.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='239' width='854' height='14' fill='transparent' tabindex='0' data-tip='AI coach note, Without skills: 100% of checks passed'/>
+<path d='M150 255h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='265.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='254' width='854' height='14' fill='transparent' tabindex='0' data-tip='AI coach note, Skills, panel on: 100% of checks passed'/>
+<path d='M150 270h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#f2a600'/>
+<text x='956' y='280.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='269' width='854' height='14' fill='transparent' tabindex='0' data-tip='AI coach note, Skills, panel off: 100% of checks passed'/>
+<text x='28' y='330' font-size='14' fill='#333d4b' font-weight='600'>Save queue</text>
+<path d='M150 304h749.3120000000001a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-749.3120000000001z' fill='#b0b8c1'/>
+<text x='911.3120000000001' y='314.5' font-size='12' fill='#333d4b'>94.4%</text>
+<rect x='150' y='303' width='854' height='14' fill='transparent' tabindex='0' data-tip='Save queue, Without skills: 94.4% of checks passed'/>
+<path d='M150 319h705.4220000000001a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-705.4220000000001z' fill='#3182f6'/>
+<text x='867.4220000000001' y='329.5' font-size='12' fill='#333d4b' font-weight='700'>88.9%</text>
+<rect x='150' y='318' width='854' height='14' fill='transparent' tabindex='0' data-tip='Save queue, Skills, panel on: 88.9% of checks passed'/>
+<path d='M150 334h705.4220000000001a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-705.4220000000001z' fill='#f2a600'/>
+<text x='867.4220000000001' y='344.5' font-size='12' fill='#333d4b'>88.9%</text>
+<rect x='150' y='333' width='854' height='14' fill='transparent' tabindex='0' data-tip='Save queue, Skills, panel off: 88.9% of checks passed'/>
+<text x='28' y='394' font-size='14' fill='#333d4b' font-weight='600'>Answer keys</text>
+<path d='M150 368h694.25a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-694.25z' fill='#b0b8c1'/>
+<text x='856.25' y='378.5' font-size='12' fill='#333d4b'>87.5%</text>
+<rect x='150' y='367' width='854' height='14' fill='transparent' tabindex='0' data-tip='Answer keys, Without skills: 87.5% of checks passed'/>
+<path d='M150 383h644.7739999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-644.7739999999999z' fill='#3182f6'/>
+<text x='806.7739999999999' y='393.5' font-size='12' fill='#333d4b' font-weight='700'>81.3%</text>
+<rect x='150' y='382' width='854' height='14' fill='transparent' tabindex='0' data-tip='Answer keys, Skills, panel on: 81.3% of checks passed'/>
+<path d='M150 398h744.5239999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-744.5239999999999z' fill='#f2a600'/>
+<text x='906.5239999999999' y='408.5' font-size='12' fill='#333d4b'>93.8%</text>
+<rect x='150' y='397' width='854' height='14' fill='transparent' tabindex='0' data-tip='Answer keys, Skills, panel off: 93.8% of checks passed'/>
+<text x='28' y='458' font-size='14' fill='#333d4b' font-weight='600'>Theme tokens</text>
+<path d='M150 432h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='442.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='431' width='854' height='14' fill='transparent' tabindex='0' data-tip='Theme tokens, Without skills: 100% of checks passed'/>
+<path d='M150 447h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='457.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='446' width='854' height='14' fill='transparent' tabindex='0' data-tip='Theme tokens, Skills, panel on: 100% of checks passed'/>
+<path d='M150 462h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#f2a600'/>
+<text x='956' y='472.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='461' width='854' height='14' fill='transparent' tabindex='0' data-tip='Theme tokens, Skills, panel off: 100% of checks passed'/>
+<text x='28' y='530' font-size='12' fill='#8b95a1'>4 tasks, 30 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, claude-sonnet-5-5, Claude Code 2.1.296.</text>
+<text x='28' y='548' font-size='12' fill='#8b95a1'>4 runs that did not finish are left out. Graded again on 2026-12-12, see README.md.</text>
+</svg>

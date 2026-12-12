@@ -23,7 +23,7 @@ The first command needs the `claude` CLI, signed in. Set `AAS_SKILL_DIR` to a co
 | --- | --- |
 | `base` | nothing from this repository |
 | `skills` | the set as it ships, one entry skill that runs first, with the hook a plugin install adds |
-| `nopanel` | the same, but the panel seats and reviewers are notes the agent writes itself, and the hook runs with `--no-panel`. It shows what the subagents add and what they cost |
+| `nopanel` | kept to read the result of 2026-12-12, when the set still ran its panel as subagents and this mode wrote the seats as notes instead. Notes won, so `skills` ships that way now |
 | `flat` | every card as its own skill |
 | `roles` | one skill per role, with the core rules of its cards inside |
 | `superpowers` | the Markdown skills of [obra/superpowers](https://github.com/obra/superpowers), with a hook that loads its entry skill at session start the way its own hook does. Its helper scripts are not copied. Needs `SUPERPOWERS_DIR` set to a local clone |

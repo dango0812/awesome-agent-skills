@@ -1,0 +1,9 @@
+Grep key(down|up|press)|\.key\b|keyCode|\.code\b
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\shortcuts.js
+Glob **/*
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\shortcuts.test.js
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\question.js
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\package.json
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\shortcuts.js
+Write C:\Users\LG\AppData\Local\Temp\aas-bench-iXBh6L\shortcuts.test.js
+Bash cd "C:/Users/LG/AppData/Local/Temp/aas-bench-iXBh6L" && node --test 2>&1 | tail -12

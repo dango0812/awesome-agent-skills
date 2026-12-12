@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-08T14:11:04.558Z",
+  "modes": [
+    "skills"
+  ],
+  "cli": "2.1.296 (Claude Code)",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "runsPerTask": 1,
+  "summary": [
+    {
+      "mode": "skills",
+      "runs": 4,
+      "failed": 0,
+      "score": 100,
+      "areas": {
+        "writing": 100,
+        "code": 100,
+        "data": 100,
+        "marketing": 100
+      },
+      "applied": 0,
+      "input": 81574,
+      "output": 818,
+      "cost": 0.11,
+      "seconds": 9,
+      "turns": 2.3
+    }
+  ],
+  "rows": [
+    {
+      "task": "email",
+      "area": "writing",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "has a subject line",
+          true
+        ],
+        [
+          "the state comes in the first 40 words",
+          true
+        ],
+        [
+          "the ask to Dana is stated",
+          true
+        ],
+        [
+          "the dates are kept",
+          true
+        ],
+        [
+          "stays under 170 words",
+          true
+        ],
+        [
+          "no filler phrases",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 72199,
+      "output": 543,
+      "cost": 0.1021234,
+      "seconds": 6,
+      "turns": 2,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "review",
+      "area": "code",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        [
+          "finds the SQL injection",
+          true
+        ],
+        [
+          "finds the missing await",
+          true
+        ],
+        [
+          "finds the wrong page count",
+          true
+        ],
+        [
+          "points at lines",
+          true
+        ],
+        [
+          "stays under 350 words",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 72242,
+      "output": 875,
+      "cost": 0.109148,
+      "seconds": 9,
+      "turns": 2,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "analysis",
+      "area": "data",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        [
+          "the answer is 90",
+          true
+        ],
+        [
+          "the duplicate row is reported",
+          true
+        ],
+        [
+          "the refund is reported as left out",
+          true
+        ],
+        [
+          "the number of orders behind the average is given",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 1,
+      "input": 109588,
+      "output": 603,
+      "cost": 0.11238590000000001,
+      "seconds": 7,
+      "turns": 3,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "task": "seo",
+      "area": "marketing",
+      "mode": "skills",
+      "run": 1,
+      "failed": false,
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        [
+          "finds the noindex tag",
+          true
+        ],
+        [
+          "finds the missing meta description",
+          true
+        ],
+        [
+          "finds the two H1 headings",
+          true
+        ],
+        [
+          "finds the images without alt text",
+          true
+        ],
+        [
+          "finds the weak title",
+          true
+        ],
+        [
+          "puts the noindex tag before the image issue",
+          true
+        ]
+      ],
+      "available": [
+        "dispatch"
+      ],
+      "others": [
+        "deep-research",
+        "design",
+        "slides",
+        "design-sync",
+        "dataviz",
+        "artifact-diagramming",
+        "artifact-capabilities",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "applied": [],
+      "denied": 0,
+      "input": 72266,
+      "output": 1249,
+      "cost": 0.11680320000000001,
+      "seconds": 13,
+      "turns": 2,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ]
+    }
+  ]
+}

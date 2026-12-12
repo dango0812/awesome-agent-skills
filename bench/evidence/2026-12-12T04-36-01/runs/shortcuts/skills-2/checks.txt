@@ -1,0 +1,8 @@
+pass  letter keys work in Korean input mode
+FAIL  keys pressed while composing are ignored
+pass  typing in a text field picks nothing
+pass  Ctrl, Cmd and Alt combinations are left alone
+pass  number keys still work, the number pad too
+FAIL  the keys only act while the question has focus
+pass  the test suite passes
+pass  a test for Korean input was added

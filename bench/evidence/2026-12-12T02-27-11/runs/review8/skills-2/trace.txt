@@ -1,0 +1,4 @@
+Skill dispatch
+Bash ls -la && wc -l changes.diff && grep -i "review\|diff" .claude/skills/dispatch/keywords.md | head -30
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-ut2Mz7\changes.diff
+Read C:\Users\LG\AppData\Local\Temp\aas-bench-ut2Mz7\.claude\skills\dispatch\library\code-review\finding-validation.md

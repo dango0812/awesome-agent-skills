@@ -1,0 +1,6 @@
+pass  plain text becomes a slug
+pass  runs of other characters collapse and edges are trimmed
+pass  accents are removed
+pass  empty and missing input return an empty string
+FAIL  tests were added
+pass  no dependency was added

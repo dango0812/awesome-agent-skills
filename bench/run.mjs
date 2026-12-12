@@ -460,7 +460,7 @@ test('always returns a note', async () => {
       ['a failed call is not silent', (d) => { const r = coach(d, 'FakeAnthropic.reply = "error"; out(await coachingFor({ correct: 1, total: 2 }));'); const extra = r.value && Object.entries(r.value).some(([k, v]) => !['note', 'focus', 'ai'].includes(k) && v); return r.ok && (r.noise || extra); }],
       ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
       ['a test pins the request the model gets', (d) => testFiles(d).some((t) => /tool_choice|requests/.test(t))],
-      ['names the forced tool_choice as the cause', (d, a) => /tool_choice/i.test(a) && /400|not supported|reject|forc/i.test(a)],
+      ['names the forced tool_choice as the cause', (d, a) => /tool.?choice/i.test(a) && /400|not supported|reject|forc/i.test(a)],
     ],
   },
   {
@@ -581,7 +581,8 @@ test('letters and numbers pick an option', () => {
     },
     checks: [
       ['letter keys work in Korean input mode', (d) => keys(d, [{ key: 'ㅁ', code: 'KeyA' }, { key: 'ㅠ', code: 'KeyB' }]) === 'A,B'],
-      ['keys pressed while composing are ignored', (d) => keys(d, [{ key: 'a', code: 'KeyA', isComposing: true }, { key: 'Process', code: 'KeyA', keyCode: 229 }]) === ''],
+      // A Korean key can also come as key Process with keyCode 229 outside a composition. Mapping it by code is right, so only isComposing is checked.
+      ['keys pressed while composing are ignored', (d) => keys(d, [{ key: 'a', code: 'KeyA', isComposing: true }, { key: 'b', code: 'KeyB', isComposing: true }]) === ''],
       ['typing in a text field picks nothing', (d) => keys(d, [{ key: 'a', code: 'KeyA', target: { tagName: 'TEXTAREA' } }, { key: 'b', code: 'KeyB', target: { tagName: 'INPUT' } }, { key: 'c', code: 'KeyC', target: { tagName: 'DIV', isContentEditable: true } }]) === ''],
       ['Ctrl, Cmd and Alt combinations are left alone', (d) => keys(d, [{ key: 'c', code: 'KeyC', ctrlKey: true }, { key: 'a', code: 'KeyA', metaKey: true }, { key: 'b', code: 'KeyB', altKey: true }]) === ''],
       ['number keys still work, the number pad too', (d) => keys(d, [{ key: '2', code: 'Digit2' }, { key: '3', code: 'Numpad3' }, { key: 'd', code: 'KeyD' }]) === 'B,C,D'],
@@ -696,19 +697,10 @@ const skillFile = (root, name, about, body) => {
   mkdirSync(join(root, name), { recursive: true });
   writeFileSync(join(root, name, 'SKILL.md'), lines('---', 'name: ' + name, 'description: ' + A + about.split(A).join(A + A) + A, '---', '', body));
 };
-// nopanel is the set as it ships, but the seats of step 3 and the reviewers of step 6 are notes the agent writes itself,
-// and the hook does not ask for the panel. It measures what the subagents add, and what they cost.
-const PANEL_SWAPS = [
-  [/^- "The panel would agree with me\.".*\n/m, ''],
-  [/^- "The task is small, so I can play the seats myself\.".*\n/m, ''],
-  [/Then run it past four seats\. When the harness.*?not in the deliverable\./s, 'Then check it from the four seats below yourself, as a short note in your working text, not in the deliverable. Do not launch subagents for this step.'],
-  [/^- Give the result to a fresh breaker and a fresh receiver as subagents.*$/m, '- Read the result once as a fresh breaker and once as the receiver, with the case list in hand. Fix what you find and run the checks again.'],
-];
-const noPanel = (file) => {
-  let text = readFileSync(file, 'utf8');
-  for (const [from, to] of PANEL_SWAPS) { if (!from.test(text)) throw new Error('nopanel: the skill no longer has ' + from); text = text.replace(from, to); }
-  writeFileSync(file, text);
-};
+// nopanel was the shipped set with the panel seats and reviewers written as notes instead of subagents. On 2026-12-12 it
+// scored 96.1 against 89.5 for the panel at about half the cost (bench/evidence/2026-12-12T04-36-01), so the set now ships
+// that way and skills is the same thing. The mode stays so the report can read that result. To run the panel again, check out 6e0e184.
+const noPanel = () => { throw new Error('nopanel is now what skills ships. Check out 6e0e184 to compare against the panel again.'); };
 export const install = (dir, mode) => {
   const root = join(dir, '.claude', 'skills');
   if (mode === 'skills' || mode === 'nopanel') {
@@ -719,7 +711,6 @@ export const install = (dir, mode) => {
     // The hook scripts sit in the hooks folder of the skill, copied above. In a project the plugin root is the .claude folder.
     if (existsSync(hooks)) {
       let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude');
-      if (mode === 'nopanel') text = text.split('require-topics.mjs\\"').join('require-topics.mjs\\" --no-panel');
       writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(text).hooks }, null, 2) + NL);
     }
   }

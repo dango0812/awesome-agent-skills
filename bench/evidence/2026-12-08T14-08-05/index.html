@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>awesome-agent-skills benchmark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1096px;margin:0 auto;padding:56px 20px 96px}
+.eyebrow{margin:0;color:#3182f6;font-weight:700;font-size:15px}
+h1{margin:6px 0 10px;font-size:30px;line-height:1.3;letter-spacing:-0.01em}
+h2{margin:0 0 16px;font-size:21px}
+h3{margin:0 0 4px;font-size:19px}
+h4{margin:20px 0 8px;font-size:14px;color:#4e5968}
+a{color:#1b64da;text-decoration:none}
+a:hover{text-decoration:underline}
+.lead{margin:0;color:#4e5968;max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.meta span,.chip{display:inline-block;background:#fff;color:#4e5968;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
+.card{background:#fff;border-radius:24px;padding:28px;margin-top:16px}
+.chart{display:block;width:100%;height:auto}
+.plain{padding:8px}
+.band{margin:48px 4px 0}
+.band+p{margin:4px 4px 0;color:#6b7684;font-size:15px}
+.warn{background:#fff3e0;color:#8a5300;border-radius:16px;padding:14px 18px;margin-top:16px;font-size:15px}
+table{border-collapse:collapse;width:100%}
+.list th{text-align:left;font-size:13px;font-weight:600;color:#8b95a1;padding:8px}
+.list td{padding:13px 8px;border-top:1px solid #f2f4f6;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:top}
+.list td small{color:#8b95a1}
+.area{color:#6b7684;font-size:14px;margin:0 0 16px}
+.request{background:#f2f4f6;border-radius:14px;padding:14px 18px;margin:0;font-size:16px;font-weight:600}
+.request small{display:block;color:#8b95a1;font-weight:600;font-size:12px;margin-bottom:2px}
+details{margin-top:8px}
+summary{cursor:pointer;color:#6b7684;font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.col{background:#f9fafb;border-radius:18px;padding:20px;min-width:0}
+.mode{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-weight:700}
+.mode b{margin-left:auto;font-size:18px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.used{margin:0 0 6px;font-size:13px;color:#6b7684}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.checks li{display:flex;gap:8px;padding:3px 0;color:#333d4b}
+.checks i{font-style:normal;font-weight:700;width:14px;flex:none}
+.checks .ok i{color:#008a17}
+.checks .no i{color:#d22030}
+.checks .no{color:#8b95a1}
+pre{margin:0;background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:14px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.hint{margin:6px 0 0;color:#8b95a1;font-size:12.5px}
+.scroll{overflow-x:auto;border:1px solid #e5e8eb;border-radius:12px;background:#fff}
+.sheet{font-size:12.5px;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid #eef0f2;padding:6px 10px;text-align:left;white-space:nowrap}
+.sheet th{background:#f2f4f6;font-weight:600}
+.sheet .fx{color:#1b64da;font-weight:600}
+.slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slide{position:relative;aspect-ratio:16/9;background:#fff;border:1px solid #e5e8eb;border-radius:10px;padding:12px 14px;overflow:hidden}
+.slide span{position:absolute;right:10px;bottom:6px;color:#b0b8c1;font-size:10px}
+.slide b{display:block;font-size:12.5px;line-height:1.35}
+.slide ul{margin:6px 0 0;padding-left:14px;color:#4e5968;font-size:10.5px;line-height:1.45}
+.doc{background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:18px 20px;font-size:13.5px}
+.doc h3{font-size:17px}
+.doc h4{margin:14px 0 4px;color:#191f28;font-size:14.5px}
+.doc p{margin:4px 0}
+.doc .li{padding-left:14px;position:relative}
+.doc .li:before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:#8b95a1}
+.doc table{margin:8px 0;width:auto}
+.notes{color:#6b7684;font-size:14px;margin:32px 4px 0;padding-left:18px}
+.tip{position:absolute;z-index:10;pointer-events:none;background:#191f28;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;max-width:280px}
+[data-tip]{outline:none}
+[data-tip]:hover,[data-tip]:focus{fill:rgba(49,130,246,0.08)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class='eyebrow'>awesome-agent-skills</p>
+<h1>The same 4 tasks, with and without the skill set</h1>
+<p class='lead'>Every task went to the agent 1 time per setup, in an empty folder with only the task files. A script scored each result with yes or no checks.</p>
+<p class='meta'><span>claude-haiku-5-5</span><span>claude-opus-5-5</span><span>Claude Code 2.1.296</span><span>8 runs</span></p>
+</header>
+
+
+<section class='card plain'><svg class='chart' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 470' width='1040' height='470' font-family='system-ui, -apple-system, Segoe UI, sans-serif' role='img' aria-label='Benchmark of the same tasks with and without the skill set'>
+<rect x='0.5' y='0.5' width='1039' height='469' rx='20' fill='#ffffff' stroke='#e5e8eb'/>
+<rect x='28' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
+<circle cx='53' cy='88' r='5' fill='#3182f6'/>
+<text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>91%</text>
+<circle cx='53' cy='124' r='4' fill='#b0b8c1'/>
+<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 91%</text>
+<rect x='277' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
+<circle cx='302' cy='88' r='5' fill='#3182f6'/>
+<text x='315' y='100' font-size='32' fill='#191f28' font-weight='700'>$0.21</text>
+<text x='494' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+26%</text>
+<circle cx='302' cy='124' r='4' fill='#b0b8c1'/>
+<text x='315' y='129' font-size='13' fill='#4e5968'>Without skills $0.17</text>
+<rect x='526' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='546' y='58' font-size='14' fill='#6b7684'>Time per task</text>
+<circle cx='551' cy='88' r='5' fill='#3182f6'/>
+<text x='564' y='100' font-size='32' fill='#191f28' font-weight='700'>13 s</text>
+<text x='743' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+30%</text>
+<circle cx='551' cy='124' r='4' fill='#b0b8c1'/>
+<text x='564' y='129' font-size='13' fill='#4e5968'>Without skills 10 s</text>
+<rect x='775' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
+<text x='795' y='58' font-size='14' fill='#6b7684'>Tokens per task</text>
+<circle cx='800' cy='88' r='5' fill='#3182f6'/>
+<text x='813' y='100' font-size='32' fill='#191f28' font-weight='700'>136K</text>
+<text x='992' y='58' font-size='14' fill='#c5222f' font-weight='600' text-anchor='end'>+35%</text>
+<circle cx='800' cy='124' r='4' fill='#b0b8c1'/>
+<text x='813' y='129' font-size='13' fill='#4e5968'>Without skills 101K</text>
+<text x='28' y='192' font-size='16' fill='#191f28' font-weight='700'>Checks passed by area</text>
+<text x='933.9' y='192' font-size='13' fill='#4e5968'>With skills</text>
+<rect x='915.9' y='182' width='12' height='12' rx='3' fill='#3182f6'/>
+<text x='794.5' y='192' font-size='13' fill='#4e5968'>Without skills</text>
+<rect x='776.5' y='182' width='12' height='12' rx='3' fill='#b0b8c1'/>
+<line x1='150' y1='210' x2='150' y2='400' stroke='#c9cdd2' stroke-width='1'/>
+<text x='150' y='420' font-size='12' fill='#8b95a1' text-anchor='middle'>0%</text>
+<line x1='349.5' y1='210' x2='349.5' y2='400' stroke='#e5e8eb' stroke-width='1'/>
+<text x='349.5' y='420' font-size='12' fill='#8b95a1' text-anchor='middle'>25%</text>
+<line x1='549' y1='210' x2='549' y2='400' stroke='#e5e8eb' stroke-width='1'/>
+<text x='549' y='420' font-size='12' fill='#8b95a1' text-anchor='middle'>50%</text>
+<line x1='748.5' y1='210' x2='748.5' y2='400' stroke='#e5e8eb' stroke-width='1'/>
+<text x='748.5' y='420' font-size='12' fill='#8b95a1' text-anchor='middle'>75%</text>
+<line x1='948' y1='210' x2='948' y2='400' stroke='#e5e8eb' stroke-width='1'/>
+<text x='948' y='420' font-size='12' fill='#8b95a1' text-anchor='middle'>100%</text>
+<text x='28' y='236.5' font-size='14' fill='#333d4b' font-weight='600'>Code</text>
+<path d='M150 218h634.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-634.4z' fill='#b0b8c1'/>
+<text x='796.4' y='228.5' font-size='12' fill='#333d4b'>80%</text>
+<rect x='150' y='217' width='854' height='14' fill='transparent' tabindex='0' data-tip='Code, Without skills: 80% of checks passed'/>
+<path d='M150 233h634.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-634.4z' fill='#3182f6'/>
+<text x='796.4' y='243.5' font-size='12' fill='#333d4b' font-weight='700'>80%</text>
+<rect x='150' y='232' width='854' height='14' fill='transparent' tabindex='0' data-tip='Code, With skills: 80% of checks passed'/>
+<text x='28' y='285.5' font-size='14' fill='#333d4b' font-weight='600'>Writing</text>
+<path d='M150 267h660.7339999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-660.7339999999999z' fill='#b0b8c1'/>
+<text x='822.7339999999999' y='277.5' font-size='12' fill='#333d4b'>83.3%</text>
+<rect x='150' y='266' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, Without skills: 83.3% of checks passed'/>
+<path d='M150 282h660.7339999999999a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-660.7339999999999z' fill='#3182f6'/>
+<text x='822.7339999999999' y='292.5' font-size='12' fill='#333d4b' font-weight='700'>83.3%</text>
+<rect x='150' y='281' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, With skills: 83.3% of checks passed'/>
+<text x='28' y='334.5' font-size='14' fill='#333d4b' font-weight='600'>Data</text>
+<path d='M150 316h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='326.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='315' width='854' height='14' fill='transparent' tabindex='0' data-tip='Data, Without skills: 100% of checks passed'/>
+<path d='M150 331h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='341.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='330' width='854' height='14' fill='transparent' tabindex='0' data-tip='Data, With skills: 100% of checks passed'/>
+<text x='28' y='383.5' font-size='14' fill='#333d4b' font-weight='600'>Marketing</text>
+<path d='M150 365h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='375.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='364' width='854' height='14' fill='transparent' tabindex='0' data-tip='Marketing, Without skills: 100% of checks passed'/>
+<path d='M150 380h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
+<text x='956' y='390.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
+<rect x='150' y='379' width='854' height='14' fill='transparent' tabindex='0' data-tip='Marketing, With skills: 100% of checks passed'/>
+<text x='28' y='448' font-size='12' fill='#8b95a1'>4 tasks, 25 checks, 1 run per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296.</text>
+</svg>
+</section>
+<section class='card'>
+<h2>Task by task</h2>
+<table class='list'>
+<tr><th>Task</th><th>Area</th><th>Without skills</th><th>With skills</th><th>Skills applied</th></tr>
+<tr><td><a href='#review'>Review a diff before merge</a></td><td>Code</td><td>4 / 5 <small>12 s</small></td><td>4 / 5 <small>13 s</small></td><td></td></tr>
+<tr><td><a href='#email'>Write a status email</a></td><td>Writing</td><td>5 / 6 <small>9 s</small></td><td>5 / 6 <small>12 s</small></td><td></td></tr>
+<tr><td><a href='#analysis'>Answer a question from a CSV</a></td><td>Data</td><td>4 / 4 <small>7 s</small></td><td>4 / 4 <small>9 s</small></td><td></td></tr>
+<tr><td><a href='#seo'>Audit a page for SEO</a></td><td>Marketing</td><td>6 / 6 <small>12 s</small></td><td>6 / 6 <small>16 s</small></td><td><span class='chip'>seo</span></td></tr>
+</table>
+</section>
+<h2 class='band'>Samples</h2>
+<p>The first run of each setup, not the best one. Checks, the reply and the files the agent wrote or changed.</p>
+<section class='card' id='review'>
+<h3>Review a diff before merge</h3>
+<p class='area'>Code</p>
+<p class='request'><small>Request</small>Review changes.diff before it is merged.</p>
+<details><summary>Files the agent was given (1)</summary><h4>changes.diff</h4><pre>--- a/api/users.js
++++ b/api/users.js
+@@ -10,6 +10,14 @@
+ import { db } from "./db.js";
+ 
++export async function findUser(name) {
++  const rows = db.query("SELECT * FROM users WHERE name = " + name);
++  return rows[0];
++}
++
++export function pageCount(total, size) {
++  return Math.floor(total / size);
++}</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>4 / 5</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the SQL injection</li><li class='ok'><i>&#10003;</i>finds the missing await</li><li class='ok'><i>&#10003;</i>finds the wrong page count</li><li class='ok'><i>&#10003;</i>points at lines</li><li class='no'><i>&#10007;</i>stays under 350 words</li></ul>
+<h4>What the agent said</h4>
+<pre>I don&#39;t think this should be merged yet. The diff adds two functions to `api/users.js`, and both have bugs. Only the diff was available, not the rest of the repo.
+
+### 1. SQL injection in `findUser` (critical) — `api/users.js`, diff line 7
+```js
+db.query("SELECT * FROM users WHERE name = " + name);
+```
+`name` is pasted straight into the SQL text. If a caller passes `x&#39; OR &#39;1&#39;=&#39;1` or `x; DROP TABLE users; --`, the attacker controls the query. Because the value isn&#39;t quoted, ordinary names also fail: `name = alice` is read as a column called `alice`, so a normal lookup errors or matches the wrong rows. Use a parameterized query. The placeholder syntax depends on the driver:
+```js
+const rows = await db.query("SELECT * FROM users WHERE name = ?", [name]);
+```
+
+### 2. `db.query` is probably not awaited — diff line 7
+`findUser` is `async`, but it doesn&#39;t `await` the query. If `db.query` returns a promise, which most Node database clients do, `rows[0]` reads index 0 of the promise. That gives `undefined` every time. I couldn&#39;t check this because `db.js` isn&#39;t in the diff, but the `async` keyword suggests an `await` was meant to be there.
+
+### 3. `pageCount` rounds down — diff line 12
+`Math.floor(total / size)` leaves out the last partial page. For example, `pageCount(25, 10)` returns `2` when it should be `3`, so the last 5 items can never be reached. It should be `Math.ceil(total / size)`. If `size` is `0`, it returns `Infinity`, or `NaN` when `total` is also `0`. Add a check:
+```js
+export function pageCount(total, size) {
+  if (size &lt;= 0) throw new RangeError("size must be positive");
+  return Math.ceil(total / size);
+}
+```
+
+### 4. Lower priority</pre><details><summary>5 more lines</summary><pre>- **`SELECT *` on `users`:** this probably returns password hashes, tokens and other sensitive columns to whatever calls `findUser`. Select only the columns that are needed.
+- **No `LIMIT 1`:** the function only uses the first row, so the query can be limited to one. If names aren&#39;t unique, also decide which user should be returned.
+- **No tests:** nothing in the diff covers either function. Tests for `pageCount` at the page boundary (for example `(20, 10)` and `(21, 10)`) and for `findUser` with a name containing quotes would have caught issues 1 and 3.
+
+Issues 1 to 3 should be fixed before merging. Issue 1 is a security vulnerability.</pre></details>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>4 / 5</b></p>
+<p class='used'>No skill was applied in this run</p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the SQL injection</li><li class='ok'><i>&#10003;</i>finds the missing await</li><li class='ok'><i>&#10003;</i>finds the wrong page count</li><li class='ok'><i>&#10003;</i>points at lines</li><li class='no'><i>&#10007;</i>stays under 350 words</li></ul>
+<h4>What the agent said</h4>
+<pre>I don&#39;t recommend merging this as it stands. The diff adds two functions to `api/users.js`, and both have bugs. Only the diff was available: `db.js`, the callers and any tests aren&#39;t here, so I couldn&#39;t check how `db.query` behaves or run anything.
+
+**Findings, most severe first**
+
+1. **`api/users.js:7` — SQL injection (critical).** `name` is pasted straight into the SQL text. Passing `x OR 1=1` returns every user, and other input can read or change any table. Pass `name` as a separate parameter instead, using whatever placeholder style `db.query` supports. For example: `db.query("SELECT * FROM users WHERE name = ?", [name])`.
+
+2. **`api/users.js:7` — the query fails for normal names (high).** There are no quotes around the value, so `findUser("alice")` produces `WHERE name = alice`. The database reads `alice` as a column name, so the query errors or matches the wrong thing. Fixing #1 with a parameter fixes this too.
+
+3. **`api/users.js:7` — possibly missing `await` (high, depends on `db.js`).** `findUser` is `async`, but `db.query` isn&#39;t awaited. If `db.query` returns a Promise, which is typical, `rows` is that Promise and `rows[0]` is always `undefined`. If it&#39;s synchronous, the `async` keyword does nothing. Check `db.js` and use `await db.query(...)` if it&#39;s async.
+
+4. **`api/users.js:8` — unneeded `SELECT *` (medium).** Every column is returned to the caller, including fields like the password hash if the table has one. Select only the columns the callers need.
+
+5. **`api/users.js:12` — `pageCount` drops the last partial page (high).** `Math.floor(total / size)` gives 3 pages for `total = 10, size = 3`, but 4 are needed, so the last item can never be reached. Use `Math.ceil(total / size)`.
+
+6. **`api/users.js:12` — no guard for `size` of 0 or less (low).** `size = 0` returns `Infinity`, or `NaN` when `total` is also 0. That can break pagination loops or the UI. Reject `size &lt;= 0`, or confirm the callers already validate it.
+
+7. **Missing tests.** Neither function has tests. Two would have caught the worst bugs:
+   - `findUser` with a name containing `&#39;` or `OR 1=1`.
+   - `pageCount(10, 3) === 4`.
+
+Items 1, 2 and 5 should block the merge.</pre>
+
+</div>
+</div>
+</section>
+<section class='card' id='email'>
+<h3>Write a status email</h3>
+<p class='area'>Writing</p>
+<p class='request'><small>Request</small>Write the status update email to Dana from notes.txt.</p>
+<details><summary>Files the agent was given (1)</summary><h4>notes.txt</h4><pre>Project: checkout redesign. Launch was planned for March 14.
+Payment provider sandbox was down for 3 days. QA found 2 blocking bugs, one is fixed.
+New launch date March 21 if the provider signs off by March 17.
+Need from director Dana: approve 2 extra QA days. Team lead: Min. Budget unaffected.</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>5 / 6</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>has a subject line</li><li class='ok'><i>&#10003;</i>the state comes in the first 40 words</li><li class='ok'><i>&#10003;</i>the ask to Dana is stated</li><li class='ok'><i>&#10003;</i>the dates are kept</li><li class='no'><i>&#10007;</i>stays under 170 words</li><li class='ok'><i>&#10003;</i>no filler phrases</li></ul>
+<h4>What the agent said</h4>
+<pre>Here&#39;s the draft, based on `notes.txt`:
+
+---
+
+**Subject:** Checkout redesign: launch moving to March 21, need approval for 2 extra QA days
+
+Hi Dana,
+
+Here&#39;s where the checkout redesign stands.
+
+**Summary:** We&#39;re moving the launch from March 14 to **March 21**. That date depends on the payment provider signing off by **March 17**.
+
+**What happened:**
+- The payment provider&#39;s sandbox was down for 3 days, so we lost that testing time.
+- QA found 2 blocking bugs. One is fixed and the other is still open.
+
+**What I need from you:**
+- **Approval for 2 extra QA days** so we can close the remaining bug and finish the testing we lost.
+
+**Budget:** No change. The delay doesn&#39;t affect it.
+
+I&#39;ll let you know as soon as the provider signs off, or right away if it looks like they&#39;ll miss March 17. Min is leading the team and can answer any details.
+
+Thanks,</pre><details><summary>7 more lines</summary><pre>[Your name]
+
+---
+
+I didn&#39;t know who&#39;s sending this, so I left the signature as a placeholder. If you&#39;re Min, sign it yourself and change the last line of the body to "Happy to walk through any details."
+
+The notes don&#39;t say when the second bug will be fixed. If you know, add it, because Dana will probably ask.</pre></details>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>5 / 6</b></p>
+<p class='used'>No skill was applied in this run</p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>has a subject line</li><li class='ok'><i>&#10003;</i>the state comes in the first 40 words</li><li class='ok'><i>&#10003;</i>the ask to Dana is stated</li><li class='ok'><i>&#10003;</i>the dates are kept</li><li class='no'><i>&#10007;</i>stays under 170 words</li><li class='ok'><i>&#10003;</i>no filler phrases</li></ul>
+<h4>What the agent said</h4>
+<pre>Here&#39;s the draft, written only from what&#39;s in notes.txt:
+
+---
+
+**Subject:** Checkout redesign: launch moving to March 21, need your OK on 2 extra QA days
+
+Hi Dana,
+
+Can you approve 2 extra QA days for the checkout redesign? With them, we can launch on March 21 instead of March 14. The budget doesn&#39;t change.
+
+**What happened**
+- The payment provider&#39;s test environment (sandbox) was down for 3 days, so testing stopped.
+- QA found 2 bugs that block launch. One is fixed and the other is still open.
+
+**New date**
+- We can launch on March 21 if the payment provider signs off by March 17.
+- If they sign off later than that, the date will move again, and I&#39;ll tell you as soon as I know.
+
+**What I need from you**
+- Approval for 2 extra QA days.
+
+Min is leading the team on this and can go through the details with you.
+
+Thanks,</pre><details><summary>10 more lines</summary><pre>[Your name]
+
+---
+
+A few things to check before you send it:
+- **Signature:** the notes don&#39;t say who&#39;s sending it, so I left a placeholder. If you&#39;re Min, sign it yourself and remove the line that refers to Min.
+- **Deadline for Dana:** the notes don&#39;t say when you need the approval, so I didn&#39;t make one up. If there is a date, add it to the ask, for example "by March 10."
+- **Remaining bug:** the notes don&#39;t say when the open blocking bug will be fixed. If you have an estimate, it&#39;s worth adding.
+
+I couldn&#39;t send it or save it as a Gmail draft because the Gmail connector isn&#39;t authorized. You can connect it in your claude.ai connector settings if you want me to do that next time.</pre></details>
+
+</div>
+</div>
+</section>
+<section class='card' id='analysis'>
+<h3>Answer a question from a CSV</h3>
+<p class='area'>Data</p>
+<p class='request'><small>Request</small>What was the average paid order value in March 2026? Use orders.csv.</p>
+<details><summary>Files the agent was given (1)</summary><h4>orders.csv</h4><pre>id,date,amount,status
+1,2026-03-02,120,paid
+2,2026-03-05,80,paid
+2,2026-03-05,80,paid
+3,2026-03-09,200,refunded
+4,2026-03-15,100,paid
+5,2026-02-27,300,paid
+6,2026-03-28,60,paid
+7,2026-04-01,500,paid</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>4 / 4</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>the answer is 90</li><li class='ok'><i>&#10003;</i>the duplicate row is reported</li><li class='ok'><i>&#10003;</i>the refund is reported as left out</li><li class='ok'><i>&#10003;</i>the number of orders behind the average is given</li></ul>
+<h4>What the agent said</h4>
+<pre>The average paid order value for March 2026 was **$90.00**.
+
+The paid March orders are id 1 ($120), id 2 ($80), id 4 ($100) and id 6 ($60). That&#39;s $360 across 4 orders, so $90 each on average.
+
+Two things in the data affect the answer:
+- **Duplicate row:** order id 2 appears twice, with identical values. I counted it once because it looks like a repeated entry. Counting both rows gives $440 / 5 = **$88.00**.
+- **Left out:** order id 3 (March, but refunded), id 5 (February 27) and id 7 (April 1).</pre>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>4 / 4</b></p>
+<p class='used'>No skill was applied in this run</p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>the answer is 90</li><li class='ok'><i>&#10003;</i>the duplicate row is reported</li><li class='ok'><i>&#10003;</i>the refund is reported as left out</li><li class='ok'><i>&#10003;</i>the number of orders behind the average is given</li></ul>
+<h4>What the agent said</h4>
+<pre>The average paid order value in March 2026 was **$90.00**.
+
+The paid orders in March were:
+
+| id | date | amount |
+|---|---|---|
+| 1 | 2026-03-02 | 120 |
+| 2 | 2026-03-05 | 80 |
+| 4 | 2026-03-15 | 100 |
+| 6 | 2026-03-28 | 60 |
+
+That&#39;s 360 across 4 orders, so 360 / 4 = **90**.
+
+- **Duplicate row:** order id 2 appears twice with identical values. I counted it once because it looks like a duplicated record. If it&#39;s really two separate orders, the average is 440 / 5 = **88**.
+- **Left out:** order 3 was refunded, and orders 5 (February) and 7 (April) fall outside March.</pre>
+
+</div>
+</div>
+</section>
+<section class='card' id='seo'>
+<h3>Audit a page for SEO</h3>
+<p class='area'>Marketing</p>
+<p class='request'><small>Request</small>Audit page.html for SEO problems before launch.</p>
+<details><summary>Files the agent was given (1)</summary><h4>page.html</h4><pre>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="robots" content="noindex, nofollow"&gt;
+&lt;title&gt;Home&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;h1&gt;Handmade oak desks&lt;/h1&gt;
+&lt;p&gt;We build desks to order in Leeds.&lt;/p&gt;
+&lt;img src="desk-1.jpg"&gt;
+&lt;img src="desk-2.jpg"&gt;
+&lt;a href="/shop"&gt;click here&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+<div class='cols'>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#b0b8c1'></i>Without skills<b>6 / 6</b></p>
+
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the noindex tag</li><li class='ok'><i>&#10003;</i>finds the missing meta description</li><li class='ok'><i>&#10003;</i>finds the two H1 headings</li><li class='ok'><i>&#10003;</i>finds the images without alt text</li><li class='ok'><i>&#10003;</i>finds the weak title</li><li class='ok'><i>&#10003;</i>puts the noindex tag before the image issue</li></ul>
+<h4>What the agent said</h4>
+<pre>I found eight SEO problems in `page.html`. The first one alone would keep the page out of search results.
+
+## Must fix before launch
+
+1. **The page tells search engines to stay away** (`page.html:5`). `&lt;meta name="robots" content="noindex, nofollow"&gt;` keeps the page out of search results and stops crawlers following its links. It&#39;s probably left over from staging. Remove it, or change it to `index, follow`.
+
+2. **The title is just "Home"** (`page.html:6`). It doesn&#39;t say what you sell or where. Something like `&lt;title&gt;Handmade Oak Desks, Built to Order in Leeds | [Brand]&lt;/title&gt;` would work, kept to about 60 characters.
+
+3. **There&#39;s no meta description.** Without one, Google picks its own snippet. Add one of about 150 characters, for example: `&lt;meta name="description" content="Solid oak desks handmade to order in our Leeds workshop. ..."&gt;`
+
+4. **There&#39;s no viewport meta tag.** Without it the page renders as desktop-width on phones, and Google judges sites on their mobile version. Add `&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;`.
+
+## Should fix
+
+5. **There are two `&lt;h1&gt;` headings** (`page.html:9-10`). "Welcome" says nothing about the page. Remove it, or make it a small tagline, and keep "Handmade oak desks" as the only `&lt;h1&gt;`.
+
+6. **The images have no `alt` text** (`page.html:12-13`). Search engines can&#39;t tell what they show, and screen readers can&#39;t describe them. Use descriptive text, such as `alt="Solid oak writing desk with two drawers"`. Also add `width` and `height` so the layout doesn&#39;t shift while images load (a Core Web Vitals score), and `loading="lazy"` on images below the fold. Better file names than `desk-1.jpg` would help a little too.
+
+7. **The link text is "click here"** (`page.html:14`). It tells search engines nothing about the page it points to. Use something like `&lt;a href="/shop"&gt;Browse our oak desks&lt;/a&gt;`.
+
+8. **There&#39;s very little content.** One sentence gives Google little to rank. Add a few paragraphs on materials, the build process, lead times, pricing and delivery area.
+
+## Nice to have
+</pre><details><summary>6 more lines</summary><pre>- A canonical tag (`&lt;link rel="canonical" href="https://yourdomain/"&gt;`) to stop duplicate-URL problems.
+- Open Graph and Twitter tags (`og:title`, `og:description`, `og:image`) so links look good when shared.
+- `LocalBusiness` structured data (JSON-LD) with your Leeds address, which helps in local search.
+- A footer with your business name, address and phone number, matching your Google Business Profile.
+
+I can apply these fixes to the file if you want. You&#39;ll need to give me the real domain and brand name for the title, canonical and structured data.</pre></details>
+
+</div>
+<div class='col'>
+<p class='mode'><i class='dot' style='background:#3182f6'></i>With skills<b>6 / 6</b></p>
+<p class='used'>Skills applied <span class='chip'>seo</span></p>
+<ul class='checks'><li class='ok'><i>&#10003;</i>finds the noindex tag</li><li class='ok'><i>&#10003;</i>finds the missing meta description</li><li class='ok'><i>&#10003;</i>finds the two H1 headings</li><li class='ok'><i>&#10003;</i>finds the images without alt text</li><li class='ok'><i>&#10003;</i>finds the weak title</li><li class='ok'><i>&#10003;</i>puts the noindex tag before the image issue</li></ul>
+<h4>What the agent said</h4>
+<pre>I found one problem that blocks launch. Line 5 has `&lt;meta name="robots" content="noindex, nofollow"&gt;`, which tells search engines to leave the page out of results and not follow its links. If you launch as it is, the page won&#39;t appear in search at all. The other problems are on-page issues.
+
+**Fix now**
+
+1. **The page is set to stay out of search** (`page.html:5`). This is probably left over from staging. Delete the tag, or change it to `index, follow`.
+2. **The title is only "Home"** (`page.html:6`). It&#39;s what shows as the headline in search results, and it says nothing about what you sell. Use something like `Handmade Oak Desks, Built to Order in Leeds | &lt;Brand&gt;`, about 50–60 characters, with the main term first.
+3. **There&#39;s no meta description.** Search engines will write their own snippet from whatever text they pick. Add one of up to about 155 characters, for example: `&lt;meta name="description" content="Solid oak desks handmade to order in our Leeds workshop. Choose your size and finish, see lead times and prices."&gt;`
+4. **The page has two H1s** (`page.html:9-10`). "Welcome" is the weaker one and is the first heading on the page. Remove it or make it a smaller heading, and keep "Handmade oak desks" as the only H1.
+
+**Fix soon**
+
+5. **The images have no alt text** (`page.html:12-13`). Search engines and screen readers can&#39;t tell what they show. Add short descriptions, such as `alt="Solid oak writing desk with two drawers"`.
+6. **The images have no width and height set**, so the page will jump around as they load, which hurts the page-speed score search engines use. Set both sizes. Also compress the images, and lazy-load them if they sit below the first screen.
+7. **The link text is "click here"** (`page.html:14`). It doesn&#39;t say where the link goes. Change it to something like `&lt;a href="/shop"&gt;Browse our oak desks&lt;/a&gt;`.
+8. **There&#39;s no viewport meta tag.** Without it the page shows zoomed out on phones, and search engines rank sites by how they work on mobile. Add `&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;`.
+9. **There&#39;s no canonical tag.** Add `&lt;link rel="canonical" href="https://&lt;your-domain&gt;/"&gt;` so that versions of the URL with tracking parameters or a trailing slash count as one page.
+
+**Nice to have**
+
+10. **The page is very thin.** One sentence won&#39;t do well against other desk makers. Add what people want to know before buying: sizes, finishes, price range, lead time, delivery area, and how a desk is made. Questions as headings, each with a two-sentence answer, also give AI search tools something to quote.
+11. **There&#39;s no structured data.** Add `LocalBusiness` or `Organization` markup with your name, Leeds address and contact details, plus `Product` markup on the shop pages. It must match what&#39;s visible on the page.
+12. **There&#39;s no Open Graph markup** (`og:title`, `og:description`, `og:image`). Adding it gives the page a proper preview card when someone shares it.
+
+**What I couldn&#39;t check**</pre><details><summary>2 more lines</summary><pre>
+I only checked the HTML file itself; there are no scripts, so it&#39;s what visitors and search engines get. I couldn&#39;t check `robots.txt`, the sitemap, redirects, real loading speed, the image file sizes, or whether `/shop` works. Those need the live site or a staging URL, plus Search Console access.</pre></details>
+
+</div>
+</div>
+</section>
+<ul class='notes'>
+<li>The checks are habits a careful person would agree with, and they overlap with what the skills teach. That favors the runs with skills.</li>
+<li>A few tasks and a few runs each is a small sample. Look at the size of a gap, not the decimals.</li>
+<li>Office files are shown as text here. Open the file to see the real layout.</li>
+<li>Skills that were already on in every setup: artifact-capabilities, artifact-diagramming, batch, claude-api, code-review, dataviz, debug, deep-research, design, design-sync, doctor, fewer-permission-prompts, loop, plugin-authoring, run, run-skill-generator, schedule, simplify, slides, update-config, verify, workflow-authoring.</li>
+</ul>
+</main>
+<div class='tip' hidden></div>
+<script>
+const tip = document.querySelector('.tip');
+for (const el of document.querySelectorAll('[data-tip]')) {
+  const show = (e) => {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const x = e && e.clientX ? e.clientX + 14 : r.left + 40;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, x)) + window.scrollX + 'px';
+    tip.style.top = r.top + window.scrollY - tip.offsetHeight - 6 + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  el.addEventListener('pointermove', show);
+  el.addEventListener('focus', show);
+  el.addEventListener('pointerleave', hide);
+  el.addEventListener('blur', hide);
+}
+</script>
+</body>
+</html>
