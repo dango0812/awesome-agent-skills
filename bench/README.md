@@ -7,7 +7,7 @@ node bench/run.mjs
 node bench/report.mjs
 ```
 
-The first command needs the `claude` CLI, signed in. The second writes `examples/index.html`, `examples/benchmark.svg` and the files each run produced.
+The first command needs the `claude` CLI, signed in. Set `AAS_SKILL_DIR` to a copy of `plugin/skills/dispatch` to keep a long run on one version of the skill while you edit it. The second writes `examples/index.html`, `examples/benchmark.svg` and the files each run produced.
 
 | Option of `run.mjs` | Default | What it does |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ The first command needs the `claude` CLI, signed in. The second writes `examples
 | --- | --- |
 | `base` | nothing from this repository |
 | `skills` | the set as it ships, one entry skill that runs first, with the hook a plugin install adds |
+| `nopanel` | the same, but the panel seats and reviewers are notes the agent writes itself, and the hook runs with `--no-panel`. It shows what the subagents add and what they cost |
 | `flat` | every card as its own skill |
 | `roles` | one skill per role, with the core rules of its cards inside |
 | `superpowers` | the Markdown skills of [obra/superpowers](https://github.com/obra/superpowers), with a hook that loads its entry skill at session start the way its own hook does. Its helper scripts are not copied. Needs `SUPERPOWERS_DIR` set to a local clone |
@@ -34,6 +35,7 @@ The first command needs the `claude` CLI, signed in. The second writes `examples
 | Area | Tasks | Checks |
 | --- | --- | --- |
 | Code | bug fix, small feature, a function built from a spec, review of a diff, review of a diff with eight planted defects, a cache bug whose cause also hides in a second place | 43 |
+| App defects | an AI note that never shows because the model refuses a forced tool choice, a save queue that one refused answer blocks for good, answer keys that ignore Korean input and fire while typing, cards whose theme tokens are missing | 30 |
 | Documents | Excel, slides, Word | 19 |
 | Writing | status email | 7 |
 | Data | a question about a CSV with a trap in it | 4 |
@@ -56,5 +58,5 @@ Each check is a yes or no that a script decides. Some look at the shape of the r
 ## Read the numbers with care
 
 - The checks are habits a careful person would agree with, but they overlap with what the cards teach. That favors the runs with skills.
-- Nine tasks and a few runs each is a small sample. Look at the size of the gap, not the decimals.
+- A few runs per task is a small sample. Look at the size of the gap, not the decimals.
 - One model and one CLI version per result file. Both are recorded in it.

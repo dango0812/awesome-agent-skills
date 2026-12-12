@@ -48,6 +48,7 @@ const finds = [
   ['드롭다운 메뉴를 popover로 만들어줘', 'ui-quality/popover-dialog-and-invokers.md'],
   ['브라우저에서 TTS 모델 돌려서 음성 재생', 'ui-quality/in-browser-ml-and-audio.md'],
   ['Position a tooltip next to its button with CSS anchor positioning', 'ui-quality/modern-css-platform.md'],
+  ['PR 리뷰해줘 보안 위주로', 'code-review/security-review.md'],
 ];
 
 for (const [prompt, file] of finds) {
@@ -215,4 +216,10 @@ test('a very long pasted prompt is ranked quickly', () => {
   const start = Date.now();
   rank('엑셀 피벗 테이블 '.repeat(100000), index);
   assert.ok(Date.now() - start < 3000, 'took ' + (Date.now() - start) + ' ms');
+});
+
+test('with --no-panel the gate does not ask for the panel', () => {
+  const t = transcript(request('fix the bug'), topic, result('topic'));
+  assert.match(decide(pre, t).hookSpecificOutput.permissionDecisionReason, /: panel]/);
+  assert.equal(decide(pre, t, { panel: false }), null);
 });

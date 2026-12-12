@@ -80,7 +80,8 @@ const STOP = `[${MARK}: end] You are about to finish, and no topic file has been
 // At the end of a request the reader may see only the last reply, so the agent must write the whole answer again.
 const AGAIN = ' Your next reply replaces the one before it and may be the only one read, so write the whole answer again in full, with every finding and detail it had, changed by what the topic files add. Do not write only what changed.';
 
-export const decide = (input, transcript) => {
+// With --no-panel the hook does not ask for the panel, for setups that keep subagents for risky work only.
+export const decide = (input, transcript, { panel = true } = {}) => {
   const event = input.hook_event_name;
   // Inside a subagent the input carries agent_id, but transcript_path is still the main transcript, which holds none of the
   // subagent's own reads. The brief that launched it already holds the plan, so the gates are for the main agent only.
@@ -99,7 +100,7 @@ export const decide = (input, transcript) => {
     const deny = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
     if (!has(s, k.cards) && !s.gated.has(k.kind)) return deny(why(k, file));
     // One helper agent, such as a page fetch, is not the panel. The seats are launched together in one reply.
-    if (s.agents < 2 && !s.gated.has('panel')) return deny(PANEL);
+    if (panel && s.agents < 2 && !s.gated.has('panel')) return deny(PANEL);
     return null;
   }
   return null;
@@ -115,7 +116,7 @@ if (process.argv[1] && isMain()) {
   process.stdin.on('end', () => {
     try {
       const input = JSON.parse(raw);
-      const out = decide(input, readFileSync(input.transcript_path, 'utf8'));
+      const out = decide(input, readFileSync(input.transcript_path, 'utf8'), { panel: !process.argv.includes('--no-panel') });
       if (out) process.stdout.write(JSON.stringify(out) + '\n');
     } catch { /* let the action through */ }
   });
