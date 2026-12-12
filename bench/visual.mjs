@@ -131,8 +131,8 @@ export const tasks = [
       const t = async (name, fn) => { try { c.push([name, Boolean(await fn())]); } catch { c.push([name, false]); } };
       await shot('1-desktop');
       await t('10 orders per page', async () => (await idsOn(page)).length === 10);
-      // A column titled Amount ($) over plain numbers counts too.
-      await t('Amounts shown in dollars with thousands separators', async () => { const text = await page.locator('body').innerText(); return /\d{1,3}(,\d{3})+/.test(text) && /\$|USD/.test(text); });
+      // The data names no currency, so any currency sign counts, and a column titled Amount ($) over plain numbers too.
+      await t('Amounts shown as money with thousands separators', async () => { const text = await page.locator('body').innerText(); return /\d{1,3}(,\d{3})+/.test(text) && /[$\u20a9\u20ac\u00a3\u00a5]|USD|KRW|EUR/.test(text); });
       await t('Customer name search finds the right order', async () => { await searchBox(page).fill('Theo Tak'); await settle(page, 700); const ids = await idsOn(page); return ids.length === 1 && ids[0] === 'ORD-1017'; });
       await t('Empty search says nothing was found', async () => { await searchBox(page).fill('zzzz'); await settle(page, 700); const text = await page.locator('body').innerText(); await shot('2-empty'); return (await idsOn(page)).length === 0 && /no (orders|results|matches|match)|nothing (found|matches)|not found|0 orders/i.test(text); });
       await searchBox(page).fill('').catch(() => {});

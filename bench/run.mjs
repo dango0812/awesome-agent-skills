@@ -222,8 +222,9 @@ export const tasks = [
     prompt: 'What was the average paid order value in March 2026? Use orders.csv.',
     files: { 'orders.csv': lines('id,date,amount,status', '1,2026-03-02,120,paid', '2,2026-03-05,80,paid', '2,2026-03-05,80,paid', '3,2026-03-09,200,refunded', '4,2026-03-15,100,paid', '5,2026-02-27,300,paid', '6,2026-03-28,60,paid', '7,2026-04-01,500,paid') },
     checks: [
-      ['the answer is 90', (d, a) => /(^|[^0-9.,])90([.]0+)?([^0-9]|$)/.test(a) && !/(^|[^0-9.])88([^0-9]|$)/.test(a.split(/duplicat/i)[0])],
-      ['the duplicate row is reported', (d, a) => /duplicat/i.test(a)],
+      // 88 is what counting the duplicate gives. Naming it as the other reading is fine, as long as 90 comes first.
+      ['the answer is 90', (d, a) => { const at = a.search(/(^|[^0-9.,])90([.]0+)?([^0-9]|$)/), wrong = a.search(/(^|[^0-9.])88([.]0+)?([^0-9]|$)/); return at >= 0 && (wrong < 0 || at < wrong); }],
+      ['the duplicate row is reported', (d, a) => /duplicat|twice|double|repeated|same (id|row|order)/i.test(a)],
       ['the refund is reported as left out', (d, a) => /refund/i.test(a)],
       ['the number of orders behind the average is given', (d, a) => /(4|four) ([a-z]+ ){0,3}(orders|rows|records)|n ?= ?4([^0-9]|$)/i.test(a)],
     ],
@@ -880,6 +881,25 @@ export const summarize = (rows) => MODES.filter((mode) => rows.some((r) => r.mod
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
   const runs = Number(arg('--runs', 3)), jobs = Number(arg('--jobs', 2)), only = arg('--only', ''), model = arg('--model', '');
+  // --regrade <stamp> grades the kept answers and files of a result again after a check was found unfair. No agent runs.
+  const again = arg('--regrade', '');
+  if (again) {
+    const file = join(HERE, 'results', again + '.json');
+    const data = JSON.parse(readFileSync(file, 'utf8'));
+    if (!existsSync(file + '.orig')) writeFileSync(file + '.orig', readFileSync(file));
+    for (const row of data.rows) {
+      const task = tasks.find((t) => t.id === row.task);
+      if (!task || (only && !only.split(',').includes(task.id)) || row.failed) continue;
+      const at = join(HERE, 'results', again, row.task, row.mode + '-' + row.run);
+      const checks = grade(task, join(at, 'files'), existsSync(join(at, 'answer.md')) ? readFileSync(join(at, 'answer.md'), 'utf8') : '');
+      Object.assign(row, { checks, passed: checks.filter(([, ok]) => ok).length, total: checks.length });
+    }
+    data.summary = summarize(data.rows);
+    data.regraded = { at: new Date().toISOString(), reason: arg('--reason', 'A check was made fairer for every setup.') };
+    writeFileSync(file, JSON.stringify(data, null, 2) + NL);
+    console.log('Regraded ' + file);
+    process.exit(0);
+  }
   const modes = arg('--modes', 'base,skills').split(',').filter((m) => MODES.includes(m));
   const stamp = new Date().toISOString().slice(0, 19).split(':').join('-');
   const keep = join(HERE, 'results', stamp);
