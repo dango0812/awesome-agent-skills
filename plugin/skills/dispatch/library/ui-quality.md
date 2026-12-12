@@ -64,6 +64,12 @@ The folder `ui-quality/` holds the full working detail, listed with keywords in 
 - `ui-quality/accessibility-by-framework.md`. When fixing accessibility in a framework.
 - `ui-quality/frontend-engineering.md`. When shaping a front-end app.
 - `ui-quality/react-patterns-and-composition.md`. When a component API grows messy.
+- `ui-quality/frontend-naming-and-types.md`. When naming components, props, hooks or files, or typing state.
+- `ui-quality/frontend-project-structure.md`. When deciding where a file or folder goes.
+- `ui-quality/frontend-component-boundaries.md`. When creating, splitting or reusing components.
+- `ui-quality/frontend-state-management.md`. When client state is shared or a store is considered.
+- `ui-quality/frontend-server-state-and-data.md`. When a screen loads or changes server data.
+- `ui-quality/frontend-forms-engineering.md`. When wiring a form with validation and submission.
 - `ui-quality/react-perf-waterfalls-and-server.md`. When data loads slowly or in sequence.
 - `ui-quality/react-perf-bundle-and-loading.md`. When the bundle is too big.
 - `ui-quality/react-perf-rerender.md`. When components render too often.
