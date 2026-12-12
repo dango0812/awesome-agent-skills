@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/find-topics.mjs\"",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }
@@ -19,7 +19,7 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/dispatch/hooks/require-topics.mjs\"",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }

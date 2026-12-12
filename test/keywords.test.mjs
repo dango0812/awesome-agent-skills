@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { INDEX, SKILL, build, keywordsOf, topics } from './keywords.mjs';
+import { INDEX_FILE, load, parse, serialize } from '../plugin/skills/dispatch/hooks/find-topics.mjs';
 
 test('every topic file opens with a title, a purpose and a keywords line', () => {
   for (const { path, lines } of topics()) {
@@ -29,4 +30,9 @@ test('every topic file ends with related links that resolve', () => {
 
 test('the keyword index is up to date', () => {
   assert.ok(existsSync(INDEX) && readFileSync(INDEX, 'utf8') === build(), 'keywords.md is out of date. Run npm run keywords');
+});
+
+test('topics.json, the index the request hook reads, matches the topic files', () => {
+  assert.ok(existsSync(INDEX_FILE) && readFileSync(INDEX_FILE, 'utf8') === serialize(load(SKILL)) + '\n', 'topics.json is out of date. Run npm run keywords');
+  assert.equal(serialize(parse(readFileSync(INDEX_FILE, 'utf8'))), serialize(load(SKILL)));
 });

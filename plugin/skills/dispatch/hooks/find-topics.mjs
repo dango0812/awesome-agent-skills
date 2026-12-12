@@ -82,6 +82,13 @@ export const load = (skill = SKILL) => {
   return { docs, df, cards, avg: docs.reduce((a, d) => a + d.len, 0) / Math.max(1, docs.length) };
 };
 
+// Reading about 870 topic files on every request took 4 to 70 seconds on a busy machine, past the hook's time limit,
+// so nothing reached the agent. The same index is kept prebuilt in topics.json, one file the hook parses in milliseconds.
+// npm run keywords writes it, and a test fails when it is out of date.
+export const INDEX_FILE = join(SKILL, 'topics.json');
+export const serialize = (index) => JSON.stringify({ avg: index.avg, df: Object.fromEntries(index.df), cards: index.cards, docs: index.docs.map((d) => ({ ...d, tf: [...d.tf] })) });
+export const parse = (text) => { const j = JSON.parse(text); return { avg: j.avg, df: new Map(Object.entries(j.df)), cards: j.cards, docs: j.docs.map((d) => ({ ...d, tf: new Map(d.tf) })) }; };
+
 // BM25 over the fields above, plus a bonus for whole keyword phrases. Only files of the two best cards are kept,
 // and only those close to the best score, so a lone loose word does not pull in an unrelated card.
 const K1 = 1.2;
@@ -153,7 +160,7 @@ if (process.argv[1] && isMain()) {
     let prompt = '';
     try { prompt = String(JSON.parse(input).prompt || ''); } catch { prompt = input; }
     let index = { docs: [], df: new Map(), avg: 1 };
-    try { index = load(); } catch { /* no library, only the reminder */ }
+    try { index = parse(readFileSync(INDEX_FILE, 'utf8')); } catch { try { index = load(); } catch { /* no library, only the reminder */ } }
     process.stdout.write(message(prompt, index) + '\n');
   });
 }
