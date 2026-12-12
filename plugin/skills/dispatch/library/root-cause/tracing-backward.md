@@ -94,6 +94,8 @@ Then four guards were added. The project factory validates the folder, the works
 ## Related
 
 - [defense-in-depth.md](defense-in-depth.md): fix at source, the guards to add after the trace.
+- [causal-chain-gate.md](causal-chain-gate.md): call chain, writing the trace as a chain with evidence on each link.
+- [same-bug-elsewhere.md](same-bug-elsewhere.md): origin of bad value, searching for other places that produce it the same way.
 - [logging-and-probes.md](logging-and-probes.md): stack trace, tagged logs before the dangerous call.
 - [bisecting.md](bisecting.md): polluter, finding which test leaves the artifact.
 - [wrong-output.md](wrong-output.md): data flow, tracing a wrong result with no error.

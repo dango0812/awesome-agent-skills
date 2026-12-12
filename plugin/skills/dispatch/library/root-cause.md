@@ -20,6 +20,8 @@ The full working detail is in the folder. The list with keywords is in [root-cau
 - [hypotheses-and-probes.md](root-cause/hypotheses-and-probes.md). The loop is red. Ranked falsifiable hypotheses, one probe at a time, debuggers an agent can drive.
 - [logging-and-probes.md](root-cause/logging-and-probes.md). Tagged logs, boundary logging, probing the environment without leaking secrets, debug switches, logging to keep for next time.
 - [tracing-backward.md](root-cause/tracing-backward.md). An error deep in the stack or a value of unknown origin. Walking the callers back to where it was born.
+- [causal-chain-gate.md](root-cause/causal-chain-gate.md). Before any fix. The chain from trigger to symptom with file and line or an observation on every link, spotting gaps, and who may waive the gate.
+- [same-bug-elsewhere.md](root-cause/same-bug-elsewhere.md). Once the cause is proved. Sweeping sibling call sites, copies and other caches or keys built the same way, fixing every instance, closing the class.
 - [bisecting.md](root-cause/bisecting.md). It used to work. `git bisect run`, timing checks for slowdowns, halving inputs and config, finding a polluting test.
 - [crashes-and-errors.md](root-cause/crashes-and-errors.md). Exceptions, stack traces, wrapped errors, common error families, exit codes, blank screens, safe fallbacks.
 - [wrong-output.md](root-cause/wrong-output.md). A wrong result with no error. Pinning down right, finding the step where it turns, traps in numbers, dates, text and queries.

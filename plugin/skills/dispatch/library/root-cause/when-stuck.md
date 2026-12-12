@@ -71,6 +71,7 @@ Ask for help when the loop cannot be built, when you lack access, when the fix n
 - What you ruled out and how.
 - The current best hypothesis and the evidence for it.
 - The specific thing you need. Access to an environment, a captured artifact, a decision between two designs, permission to add temporary logging in production.
+- When the causal chain still has a gap, the chain with the gap marked. Only the person who asked can let a fix go ahead on it. See `causal-chain-gate.md`.
 
 Write it as a blocker in the report if nobody is available to ask. Incident updates and escalation briefs for a wider audience are covered in `../work-writing/incident-and-escalations.md`.
 
@@ -92,7 +93,7 @@ Pick the status that matches the evidence, and say it plainly.
 | Status | Use when |
 |---|---|
 | Done | Cause found and proven, fix in place, verified by the checks in the hub card |
-| Done with concerns | Fixed and verified, but something is left. A sibling bug named and not fixed, a partial guard, a verification you could not run |
+| Done with concerns | Fixed and verified, but something is left. A sibling site left alone for one of the reasons in step 4 of `same-bug-elsewhere.md` (divergent behavior others rely on, someone else's uncommitted edits, code you were told not to touch), a partial guard, a link the person agreed to leave unproved, a verification you could not run |
 | Blocked | You cannot go on without something outside your control. Name it |
 | Needs context | The request or the expected behavior is unclear and the reading changes the answer. State your chosen reading if you continued |
 
@@ -112,6 +113,7 @@ The report for a stuck investigation says the symptom, the loop, the hypotheses 
 
 - [debugging-process.md](debugging-process.md): debugging, going back to the start with new evidence.
 - [hypotheses-and-probes.md](hypotheses-and-probes.md): hypothesis, forming a new one after a failed fix.
+- [causal-chain-gate.md](causal-chain-gate.md): blocked, what to report when a link in the chain cannot be closed.
 - [investigating-runs-and-logs.md](investigating-runs-and-logs.md): evidence, reporting findings with citations.
 - [../work-writing/incident-and-escalations.md](../work-writing/incident-and-escalations.md): escalation, writing an escalation brief.
 - [../split-work/postmortems-and-lessons.md](../split-work/postmortems-and-lessons.md): revert, learning from a change that had to be rolled back.

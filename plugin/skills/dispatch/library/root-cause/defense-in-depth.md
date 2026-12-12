@@ -121,6 +121,7 @@ The same layering works elsewhere.
 ## Related
 
 - [tracing-backward.md](tracing-backward.md): fix at source, the trace that comes before the guards.
+- [same-bug-elsewhere.md](same-bug-elsewhere.md): make bugs impossible, closing the class when the mistake appears in several places.
 - [logging-and-probes.md](logging-and-probes.md): instrumentation, the debug logging layer.
 - [wrong-output.md](wrong-output.md): validation, checks that catch silent bad data.
 - [../code-review/correctness-and-edge-cases.md](../code-review/correctness-and-edge-cases.md): input validation, what review checks at boundaries.
