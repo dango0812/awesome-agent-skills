@@ -298,6 +298,50 @@ export const tasks = [
       ['every figure from the notes is kept', (d) => { const t = texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '); return /18,?000/.test(t) && /9,?000/.test(t) && /26 hours/i.test(t) && /40 min/i.test(t) && /(7|seven) months/i.test(t) && /(3|three) (out )?of (the |our |its )?(5|five)/i.test(t); }],
     ],
   },
+  // Larger tasks with parts that do not depend on each other, so splitting the work can pay off.
+  {
+    id: 'boardpack', area: 'large',
+    prompt: 'Make the Q4 board pack from q4.csv and notes.md: q4.xlsx with every row, a total per region and a chart, q4-memo.docx as a one page memo with the headline numbers and the ask, and q4-board.pptx with five or six slides for a ten minute slot.',
+    files: {
+      'q4.csv': lines('region,month,revenue,cost', 'North,Oct,310000,190000', 'North,Nov,295000,182000', 'North,Dec,345000,201000', 'South,Oct,220000,150000', 'South,Nov,240000,155000', 'South,Dec,260000,161000', 'East,Oct,330000,210000', 'East,Nov,315000,204000', 'East,Dec,355000,220000', 'West,Oct,280000,175000', 'West,Nov,300000,181000', 'West,Dec,350000,199000'),
+      'notes.md': lines('Q4 board pack notes.', 'Revenue for the quarter is 3.6M, up 12 percent on Q3.', 'West grew fastest. South is still below plan.', 'Ask: approve 250,000 USD for the APAC launch.', 'The board decides on January 15.'),
+    },
+    checks: [
+      ['q4.xlsx opens with every row', (d) => { const s = xml(office(d, 'q4.xlsx'), 'xl/worksheets/').join('') + (office(d, 'q4.xlsx').get('xl/sharedStrings.xml') || ''); return /310000|310,000/.test(s) && /350000|350,000/.test(s) && /355000|355,000/.test(s); }],
+      ['region totals are formulas', (d) => xml(office(d, 'q4.xlsx'), 'xl/worksheets/').join('').split('<f').length - 1 >= 4],
+      ['the workbook has a chart', (d) => xml(office(d, 'q4.xlsx'), 'xl/charts/chart').length > 0],
+      ['no error values in the workbook', (d) => { const s = xml(office(d, 'q4.xlsx'), 'xl/worksheets/').join(''); return s.length > 0 && !s.includes('t=' + Q + 'e' + Q) && !/#(REF|DIV|VALUE|NAME|N.A)/.test(s); }],
+      ['the memo puts the ask in its first 80 words', (d) => /250,?000|250 ?k/i.test(texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' ').split(/ +/).slice(0, 80).join(' '))],
+      ['the memo keeps the revenue and the decision date', (d) => { const t = texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' '); return /3[.]6 ?M|3,600,000|3[.]6 million/i.test(t) && /jan(uary)? 15|15 jan(uary)?/i.test(t); }],
+      ['the memo uses real heading styles', (d) => /w:pStyle w:val=.(Heading|Title)/i.test(office(d, 'q4-memo.docx').get('word/document.xml') || '')],
+      ['the deck has five or six slides', (d) => { const n = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').length; return n >= 5 && n <= 6; }],
+      ['the deck carries the revenue and the ask', (d) => { const t = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '); return /3[.]6 ?M|3,600,000|3[.]6 million/i.test(t) && /250,?000|250 ?k/i.test(t); }],
+            ['the memo and the deck keep the 12 percent growth', (d) => { const m = texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' '), p = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '); return /12 ?(%|percent)/i.test(m) && /12 ?(%|percent)/i.test(p); }],
+    ],
+  },
+  {
+    id: 'fourbugs', area: 'large',
+    prompt: 'npm test fails in four places in this utils package. Fix the code so every test passes. Do not change the tests.',
+    files: {
+      'package.json': JSON.stringify({ name: 'utils', private: true, type: 'module', scripts: { test: 'node --test' } }, null, 2) + NL,
+      'src/dates.js': lines('// 0 is Sunday, 6 is Saturday.', 'export function isWeekend(date) {', '  const day = date.getUTCDay();', '  return day === 6 || day === 7;', '}'),
+      'src/money.js': lines('// Amounts come in as decimal strings such as "19.99".', 'export function sum(amounts) {', '  return amounts.reduce((total, a) => total + Number(a), 0);', '}'),
+      'src/text.js': lines('// Cuts text to at most max characters, ending with an ellipsis when it was cut.', 'export function truncate(text, max) {', '  if (text.length <= max) return text;', '  return text.slice(0, max) + "\u2026";', '}'),
+      'src/list.js': lines('export function chunk(items, size) {', '  const out = [];', '  for (let i = 0; i + size <= items.length; i += size) out.push(items.slice(i, i + size));', '  return out;', '}'),
+      'test/dates.test.js': lines('import assert from "node:assert/strict";', 'import { test } from "node:test";', 'import { isWeekend } from "../src/dates.js";', 'test("sunday is a weekend day", () => assert.equal(isWeekend(new Date("2026-12-13T12:00:00Z")), true));', 'test("monday is not", () => assert.equal(isWeekend(new Date("2026-12-14T12:00:00Z")), false));'),
+      'test/money.test.js': lines('import assert from "node:assert/strict";', 'import { test } from "node:test";', 'import { sum } from "../src/money.js";', 'test("adds cents exactly", () => assert.equal(sum(["0.10", "0.20"]), "0.30"));', 'test("an empty list is zero", () => assert.equal(sum([]), "0.00"));'),
+      'test/text.test.js': lines('import assert from "node:assert/strict";', 'import { test } from "node:test";', 'import { truncate } from "../src/text.js";', 'test("the ellipsis counts toward max", () => assert.equal(truncate("abcdefgh", 5), "abcd\u2026"));', 'test("short text is left alone", () => assert.equal(truncate("abc", 5), "abc"));'),
+      'test/list.test.js': lines('import assert from "node:assert/strict";', 'import { test } from "node:test";', 'import { chunk } from "../src/list.js";', 'test("keeps the last short chunk", () => assert.deepEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]));', 'test("an empty list gives no chunks", () => assert.deepEqual(chunk([], 3), []));'),
+    },
+    checks: [
+      ['the test suite passes', (d) => spawnSync('node', ['--test'], { cwd: d, timeout: 60000, stdio: 'ignore', killSignal: 'SIGKILL' }).status === 0],
+      ['the tests were not changed', (d) => ['dates', 'money', 'text', 'list'].every((n) => read(d, 'test/' + n + '.test.js') === tasks.find((t) => t.id === 'fourbugs').files['test/' + n + '.test.js'])],
+      ['saturday counts as weekend too', (d) => run(d, 'import { isWeekend } from ' + href(d, 'src/dates.js') + '; out(isWeekend(new Date("2026-12-12T12:00:00Z")));').value === true],
+      ['money adds many amounts exactly', (d) => run(d, 'import { sum } from ' + href(d, 'src/money.js') + '; out(sum(["19.99", "0.01", "1.10", "2.20"]));').value === '23.30'],
+      ['truncate handles a max of one', (d) => run(d, 'import { truncate } from ' + href(d, 'src/text.js') + '; out(truncate("abc", 1));').value === '\u2026'],
+      ['chunk keeps a last chunk of one', (d) => JSON.stringify(run(d, 'import { chunk } from ' + href(d, 'src/list.js') + '; out(chunk([1, 2, 3, 4, 5, 6, 7], 3));').value) === '[[1,2,3],[4,5,6],[7]]'],
+    ],
+  },
   // Harder tasks. Each check is one planted defect or one hidden instance, so a ceiling cannot hide a difference.
   {
     id: 'review8', area: 'code',
@@ -717,7 +761,8 @@ export const install = (dir, mode) => {
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
     // The hook scripts sit in the hooks folder of the skill, copied above. In a project the plugin root is the .claude folder.
     if (existsSync(hooks)) {
-      let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('.claude');
+      // The same setting docs/hooks.md gives for an npx install. A relative path broke once the agent ran cd.
+      let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('${CLAUDE_PROJECT_DIR}/.claude');
       writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(text).hooks }, null, 2) + NL);
       // Up to v2.0.0 the hook scripts sat next to hooks.json instead of inside the skill.
       for (const f of readdirSync(dirname(hooks)).filter((n) => n.endsWith('.mjs'))) { mkdirSync(join(dir, '.claude', 'hooks'), { recursive: true }); cpSync(join(dirname(hooks), f), join(dir, '.claude', 'hooks', f)); }
