@@ -148,7 +148,7 @@ src/
   app/                 routes (Next.js App Router), route groups like (auth)
   components/
     ui/                shared primitives: Button, Input, Dialog
-    features/          feature components: auth/LoginForm, dashboard/StatsCard
+    features/          feature components: auth/login-form.tsx, dashboard/stats-card.tsx
   hooks/               shared hooks: useDebounce, useMediaQuery
   lib/                 utilities, API client, constants
   types/               shared types

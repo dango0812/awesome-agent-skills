@@ -1797,8 +1797,10 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 보안 민감 코드: `library/code-review/security-ownership-map.md`
 - 보안 보고서: `library/code-review/security-review.md`
 - 보안 설계 검토: `library/code-review/threat-modeling.md`
+- 보안 위주: `library/code-review/security-review.md`
 - 보안 위협 모델: `library/write-plan/review-ceo-review-sections.md`
 - 보안 점검: `library/code-review/security-review.md`, `library/handoff/compress-security.md`
+- 보안 중심 리뷰: `library/code-review/security-review.md`
 - 보안 체크리스트: `library/code-review/security-checklist.md`
 - 보안 테스트: `library/code-review/security-spring-checklist.md`
 - 보안 헤더: `library/code-review/security-frontend-policies.md`, `library/code-review/security-hardening-patterns.md`, `library/seo/mobile-security-and-stack.md`
@@ -11473,6 +11475,8 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - pql: `library/marketing-copy/positioning-growth-models.md`
 - pql loop: `library/marketing-copy/loops-catalog-3.md`
 - pr: `library/marketing-copy/pr-strategy.md`, `library/ship-it/pull-requests.md`
+- pr 검토: `library/code-review/review-procedure.md`
+- pr 리뷰: `library/code-review/review-procedure.md`
 - pr 본문: `library/ship-it/pull-requests.md`
 - pr 설명: `library/ship-it/pull-requests.md`
 - pr 쪼개기: `library/ship-it/pull-requests.md`

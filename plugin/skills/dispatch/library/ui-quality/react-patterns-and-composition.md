@@ -392,7 +392,7 @@ A component library that must support React 18 and 19 keeps `forwardRef`, which 
 
 ## Typing component APIs
 
-- Extend the native element's props so callers can pass `aria-*`, `id` and handlers: `interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { variant?: 'primary' | 'secondary'; isLoading?: boolean }`. Spread the rest onto the element, merge `className`, and keep `disabled={props.disabled || isLoading}`.
+- Extend the native element's props so callers can pass `aria-*`, `id` and handlers: `type ButtonProps = ComponentProps<'button'> & { variant?: 'primary' | 'secondary'; isLoading?: boolean }`. Spread the rest onto the element, merge `className`, and keep `disabled={props.disabled || isLoading}`.
 - Model async and multi-state data as a discriminated union, so impossible states cannot be written and a `switch` must handle every case.
 
 ```tsx

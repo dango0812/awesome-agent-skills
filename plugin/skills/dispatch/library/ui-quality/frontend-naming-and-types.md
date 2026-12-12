@@ -61,7 +61,7 @@ The TypeScript handbook says the two are mostly interchangeable. The real differ
 
 Extending works with both. `type ButtonProps = ComponentProps<'button'> & { variant: Variant }` and `interface ButtonProps extends ComponentProps<'button'> { variant: Variant }` mean the same thing for callers.
 
-Some examples in [react-patterns-and-composition.md](react-patterns-and-composition.md) use `interface` for context contracts and props. That is the same choice made the other way. What matters is one rule per repo, not which keyword wins.
+Some examples in [react-patterns-and-composition.md](react-patterns-and-composition.md) use `interface` for context contracts. That is the same choice made the other way. What matters is one rule per repo, not which keyword wins.
 
 ## Extending native element props
 
@@ -160,7 +160,7 @@ The exceptions are native attribute names. Keep `disabled`, `checked`, `required
 
 ## File names
 
-- Use kebab-case for files and folders. `order-summary.tsx`, `use-order-filters.ts`, `format-price.ts`. Next.js special files are already lowercase, and kebab-case avoids case-only renames that break on case-insensitive file systems such as the default macOS and Windows setups. If the repo already names component files in PascalCase (`OrderSummary.tsx`, as some examples in [components-and-states.md](components-and-states.md) do), follow the repo instead of mixing both.
+- Use kebab-case for files and folders. `order-summary.tsx`, `use-order-filters.ts`, `format-price.ts`. Next.js special files are already lowercase, and kebab-case avoids case-only renames that break on case-insensitive file systems such as the default macOS and Windows setups. If the repo already names component files in PascalCase (`OrderSummary.tsx`), follow the repo instead of mixing both.
 - One exported component per file. The file name is the export name in kebab-case, so `order-summary.tsx` exports `OrderSummary`. Small helpers used only in that file stay in it and are not exported.
 - A hook file is named after the hook. `use-order-filters.ts` exports `useOrderFilters`.
 - Prefer named exports outside Next.js special files. A named export keeps the same name at every import, and editors can rename it everywhere at once.
