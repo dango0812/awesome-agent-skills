@@ -49,6 +49,10 @@ const finds = [
   ['브라우저에서 TTS 모델 돌려서 음성 재생', 'ui-quality/in-browser-ml-and-audio.md'],
   ['Position a tooltip next to its button with CSS anchor positioning', 'ui-quality/modern-css-platform.md'],
   ['PR 리뷰해줘 보안 위주로', 'code-review/security-review.md'],
+  ['drizzle zod 스키마 연동', 'ui-quality/library-pairings.md'],
+  ['tailwind cva로 버튼 variants 만들어줘', 'ui-quality/library-pairings.md'],
+  ['Korean learners say the A to D answer keys do nothing. A tester also picked an answer by accident while typing in the feedback box under the question. Fix the keyboard shortcuts.', 'ui-quality/accessibility-keyboard-and-focus.md'],
+  ['퀴즈 화면 키보드 단축키가 한글 입력 상태에서 안 먹어요', 'ui-quality/accessibility-keyboard-and-focus.md'],
 ];
 
 for (const [prompt, file] of finds) {

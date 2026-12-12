@@ -55,6 +55,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 13-week cash flow: `library/data-analysis/finance-forecasting.md`
 - 16:9: `library/slides/design.md`
 - 1차 자료: `library/research/source-evaluation.md`, `library/write-plan/research-before-planning.md`
+- 2.1.4: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 2.5d: `library/ui-quality/scroll-and-cinematic-effects.md`
 - 24 hour window: `library/marketing-copy/lifecycle-whatsapp.md`
 - 24시간 창: `library/marketing-copy/lifecycle-whatsapp.md`
@@ -172,6 +173,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 강제 푸시: `library/ship-it/destructive-command-guardrails.md`
 - 강조색: `library/ui-quality/color-and-contrast.md`
 - 같은 버그: `library/root-cause/same-bug-elsewhere.md`
+- 같이 쓰는 라이브러리: `library/ui-quality/library-pairings.md`
 - 개념 검증: `library/marketing-copy/sales-engineering.md`
 - 개발 도구: `library/ui-quality/index-frontend-engineering.md`, `library/write-plan/review-eng-devex-passes.md`
 - 개발 문서: `library/plain-writing/docs-site-structure.md`, `library/work-writing/technical-docs-planning.md`
@@ -649,6 +651,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 기술 문서 최적화: `library/seo/agent-defaults-and-developer-docs.md`
 - 기술 부채: `library/lean-code/debt-and-cost-audit.md`, `library/retro/git-retro-analysis.md`
 - 기술 선정: `library/lean-code/choosing-the-approach.md`
+- 기술 스택: `library/ui-quality/library-pairings.md`
 - 기술 스택 신호: `library/marketing-copy/outbound-segment-playbooks.md`
 - 기술 영업: `library/marketing-copy/sales-engineering.md`
 - 기술 제안서: `library/marketing-copy/sales-engineering.md`
@@ -824,6 +827,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 단위 경제성: `library/marketing-copy/ads-payback-and-budget.md`
 - 단위 테스트: `library/test-first/test-levels.md`
 - 단일 html 파일: `library/ui-quality/single-file-html-and-artifacts.md`
+- 단축키: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 담당자: `library/meeting-notes/extracting-decisions-and-actions.md`
 - 답글 전략: `library/marketing-copy/social-x.md`
 - 답변 블록: `library/seo/ai-search-content-patterns.md`, `library/seo/answer-engine-content-blocks.md`
@@ -1034,7 +1038,8 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 라우팅: `library/retro/skill-descriptions-and-discovery.md`, `library/ui-quality/nextjs-app-router-conventions.md`
 - 라운드 로빈: `library/marketing-copy/revops-routing.md`
 - 라운드 제한: `library/code-review/review-loop-budget.md`
-- 라이브러리 선택: `library/lean-code/choosing-the-approach.md`
+- 라이브러리 선택: `library/lean-code/choosing-the-approach.md`, `library/ui-quality/library-pairings.md`
+- 라이브러리 조합: `library/ui-quality/library-pairings.md`
 - 라이트 다크 모드: `library/ui-quality/design-library-method.md`
 - 라이트 모드: `library/ui-quality/theming-and-dark-mode.md`
 - 라이트하우스: `library/seo/speed-and-core-web-vitals.md`
@@ -2434,6 +2439,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 스타일 쿼리: `library/ui-quality/modern-css-platform.md`
 - 스타트업: `library/brainstorm/startup-diagnostic.md`
 - 스타트업 디렉토리: `library/seo/directory-list.md`, `library/seo/directory-submissions.md`
+- 스택 구성: `library/ui-quality/library-pairings.md`
 - 스택 트레이스: `library/code-review/security-spring-ops.md`, `library/root-cause/crashes-and-errors.md`
 - 스택 pr: `library/ship-it/pull-requests.md`
 - 스탠드업: `library/work-writing/status-updates.md`
@@ -3385,6 +3391,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 입력 폼: `library/ui-quality/forms.md`
 - 입력 필드: `library/marketing-copy/cro-forms.md`, `library/pdf/forms-fillable.md`, `library/ui-quality/forms.md`
 - 입력값 검증: `library/verify-work/worst-case-inputs.md`
+- 입력기: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 입력란: `library/pdf/form-design.md`
 - 입증: `library/verify-work/evidence-by-claim.md`
 - 입찰: `library/work-writing/proposals-and-quotes.md`, `library/work-writing/rfp-and-grant-responses.md`
@@ -4226,6 +4233,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 클릭재킹: `library/code-review/security-frontend-policies.md`
 - 클립패스: `library/ui-quality/scroll-reveals.md`
 - 키 이벤트: `library/marketing-copy/measure-ga4-gtm.md`, `library/marketing-copy/tracking-browser-side.md`
+- 키보드 단축키: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 키보드 접근성: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 키보드 탐색: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 키워드: `library/retro/skill-descriptions-and-discovery.md`
@@ -4283,7 +4291,6 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 태양광 마케팅: `library/marketing-copy/industry-local-and-professional.md`
 - 탭: `library/ui-quality/navigation-and-information-architecture.md`
 - 탭 간 통신: `library/ui-quality/modern-web-apis-and-javascript.md`
-- 탭 순서: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 탭 인디케이터: `library/ui-quality/view-transitions-patterns-and-recipes.md`
 - 터치 영역: `library/ui-quality/responsive-design.md`
 - 테마: `library/seo/shopify.md`, `library/slides/design.md`, `library/ui-quality/theming-and-dark-mode.md`
@@ -4578,7 +4585,6 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 포커스: `library/code-review/ui-diff-review.md`, `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 포커스 관리: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 포커스 그룹: `library/research/interview-lenses-people-and-groups.md`
-- 포커스 링: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 포커스 스타일: `library/ui-quality/html-css-craft.md`
 - 포커스 표시: `library/ui-quality/browser-qa-of-ui.md`
 - 포트폴리오 사이트: `library/ui-quality/scroll-inter-section-and-blueprints.md`
@@ -4752,6 +4758,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 한계 수익률: `library/marketing-copy/partners-channel-economics.md`
 - 한국어 글쓰기: `library/plain-writing/multilingual-editing.md`
 - 한국어 문구: `library/ui-quality/korean-ui-copy.md`
+- 한글 입력: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - 한글 폰트: `library/pdf/making-with-reportlab.md`
 - 할 일 목록: `library/write-plan/task-breakdown-and-sizing.md`
 - 할 일 정리: `library/research/channel-digests.md`
@@ -5450,7 +5457,6 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - argument tree: `library/research/deep-reading.md`
 - aria: `library/seo/agent-readiness.md`, `library/ui-quality/accessibility-screen-readers-and-aria.md`
 - aria snapshot: `library/verify-work/interactive-browser-sessions.md`
-- aria-activedescendant: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - aria-current: `library/ui-quality/navigation-and-information-architecture.md`
 - aria-describedby: `library/ui-quality/accessibility-screen-readers-and-aria.md`
 - aria-label: `library/ui-quality/accessibility-screen-readers-and-aria.md`
@@ -5595,6 +5601,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - awesome list pr: `library/seo/directory-submissions.md`
 - awesome lists: `library/seo/directory-list.md`
 - axe: `library/ui-quality/accessibility-testing-and-audit.md`
+- axe playwright: `library/ui-quality/library-pairings.md`
 - axe-core: `library/ui-quality/accessibility-testing-and-audit.md`
 - axis: `library/data-analysis/charts-and-visualization.md`
 - b roll: `library/marketing-copy/video-editing.md`, `library/marketing-copy/video-production.md`
@@ -6312,6 +6319,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - clarifying question: `library/research/framing-and-depth.md`
 - clarifying questions: `library/brainstorm/question-craft.md`, `library/write-plan/goal-driven-execution.md`, `library/write-plan/spec-writing.md`
 - clarity over cleverness: `library/marketing-copy/copy-frameworks.md`
+- class-variance-authority: `library/ui-quality/library-pairings.md`
 - classical chinese: `library/handoff/terse-registers.md`
 - claude: `library/seo/ai-search-platforms.md`, `library/seo/answer-engine-optimization.md`
 - claude api: `library/lean-code/backend-ai-features.md`
@@ -6394,6 +6402,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - cms migration: `library/marketing-copy/content-headless-cms.md`, `library/seo/migrations-and-redesigns.md`
 - cms roles: `library/marketing-copy/content-headless-cms.md`
 - cn: `library/ui-quality/frontend-component-boundaries.md`
+- cn helper: `library/ui-quality/library-pairings.md`
 - co-authored-by: `library/ship-it/commits-and-messages.md`
 - co-authoring: `library/work-writing/decision-docs-and-coauthoring.md`
 - co-branded content: `library/marketing-copy/partners-co-marketing.md`
@@ -7118,7 +7127,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - customer update: `library/work-writing/stakeholder-updates.md`
 - customizable select: `library/ui-quality/modern-css-platform.md`
 - cut rhythm: `library/marketing-copy/video-editing.md`
-- cva: `library/ui-quality/frontend-component-boundaries.md`, `library/ui-quality/tailwind-v4-theme-and-lint.md`
+- cva: `library/ui-quality/frontend-component-boundaries.md`, `library/ui-quality/library-pairings.md`, `library/ui-quality/tailwind-v4-theme-and-lint.md`
 - cve: `library/code-review/security-spring-ops.md`, `library/code-review/security-supply-chain.md`, `library/seo/mobile-security-and-stack.md`
 - cwe: `library/code-review/security-review.md`
 - cwv: `library/experiment-loop/web-vitals-and-budgets.md`, `library/seo/speed-and-core-web-vitals.md`
@@ -7700,6 +7709,8 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - driver recruiting: `library/marketing-copy/industry-public-and-industrial.md`
 - driver-based forecast: `library/data-analysis/finance-forecasting.md`
 - drizzle: `library/lean-code/backend-postgres-access.md`
+- drizzle zod: `library/ui-quality/library-pairings.md`
+- drizzle-orm/zod: `library/ui-quality/library-pairings.md`
 - drop: `library/data-analysis/metrics-review.md`, `library/spreadsheet/functions-dynamic-arrays.md`
 - drop column: `library/code-review/data-and-migrations.md`
 - drop table: `library/ship-it/destructive-command-guardrails.md`
@@ -8420,7 +8431,6 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - focus group: `library/research/interview-lenses-people-and-groups.md`
 - focus management: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - focus not obscured: `library/ui-quality/accessibility-wcag-22.md`, `library/ui-quality/browser-qa-of-ui.md`
-- focus restore: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - focus ring: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - focus score: `library/retro/git-retro-analysis.md`
 - focus state: `library/code-review/ui-diff-review.md`
@@ -9026,6 +9036,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - hot reload: `library/ui-quality/windows-winui.md`
 - hot take: `library/marketing-copy/pr-newsjacking.md`
 - hotfix: `library/ship-it/branching-and-worktrees.md`
+- hotkey: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - hotspot: `library/lean-code/scope-and-reach.md`
 - hotspots: `library/code-review/security-ownership-map.md`, `library/retro/git-retro-analysis.md`, `library/retro/git-retro-data.md`
 - house style: `library/marketing-copy/content-voice-check.md`, `library/ui-quality/design-lint-and-build-loop.md`, `library/ui-quality/single-file-html-and-artifacts.md`
@@ -9230,7 +9241,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - industry page: `library/seo/ai-search-content-types-and-formats.md`
 - industry playbook: `library/marketing-copy/index-plan.md`
 - industry template: `library/seo/strategy-and-planning.md`
-- inert: `library/ui-quality/accessibility-keyboard-and-focus.md`, `library/ui-quality/popover-dialog-and-invokers.md`
+- inert: `library/ui-quality/popover-dialog-and-invokers.md`
 - inert handler: `library/ui-quality/browser-qa-of-ui.md`
 - inferred reason: `library/retro/lesson-writing.md`
 - infinite scroll: `library/seo/crawl-budget-facets-and-logs.md`, `library/ui-quality/data-display-and-tables.md`
@@ -9410,6 +9421,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - is my marketing working: `library/data-analysis/growth-pulse.md`
 - is this worth building: `library/brainstorm/startup-diagnostic.md`
 - isblank: `library/spreadsheet/functions-math-finance-stats.md`
+- iscomposing: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - iserror: `library/write-plan/review-eng-agent-ready-errors.md`
 - isnumber: `library/spreadsheet/functions-math-finance-stats.md`
 - isolated profile: `library/verify-work/browser-safety.md`
@@ -9518,12 +9530,13 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - key performance indicator: `library/data-analysis/metric-frameworks.md`
 - key research groups: `library/research/literature-review-report.md`
 - key takeaways: `library/seo/answer-engine-content-blocks.md`
-- keyboard accessibility: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - keyboard accessible: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - keyboard check: `library/verify-work/browser-checks.md`
 - keyboard navigation: `library/ui-quality/accessibility-keyboard-and-focus.md`
+- keyboard shortcut: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - keyboard trap: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - keyboardaccelerator: `library/ui-quality/windows-winui-design.md`
+- keydown: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - keyframe track: `library/ui-quality/motion-showcase-loops.md`
 - keyset pagination: `library/lean-code/backend-postgres-access.md`
 - keyword cannibalization: `library/seo/keyword-research-and-clustering.md`, `library/seo/rankings-push.md`
@@ -9733,6 +9746,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - level aa: `library/ui-quality/accessibility-wcag-22.md`
 - levels: `library/retro/skill-editing-and-diet.md`
 - liability cap: `library/work-writing/contracts-sow-nda.md`
+- library pairing: `library/ui-quality/library-pairings.md`
 - libreoffice: `library/spreadsheet/functions.md`
 - libreoffice convert-to pdf: `library/pdf/office-to-pdf.md`
 - libreoffice headless: `library/document/automation.md`, `library/slides/automation.md`, `library/spreadsheet/automation.md`
@@ -10415,7 +10429,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - msedge: `library/pdf/making-from-html.md`
 - msix: `library/ui-quality/windows-winui.md`
 - msp: `library/marketing-copy/industry-local-and-professional.md`
-- msw: `library/test-first/test-doubles.md`
+- msw: `library/test-first/test-doubles.md`, `library/ui-quality/library-pairings.md`
 - mta: `library/data-analysis/attribution-models.md`
 - mtdc: `library/research/rd-program-budget.md`
 - multi step form: `library/marketing-copy/cro-forms.md`
@@ -10570,6 +10584,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - next steps: `library/handoff/save-note.md`, `library/meeting-notes/extracting-decisions-and-actions.md`
 - next typegen: `library/ui-quality/nextjs-app-router-conventions.md`
 - next_public: `library/code-review/security-nextjs.md`
+- next-themes: `library/ui-quality/library-pairings.md`
 - next.config: `library/code-review/security-nextjs.md`
 - next.js: `library/code-review/security-nextjs.md`, `library/seo/javascript-rendering.md`, `library/ui-quality/index-frontend-engineering.md`
 - next.js 16: `library/lean-code/backend-route-handlers-and-actions.md`, `library/ui-quality/nextjs-app-router-conventions.md`
@@ -11990,6 +12005,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - react xss: `library/code-review/security-react.md`
 - react_app_: `library/code-review/security-react.md`
 - react-hook-form: `library/ui-quality/frontend-forms-engineering.md`
+- react-hook-form zod: `library/ui-quality/library-pairings.md`
 - react-markdown: `library/code-review/security-react.md`
 - react-native-safe-area-context: `library/ui-quality/react-native-ui-patterns.md`
 - react.cache: `library/ui-quality/react-perf-waterfalls-and-server.md`
@@ -13127,7 +13143,8 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - severity tiers: `library/marketing-copy/pr-crisis.md`
 - sf pro: `library/ui-quality/ios-and-apple-platforms.md`
 - sgtm: `library/marketing-copy/tracking-server-side.md`
-- shadcn: `library/ui-quality/single-file-html-and-artifacts.md`
+- shadcn: `library/ui-quality/library-pairings.md`, `library/ui-quality/single-file-html-and-artifacts.md`
+- shadcn/ui: `library/ui-quality/library-pairings.md`
 - shadow: `library/ui-quality/layout-and-spacing.md`
 - shadow paths: `library/write-plan/review-ceo-review-sections.md`
 - shallow module: `library/lean-code/module-design.md`, `library/write-plan/review-eng-architecture-and-quality.md`
@@ -13254,6 +13271,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - since yesterday: `library/research/channel-digests.md`
 - single file html: `library/marketing-copy/copy-landing-build.md`, `library/ui-quality/single-file-html-and-artifacts.md`
 - single implementation interface: `library/code-review/maintainability-and-simplification.md`
+- single key shortcut: `library/ui-quality/accessibility-keyboard-and-focus.md`
 - single page app: `library/seo/javascript-rendering.md`
 - single page audit: `library/seo/audit-procedure.md`, `library/seo/on-page.md`
 - single point of failure: `library/write-plan/review-eng-architecture-and-quality.md`
@@ -13962,6 +13980,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - tailwind theme: `library/ui-quality/design-tokens-and-systems.md`
 - tailwind v4: `library/ui-quality/modern-css-platform.md`, `library/ui-quality/tailwind-v4-theme-and-lint.md`
 - tailwind-merge: `library/ui-quality/frontend-component-boundaries.md`, `library/ui-quality/tailwind-v4-theme-and-lint.md`
+- tailwind-variants: `library/ui-quality/library-pairings.md`
 - tailwindcss: `library/ui-quality/tailwind-v4-theme-and-lint.md`
 - taint: `library/code-review/security-review.md`
 - take: `library/spreadsheet/functions-dynamic-arrays.md`
@@ -13975,6 +13994,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - talking points: `library/marketing-copy/pr-podcast-guesting.md`, `library/meeting-notes/briefings-and-call-prep.md`
 - tam: `library/marketing-copy/strategy-market-sizing.md`, `library/research/market-sizing-and-segmentation.md`
 - tanstack query: `library/ui-quality/frontend-server-state-and-data.md`
+- tanstack query zod: `library/ui-quality/library-pairings.md`
 - tap target: `library/ui-quality/ios-and-apple-platforms.md`
 - tap targets: `library/seo/mobile-security-and-stack.md`
 - target account list: `library/marketing-copy/ads-abm.md`
@@ -14025,7 +14045,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - teams transcript: `library/meeting-notes/transcripts-and-transcription.md`
 - tech debt: `library/lean-code/debt-and-cost-audit.md`
 - tech press: `library/marketing-copy/pr-media-outlets.md`
-- tech stack: `library/work-writing/onboarding-and-architecture-docs.md`
+- tech stack: `library/ui-quality/library-pairings.md`, `library/work-writing/onboarding-and-architecture-docs.md`
 - technical audit: `library/seo/audit-procedure.md`
 - technical debt: `library/lean-code/debt-and-cost-audit.md`
 - technical demo: `library/marketing-copy/sales-engineering.md`
@@ -14418,6 +14438,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - tripwire: `library/split-work/spend-ceilings-and-audits.md`
 - troubleshooting: `library/plain-writing/docs-style-review.md`
 - troubleshooting article: `library/work-writing/knowledge-base-articles.md`
+- trpc: `library/ui-quality/library-pairings.md`
 - truck factor: `library/code-review/security-ownership-map.md`
 - truncation: `library/verify-work/worst-case-inputs.md`
 - trunk based development: `library/ship-it/branching-and-worktrees.md`
@@ -14853,6 +14874,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - vite_: `library/code-review/security-react.md`, `library/code-review/security-vue.md`
 - vite-bundle-visualizer: `library/experiment-loop/profiling-tools.md`
 - vitest: `library/test-first/finding-the-test-setup.md`
+- vitest testing library: `library/ui-quality/library-pairings.md`
 - vlookup: `library/spreadsheet/functions-lookup.md`
 - voc: `library/marketing-copy/research-customers.md`, `library/research/customer-voice.md`
 - vocab size: `library/experiment-loop/ml-training-runs.md`
@@ -15242,7 +15264,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - zod: `library/code-review/security-hardening-patterns.md`, `library/ui-quality/frontend-forms-engineering.md`, `library/ui-quality/frontend-server-state-and-data.md`
 - zod output format: `library/lean-code/backend-ai-features.md`
 - zod validation: `library/lean-code/backend-route-handlers-and-actions.md`
-- zodresolver: `library/ui-quality/frontend-forms-engineering.md`
+- zodresolver: `library/ui-quality/frontend-forms-engineering.md`, `library/ui-quality/library-pairings.md`
 - zombie code: `library/lean-code/migrations-and-deprecation.md`
 - zone of proximal development: `library/research/teaching-a-topic.md`
 - zoom: `library/slides/content.md`, `library/ui-quality/responsive-design.md`

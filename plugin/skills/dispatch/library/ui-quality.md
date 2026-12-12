@@ -74,6 +74,7 @@ The folder `ui-quality/` holds the full working detail, listed with keywords in 
 - `ui-quality/frontend-server-state-and-data.md`. When a screen loads or changes server data.
 - `ui-quality/frontend-forms-engineering.md`. When wiring a form with validation and submission.
 - `ui-quality/frontend-tooling-setup.md`. When setting up lint, format, editor and type-check tooling for a front-end repo.
+- `ui-quality/library-pairings.md`. When a change touches libraries usually used together, such as Tailwind with cva, react-hook-form with zod, or Drizzle with zod.
 - `ui-quality/modern-css-platform.md`. When reaching for a positioning library, an animation helper or a custom select.
 - `ui-quality/popover-dialog-and-invokers.md`. When building a menu, tooltip, modal, drawer or accordion.
 - `ui-quality/modern-web-apis-and-javascript.md`. When about to add a package or hand-write router, timeout or cross-tab code.

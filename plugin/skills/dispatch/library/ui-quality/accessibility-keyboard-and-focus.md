@@ -2,7 +2,7 @@
 
 How to make every task work from the keyboard, keep focus visible, and move focus on purpose in dialogs, menus and route changes.
 
-Keywords: keyboard navigation, keyboard accessible, focus management, focus visible, focus-visible, focus ring, focus trap, tab order, tabindex, roving tabindex, aria-activedescendant, skip link, inert, dialog focus, focus restore, keyboard trap, keyboard accessibility, 키보드 접근성, 키보드 탐색, 포커스, 포커스 관리, 탭 순서, 포커스 링
+Keywords: keyboard navigation, keyboard accessible, focus management, focus visible, focus-visible, focus ring, focus trap, tab order, tabindex, roving tabindex, skip link, dialog focus, keyboard trap, keyboard shortcut, single key shortcut, hotkey, keydown, iscomposing, 2.1.4, 키보드 접근성, 단축키, 키보드 단축키, 한글 입력, 입력기, 키보드 탐색, 포커스, 포커스 관리
 
 ## The baseline
 
@@ -12,6 +12,7 @@ Keywords: keyboard navigation, keyboard accessible, focus management, focus visi
 4. Nothing traps focus except an open modal dialog, which must close with Escape.
 5. Focus is always visible. Never remove the outline without a replacement that is at least as visible.
 6. Focus is never fully hidden behind sticky headers, cookie bars or chat buttons (2.4.11).
+7. A single key shortcut (a letter, a digit, a symbol) acts only while its own component has focus, or can be turned off or remapped (2.1.4). A listener on `window` or `document` fails this. See [Shortcuts](#shortcuts) before you write any `keydown` handler.
 
 ## Native first
 
@@ -152,7 +153,16 @@ Tooltips and preview cards that open on hover must also open on focus, close wit
 
 ## Shortcuts
 
-Single key shortcuts (like j and k in a feed) must be off by default, remappable, or active only while a specific component has focus (2.1.4). Do not hijack browser and screen reader keys. Document shortcuts in a help dialog opened with `?` or a menu entry.
+Single key shortcuts (like j and k in a feed, or 1 to 4 and A to D on a quiz) must be off by default, remappable, or active only while a specific component has focus (2.1.4). Do not hijack browser and screen reader keys. Document shortcuts in a help dialog opened with `?` or a menu entry.
+
+A `keydown` handler for shortcuts gets each of these right, or it breaks for someone:
+
+- Scope. Attach it to the component that owns the shortcut, which can take focus (`tabIndex={-1}` or `0`), not to `window` or `document`. Moving focus to that component when it appears keeps the keys working without a click.
+- Fields. Ignore the event when its target is an `input`, `textarea`, `select` or an element with `isContentEditable`, so typing never triggers a shortcut.
+- Layout and input method. Read `event.code` (`KeyA`, `Digit1`, `Numpad1`), the physical key, not `event.key`. With a Korean keyboard the A key gives `key` 'ㅁ', or 'Process' with `keyCode` 229 while the input method handles it, so a handler on `key` does nothing for those users.
+- Composition. Skip the event while `event.isComposing` is true, so a key that is part of a word being composed does not fire. Do not also drop every `keyCode` 229, or Korean users lose the shortcuts.
+- Modifiers. Leave Ctrl, Cmd and Alt combinations alone, so copy, paste and browser keys keep working.
+- Tests. Cover each of these with plain event objects: a Korean key by `code`, a composing key, a key typed in a textarea, Ctrl with a letter, and a key pressed while focus is elsewhere.
 
 ## Keyboard test script
 

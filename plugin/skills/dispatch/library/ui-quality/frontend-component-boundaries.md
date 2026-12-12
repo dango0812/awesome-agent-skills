@@ -195,6 +195,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
+- The current shadcn/ui manual install uses a package named `cn` instead, re-exported from `lib/utils.ts`. Use whichever the project already has; [library-pairings.md](library-pairings.md) has the common pairings.
 - Merging matters where a caller's `className` must override the component's defaults. Inside a component with no override, plain joining is enough; tailwind-merge's own docs say `twJoin` fits classes that never need overriding.
 - Match versions. tailwind-merge v3 supports Tailwind CSS v4. Projects on Tailwind v3 need tailwind-merge v2.6.
 - Let `className` adjust spacing and layout from outside. Repeated `className` overrides of colors on the same component mean a variant is missing.

@@ -73,7 +73,7 @@ Open the file that matches the part of the interface work in front of you; each 
 ## React and front-end engineering
 
 - [index-frontend-engineering.md](index-frontend-engineering.md). Covers React and Next.js architecture, naming, structure, components, state, server data, forms, tooling, modern CSS and web APIs, in-browser ML and React and React Native performance. Open it when the task is in this area.
-- Files: frontend-engineering, react-patterns-and-composition, frontend-naming-and-types, frontend-project-structure, nextjs-app-router-conventions, tailwind-v4-theme-and-lint, korean-ui-copy, frontend-forms-engineering, frontend-component-boundaries, frontend-state-management, frontend-server-state-and-data, frontend-tooling-setup, modern-css-platform, popover-dialog-and-invokers, modern-web-apis-and-javascript, in-browser-ml-and-audio, react-perf-waterfalls-and-server, react-perf-bundle-and-loading, react-perf-rerender, react-perf-rendering-and-js.
+- Files: frontend-engineering, react-patterns-and-composition, frontend-naming-and-types, frontend-project-structure, nextjs-app-router-conventions, tailwind-v4-theme-and-lint, korean-ui-copy, frontend-forms-engineering, frontend-component-boundaries, frontend-state-management, frontend-server-state-and-data, frontend-tooling-setup, library-pairings, modern-css-platform, popover-dialog-and-invokers, modern-web-apis-and-javascript, in-browser-ml-and-audio, react-perf-waterfalls-and-server, react-perf-bundle-and-loading, react-perf-rerender, react-perf-rendering-and-js.
 
 ## Mobile and native
 
