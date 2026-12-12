@@ -14,10 +14,11 @@ Word documents and reports with real structure, written for their reader, that h
 
 The full Word reference is in the folder, verified on Word 365 where marked. The list with keywords is in [document/index.md](document/index.md).
 
-- [structure.md](document/structure.md). Styles, outline levels, numbered headings, real lists, tables, sections, page setup, headers, footers and page numbers.
+- [structure.md](document/structure.md). Styles, outline levels, numbered headings, real lists, tables, sections, page setup, headers, footers, page numbers, and dot leaders to the right margin.
 - [references.md](document/references.md). Table of contents, captions, cross references, notes, citations, bookmarks, links, indexes and the fields behind them.
-- [review-and-forms.md](document/review-and-forms.md). Track changes, comments, compare, protection, content controls, forms, mail merge, templates, properties and the accessibility checker.
+- [review-and-forms.md](document/review-and-forms.md). Track changes, comments, compare, protection, content controls, forms, mail merge, templates, properties, the accessibility checker, and the exact markup for tracked changes and comments.
 - [automation.md](document/automation.md). Driving Word on Windows, python-docx, docx for Node and LibreOffice, with the recipes that ran and the traps they hit.
+- [xml-editing.md](document/xml-editing.md). Editing a .docx in its XML, from a safe unpack, split runs and the markup rules Word enforces to a repack and a checker script that proves the file is sound.
 
 ## When to use
 

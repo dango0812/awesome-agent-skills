@@ -2,12 +2,12 @@
 
 How to build a pivot table that is correct and readable, every setting an office user expects, and how to build one on each route, with recipes run for real on Excel 16.
 
-Keywords: pivot table, pivottable, pivot chart, crosstab, summary table, slicer, timeline, report filter, value field settings, show values as, percent of total, running total, distinct count, calculated field, group dates, refresh pivot, change data source, getpivotdata, data model, 피벗, 피벗테이블, 피벗 테이블, 피벗 차트, 슬라이서, 시간 표시 막대, 요약표, 교차표, 값 필드 설정, 새로 고침
+Keywords: pivot table, pivottable, pivot chart, crosstab, summary table, slicer, timeline, report filter, value field settings, show values as, percent of total, running total, distinct count, calculated field, group dates, refresh pivot, change data source, getpivotdata, data model, 피벗, 피벗테이블, 피벗 테이블, 피벗 차트, 슬라이서, 시간 표시 막대, 요약표, 교차표, 값 필드 설정, 새로 고침, 엑셀 피벗
 
 ## When a pivot table is the right tool
 
 - Use one when the reader wants to slice the same data several ways, drill into numbers, or filter with slicers. It is fast on hundreds of thousands of rows.
-- Use formulas (SUMIFS against a fixed list, or GROUPBY in 365) when the layout is fixed, cells feed other formulas, or the file must be built without Excel. Formulas update live, a pivot needs a refresh.
+- Use formulas (`SUMIFS` against a fixed list, or `GROUPBY` in 365) when the layout is fixed, cells feed other formulas, or the file must be built without Excel. Formulas update live, a pivot needs a refresh.
 - Use Power Pivot (the data model) when the data spans several related tables, needs a distinct count, or passes a million rows. See [power-query-and-macros.md](power-query-and-macros.md).
 - Never claim a pivot table in a file that only holds a static summary. A pandas pivot written as values is a table of numbers, name it that.
 
@@ -29,7 +29,7 @@ Keywords: pivot table, pivottable, pivot chart, crosstab, summary table, slicer,
 ## Value field settings
 
 - Summarize by Sum, Count, Average, Max, Min, Product, Count Numbers, StdDev, Var. Check the default each time, it is Count whenever the column has any blank or text.
-- Distinct count is only offered when the pivot uses the data model. Tick "Add this data to the Data Model" when creating it. Verified by COM, see the recipe below. Without the model, count distinct with COUNTA(UNIQUE(...)) or a helper column.
+- Distinct count is only offered when the pivot uses the data model. Tick "Add this data to the Data Model" when creating it. Verified by COM, see the recipe below. Without the model, count distinct with `COUNTA(UNIQUE(...))` or a helper column.
 - Rename every value field to a plain label such as Revenue. The default "Sum of Amount" is noise. A name cannot equal a source field name exactly, add a trailing space or choose another word.
 - Set the number format in the value field settings (Number Format button), not on the cells. Cell formats are lost or misapplied when the pivot refreshes or changes shape.
 
@@ -63,7 +63,7 @@ Verified on Excel 16. A running total with the base field set to the original Da
 - PivotTable Analyze, Fields, Items and Sets, Calculated Field. Formula uses field names, such as =Amount-Cost.
 - The formula runs on the sums, not row by row. =Amount-Cost is fine. =Price*Units gives sum of price times sum of units, which is wrong. Compute row level values in the source table instead.
 - A ratio such as =Profit/Revenue works correctly on sums, so margin percentages are a good use.
-- It cannot reference cells, use COUNT or distinct logic, or use a field's average.
+- It cannot reference cells, use `COUNT` or distinct logic, or use a field's average.
 - Calculated items (new items inside a field) slow pivots, break when grouping, and confuse totals. Avoid them.
 - Data model pivots do not have calculated fields. They use measures written in DAX.
 
@@ -81,7 +81,7 @@ Verified on Excel 16. A running total with the base field set to the original Da
 - Grand Totals. On or off for rows and columns separately.
 - Blank Rows after each item improves printed reports.
 - PivotTable Options. For empty cells show 0 or a dash. For error values show a dash. Autofit column widths on update can be turned off so a designed layout stays.
-- Labels such as Row Labels, Grand Total and Values are translated in other display languages. Verified on a Korean Excel: 총합계 and 값. Read pivot results by position or with GETPIVOTDATA, never by searching for the English label.
+- Labels such as Row Labels, Grand Total and Values are translated in other display languages. Verified on a Korean Excel: 총합계 and 값. Read pivot results by position or with `GETPIVOTDATA`, never by searching for the English label.
 - A pivot grows on refresh. Leave empty rows and columns around it. Two pivots that would overlap stop the refresh with an error. Put each on its own sheet or far apart.
 - Styles. PivotTable Design gallery. Banded rows help long tables.
 
@@ -108,15 +108,15 @@ Verified on Excel 16. A running total with the base field set to the original Da
 - Insert from inside a pivot, PivotTable Analyze, PivotChart. It follows the pivot's filters, slicers and layout.
 - Not every chart type is allowed. Scatter, bubble, stock, treemap, sunburst, histogram, box and waterfall cannot be pivot charts. Build those from a normal range.
 - Field buttons on the chart clutter it. Hide them for a printed report.
-- A pivot chart changes shape when someone pivots the table. For a fixed dashboard, chart a formula range that reads the pivot with GETPIVOTDATA.
+- A pivot chart changes shape when someone pivots the table. For a fixed dashboard, chart a formula range that reads the pivot with `GETPIVOTDATA`.
 - Chart rules in [charts.md](charts.md) still apply.
 
-## GETPIVOTDATA
+## `GETPIVOTDATA`
 
-- GETPIVOTDATA("Revenue", $A$3, "Region", "North") reads one value from the pivot by labels, not by position. It survives layout changes that would break a plain cell reference.
+- `GETPIVOTDATA("Revenue", $A$3, "Region", "North")` reads one value from the pivot by labels, not by position. It survives layout changes that would break a plain cell reference.
 - Excel writes it for you when you click a pivot cell while typing a formula. Turn that off in File, Options, Formulas, Use GetPivotData functions for PivotTable references when you want a plain reference.
-- The first argument is the value field's name as shown. Items must be visible. Verified. An item hidden by a slicer returned #REF!, catch it with IFERROR.
-- For data model pivots, Excel writes CUBEVALUE formulas instead.
+- The first argument is the value field's name as shown. Items must be visible. Verified. An item hidden by a slicer returned #REF!, catch it with `IFERROR`.
+- For data model pivots, Excel writes `CUBEVALUE` formulas instead.
 
 ## Build it on each route
 
@@ -192,7 +192,7 @@ $fmt = $wb.Model.ModelFormatDecimalNumber($true, 0)
 [void]$pt2.AddDataField($pt2.CubeFields('[Measures].[Revenue]'))
 ```
 
-Pivot chart, refresh, read back, GETPIVOTDATA:
+Pivot chart, refresh, read back, `GETPIVOTDATA`:
 
 ```powershell
 $ch = $pvs.Shapes.AddChart2(201, 51, 10, 320, 400, 250).Chart   # 51 clustered column
@@ -205,8 +205,8 @@ $pt.PivotCache().RefreshOnFileOpen = $true
 ```
 
 What the runs showed.
-- Every step above ran without error and the read back numbers matched SUMIFS on the same data.
-- Slicer selection changed GETPIVOTDATA results and the pivot rows as expected.
+- Every step above ran without error and the read back numbers matched `SUMIFS` on the same data.
+- Slicer selection changed `GETPIVOTDATA` results and the pivot rows as expected.
 - The labels inside the pivot came out in the display language of Excel.
 
 ### Route 2, the user's own hands
@@ -215,18 +215,18 @@ When no automation is possible, give numbered clicks. Insert, PivotTable, From T
 
 ### Route 3, LibreOffice (not verified here)
 
-LibreOffice calls pivot tables DataPilot or Pivot Table (Insert, Pivot Table). From a Python UNO script running inside LibreOffice, the sheet's getDataPilotTables() gives createDataPilotDescriptor, setSourceRange, the field Orientation (ROW, COLUMN, DATA, PAGE from com.sun.star.sheet.DataPilotFieldOrientation), the Function (SUM) and insertNewByName. LibreOffice saves pivots into xlsx and Excel opens them as pivot tables, but slicers, timelines, the data model, distinct count and show values as options beyond the basic ones are missing or differ. LibreOffice is not installed on the test machine, so check the result in Excel before you claim any of it.
+LibreOffice calls pivot tables DataPilot or Pivot Table (Insert, Pivot Table). From a Python UNO script running inside LibreOffice, the sheet's getDataPilotTables() gives createDataPilotDescriptor, setSourceRange, the field Orientation (ROW, `COLUMN`, DATA, PAGE from com.sun.star.sheet.DataPilotFieldOrientation), the Function (SUM) and insertNewByName. LibreOffice saves pivots into xlsx and Excel opens them as pivot tables, but slicers, timelines, the data model, distinct count and show values as options beyond the basic ones are missing or differ. LibreOffice is not installed on the test machine, so check the result in Excel before you claim any of it.
 
 ### Route 4, file libraries
 
 - openpyxl, xlsxwriter and SheetJS cannot create a pivot table. ExcelJS has a limited pivot option in recent versions, not verified here, treat it as unsupported.
 - openpyxl keeps an existing pivot on load and save, and Excel could still refresh it. Verified. It drops slicers and timelines with a warning, and silently drops the data model, so data model pivots and measures cannot survive. Verified on a workbook holding a model table: after the round trip it had no model tables and no connections.
 - Template route, verified. Build the pivot once in Excel on an Excel table. Later, write new rows with openpyxl, grow the table's ref to cover them, set wb['Pivot']._pivots[0].cache.refreshOnLoad = True, and save. Opened in Excel, the pivot showed the new totals (13000, the expected figure). Without refreshOnLoad it showed the stale 2744. Until Excel opens it, every other reader sees the old cached numbers, and slicers are gone. Say both things to the user.
-- Otherwise deliver a formula summary (SUMIFS grid with a UNIQUE or typed list of labels) and call it a summary table, not a pivot.
+- Otherwise deliver a formula summary (`SUMIFS` grid with a `UNIQUE` or typed list of labels) and call it a summary table, not a pivot.
 
 ## Check before handing over
 
-- Grand total equals SUM of the source column. Row count equals a COUNTIFS on the source.
+- Grand total equals SUM of the source column. Row count equals a `COUNTIFS` on the source.
 - No (blank) item in rows. If there is one, the source has blanks.
 - The value fields say Sum, not Count, unless count was meant.
 - Number formats are set in the value field settings.
@@ -238,8 +238,8 @@ LibreOffice calls pivot tables DataPilot or Pivot Table (Insert, Pivot Table). F
 - [charts.md](charts.md): pivot chart, chart type. Chart rules that also apply to pivot charts.
 - [data-tools.md](data-tools.md): Excel table, structured reference, slicer on a table. The source table a pivot should point at.
 - [power-query-and-macros.md](power-query-and-macros.md): data model, Power Pivot, measures, unpivot. Multi table pivots and preparing source data.
-- [functions-dynamic-arrays.md](functions-dynamic-arrays.md): GROUPBY, PIVOTBY. Formula summaries instead of pivots.
-- [functions-aggregation-logic.md](functions-aggregation-logic.md): SUMIFS. Checking pivot totals a second way.
+- [functions-dynamic-arrays.md](functions-dynamic-arrays.md): `GROUPBY`, `PIVOTBY`. Formula summaries instead of pivots.
+- [functions-aggregation-logic.md](functions-aggregation-logic.md): `SUMIFS`. Checking pivot totals a second way.
 - [automation-windows-com.md](automation-windows-com.md): COM, PivotCaches.Create. The full script around these recipes.
 - [automation.md](automation.md): openpyxl, refreshOnLoad, route choice. What each route can build.
 - [formatting.md](formatting.md): number format. Formats inside and around pivots.

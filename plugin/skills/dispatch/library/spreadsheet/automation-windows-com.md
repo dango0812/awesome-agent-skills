@@ -6,7 +6,7 @@ Keywords: excel automation, com, com automation, powershell excel, New-Object -C
 
 ## When this route applies
 
-- Windows with desktop Excel installed. Check with Test-Path on the EXCEL.EXE path, or try New-Object -ComObject Excel.Application and catch the error.
+- Windows with desktop Excel installed. Check with Test-Path on the `EXCEL.EXE` path, or try New-Object -ComObject Excel.Application and catch the error.
 - It is the only route that creates real pivot tables, slicers, timelines, waterfall and histogram charts, data model measures and Power Query loads, and the only one that calculates every Excel function exactly as the user's Excel will.
 - It needs no install. Windows PowerShell 5.1 ships with Windows. Python with pywin32 or xlwings works the same way but must be installed, see the end of this file.
 - Excel automation is not supported by Microsoft for unattended server use. On a user's own PC it is fine.
@@ -20,7 +20,7 @@ Keywords: excel automation, com, com automation, powershell excel, New-Object -C
 - Turn off everything that can show a dialog. Visible false, DisplayAlerts false, AskToUpdateLinks false, EnableEvents false, and open with UpdateLinks 0. A hidden dialog blocks the script forever.
 - Set AutomationSecurity to 3 before opening files you did not write. Automation opens files with macros enabled by default. Verified. The default read msoAutomationSecurityLow.
 - Quit in a finally block, then release, then check. Excel did not exit by itself after Quit while the PowerShell host that created it was still running, in every test, even after releasing every object and forcing garbage collection. It exited within about two seconds once that host process ended. So run each automation script in its own powershell process, and in the finally block wait five seconds and stop your own process ID if it is still there.
-- After the run, check Get-Process EXCEL for any ID you started and stop it.
+- After the run, check Get-Process `EXCEL` for any ID you started and stop it.
 
 ## The skeleton (verified)
 
@@ -100,10 +100,10 @@ $wb.SaveAs($path, 51)                                                  # 51 xlsx
 ```
 
 - Range.Formula takes English function names and commas whatever the user's language. FormulaLocal takes the local form.
-- Range.Formula adds @ to dynamic array formulas and fills one cell. Formula2 spills. Verified. Formula gave =@SORT(UNIQUE(...)) with one value, Formula2 filled four cells and HasSpill was True.
+- Range.Formula adds @ to dynamic array formulas and fills one cell. Formula2 spills. Verified. Formula gave `=@SORT(UNIQUE(...))` with one value, Formula2 filled four cells and HasSpill was True.
 - Write and read blocks through Value2 with a 2D array. Cell by cell is many times slower.
 - Value2 returns dates as serial doubles and currency as plain doubles. Value returns DateTime and Decimal.
-- Error cells read through Value2 come back as Int32 codes. Verified ones are #DIV/0! -2146826281, #N/A -2146826246 and #NAME? -2146826259. The others are #REF! -2146826265, #VALUE! -2146826273, #NUM! -2146826252, #NULL! -2146826288. Test the type, or read .Text.
+- Error cells read through Value2 come back as Int32 codes. Verified ones are #DIV/0! -2146826281, #N/A -2146826246 and #NAME? -2146826259. The others are #REF! -2146826265, `#VALUE!` -2146826273, #NUM! -2146826252, #NULL! -2146826288. Test the type, or read .Text.
 - In a Korean or other non English Excel, translated names appear in pivots, slicer caches, grouped fields and connection names. Find objects by index, SourceName or position.
 
 ### Recalculate and read values back
@@ -118,7 +118,7 @@ $t = $ws.Range('B1').Text                 # as displayed. ####### when the colum
 - Application.Calculation can be set only while a workbook is open. Verified. Setting it with no workbook failed with 0x800A03EC, and worked after opening one. -4135 manual, -4105 automatic. Restore automatic before saving, Excel stores the mode in the file.
 - Text shows hash marks when the column is narrow. Use Value2 for numbers and Text only for display checks.
 
-### Pivot table, slicer, timeline, GETPIVOTDATA
+### Pivot table, slicer, timeline, `GETPIVOTDATA`
 
 Full verified recipes, including grouping, running totals, a second pivot on one slicer, changing the source, and a data model distinct count, are in [pivot.md](pivot.md). The core:
 

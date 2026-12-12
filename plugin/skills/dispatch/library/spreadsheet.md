@@ -21,11 +21,11 @@ The full Excel reference is in the folder, verified on Excel 365 where marked. T
 - [functions-text-date.md](spreadsheet/functions-text-date.md). How Excel stores dates and times, the date functions that trip people up, cleaning, splitting and joining text.
 - [functions-math-finance-stats.md](spreadsheet/functions-math-finance-stats.md). Rounding that matches what people expect, loan and return formulas with the right signs, statistics choices, functions that test what a cell holds.
 - [pivot.md](spreadsheet/pivot.md). Pivot tables from start to finish, grouping, show values as, calculated fields, slicers, timelines, refresh, GETPIVOTDATA, the data model.
-- [charts.md](spreadsheet/charts.md). Picking and building charts, combo and secondary axis, waterfall, histogram, sparklines, charts that grow with the data.
+- [charts.md](spreadsheet/charts.md). Picking and building charts, combo and secondary axis, waterfall, histogram, sparklines, charts that grow with the data, and the settings an openpyxl chart needs before Excel shows its axes or opens the file.
 - [formatting.md](spreadsheet/formatting.md). Number formats, conditional formatting, validation, freeze panes, print setup and PDF.
 - [data-tools.md](spreadsheet/data-tools.md). Tables, sort, filter, remove duplicates, text to columns, goal seek, data tables, protection, names.
 - [power-query-and-macros.md](spreadsheet/power-query-and-macros.md). Power Query imports and refresh, Power Pivot and DAX measures, using VBA macros safely.
-- [automation.md](spreadsheet/automation.md). Choosing the route, file libraries and what they lose, Mac, LibreOffice.
+- [automation.md](spreadsheet/automation.md). Choosing the route, file libraries and what they lose, Mac, LibreOffice, recalculating and scanning every cell for errors, editing sheet XML, and the mistakes openpyxl saves that Excel will not open.
 - [automation-windows-com.md](spreadsheet/automation-windows-com.md). The verified Windows COM skeleton and recipes.
 
 ## When to use

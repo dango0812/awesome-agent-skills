@@ -73,7 +73,7 @@ Date and time codes.
 ### Formula rules
 
 - Write the formula as if it were in the top left cell of the Applies to range, and lock columns with $ where needed. To color whole rows where column E is over 300, apply to $A$2:$F$500 with =$E2>300. Verified by COM.
-- The formula must return TRUE or FALSE. Referring to another sheet is allowed in Excel 2010 and later.
+- The formula must return TRUE or `FALSE`. Referring to another sheet is allowed in Excel 2010 and later.
 - Point to inputs instead of typing thresholds: =$E2>$K$1.
 - Formatting options are limited to number format, font style and color, borders and fill. Font name and size cannot change.
 
