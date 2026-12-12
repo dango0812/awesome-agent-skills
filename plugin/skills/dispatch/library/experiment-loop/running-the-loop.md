@@ -2,7 +2,7 @@
 
 The step by step cycle of change, measure, log and keep or revert, with the decision rules, crash handling and what to do when ideas run out.
 
-Keywords: experiment loop, keep or revert, keep or discard, commit and measure, git reset, crash handling, timeout, never stop, unattended run, autonomous agent, simplicity criterion, out of ideas, near miss, rewind, overnight, 실험 루프, 유지 또는 되돌리기, 되돌리기, 크래시 처리, 타임아웃, 무인 실행, 단순성 기준, 아이디어 고갈
+Keywords: experiment loop, keep or revert, keep or discard, commit and measure, git reset, crash handling, timeout, never stop, unattended run, autonomous agent, simplicity criterion, out of ideas, near miss, rewind, overnight, one change at a time, 실험 루프, 유지 또는 되돌리기, 되돌리기, 크래시 처리, 타임아웃, 무인 실행, 단순성 기준, 아이디어 고갈
 
 ## The cycle
 

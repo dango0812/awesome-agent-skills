@@ -2,7 +2,7 @@
 
 How to orient in an unfamiliar academic field. Frame the question with PICO, `SPIDER` or a decomposition, spend a fixed search budget well, and find the papers, groups and gaps that matter.
 
-Keywords: literature review, lit review, systematic review, scoping review, academic search, pubmed, openalex, google scholar, scopus, mesh, pico, spider, peo, boolean search, search string, search budget, seminal paper, citations per year, research groups, prisma, 문헌 조사, 문헌 리뷰, 선행 연구, 체계적 문헌고찰, 논문 검색, 검색식, 핵심 논문, 연구 동향
+Keywords: literature review, lit review, systematic review, scoping review, academic search, pubmed, openalex, google scholar, scopus, mesh, pico, spider, peo, boolean search, search string, search budget, seminal paper, citations per year, research groups, prisma, research papers, 문헌 조사, 문헌 리뷰, 선행 연구, 체계적 문헌고찰, 논문 검색, 검색식, 핵심 논문, 연구 동향
 
 ## What this produces
 
