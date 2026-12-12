@@ -31,6 +31,13 @@ const finds = [
   ['Fix the flaky date test that fails on some laptops', 'root-cause/flaky-and-timing.md'],
   ['Write a cold email sequence for reaching CTOs at mid-size SaaS companies', 'marketing-copy/outbound-cold-email.md'],
   ['스캔한 계약서 PDF에서 글자 검색이 안 돼요', 'pdf/ocr-scans.md'],
+  ['로그인 폼을 react-hook-form 기준으로 다시 짜줘', 'ui-quality/frontend-forms-engineering.md'],
+  ['interface Props 이름이 이상해, 컴포넌트 이름이랑 타입 규칙 정리해줘', 'ui-quality/frontend-naming-and-types.md'],
+  ['zustand나 jotai 같은 전역 상태 라이브러리 써야 할까?', 'ui-quality/frontend-state-management.md'],
+  ['tanstack query로 서버 데이터 가져오게 바꿔줘', 'ui-quality/frontend-server-state-and-data.md'],
+  ['페이지 안에서만 쓰는 컴포넌트는 _components 폴더로 분리해줘', 'ui-quality/frontend-component-boundaries.md'],
+  ['t3-env로 환경 변수 검증 추가', 'ui-quality/frontend-project-structure.md'],
+  ['Split this 600 line component into smaller reusable pieces', 'ui-quality/frontend-component-boundaries.md'],
 ];
 
 for (const [prompt, file] of finds) {

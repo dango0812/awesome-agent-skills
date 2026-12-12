@@ -42,7 +42,8 @@ export const tokens = (text) => {
 
 // The title and keywords say most about a file, the purpose line next, the headings least.
 const FIELDS = { title: 3, keywords: 3, purpose: 2, headings: 1 };
-const plain = (s) => ' ' + s.toLowerCase().replace(/[^a-z0-9가-힣+#]+/g, ' ').trim() + ' ';
+// Korean particles attach straight to English words, as in "tanstack query로", so the two scripts are split apart.
+const plain = (s) => ' ' + s.toLowerCase().replace(/([a-z0-9+#])(?=[가-힣])|([가-힣])(?=[a-z0-9])/g, '$1$2 ').replace(/[^a-z0-9가-힣+#]+/g, ' ').trim() + ' ';
 
 // Reads line 1 (title), line 3 (purpose), line 5 (keywords) and the headings of every topic file. Index files are skipped.
 export const load = (skill = SKILL) => {
