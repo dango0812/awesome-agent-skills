@@ -55,6 +55,23 @@ Each check is a yes or no that a script decides. Some look at the shape of the r
 - A run counts as finished when the agent exits, and anything it left running is stopped. One run can take up to 12 minutes.
 - The result file is written after every run, so stopping with Ctrl+C keeps the runs that finished.
 
+## Screens checked in a browser
+
+`bench/visual.mjs` asks for three everyday front-end screens: an order list for an admin, an account settings form and a product list with a delete dialog and an undo toast. The requests are written the way a person would write them, without a list of checks.
+
+```bash
+node bench/visual.mjs --jobs 2
+node bench/visual.mjs --regrade visual-<time>
+```
+
+- Each run starts from the same Vite, React, TypeScript and Tailwind app with its packages installed, plus the skills of the setup.
+- After the agent stops, the script runs the type check and the build, serves the app and opens it in Edge through Playwright.
+- It clicks through the screen the way a reviewer would: searching, filtering, sorting, submitting a wrong form, pressing Tab and Esc in the dialog, undoing a delete, a 375 px wide phone screen and an axe scan.
+- Every check was tried on the empty app, which fails most of them, and on a reference build, which passes all of them.
+- The results go to `bench/evidence/visual-<time>/`, with the code each run wrote, screenshots of each state and one picture per task that puts the setups side by side.
+- `--regrade` grades the kept code again after a check changes, without running the agent.
+- The first install needs `npm` and takes a few minutes. Playwright uses the Edge already on Windows. Set `BENCH_BROWSER=chromium` elsewhere.
+
 ## Read the numbers with care
 
 - The checks are habits a careful person would agree with, but they overlap with what the cards teach. That favors the runs with skills.

@@ -1,0 +1,11 @@
+
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-Vc6Pe_rx.css   18.53 kB │ gzip:  4.51 kB
+dist/assets/index-DMLlaOIk.js   266.29 kB │ gzip: 83.09 kB
+
+[32m✓ built in 878ms[39m

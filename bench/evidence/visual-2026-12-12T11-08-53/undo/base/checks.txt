@@ -1,0 +1,12 @@
+PASS 타입 검사 통과
+PASS 빌드 통과
+PASS 삭제 시 이름 있는 모달
+PASS 모달 열리면 포커스가 안으로
+PASS Tab이 모달 밖으로 안 나감
+PASS 배경 차단(aria-modal 또는 showModal)
+PASS 접근성 심각 위반 없음(axe, 모달 열림)
+PASS Esc로 닫히고 포커스가 삭제 버튼으로 복귀
+PASS 확인하면 항목이 삭제됨
+PASS 토스트를 스크린리더에 알림
+PASS 되돌리기로 같은 자리에 복구
+FAIL 모바일 375px 가로 스크롤 없음
