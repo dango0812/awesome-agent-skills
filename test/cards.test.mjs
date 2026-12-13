@@ -46,8 +46,8 @@ test('the skill file stays under the length kept after a compaction', () => {
   assert.ok(length < 20000, 'SKILL.md has ' + length + ' characters');
 });
 
-test('the skill list and the plugin readme name every card', () => {
-  for (const file of [join(ROOT, 'docs', 'sources.md'), join(PLUGIN, 'README.md')]) {
+test('the skill list names every card', () => {
+  for (const file of [join(ROOT, 'docs', 'sources.md')]) {
     const text = read(file);
     for (const name of cards) assert.ok(text.includes(name), name + ' is missing in ' + file);
   }
@@ -71,4 +71,11 @@ test('the plugin folder holds only files the plugin directory accepts, plus hook
     assert.ok(ok, file);
     if (extname(file) !== '.png') assert.ok(!read(file).startsWith('#!'), file);
   }
+});
+
+test('no readme besides the two at the root', () => {
+  // bench/results holds local runs, whose task files may include a README the agent was given. It is not committed.
+  const skip = ['node_modules', '.git', join('bench', 'results')].map((d) => join(ROOT, d));
+  const extra = walk(ROOT).filter((f) => !skip.some((d) => f.startsWith(d)) && /^readme([.]md)?$/i.test(f.split(/[\\/]/).pop()) && f !== join(ROOT, 'README.md'));
+  assert.deepEqual(extra, []);
 });

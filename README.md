@@ -4,11 +4,13 @@
 
 ## Install
 
+### npx
+
 ```bash
 npx skills add dango0812/awesome-agent-skills -g
 ```
 
-Or as a Claude Code plugin.
+### Claude Code
 
 ```
 /plugin marketplace add dango0812/awesome-agent-skills
@@ -23,8 +25,6 @@ Or as a Claude Code plugin.
 
 ## Measured
 
-The same 15 everyday tasks, run twice by each setup in a fresh folder. A script scores every result with yes or no checks, 204 per setup.
-
 ![Checks passed against tokens spent](docs/tradeoff.svg)
 
 ![Where the results differ](docs/differences.svg)
@@ -38,13 +38,6 @@ The same 15 everyday tasks, run twice by each setup in a fresh folder. A script 
 ![Checks passed by area](docs/benchmark.svg)
 
 ![Cost and time](docs/cost.svg)
-
-- The gain is in what a reviewer would send back. A real PivotTable instead of a typed table, Word heading styles instead of bold lines, tests for new code.
-- The data and marketing tasks were passed by every setup, so there the set costs more without changing the result.
-- It spends about twice the tokens of Claude Code alone. It reads the rules and checks its own work, which takes 12 turns where the plain agent takes 6, and every turn reads the conversation again.
-- Three checks were found to fail correct answers and were fixed. Every result was graded again with the same checks, and each result file says why.
-
-`node bench/run.mjs` runs the same tests again, and `node bench/charts.mjs` draws the charts from the kept results. Every run's files and checks are in [bench/evidence](bench/evidence).
 
 ## Skills
 

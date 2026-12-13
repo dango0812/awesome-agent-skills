@@ -1,6 +1,6 @@
 # Examples
 
-The same 2 tasks, run with and without the skill set. 2 tasks, 12 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296. Graded again on 2026-12-13, see README.md.
+The same 2 tasks, run with and without the skill set. 2 tasks, 12 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296. Graded again on 2026-12-13, see summary.md.
 
 ![Benchmark](benchmark.svg)
 
