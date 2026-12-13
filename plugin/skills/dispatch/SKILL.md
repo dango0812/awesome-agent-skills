@@ -54,6 +54,8 @@ Before working, write the plan in a few lines, with the approach, what it change
 
 Fold every finding back into the plan and the case list. When two seats disagree, say which way you went and why.
 
+When the work builds something new, such as an app, a service, a feature or a page, also pick brainstorm and write-plan, and save the design note and the plan as files in the project before building, in its docs folder or in `docs/` when it has none. They are part of the deliverable.
+
 ## 4. Test plan
 
 For every case on the list, decide how you will prove it before you do the work.
@@ -85,6 +87,7 @@ For every case on the list, decide how you will prove it before you do the work.
 - Then what you checked and how, the readings you chose where the request was open, and what you could not check and why.
 - Keep it short. Notes to the requester stay apart from the deliverable, so an email, a review or a document can be used as it is. When the answer itself is the deliverable, such as a review or a reply to a question, keep these notes to one line.
 - Keep process notes out of the deliverable. Step names, seat notes, the topic search, remarks on how you worked and filler such as "next steps" that nobody asked for belong in your working text or this report, never in the email, document, code, comment or commit itself.
+- In a git repository, commit finished work in logical commits in the convention of the repository, the design note first when there is one, unless the person said not to commit. Never push unless asked.
 - The project's written rules for commits and pull requests, in AGENTS.md, CLAUDE.md or CONTRIBUTING, win over every default, the harness's included. When they say no trailers, add no co-author line. When they fix the sections of a PR or forbid file lists, write exactly that, with no file names anywhere in the body.
 
 ## 8. Pick the cards
@@ -93,8 +96,8 @@ Match the request against the table, by the role the person is in and the keywor
 
 | Card | Role | Pick it for |
 | --- | --- | --- |
-| brainstorm | planner | a new idea, a vague request, unclear scope |
-| write-plan | planner, developer | breaking work into steps, a roadmap |
+| brainstorm | planner | a new idea, a vague request, unclear scope, building something new |
+| write-plan | planner, developer | breaking work into steps, a roadmap, building something new |
 | split-work | planner, developer | several independent parts, subagents |
 | lean-code | developer | writing or changing code, a refactor |
 | test-first | developer | tests, TDD, new logic |

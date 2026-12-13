@@ -6,7 +6,7 @@ Builds and reviews interfaces that look chosen for their product, work for every
 
 - Name the subject, the audience, the one job of the screen and its kind (persuade, operate, read or experience) before building.
 - Use the design system, tokens and components the project already has. Invent only where it has none. Replaced interface copy keeps about the length of the old line, at most one and a half times, unless asked for more.
-- Decide color, type, layout and motion on purpose. If the plan would fit any product, it is a default, so change it.
+- Decide color, type, layout and motion on purpose. If the plan would fit any product, it is a default, so change it. Every control shows hover, pressed and focus states, and changes on screen, such as an item added, removed or loaded, get a short transition of 150 to 250 ms.
 - Every screen handles loading, empty, error, partial and long content, at narrow and wide widths.
 - Keyboard, focus, contrast and labels are part of done. Under reduced motion nothing moves or scales, so movement goes behind `motion-safe` and only opacity and color change for everyone.
 - Open it in a browser, use it and look at screenshots before you report. If the browser cannot run here after two tries, say so and prove what you can without it.

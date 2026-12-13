@@ -2,7 +2,7 @@
 
 How to converge. Cluster the ideas that resonated into two or three directions, stress-test each on user value, feasibility and differentiation, audit the assumptions, scope the smallest version, and write a one-pager with a Not Doing list.
 
-Keywords: evaluate ideas, converge, stress test, painkiller vs vitamin, user value, feasibility, differentiation, assumption audit, riskiest assumption, MVP scope, not doing list, one-pager, decision matrix, value vs feasibility, 아이디어 평가, 수렴, 진통제와 비타민, 실현 가능성, 차별화, 가정 감사, 최소 기능 제품, 하지 않을 일, 한 장 요약
+Keywords: plan and build, build an mvp, web service mvp, new web service, new app, build from scratch, greenfield, evaluate ideas, converge, stress test, painkiller vs vitamin, user value, feasibility, differentiation, assumption audit, riskiest assumption, MVP scope, not doing list, one-pager, decision matrix, value vs feasibility, 아이디어 평가, 수렴, 진통제와 비타민, 실현 가능성, 차별화, 가정 감사, 최소 기능 제품, 하지 않을 일, 한 장 요약, 서비스 기획, 새 서비스, 새 앱, MVP 만들기, 처음부터 만들기
 
 ## Phase 2. Evaluate and converge
 
