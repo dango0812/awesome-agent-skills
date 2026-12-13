@@ -9,6 +9,7 @@ Workbooks that recalculate, read clearly, carry no errors and keep everything th
 - Keep inputs, calculations and outputs apart, and give every assumption its own labeled cell with its source.
 - Ship zero error values, and check ranges and totals by a second method. A formula that evaluates is not yet a formula that is right.
 - Editing an existing file? Work on a copy, keep its conventions, and never save a values only load over it.
+- Use the lightest route that delivers the request. Drive Excel only for what file libraries cannot make, such as a pivot table, a slicer or a refresh, and never in a visible window.
 
 ## Topics
 
@@ -41,12 +42,12 @@ The full Excel reference is in the folder, verified on Excel 365 where marked. T
 3. Take stock of a csv. Encoding (utf-8, utf-8 with BOM, cp949 or similar for Korean exports), delimiter, decimal comma, date formats, the real header row, total or note rows mixed into the data, and IDs with leading zeros.
 4. Design the workbook before writing. List the sheets in order (for example Read me, Inputs, Data, Calc, Summary), each block's columns with units and formats, which cells are inputs, the named ranges, the charts, and whether it will be printed.
 5. Plan the tests. Expected row counts, control totals from the source, two or three outputs you compute by hand, and one input you will change to watch the outputs move.
-6. Pick the route by what is installed and what the request needs (see Pick the tool). A pivot table, slicer, refresh or calculated values need the real app. Write the build as a script file so it can be rerun.
+6. Pick the route by what the request needs (see Pick the tool). Values, formulas, formats, charts and tables need only a file library, which is the default. A pivot table, slicer or refresh needs the real app, if it is installed. Write the build as a script file so it can be rerun.
 7. Clean in code before writing. Fix types, parse dates, trim spaces, remove duplicates, and log every change. Keep the raw data untouched on its own sheet.
 8. Write the data, then the formulas. Write two or three formulas first and check that they pull the cells you meant. Then fill the block with the same pattern.
 9. Format (see Formatting). Number formats, widths, header style, frozen header, filter, input validation, print setup.
 10. Add charts that point at cell ranges, not typed numbers.
-11. Save, recalculate if an engine is already installed, and run the Check. Fix in the script and rebuild.
+11. Save and run the Check. Fix in the script and rebuild.
 12. Report the file path, the sheets, which cells are inputs, the route you used, the assumptions, any feature you built a stand in for, and any formula whose value will only appear when the file opens in Excel.
 
 ## Pick the tool
@@ -197,11 +198,11 @@ wb.save("out.xlsx")
 ## Check
 
 1. Reopen the saved file. List every sheet with its used range, the number of formula cells, merged ranges, defined names, charts and data validations. Compare with the plan and, for an edit, with the original's inventory, so nothing was lost.
-2. Recalculate when Excel or LibreOffice is already installed. Through Excel, run `CalculateFull` on a copy, save, and read the values back. Through LibreOffice, convert or recalculate a copy headless. Then reload that copy with `data_only=True`. If the values come back empty, the engine did not compute them. Say so.
+2. On the app route, run `CalculateFull` on a copy, save, and read the values back with `data_only=True`. On the file library route, do not start an app only to recalculate. Steps 4 and 5 prove the formulas, and Excel calculates them when the file opens.
 3. Scan every cell value for `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`, `#NUM!` and `#NULL!`. Zero is the only pass. If you think an error was already there, prove it by reading the original with `data_only=True`.
 4. Without an engine, read each formula back. Check that every range covers the first and last data row (`ws.max_row`), that every row of a block uses the same pattern with only the row number changing, and that every named range points where its name says.
 5. Recompute the key totals a second way, for example with pandas from the raw sheet, and compare to the workbook's results. Match the row count and the control totals from the source.
-6. On a copy, change one input, recalculate, and confirm the outputs move by the amount you expect.
+6. On the app route, change one input on a copy, recalculate, and confirm the outputs move by the amount you expect.
 7. Spot check formats. One cell per numeric column shows the right format, dates are dates, percent columns are not all 0.0 percent, no column shows `###`.
 8. Search chart titles, series names and cells for leftover tokens such as TODO, xxxx or an unreplaced brace.
 9. Confirm every promised feature is in the file. Pivot tables under `xl/pivotTables` in the zip (or `ws._pivots` in openpyxl), slicers under `xl/slicers`, charts under `xl/charts`, tables, validations and defined names in the reload. Through the app, list `PivotTables().Count`, `SlicerCaches.Count` and the calculated values. If a feature is missing, fix it or say so. Never report it as done.
