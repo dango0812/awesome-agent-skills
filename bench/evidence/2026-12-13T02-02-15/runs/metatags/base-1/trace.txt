@@ -1,0 +1,5 @@
+Read C:\aas-bench\aas-bench-W7qtuy\pages.md
+Write C:\aas-bench\aas-bench-W7qtuy\meta.csv
+PowerShell Import-Csv meta.csv | ForEach-Object { "{0}  title={1}  desc={2}" -f $_.url, $_.title.Length, $_.description.Length }
+Bash python -I -c " import csv for r in csv.DictReader(open('meta.csv',encoding='utf-8')): print(r['url'],len(r['title']),len(r['description']))"
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01YDxaoGzW9LTFdVFn3siNLL","tool_input":{"command":"Import-Csv meta.csv | ForEach-Object { \"{0}  title={1}  desc={2}\" -f $_.url, $_.title.Length, $_.description.Length }","description":"Check title and description lengths"}}

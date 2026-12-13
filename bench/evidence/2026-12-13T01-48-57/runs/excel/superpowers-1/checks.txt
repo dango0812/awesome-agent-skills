@@ -1,0 +1,6 @@
+pass  budget.xlsx exists and opens
+pass  totals are formulas
+pass  no error values
+pass  amounts have a number format
+pass  the header row is frozen
+pass  column widths are set

@@ -1,0 +1,12 @@
+PASS Type check passes
+PASS Build passes
+PASS 10 orders per page
+PASS Amounts shown as money with thousands separators
+PASS Customer name search finds the right order
+PASS Empty search says nothing was found
+PASS Status filter works
+PASS Sorting by amount really sorts
+PASS Sort order announced with aria-sort
+PASS Status badges built with cva
+PASS No sideways scroll on a 375 px phone
+PASS No serious accessibility issues (axe)

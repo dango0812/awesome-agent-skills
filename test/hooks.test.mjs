@@ -53,6 +53,10 @@ const finds = [
   ['tailwind cva로 버튼 variants 만들어줘', 'ui-quality/library-pairings.md'],
   ['Korean learners say the A to D answer keys do nothing. A tester also picked an answer by accident while typing in the feedback box under the question. Fix the keyboard shortcuts.', 'ui-quality/accessibility-keyboard-and-focus.md'],
   ['퀴즈 화면 키보드 단축키가 한글 입력 상태에서 안 먹어요', 'ui-quality/accessibility-keyboard-and-focus.md'],
+  // A file name decides the card even when other words, such as budget, point elsewhere.
+  ['Build budget.xlsx from expenses.csv', 'spreadsheet/automation.md'],
+  ['Write proposal.docx for the ops committee from notes.md.', 'document/automation.md'],
+  ['Make q3-review.pptx from notes.md for a ten minute leadership meeting.', 'slides/automation.md'],
 ];
 
 // Korean requests stay in Korean because Korean routing is what they test. Test names stay English.

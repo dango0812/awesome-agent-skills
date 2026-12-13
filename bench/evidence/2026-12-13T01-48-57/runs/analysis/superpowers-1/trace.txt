@@ -1,0 +1,2 @@
+Bash ls && head -5 orders.csv && wc -l orders.csv
+Read C:\aas-bench\aas-bench-eCdclK\orders.csv

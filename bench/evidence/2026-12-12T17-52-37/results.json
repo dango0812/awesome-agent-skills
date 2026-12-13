@@ -2283,7 +2283,7 @@
     }
   ],
   "regraded": {
-    "at": "2026-12-12T18:23:54.230Z",
-    "reason": "The data check took only the word duplicate and failed answers that named 88 as the other reading. It now takes any wording for the repeated row and needs 90 to come first."
+    "at": "2026-12-13T02:19:29.185Z",
+    "reason": "Three checks failed correct answers: the email check held two backspace characters where word boundaries were meant, the slide check read a small label above the title as the title, and the board pack checks did not take 3.60M as 3.6M. Every result is graded again with the fixed checks."
   }
 }

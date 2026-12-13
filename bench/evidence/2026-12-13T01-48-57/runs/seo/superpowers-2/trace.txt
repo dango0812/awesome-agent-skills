@@ -1,0 +1,2 @@
+Glob **/*
+Read C:\aas-bench\aas-bench-jsxt3t\page.html

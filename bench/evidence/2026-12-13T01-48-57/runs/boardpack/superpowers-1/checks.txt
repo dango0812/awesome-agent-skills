@@ -1,0 +1,10 @@
+pass  q4.xlsx opens with every row
+pass  region totals are formulas
+pass  the workbook has a chart
+pass  no error values in the workbook
+pass  the memo puts the ask in its first 80 words
+pass  the memo keeps the revenue and the decision date
+FAIL  the memo uses real heading styles
+pass  the deck has five or six slides
+pass  the deck carries the revenue and the ask
+pass  the memo and the deck keep the 12 percent growth

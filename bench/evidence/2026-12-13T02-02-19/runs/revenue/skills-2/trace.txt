@@ -1,0 +1,6 @@
+Skill dispatch
+Glob **/*
+Glob *.csv
+Read C:\aas-bench\aas-bench-JWI3py\orders.csv
+Read C:\aas-bench\aas-bench-JWI3py\rates.csv
+Bash python -I -c " import csv r={x['currency']:float(x['usd_rate']) for x in csv.DictReader(open('rates.csv'))} seen=set();t={} for o in csv.DictReader(open('orders

@@ -433,8 +433,9 @@ const summary = (keep, rows, modes) => {
 // Draws checks passed per task for each setup, with cost under each bar, from one or more kept results.
 // Usage: node bench/visual.mjs --chart base=visual-A,skills=visual-B+visual-C --out docs/benchmark.svg
 // With folders joined by +, a later folder's run of a task replaces an earlier one.
-const COLORS = ['#b0b8c1', '#90c2ff', '#3182f6'];
-const setupOf = (k, i, all) => ({ name: label(k), color: k === 'base' ? COLORS[0] : i === all.length - 1 ? COLORS[2] : COLORS[1] });
+// Gray for the plain agent, amber for another skill set, light blue for an older release, blue for the newest.
+const COLORS = ['#8b95a1', '#90c2ff', '#3182f6'];
+const setupOf = (k, i, all) => ({ name: label(k), color: k === 'base' ? COLORS[0] : k === 'superpowers' ? '#d97706' : i === all.length - 1 ? COLORS[2] : COLORS[1] });
 const TASK = { orders: 'Order list', settings: 'Settings form', undo: 'Delete dialog and undo' };
 export const chartSvg = (picks) => {
   const setups = Object.keys(picks);

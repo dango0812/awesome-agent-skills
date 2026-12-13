@@ -1,41 +1,52 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='396' viewBox='0 0 1040 396' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
-<rect width='1040' height='396' fill='#ffffff'/>
-<text x='32' y='40' font-size='18' font-weight='700' fill='#191f28'>Same request, same starting app, checked by clicking through it in a browser</text>
-<text x='32' y='64' font-size='13' fill='#4e5968'>Checks passed out of 12 per screen, one run each. Cost per run under each bar.</text>
-<rect x='32' y='78' width='12' height='12' rx='3' fill='#b0b8c1'/><text x='52' y='89' font-size='13' fill='#191f28'>Claude Code alone</text>
-<rect x='312' y='78' width='12' height='12' rx='3' fill='#90c2ff'/><text x='332' y='89' font-size='13' fill='#191f28'>awesome-agent-skills v2.0.0</text>
-<rect x='592' y='78' width='12' height='12' rx='3' fill='#3182f6'/><text x='612' y='89' font-size='13' fill='#191f28'>awesome-agent-skills v2.1.0</text>
-<line x1='64' x2='1008' y1='328' y2='328' stroke='#e5e8eb'/><text x='54' y='332' font-size='12' fill='#8b95a1' text-anchor='end'>0</text>
-<line x1='64' x2='1008' y1='228' y2='228' stroke='#e5e8eb'/><text x='54' y='232' font-size='12' fill='#8b95a1' text-anchor='end'>6</text>
-<line x1='64' x2='1008' y1='128' y2='128' stroke='#e5e8eb'/><text x='54' y='132' font-size='12' fill='#8b95a1' text-anchor='end'>12</text>
-<path d='M125.33333333333334 328V148.66666666666669Q125.33333333333334 144.66666666666669 129.33333333333334 144.66666666666669H177.33333333333334Q181.33333333333334 144.66666666666669 181.33333333333334 148.66666666666669V328Z' fill='#b0b8c1'><title>Claude Code alone: 11 of 12, $0.72, 3 min</title></path>
-<text x='153.33333333333334' y='136.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
-<text x='153.33333333333334' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$0.72</text>
-<path d='M193.33333333333334 328V132Q193.33333333333334 128 197.33333333333334 128H245.33333333333334Q249.33333333333334 128 249.33333333333334 132V328Z' fill='#90c2ff'><title>awesome-agent-skills v2.0.0: 12 of 12, $1.48, 5 min</title></path>
-<text x='221.33333333333334' y='120' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='221.33333333333334' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.48</text>
-<path d='M261.33333333333337 328V132Q261.33333333333337 128 265.33333333333337 128H313.33333333333337Q317.33333333333337 128 317.33333333333337 132V328Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 12 of 12, $1.43, 9 min</title></path>
-<text x='289.33333333333337' y='120' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='289.33333333333337' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.43</text>
-<text x='221.33333333333334' y='374' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Order list</text>
-<path d='M440 328V132Q440 128 444 128H492Q496 128 496 132V328Z' fill='#b0b8c1'><title>Claude Code alone: 12 of 12, $0.48, 2 min</title></path>
-<text x='468' y='120' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='468' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$0.48</text>
-<path d='M508 328V148.66666666666669Q508 144.66666666666669 512 144.66666666666669H560Q564 144.66666666666669 564 148.66666666666669V328Z' fill='#90c2ff'><title>awesome-agent-skills v2.0.0: 11 of 12, $1.61, 10 min</title></path>
-<text x='536' y='136.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
-<text x='536' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.61</text>
-<path d='M576 328V132Q576 128 580 128H628Q632 128 632 132V328Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 12 of 12, $1.95, 13 min</title></path>
-<text x='604' y='120' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='604' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.95</text>
-<text x='536' y='374' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Settings form</text>
-<path d='M754.6666666666667 328V148.66666666666669Q754.6666666666667 144.66666666666669 758.6666666666667 144.66666666666669H806.6666666666667Q810.6666666666667 144.66666666666669 810.6666666666667 148.66666666666669V328Z' fill='#b0b8c1'><title>Claude Code alone: 11 of 12, $1.31, 8 min</title></path>
-<text x='782.6666666666667' y='136.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
-<text x='782.6666666666667' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.31</text>
-<path d='M822.6666666666667 328V132Q822.6666666666667 128 826.6666666666667 128H874.6666666666667Q878.6666666666667 128 878.6666666666667 132V328Z' fill='#90c2ff'><title>awesome-agent-skills v2.0.0: 12 of 12, $2.06, 7 min</title></path>
-<text x='850.6666666666667' y='120' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>12/12</text>
-<text x='850.6666666666667' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$2.06</text>
-<path d='M890.6666666666667 328V148.66666666666669Q890.6666666666667 144.66666666666669 894.6666666666667 144.66666666666669H942.6666666666667Q946.6666666666667 144.66666666666669 946.6666666666667 148.66666666666669V328Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 11 of 12, $1.84, 12 min</title></path>
-<text x='918.6666666666667' y='136.66666666666669' font-size='14' font-weight='700' fill='#191f28' text-anchor='middle'>11/12</text>
-<text x='918.6666666666667' y='348' font-size='12' fill='#4e5968' text-anchor='middle'>$1.84</text>
-<text x='850.6666666666667' y='374' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Delete dialog and undo</text>
+<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='380' viewBox='0 0 1040 380' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1040' height='380' fill='#ffffff'/>
+<text x='32' y='40' font-size='18' font-weight='700' fill='#191f28'>Checks passed on 15 everyday tasks, by area</text>
+<text x='32' y='64' font-size='13' fill='#4e5968'>Two runs per task and setup. Each check is a yes or no that a script decides.</text>
+<rect x='32' y='82' width='12' height='12' rx='3' fill='#8b95a1'/><text x='52' y='93' font-size='13' fill='#191f28'>Claude Code alone</text><rect x='282' y='82' width='12' height='12' rx='3' fill='#d97706'/><text x='302' y='93' font-size='13' fill='#191f28'>obra/superpowers</text><rect x='532' y='82' width='12' height='12' rx='3' fill='#3182f6'/><text x='552' y='93' font-size='13' fill='#191f28'>awesome-agent-skills v2.1.0</text>
+<line x1='56' x2='1016' y1='310' y2='310' stroke='#e5e8eb'/><text x='46' y='314' font-size='12' fill='#8b95a1' text-anchor='end'>50%</text>
+<line x1='56' x2='1016' y1='215' y2='215' stroke='#e5e8eb'/><text x='46' y='219' font-size='12' fill='#8b95a1' text-anchor='end'>75%</text>
+<line x1='56' x2='1016' y1='120' y2='120' stroke='#e5e8eb'/><text x='46' y='124' font-size='12' fill='#8b95a1' text-anchor='end'>100%</text>
+<path d='M79 310V151.14285714285714Q79 147.14285714285714 83 147.14285714285714H109Q113 147.14285714285714 113 151.14285714285714V310Z' fill='#8b95a1'><title>Claude Code alone: 93%</title></path>
+<text x='96' y='140.14285714285714' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>93</text>
+<path d='M119 310V144.35714285714286Q119 140.35714285714286 123 140.35714285714286H149Q153 140.35714285714286 153 144.35714285714286V310Z' fill='#d97706'><title>obra/superpowers: 95%</title></path>
+<text x='136' y='133.35714285714286' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>95</text>
+<path d='M159 310V137.57142857142856Q159 133.57142857142856 163 133.57142857142856H189Q193 133.57142857142856 193 137.57142857142856V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 96%</title></path>
+<text x='176' y='126.57142857142856' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>96</text>
+<text x='136' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Code</text>
+<path d='M239 310V180.29629629629628Q239 176.29629629629628 243 176.29629629629628H269Q273 176.29629629629628 273 180.29629629629628V310Z' fill='#8b95a1'><title>Claude Code alone: 85%</title></path>
+<text x='256' y='169.29629629629628' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>85</text>
+<path d='M279 310V180.29629629629628Q279 176.29629629629628 283 176.29629629629628H309Q313 176.29629629629628 313 180.29629629629628V310Z' fill='#d97706'><title>obra/superpowers: 85%</title></path>
+<text x='296' y='169.29629629629628' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>85</text>
+<path d='M319 310V124Q319 120 323 120H349Q353 120 353 124V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 100%</title></path>
+<text x='336' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<text x='296' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Documents</text>
+<path d='M399 310V124Q399 120 403 120H429Q433 120 433 124V310Z' fill='#8b95a1'><title>Claude Code alone: 100%</title></path>
+<text x='416' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M439 310V124Q439 120 443 120H469Q473 120 473 124V310Z' fill='#d97706'><title>obra/superpowers: 100%</title></path>
+<text x='456' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M479 310V124Q479 120 483 120H509Q513 120 513 124V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 100%</title></path>
+<text x='496' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<text x='456' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Writing</text>
+<path d='M559 310V124Q559 120 563 120H589Q593 120 593 124V310Z' fill='#8b95a1'><title>Claude Code alone: 100%</title></path>
+<text x='576' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M599 310V124Q599 120 603 120H629Q633 120 633 124V310Z' fill='#d97706'><title>obra/superpowers: 100%</title></path>
+<text x='616' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M639 310V124Q639 120 643 120H669Q673 120 673 124V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 100%</title></path>
+<text x='656' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<text x='616' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Data</text>
+<path d='M719 310V124Q719 120 723 120H749Q753 120 753 124V310Z' fill='#8b95a1'><title>Claude Code alone: 100%</title></path>
+<text x='736' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M759 310V124Q759 120 763 120H789Q793 120 793 124V310Z' fill='#d97706'><title>obra/superpowers: 100%</title></path>
+<text x='776' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<path d='M799 310V124Q799 120 803 120H829Q833 120 833 124V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 100%</title></path>
+<text x='816' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<text x='776' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Marketing</text>
+<path d='M879 310V147.75Q879 143.75 883 143.75H909Q913 143.75 913 147.75V310Z' fill='#8b95a1'><title>Claude Code alone: 94%</title></path>
+<text x='896' y='136.75' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>94</text>
+<path d='M919 310V147.75Q919 143.75 923 143.75H949Q953 143.75 953 147.75V310Z' fill='#d97706'><title>obra/superpowers: 94%</title></path>
+<text x='936' y='136.75' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>94</text>
+<path d='M959 310V124Q959 120 963 120H989Q993 120 993 124V310Z' fill='#3182f6'><title>awesome-agent-skills v2.1.0: 100%</title></path>
+<text x='976' y='113' font-size='12' font-weight='700' fill='#191f28' text-anchor='middle'>100</text>
+<text x='936' y='336' font-size='14' font-weight='600' fill='#191f28' text-anchor='middle'>Larger work</text>
+<text x='32' y='362' font-size='12' fill='#8b95a1'>All 15 tasks: Claude Code alone 93%, obra/superpowers 94%, awesome-agent-skills v2.1.0 99%.</text>
 </svg>

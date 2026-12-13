@@ -4,9 +4,9 @@
 <text x='48' y='58' font-size='14' fill='#6b7684'>Checks passed</text>
 <circle cx='53' cy='88' r='5' fill='#3182f6'/>
 <text x='66' y='100' font-size='32' fill='#191f28' font-weight='700'>99%</text>
-<text x='245' y='58' font-size='14' fill='#006c10' font-weight='600' text-anchor='end'>+10 pts</text>
+<text x='245' y='58' font-size='14' fill='#006c10' font-weight='600' text-anchor='end'>+7 pts</text>
 <circle cx='53' cy='124' r='4' fill='#b0b8c1'/>
-<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 89%</text>
+<text x='66' y='129' font-size='13' fill='#4e5968'>Without skills 92%</text>
 <rect x='277' y='28' width='237' height='118' rx='16' fill='#f2f4f6'/>
 <text x='297' y='58' font-size='14' fill='#6b7684'>Cost per task</text>
 <circle cx='302' cy='88' r='5' fill='#3182f6'/>
@@ -51,16 +51,16 @@
 <text x='927.2720000000002' y='243.5' font-size='12' fill='#333d4b' font-weight='700'>96.4%</text>
 <rect x='150' y='232' width='854' height='14' fill='transparent' tabindex='0' data-tip='Code, With skills: 96.4% of checks passed'/>
 <text x='28' y='285.5' font-size='14' fill='#333d4b' font-weight='600'>Documents</text>
-<path d='M150 267h646.37a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-646.37z' fill='#b0b8c1'/>
-<text x='808.37' y='277.5' font-size='12' fill='#333d4b'>81.5%</text>
-<rect x='150' y='266' width='854' height='14' fill='transparent' tabindex='0' data-tip='Documents, Without skills: 81.5% of checks passed'/>
+<path d='M150 267h675.8960000000001a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-675.8960000000001z' fill='#b0b8c1'/>
+<text x='837.8960000000001' y='277.5' font-size='12' fill='#333d4b'>85.2%</text>
+<rect x='150' y='266' width='854' height='14' fill='transparent' tabindex='0' data-tip='Documents, Without skills: 85.2% of checks passed'/>
 <path d='M150 282h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
 <text x='956' y='292.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
 <rect x='150' y='281' width='854' height='14' fill='transparent' tabindex='0' data-tip='Documents, With skills: 100% of checks passed'/>
 <text x='28' y='334.5' font-size='14' fill='#333d4b' font-weight='600'>Writing</text>
-<path d='M150 316h679.8860000000001a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-679.8860000000001z' fill='#b0b8c1'/>
-<text x='841.8860000000001' y='326.5' font-size='12' fill='#333d4b'>85.7%</text>
-<rect x='150' y='315' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, Without skills: 85.7% of checks passed'/>
+<path d='M150 316h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#b0b8c1'/>
+<text x='956' y='326.5' font-size='12' fill='#333d4b'>100%</text>
+<rect x='150' y='315' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, Without skills: 100% of checks passed'/>
 <path d='M150 331h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
 <text x='956' y='341.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
 <rect x='150' y='330' width='854' height='14' fill='transparent' tabindex='0' data-tip='Writing, With skills: 100% of checks passed'/>
@@ -78,5 +78,5 @@
 <path d='M150 429h794a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-794z' fill='#3182f6'/>
 <text x='956' y='439.5' font-size='12' fill='#333d4b' font-weight='700'>100%</text>
 <rect x='150' y='428' width='854' height='14' fill='transparent' tabindex='0' data-tip='Marketing, With skills: 100% of checks passed'/>
-<text x='28' y='497' font-size='12' fill='#8b95a1'>13 tasks, 90 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296. Graded again on 2026-12-12, see README.md.</text>
+<text x='28' y='497' font-size='12' fill='#8b95a1'>13 tasks, 90 checks, 2 runs per setup. claude-haiku-5-5, claude-opus-5-5, Claude Code 2.1.296. Graded again on 2026-12-13, see README.md.</text>
 </svg>

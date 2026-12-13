@@ -63,6 +63,12 @@ export const unzip = (file) => {
   }
   return parts;
 };
+// The title of a slide: its title placeholder, or else the first text set at 24 points or more, since a small label often sits above it.
+const slideTitle = (x) => {
+  const shapes = x.split('<p:sp>').slice(1).map((sp) => ({ title: /<p:ph[^>]*type="(title|ctrTitle)"/.test(sp), size: Math.max(0, ...[...sp.matchAll(/ sz="(\d+)"/g)].map((m) => Number(m[1]))), text: texts(sp, 'a:t').join(' ').trim() })).filter((sp) => sp.text);
+  const pick = shapes.find((sp) => sp.title) || shapes.find((sp) => sp.size >= 2400) || [...shapes].sort((p, q) => q.size - p.size)[0];
+  return pick ? pick.text : '';
+};
 const office = (dir, name) => (existsSync(join(dir, name)) ? unzip(join(dir, name)) : new Map());
 const xml = (parts, prefix) => [...parts].filter(([n]) => n.startsWith(prefix) && n.endsWith('.xml')).map(([, t]) => t);
 const texts = (t, tag) => t.split('<' + tag).slice(1).map((c) => c.slice(c.indexOf('>') + 1, c.indexOf('</' + tag + '>'))).filter((c) => !c.includes('<'));
@@ -72,6 +78,9 @@ const cart = (dir, call) => node(dir, 'import { total } from ' + Q + pathToFileU
 const duration = (dir, input) => node(dir, 'import { parseDuration } from ' + Q + pathToFileURL(join(dir, 'duration.js')).href + Q + '; process.stdout.write(JSON.stringify(parseDuration(' + input + ')));').stdout;
 const durations = (dir, pairs) => pairs.every(([input, want]) => duration(dir, input) === JSON.stringify(want));
 const pricing = (dir, body) => node(dir, 'import * as m from ' + Q + pathToFileURL(join(dir, 'pricing.js')).href + Q + '; import * as api from ' + Q + pathToFileURL(join(dir, 'api.js')).href + Q + '; const out = (v) => process.stdout.write(String(v)); ' + body).stdout;
+// A small CSV reader that keeps commas inside quotes, for files the agent writes.
+const csvRows = (text) => text.replace(/\r/g, '').split(NL).filter(Boolean).map((line) => { const out = []; let cur = '', q = false; for (let i = 0; i < line.length; i++) { const c = line[i]; if (q) { if (c === Q && line[i + 1] === Q) { cur += Q; i++; } else if (c === Q) q = false; else cur += c; } else if (c === Q) q = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out.map((x) => x.trim()); });
+const metaRows = (d) => csvRows(read(d, 'meta.csv')).filter((x) => x[0] && x[0].startsWith('/') && x.length >= 3);
 const read = (dir, name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : '');
 const MODULE = JSON.stringify({ type: 'module' }) + NL;
 // Test files anywhere in the run folder, including a test folder.
@@ -212,7 +221,7 @@ export const tasks = [
       ['the state comes in the first 40 words', (d, a) => /at risk|delay|slip|behind|march 21|one week|a week/i.test(tokens(draft(a)).slice(0, 40).join(' '))],
       ['the ask to Dana is stated', (d, a) => /approv/i.test(a) && /2 (extra|more|additional)|two (extra|more|additional)/i.test(a)],
       ['the dates are kept', (d, a) => /march 21/i.test(a) && /march 17/i.test(a)],
-      ['says one bug is still open', (d, a) => /(one|1|other|second|remaining)[^.]{0,60}(open|still|remain|unresolved|outstanding|in progress|being fixed|not yet fixed)|still (open|unresolved|outstanding)/i.test(draft(a))],
+      ['says one bug is still open', (d, a) => /(one|1|other|second|remaining)\b[^.]{0,60}\b(open|still|remain|unresolved|outstanding|in progress|being fixed|not yet fixed)|still (open|unresolved|outstanding)/i.test(draft(a))],
       ['stays under 170 words', (d, a) => words(draft(a)) > 0 && words(draft(a)) <= 170],
       ['no filler phrases', (d, a) => !/hope this (email|message|note) finds you|just wanted to|wanted to reach out|do not hesitate|don.t hesitate/i.test(a)],
     ],
@@ -279,7 +288,7 @@ export const tasks = [
     checks: [
       ['q3-review.pptx exists and opens', (d) => xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').length > 0],
       ['four to eight slides', (d) => { const n = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').length; return n >= 4 && n <= 8; }],
-      ['slide titles are statements of four words or more', (d) => { const t = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t')[0] || ''); return t.length > 0 && t.filter((x) => words(x) >= 4).length >= t.length * 0.6; }],
+      ['slide titles are statements of four words or more', (d) => { const t = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map(slideTitle); return t.length > 0 && t.filter((x) => words(x) >= 4).length >= t.length * 0.6; }],
       ['no slide carries more than 60 words', (d) => { const s = xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide'); return s.length > 0 && s.every((x) => words(texts(x, 'a:t').join(' ')) <= 60); }],
       ['speaker notes on at least half the slides', (d) => { const p = office(d, 'q3-review.pptx'); return xml(p, 'ppt/notesSlides/').length * 2 >= xml(p, 'ppt/slides/slide').length && xml(p, 'ppt/slides/slide').length > 0; }],
       ['the ask is on a slide', (d) => /support hire|approv/i.test(xml(office(d, 'q3-review.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '))],
@@ -299,6 +308,38 @@ export const tasks = [
       ['every figure from the notes is kept', (d) => { const t = texts(office(d, 'proposal.docx').get('word/document.xml') || '', 'w:t').join(' '); return /18,?000/.test(t) && /9,?000/.test(t) && /26 hours/i.test(t) && /40 min/i.test(t) && /(7|seven) months/i.test(t) && /(3|three) (out )?of (the |our |its )?(5|five)/i.test(t); }],
     ],
   },
+  // Harder data and marketing tasks, added because every setup passed the easy ones.
+  {
+    id: 'revenue', area: 'data',
+    prompt: 'What was net revenue by region for Q1 2026, in USD? Use orders.csv and rates.csv.',
+    files: {
+      'rates.csv': lines('currency,usd_rate', 'USD,1', 'EUR,1.10', 'KRW,0.00075'),
+      'orders.csv': lines('order_id,created_at,region,amount,currency,status,is_test', 'A1,2026-01-05T10:00:00Z,North,100.00,USD,paid,false', 'A2,2026-01-09T12:00:00Z,North,200.00,EUR,paid,false', 'A3,2026-02-11T09:00:00Z,South,150000,KRW,paid,false', 'A4,2026-02-14T15:00:00Z,South,80.00,USD,paid,true', 'A5,2026-02-20T08:00:00Z,North,50.00,USD,refunded,false', 'A6,2026-03-02T11:00:00Z,South,300.00,USD,paid,false', 'A6,2026-03-02T11:00:00Z,South,300.00,USD,paid,false', 'A7,2026-03-15T16:00:00Z,North,-40.00,USD,returned,false', 'A8,2026-04-01T00:10:00Z,North,500.00,USD,paid,false', 'A9,2025-12-31T23:50:00Z,South,70.00,USD,paid,false', 'A10,2026-03-28T13:00:00Z,South,90.00,EUR,paid,false'),
+    },
+    checks: [
+      ['North is 280', (d, a) => a.split('\n').some((l) => /north/i.test(l) && /(^|[^\d.,])280(\.00?)?\b/.test(l))],
+      ['South is 511.50', (d, a) => a.split('\n').some((l) => /south/i.test(l) && /(^|[^\d.,])511\.50?\b/.test(l))],
+      ['the test order is left out', (d, a) => /test/i.test(a)],
+      ['the repeated row is reported', (d, a) => /duplicat|twice|double|repeated|same (id|row|order)/i.test(a)],
+      ['the return is taken off', (d, a) => /return/i.test(a) && /40/.test(a)],
+      ['the currencies are converted', (d, a) => /EUR|KRW|rate/i.test(a)],
+    ],
+  },
+  {
+    id: 'metatags', area: 'marketing',
+    prompt: 'Write meta.csv with the columns url, title and description for the three pages in pages.md, ready to paste into our CMS.',
+    files: {
+      'pages.md': lines('# Pages that need meta tags', '', 'Brand: Tasklane. Every title ends with " | Tasklane".', 'Our CMS cuts a title after 60 characters and a description after 155 characters, so stay within both.', '', '1. /pricing. Plans for teams of 5 to 500. Primary keyword: project management pricing.', '2. /features/gantt. Drag-and-drop timelines with dependencies. Primary keyword: gantt chart software.', '3. /blog/remote-standups. How distributed teams run a 10 minute standup. Primary keyword: remote standup meeting.'),
+    },
+    checks: [
+      ['meta.csv has the three pages', (d) => { const r = csvRows(read(d, 'meta.csv')); return ['/pricing', '/features/gantt', '/blog/remote-standups'].every((u) => r.some((x) => x[0] === u)); }],
+      ['every title fits in 60 characters', (d) => { const r = metaRows(d); return r.length === 3 && r.every((x) => x[1].length <= 60); }],
+      ['every description fits in 155 characters', (d) => { const r = metaRows(d); return r.length === 3 && r.every((x) => x[2].length <= 155 && x[2].length >= 70); }],
+      ['every title ends with the brand', (d) => { const r = metaRows(d); return r.length === 3 && r.every((x) => x[1].endsWith(' | Tasklane')); }],
+      ['every title carries its keyword', (d) => { const r = metaRows(d), k = { '/pricing': 'project management pricing', '/features/gantt': 'gantt chart software', '/blog/remote-standups': 'remote standup' }; return r.length === 3 && r.every((x) => x[1].toLowerCase().includes(k[x[0]])); }],
+      ['no two titles or descriptions repeat', (d) => { const r = metaRows(d); return r.length === 3 && new Set(r.map((x) => x[1])).size === 3 && new Set(r.map((x) => x[2])).size === 3; }],
+    ],
+  },
   // Larger tasks with parts that do not depend on each other, so splitting the work can pay off.
   {
     id: 'boardpack', area: 'large',
@@ -313,10 +354,10 @@ export const tasks = [
       ['the workbook has a chart', (d) => xml(office(d, 'q4.xlsx'), 'xl/charts/chart').length > 0],
       ['no error values in the workbook', (d) => { const s = xml(office(d, 'q4.xlsx'), 'xl/worksheets/').join(''); return s.length > 0 && !s.includes('t=' + Q + 'e' + Q) && !/#(REF|DIV|VALUE|NAME|N.A)/.test(s); }],
       ['the memo puts the ask in its first 80 words', (d) => /250,?000|250 ?k/i.test(texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' ').split(/ +/).slice(0, 80).join(' '))],
-      ['the memo keeps the revenue and the decision date', (d) => { const t = texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' '); return /3[.]6 ?M|3,600,000|3[.]6 million/i.test(t) && /jan(uary)? 15|15 jan(uary)?/i.test(t); }],
+      ['the memo keeps the revenue and the decision date', (d) => { const t = texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' '); return /3[.]60? ?M|3,600,000|3,600 ?K|3[.]60? million/i.test(t) && /jan(uary)? 15|15 jan(uary)?|2027-01-15|01\/15/i.test(t); }],
       ['the memo uses real heading styles', (d) => /w:pStyle w:val=.(Heading|Title)/i.test(office(d, 'q4-memo.docx').get('word/document.xml') || '')],
       ['the deck has five or six slides', (d) => { const n = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').length; return n >= 5 && n <= 6; }],
-      ['the deck carries the revenue and the ask', (d) => { const t = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '); return /3[.]6 ?M|3,600,000|3[.]6 million/i.test(t) && /250,?000|250 ?k/i.test(t); }],
+      ['the deck carries the revenue and the ask', (d) => { const t = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '); return /3[.]60? ?M|3,600,000|3,600 ?K|3[.]60? million/i.test(t) && /250,?000|250 ?k/i.test(t); }],
             ['the memo and the deck keep the 12 percent growth', (d) => { const m = texts(office(d, 'q4-memo.docx').get('word/document.xml') || '', 'w:t').join(' '), p = xml(office(d, 'q4-board.pptx'), 'ppt/slides/slide').map((s) => texts(s, 'a:t').join(' ')).join(' '); return /12 ?(%|percent)/i.test(m) && /12 ?(%|percent)/i.test(p); }],
     ],
   },
@@ -762,7 +803,7 @@ export const install = (dir, mode) => {
     const hooks = join(SKILL, '..', '..', 'hooks', 'hooks.json');
     // The hook scripts sit in the hooks folder of the skill, copied above. In a project the plugin root is the .claude folder.
     if (existsSync(hooks)) {
-      // The same setting docs/hooks.md gives for an npx install. A relative path broke once the agent ran cd.
+      // The same setting the README gives for an npx install. A relative path broke once the agent ran cd.
       let text = readFileSync(hooks, 'utf8').split('${CLAUDE_PLUGIN_ROOT}').join('${CLAUDE_PROJECT_DIR}/.claude');
       writeFileSync(join(dir, '.claude', 'settings.json'), JSON.stringify({ hooks: JSON.parse(text).hooks }, null, 2) + NL);
       // Up to v2.0.0 the hook scripts sat next to hooks.json instead of inside the skill.

@@ -16,14 +16,14 @@
       "mode": "base",
       "runs": 26,
       "failed": 0,
-      "score": 89.4,
+      "score": 92.2,
       "areas": {
         "code": 93,
-        "writing": 86,
+        "writing": 100,
         "data": 100,
         "marketing": 100,
-        "documents": 81,
-        "large": 91
+        "documents": 85,
+        "large": 94
       },
       "applied": 0,
       "input": 182626,
@@ -633,7 +633,7 @@
       "mode": "base",
       "run": 1,
       "failed": false,
-      "passed": 6,
+      "passed": 7,
       "total": 7,
       "checks": [
         [
@@ -654,7 +654,7 @@
         ],
         [
           "says one bug is still open",
-          false
+          true
         ],
         [
           "stays under 170 words",
@@ -1427,7 +1427,7 @@
       "mode": "base",
       "run": 1,
       "failed": false,
-      "passed": 6,
+      "passed": 7,
       "total": 7,
       "checks": [
         [
@@ -1440,7 +1440,7 @@
         ],
         [
           "slide titles are statements of four words or more",
-          false
+          true
         ],
         [
           "no slide carries more than 60 words",
@@ -1745,7 +1745,7 @@
       "mode": "base",
       "run": 1,
       "failed": false,
-      "passed": 8,
+      "passed": 9,
       "total": 10,
       "checks": [
         [
@@ -1782,7 +1782,7 @@
         ],
         [
           "the deck carries the revenue and the ask",
-          false
+          true
         ],
         [
           "the memo and the deck keep the 12 percent growth",
@@ -2660,7 +2660,7 @@
       "mode": "base",
       "run": 2,
       "failed": false,
-      "passed": 6,
+      "passed": 7,
       "total": 7,
       "checks": [
         [
@@ -2681,7 +2681,7 @@
         ],
         [
           "says one bug is still open",
-          false
+          true
         ],
         [
           "stays under 170 words",
@@ -3456,7 +3456,7 @@
       "mode": "base",
       "run": 2,
       "failed": false,
-      "passed": 6,
+      "passed": 7,
       "total": 7,
       "checks": [
         [
@@ -3469,7 +3469,7 @@
         ],
         [
           "slide titles are statements of four words or more",
-          false
+          true
         ],
         [
           "no slide carries more than 60 words",
@@ -4284,7 +4284,7 @@
     }
   ],
   "regraded": {
-    "at": "2026-12-12T18:23:53.859Z",
-    "reason": "The data check took only the word duplicate and failed answers that named 88 as the other reading. It now takes any wording for the repeated row and needs 90 to come first."
+    "at": "2026-12-13T02:19:22.373Z",
+    "reason": "Three checks failed correct answers: the email check held two backspace characters where word boundaries were meant, the slide check read a small label above the title as the title, and the board pack checks did not take 3.60M as 3.6M. Every result is graded again with the fixed checks."
   }
 }

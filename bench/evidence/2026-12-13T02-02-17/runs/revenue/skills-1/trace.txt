@@ -1,0 +1,5 @@
+Skill dispatch
+Bash ls -la && cat .claude/skills/dispatch/library/data-analysis.md 2>/dev/null | head -100; ls .claude/skills/dispatch/library
+Bash cat -A orders.csv; echo ----; cat -A rates.csv; echo; grep -i -E "currency|fx|exchange|net revenue|환율" .claude/skills/dispatch/keywords.md | head -20
+Bash cd /c/aas-bench/aas-bench-TbCCqi/.claude/skills/dispatch && grep -i -E "refund|net revenue|return" keywords.md | head; grep -n -i -E "refund|return|net revenue"
+Bash cd /c/aas-bench/aas-bench-TbCCqi && python -I -c " import csv r={x['currency']:float(x['usd_rate']) for x in csv.DictReader(open('rates.csv'))} rows=list(csv.Di

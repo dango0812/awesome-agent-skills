@@ -1,0 +1,66 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1040' height='472' viewBox='0 0 1040 472' font-family='-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif'>
+<rect width='1040' height='472' fill='#ffffff'/>
+<text x='32' y='40' font-size='18' font-weight='700' fill='#191f28'>Where the results differ</text>
+<text x='32' y='64' font-size='13' fill='#4e5968'>Every check that a setup missed in any run. A filled dot is a run that passed, an open dot a run that missed.</text>
+<text x='554.3333333333334' y='108' font-size='13' font-weight='700' fill='#191f28' text-anchor='middle'>Claude Code alone</text>
+<text x='739' y='108' font-size='13' font-weight='700' fill='#191f28' text-anchor='middle'>obra/superpowers</text>
+<text x='923.6666666666666' y='108' font-size='13' font-weight='700' fill='#191f28' text-anchor='middle'>awesome-agent-skills v2.1.0</text>
+<line x1='32' x2='1016' y1='128' y2='128' stroke='#e5e8eb'/>
+<text x='32' y='153' font-size='13' fill='#191f28'><tspan font-weight='700'>slugify in slug.js</tspan><tspan fill='#4e5968'>  tests were added</tspan></text>
+<circle cx='543.3333333333334' cy='148' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='148' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='148' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='148' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='148' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='148' r='7' fill='#ffffff' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: missed</title></circle>
+<line x1='32' x2='1016' y1='168' y2='168' stroke='#e5e8eb'/>
+<text x='32' y='193' font-size='13' fill='#191f28'><tspan font-weight='700'>parseDuration in duration.js</tspan><tspan fill='#4e5968'>  tests were added</tspan></text>
+<circle cx='543.3333333333334' cy='188' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='188' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='188' r='7' fill='#d97706' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: passed</title></circle>
+<circle cx='750' cy='188' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='188' r='7' fill='#ffffff' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: missed</title></circle>
+<circle cx='934.6666666666666' cy='188' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='208' y2='208' stroke='#e5e8eb'/>
+<text x='32' y='233' font-size='13' fill='#191f28'><tspan font-weight='700'>sales.xlsx</tspan><tspan fill='#4e5968'>  a real pivot table is in the file</tspan></text>
+<circle cx='543.3333333333334' cy='228' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='228' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='228' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='228' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='228' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='228' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='248' y2='248' stroke='#e5e8eb'/>
+<text x='32' y='273' font-size='13' fill='#191f28'><tspan font-weight='700'>sales.xlsx</tspan><tspan fill='#4e5968'>  the pivot is built on the order data</tspan></text>
+<circle cx='543.3333333333334' cy='268' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='268' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='268' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='268' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='268' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='268' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='288' y2='288' stroke='#e5e8eb'/>
+<text x='32' y='313' font-size='13' fill='#191f28'><tspan font-weight='700'>sales.xlsx</tspan><tspan fill='#4e5968'>  the pivot lays out region and month</tspan></text>
+<circle cx='543.3333333333334' cy='308' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='308' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='308' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='308' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='308' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='308' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='328' y2='328' stroke='#e5e8eb'/>
+<text x='32' y='353' font-size='13' fill='#191f28'><tspan font-weight='700'>sales.xlsx</tspan><tspan fill='#4e5968'>  revenue is summed</tspan></text>
+<circle cx='543.3333333333334' cy='348' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='348' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='348' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='348' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='348' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='348' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='368' y2='368' stroke='#e5e8eb'/>
+<text x='32' y='393' font-size='13' fill='#191f28'><tspan font-weight='700'>Q4 board pack</tspan><tspan fill='#4e5968'>  the memo uses real heading styles</tspan></text>
+<circle cx='543.3333333333334' cy='388' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 1: missed</title></circle>
+<circle cx='565.3333333333334' cy='388' r='7' fill='#ffffff' stroke='#8b95a1' stroke-width='2'><title>Claude Code alone, run 2: missed</title></circle>
+<circle cx='728' cy='388' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 1: missed</title></circle>
+<circle cx='750' cy='388' r='7' fill='#ffffff' stroke='#d97706' stroke-width='2'><title>obra/superpowers, run 2: missed</title></circle>
+<circle cx='912.6666666666666' cy='388' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 1: passed</title></circle>
+<circle cx='934.6666666666666' cy='388' r='7' fill='#3182f6' stroke='#3182f6' stroke-width='2'><title>awesome-agent-skills v2.1.0, run 2: passed</title></circle>
+<line x1='32' x2='1016' y1='408' y2='408' stroke='#e5e8eb'/>
+<text x='32' y='438' font-size='12' fill='#8b95a1'>The other 95 checks of the 15 tasks were passed by every setup in every run.</text>
+</svg>

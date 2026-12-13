@@ -1,0 +1,3 @@
+PowerShell Get-ChildItem; Get-Content orders.csv -TotalCount 15; "---"; Get-Content rates.csv; "---"; (Get-Content orders.csv).Count
+Bash cd /c/aas-bench/aas-bench-sxz4wL; ls -la; head -15 orders.csv; echo ---; cat rates.csv; echo ---; wc -l orders.csv
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01KS5VEKVb6YypmxuqmcDMtf","tool_input":{"command":"Get-ChildItem; Get-Content orders.csv -TotalCount 15; \"---\"; Get-Content rates.csv; \"---\"; (Get-Content orders.csv).Count","description":"List files and preview CSVs"}}
