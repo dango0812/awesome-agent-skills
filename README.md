@@ -25,15 +25,17 @@ npx skills add dango0812/awesome-agent-skills -g
 
 ## Measured
 
-Six real requests on a Next.js app repository, with one run per setup and the same checks for all. The requests were a bug fix, link previews, a README update, a PR description, login copy and a 404 animation.
-
-| Setup | Checks passed | Requests fully done | Cost |
-|---|---|---|---|
-| awesome-agent-skills v2.1.2 | 81 of 88 | 4 of 6 | $3.30 |
-| superpowers v7.1.0 | 79 of 88 | 2 of 6 | $4.15 |
-| Claude Code, no skill set | 78 of 88 | 1 of 6 | $2.45 |
-
-An earlier run of Claude Code with no skill set on the same requests passed 82. No setup finished the bug fix within 12 minutes.
+| Area | What was asked | awesome-agent-skills v2.1.2 | superpowers v7.1.0 | Claude Code, no skill set |
+|---|---|---|---|---|
+| Code | Fix a bug, add a feature, build to a spec, review a diff, fix four bugs, fix a voice playback error in a real app | **42 / 49** | 41 / 49 | 41 / 49 |
+| UI | Animate the 404 page of a real app | **16 / 16** | 15 / 16 | 15 / 16 |
+| SEO | Audit a page, write meta tags, fix link previews in a real app | **30 / 30** | 29 / 30 | 29 / 30 |
+| Marketing copy | Rewrite the login copy of a real app | **16 / 16** | **16 / 16** | 15 / 16 |
+| Writing | Status email, PR description | 15 / 15 | 15 / 15 | 15 / 15 |
+| Docs | Word proposal, README update of a real app | 22 / 22 | 22 / 22 | 22 / 22 |
+| Spreadsheets | Budget workbook in Excel | **6 / 6** | 5 / 6 | 5 / 6 |
+| Data analysis | Average order value, revenue by region | 10 / 10 | 10 / 10 | 10 / 10 |
+| Total | Checks passed | **157 / 164 (95.7%)** | 153 / 164 (93.3%) | 152 / 164 (92.7%) |
 
 ## Skills
 
