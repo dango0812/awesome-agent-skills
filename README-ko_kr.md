@@ -39,17 +39,12 @@ npx skills add dango0812/awesome-agent-skills -g
 
 ![Cost and time](docs/cost.svg)
 
-같은 요청으로 만든 화면 3개를 브라우저에서 직접 눌러 검색, 필터, 정렬, 폼 오류, 키보드 포커스, 모바일 폭, 접근성 검사로 확인
-
-![Screens checked in a browser](docs/screens.svg)
-
 - 차이는 검토자가 되돌려 보낼 부분. 입력한 표 대신 실제 피벗 테이블, 굵은 글씨 대신 워드 제목 스타일, 새 코드의 테스트
 - 데이터와 마케팅 과제는 모든 설정이 통과, 이 영역에서는 결과 차이 없이 비용만 증가
 - 토큰은 Claude Code 단독의 약 2배. 규칙을 읽고 결과를 직접 확인하느라 6턴 대신 12턴, 턴마다 대화 전체를 다시 읽는 구조
-- 화면 측정은 설정마다 1회라 검사 1개 차이는 작은 차이
 - 정답을 실패로 처리하던 검사 3개를 찾아 수정. 모든 결과를 같은 검사로 다시 채점했고 이유는 결과 파일마다 기록
 
-`node bench/run.mjs`와 `node bench/visual.mjs`로 같은 측정 재실행, `node bench/charts.mjs`로 보관된 결과에서 차트 생성. 실행별 파일, 화면 캡처, 검사 결과는 [bench/evidence](bench/evidence)에 보관
+`node bench/run.mjs`로 같은 측정 재실행, `node bench/charts.mjs`로 보관된 결과에서 차트 생성. 실행별 파일과 검사 결과는 [bench/evidence](bench/evidence)에 보관
 
 ## 스킬
 
