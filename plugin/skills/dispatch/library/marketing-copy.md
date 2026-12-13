@@ -9,7 +9,7 @@ Landing pages, ads, social posts and campaign emails that say one clear, true th
 - One message per piece. The headline says the outcome and the button says what happens next.
 - Be specific. A number, a name or a result beats best, easy and powerful.
 - Claims need proof. Never invent testimonials, numbers, quotes or urgency. Mark a gap as missing instead.
-- Fit the channel. Respect its character limits, put the hook before the cut-off, and count before you deliver.
+- Fit the channel. Respect its character limits, put the hook before the cut-off, and count before you deliver. Copy that replaces a line in a product keeps about the old length, at most one and a half times, unless asked for more.
 
 ## Topics
 
