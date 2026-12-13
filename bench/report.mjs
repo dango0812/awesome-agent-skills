@@ -1,6 +1,6 @@
 // Turns a benchmark result into a page, a chart and a folder of sample outputs.
 // Usage: node bench/report.mjs [bench/results/file.json] [--out examples]
-// Writes index.html, benchmark.svg, README.md, results.json and files/ into the output folder.
+// Writes index.html, benchmark.svg, summary.md, results.json and files/ into the output folder.
 // With Edge, Chrome or Chromium on the machine it also writes benchmark.png, and runs/ keeps the answer and tool calls of every run.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -54,7 +54,7 @@ const METRICS = [
   { label: 'Subagents per task', get: (s) => s.agents || 0, show: (v) => (Math.round(v * 10) / 10).toString(), up: false, delta: (a, b) => sign(Math.round((a - b) * 10) / 10) },
 ].filter((k) => modes.some((m) => k.get(of(m)) > 0));
 const unfinished = data.rows.filter((r) => r.failed).length;
-const note = [shown.length + ' tasks', shown.reduce((n, t) => n + t.checks.length, 0) + ' checks', data.runsPerTask + (data.runsPerTask === 1 ? ' run' : ' runs') + ' per setup'].join(', ') + '. ' + [(data.models || []).join(', '), data.cli ? 'Claude Code ' + data.cli.split(' ')[0] : ''].filter(Boolean).join(', ') + '.' + (unfinished ? ' ' + unfinished + (unfinished === 1 ? ' run' : ' runs') + ' that did not finish are left out.' : '') + (data.regraded ? ' Graded again on ' + data.regraded.at.slice(0, 10) + ', see README.md.' : '');
+const note = [shown.length + ' tasks', shown.reduce((n, t) => n + t.checks.length, 0) + ' checks', data.runsPerTask + (data.runsPerTask === 1 ? ' run' : ' runs') + ' per setup'].join(', ') + '. ' + [(data.models || []).join(', '), data.cli ? 'Claude Code ' + data.cli.split(' ')[0] : ''].filter(Boolean).join(', ') + '.' + (unfinished ? ' ' + unfinished + (unfinished === 1 ? ' run' : ' runs') + ' that did not finish are left out.' : '') + (data.regraded ? ' Graded again on ' + data.regraded.at.slice(0, 10) + ', see summary.md.' : '');
 
 // One chart for the readme and the page. Tiles for the headline numbers, bars for each area.
 const chart = () => {
@@ -373,7 +373,7 @@ mkdirSync(OUT, { recursive: true });
 const svg = chart();
 writeFileSync(join(OUT, 'index.html'), page(svg));
 writeFileSync(join(OUT, 'benchmark.svg'), svg);
-writeFileSync(join(OUT, 'README.md'), readme());
+writeFileSync(join(OUT, 'summary.md'), readme());
 writeFileSync(join(OUT, 'results.json'), JSON.stringify({ ...data, kept: undefined }, null, 2) + NL);
 // Every run's final answer and tool calls, so a reader can check any number on the chart against what the agent did.
 rmSync(join(OUT, 'runs'), { recursive: true, force: true });

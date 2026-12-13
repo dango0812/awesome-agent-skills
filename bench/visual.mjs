@@ -425,7 +425,7 @@ const summary = (keep, rows, modes) => {
     const mine = rows.filter((r) => r.task === task.id);
     if (mine.length) lines.push(`| [${task.title}](${task.id}.png) | ` + modes.map((m) => { const r = mine.find((x) => x.mode === m); return r ? `${r.passed}/${r.total}, $${r.cost.toFixed(2)}, ${Math.round(r.seconds / 60)} min` : 'none'; }).join(' | ') + ' |');
   }
-  writeFileSync(join(keep, 'README.md'), lines.join(NL) + NL);
+  writeFileSync(join(keep, 'summary.md'), lines.join(NL) + NL);
 };
 
 // ---------- README chart ----------
