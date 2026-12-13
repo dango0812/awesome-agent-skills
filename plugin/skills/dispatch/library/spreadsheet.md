@@ -9,7 +9,7 @@ Workbooks that recalculate, read clearly, carry no errors and keep everything th
 - Keep inputs, calculations and outputs apart, and give every assumption its own labeled cell with its source.
 - Ship zero error values, and check ranges and totals by a second method. A formula that evaluates is not yet a formula that is right.
 - Editing an existing file? Work on a copy, keep its conventions, and never save a values only load over it.
-- Use the lightest route that delivers the request. Drive Excel only for what file libraries cannot make, such as a pivot table, a slicer or a refresh, and never in a visible window.
+- Use the lightest route that delivers the request. Drive Excel only for what file libraries cannot make, such as a pivot table, a slicer or a refresh, and never in a visible window. On a large workbook or a job with many required outputs, profile and validate the data first with one short script, then split the independent outputs, such as sheets, statistics, charts and checks, across subagents launched in one message, each writing its own file, and merge them at the end. Save a complete workbook from file libraries first, then add the Excel only parts one at a time, each with a timeout, keeping the saved workbook when a step hangs.
 
 ## Topics
 

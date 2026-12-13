@@ -7,7 +7,7 @@ Writes the test before the code, so every behavior and every bug fix is backed b
 - Write one failing test for one behavior and watch it fail for the reason you expect.
 - Before writing a test, name the change in the code that would make it fail. If there is none, the test guards nothing.
 - Write the least code that makes it pass, then tidy with every test green.
-- For a bug, the test that reproduces it comes first.
+- For a bug, the test that reproduces it comes first. For a component, the first test renders it and drives it the way a person would, by role and with user-event, before the component exists.
 - Test behavior through the public interface, with expected values worked out by hand. Mock only what you do not own.
 - Run the whole suite before calling it done, and name every failure you see.
 
