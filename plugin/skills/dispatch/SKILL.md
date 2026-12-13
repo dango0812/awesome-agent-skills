@@ -70,7 +70,7 @@ For every case on the list, decide how you will prove it before you do the work.
 ## 5. Do
 
 - Follow the plan and the rules of the cards you picked.
-- Save a complete first version of the deliverable early, then improve it, so a run that is cut off still leaves something usable. Give every long step, such as an install, a build or driving a desktop app, a timeout, and take the fallback when it passes.
+- Save a complete first version of the deliverable early, then improve it, so a run that is cut off still leaves something usable. Write and run code in short pieces instead of one long script, and load slow inputs once and reuse them. Give every long step, such as an install, a build or driving a desktop app, a timeout, and take the fallback when it passes.
 - Write the deliverable in the language of the request. File names, sheet and column titles, interface text, documents and reports follow it even when the source data or the files are in another language, unless the person asked for another. New text in an existing project follows the language the project already uses for that kind of text.
 - Change only what the request needs. Every changed line traces back to it.
 - Hand independent parts of the work, such as files, pages, sources or checks that do not depend on each other, to subagents launched in one message, as the split-work card says. Keep the parts that depend on each other and the final integration yourself.
