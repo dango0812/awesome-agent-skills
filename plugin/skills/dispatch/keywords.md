@@ -2115,8 +2115,10 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 상호 주소 전화번호 일치: `library/seo/local-reviews-and-citations.md`
 - 상호 참조: `library/document/references.md`
 - 상호작용 지연: `library/experiment-loop/web-vitals-and-budgets.md`
+- 새 서비스: `library/brainstorm/idea-evaluation.md`
 - 새 세션: `library/handoff/context-budget.md`
 - 새 세션으로 넘기기: `library/handoff/rotate-with-successor.md`
+- 새 앱: `library/brainstorm/idea-evaluation.md`
 - 새 페이지 출시: `library/seo/rankings-push.md`
 - 새로 고침: `library/spreadsheet/pivot.md`
 - 새로운 시각: `library/brainstorm/second-opinion.md`
@@ -2169,6 +2171,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 서브에이전트 프롬프트: `library/split-work/writing-briefs.md`
 - 서브폴더: `library/seo/site-architecture.md`
 - 서브헤드: `library/marketing-copy/copy-headlines-and-ctas.md`
+- 서비스 기획: `library/brainstorm/idea-evaluation.md`
 - 서비스 등록: `library/seo/directory-submissions.md`
 - 서비스 블루프린트: `library/research/personas-and-journey-maps.md`
 - 서비스 수준 목표: `library/ship-it/alerts-and-slos.md`
@@ -3906,6 +3909,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - 챗gpt 노출: `library/seo/small-business-ai-visibility.md`
 - 챗gpt 쇼핑: `library/seo/ai-search-multilingual-and-commerce.md`
 - 처우 협상: `library/data-analysis/compensation-analysis.md`
+- 처음부터 만들기: `library/brainstorm/idea-evaluation.md`
 - 처치 효과: `library/data-analysis/modeling-and-causal-inference.md`
 - 천 단위 구분: `library/spreadsheet/formatting.md`
 - 천장 효과: `library/retro/measuring-a-skill-change.md`
@@ -5948,9 +5952,11 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - bug report to test: `library/test-first/bug-regression-tests.md`
 - bug reports: `library/split-work/issue-intake.md`
 - bug triage: `library/root-cause/triage-and-bug-reports.md`
+- build an mvp: `library/brainstorm/idea-evaluation.md`
 - build check: `library/verify-work/code-health-checks.md`
 - build error: `library/root-cause/environment-and-build.md`
 - build failure: `library/root-cause/environment-and-build.md`
+- build from scratch: `library/brainstorm/idea-evaluation.md`
 - build in public: `library/marketing-copy/social-build-in-public.md`, `library/seo/directory-launch-and-reviews.md`
 - build log: `library/root-cause/ci-failures.md`
 - build loop: `library/lean-code/implementation-slices.md`, `library/ui-quality/browser-qa-of-ui.md`, `library/ui-quality/design-lint-and-build-loop.md`
@@ -8827,7 +8833,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - graphql: `library/lean-code/interfaces-and-contracts.md`
 - graphviz: `library/retro/skill-body-patterns.md`
 - green yellow red: `library/work-writing/status-updates.md`
-- greenfield: `library/retro/skill-adoption-and-catalogs.md`
+- greenfield: `library/brainstorm/idea-evaluation.md`, `library/retro/skill-adoption-and-catalogs.md`
 - grep: `library/research/evidence-review-and-code-exploration.md`
 - grid static: `library/marketing-copy/adcreative-static-templates.md`
 - grid system: `library/ui-quality/layout-and-spacing.md`
@@ -10473,6 +10479,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - mutex: `library/root-cause/concurrency.md`
 - mutmut: `library/test-first/property-and-mutation.md`
 - mutual action plan: `library/marketing-copy/sales-pipeline-and-deals.md`
+- mvp 만들기: `library/brainstorm/idea-evaluation.md`
 - mvp scope: `library/brainstorm/idea-evaluation.md`
 - mvt: `library/data-analysis/ab-test-design.md`
 - mypy: `library/verify-work/code-health-checks.md`
@@ -10558,11 +10565,13 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - never ask: `library/write-plan/review-ceo-question-tuning.md`
 - never stop: `library/experiment-loop/running-the-loop.md`
 - new ad channel: `library/marketing-copy/ads-new-channels.md`
+- new app: `library/brainstorm/idea-evaluation.md`
 - new developer: `library/work-writing/onboarding-and-architecture-docs.md`
 - new error().stack: `library/root-cause/logging-and-probes.md`
 - new joiner: `library/work-writing/onboarding-and-architecture-docs.md`
 - new page launch: `library/seo/rankings-push.md`
 - new status value: `library/code-review/correctness-and-edge-cases.md`
+- new web service: `library/brainstorm/idea-evaluation.md`
 - new-object -comobject excel.application: `library/spreadsheet/automation-windows-com.md`
 - new-object -comobject powerpoint.application: `library/slides/automation.md`
 - new-object -comobject word.application: `library/document/automation.md`
@@ -11343,6 +11352,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - plain language: `library/plain-writing/sentences-and-words.md`
 - plain words: `library/marketing-copy/copy-editing-checklist.md`
 - plan adherence: `library/retro/session-forensics.md`, `library/root-cause/investigating-runs-and-logs.md`
+- plan and build: `library/brainstorm/idea-evaluation.md`
 - plan ask: `library/split-work/owner-asks-and-approvals.md`
 - plan b: `library/research/problem-selection-navigation.md`
 - plan before build: `library/split-work/crew-lanes-and-digest.md`
@@ -14975,6 +14985,7 @@ Every keyword of the topic files, with the files that carry it. Look up the word
 - web pixel: `library/marketing-copy/tracking-ecommerce.md`
 - web platform: `library/ui-quality/index-frontend-engineering.md`
 - web search: `library/research/search-strategy.md`
+- web service mvp: `library/brainstorm/idea-evaluation.md`
 - web speech: `library/ui-quality/in-browser-ml-and-audio.md`
 - web worker: `library/experiment-loop/frontend-performance.md`, `library/ui-quality/in-browser-ml-and-audio.md`
 - web-first assertion: `library/test-first/ui-and-e2e-tests.md`
