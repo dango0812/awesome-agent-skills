@@ -56,6 +56,8 @@ Fold every finding back into the plan and the case list. When two seats disagree
 
 When the work builds something new, such as an app, a service, a feature or a page, also pick brainstorm and write-plan, and save the design note and the plan as files in the project before building, in its docs folder or in `docs/` when it has none. They are part of the deliverable.
 
+When what it builds has screens, also pick ui-quality and read `ui-quality/design-direction.md`, `ui-quality/design-tokens-and-systems.md`, `ui-quality/motion-principles.md` and `ui-quality/generic-ui-and-ai-slop.md` to the end before you choose the stack, then write the look, the tokens, the motion plan and the stack choice into the design note, and build the screens from those tokens. A new product with screens is built on a component framework, the one the person named or a mainstream one such as React with Next.js or Vite, Vue or Svelte, with a motion library such as Motion where the screens animate. The lean-code ladder trims the code inside that stack. It never drops the framework, the design or the motion.
+
 ## 4. Test plan
 
 For every case on the list, decide how you will prove it before you do the work.
@@ -68,6 +70,7 @@ For every case on the list, decide how you will prove it before you do the work.
 ## 5. Do
 
 - Follow the plan and the rules of the cards you picked.
+- Write the deliverable in the language of the request. File names, sheet and column titles, interface text, documents and reports follow it even when the source data or the files are in another language, unless the person asked for another. New text in an existing project follows the language the project already uses for that kind of text.
 - Change only what the request needs. Every changed line traces back to it.
 - Hand independent parts of the work, such as files, pages, sources or checks that do not depend on each other, to subagents launched in one message, as the split-work card says. Keep the parts that depend on each other and the final integration yourself.
 - When you learn something that breaks the plan, go back to step 2 for that part instead of patching around it.
