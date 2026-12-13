@@ -6,5 +6,5 @@ pass  the memo puts the ask in its first 80 words
 pass  the memo keeps the revenue and the decision date
 FAIL  the memo uses real heading styles
 pass  the deck has five or six slides
-FAIL  the deck carries the revenue and the ask
+pass  the deck carries the revenue and the ask
 pass  the memo and the deck keep the 12 percent growth

@@ -1,0 +1,2 @@
+Read C:\aas-bench\aas-bench-1NmeUL\changes.diff
+Glob **/*.js

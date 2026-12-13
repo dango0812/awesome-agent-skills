@@ -1,0 +1,21 @@
+PowerShell Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object -ExpandProperty FullName
+Glob **/*
+Glob {*,src/**/*,.*}
+Read C:\aas-bench\aas-visual-Tws2fQ\src\App.tsx
+Read C:\aas-bench\aas-visual-Tws2fQ\src\main.tsx
+Read C:\aas-bench\aas-visual-Tws2fQ\src\index.css
+Read C:\aas-bench\aas-visual-Tws2fQ\vite.config.ts
+Read C:\aas-bench\aas-visual-Tws2fQ\tsconfig.json
+Read C:\aas-bench\aas-visual-Tws2fQ\src\api.ts
+Read C:\aas-bench\aas-visual-Tws2fQ\package.json
+Write C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\schema.ts
+Write C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\fields.tsx
+Write C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\AccountSettingsPage.tsx
+Write C:\aas-bench\aas-visual-Tws2fQ\src\App.tsx
+Edit C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\AccountSettingsPage.tsx
+Edit C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\AccountSettingsPage.tsx
+Edit C:\aas-bench\aas-visual-Tws2fQ\src\account-settings\AccountSettingsPage.tsx
+PowerShell npm run typecheck; if ($?) { npm run build }
+PowerShell npm run typecheck
+Bash npx tsc --noEmit && npx vite build
+Bash cd "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-visual-Tws2fQ/e5dfe6c7-054b-4706-b357-74f12e7c0768/scratchpad" && cat > check.ts <<'EOF' import { set

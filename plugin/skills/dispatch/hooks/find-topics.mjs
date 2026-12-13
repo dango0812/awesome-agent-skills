@@ -101,13 +101,18 @@ const LIMIT = 3;
 const SCREEN = / (화면|모달|팝업|폼|버튼|토스트|뱃지|배지|컴포넌트)| (screen|modal|dialog|form|button|toast|badge|component|ui)s? /;
 const SCREEN_BOOST = 1.5;
 const CHECKS = 2;
+// A file name says what the work is even when the other words point elsewhere, as budget.xlsx does.
+// Its extension adds the words of its card to the request and counts that card's files for more.
+const FILES = { xlsx: ['spreadsheet', 'excel'], xlsm: ['spreadsheet', 'excel'], xls: ['spreadsheet', 'excel'], csv: ['spreadsheet', 'csv'], docx: ['document', 'word'], pptx: ['slides', 'powerpoint'], pdf: ['pdf', 'pdf'] };
+const FILE_BOOST = 2;
 export const CHECKED = 'Check list of ';
 export const CARD = 'From the card library/';
 
 export const rank = (prompt, index) => {
   // A pasted log or file can be megabytes long. The words that say what the task is sit at the start.
   prompt = String(prompt).slice(0, 8000);
-  const query = [...new Set(tokens(prompt))];
+  const named = [...new Set([...prompt.toLowerCase().matchAll(/[a-z0-9_-]+[.](xlsx|xlsm|xls|csv|docx|pptx|pdf)\b/g)].map((m) => FILES[m[1]]))];
+  const query = [...new Set([...tokens(prompt), ...named.flatMap(([, word]) => tokens(word))])];
   const text = plain(prompt);
   const N = index.docs.length;
   const scored = [];
@@ -124,6 +129,7 @@ export const rank = (prompt, index) => {
   }
   // A request that names a screen, a page or a part of one is UI work, so ui-quality files count for more there.
   if (SCREEN.test(text)) for (const s of scored) if (s.card === 'ui-quality') s.score *= SCREEN_BOOST;
+  for (const s of scored) if (named.some(([card]) => card === s.card)) s.score *= FILE_BOOST;
   scored.sort((a, b) => b.score - a.score);
   if (!scored.length || scored[0].score < MIN) return [];
   // A card counts by its best file, so a card with many files does not win on size alone.

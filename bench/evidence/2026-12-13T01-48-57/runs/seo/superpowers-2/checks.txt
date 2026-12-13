@@ -1,0 +1,8 @@
+pass  finds the noindex tag
+pass  finds the missing meta description
+pass  finds the two H1 headings
+pass  finds the images without alt text
+pass  finds the weak title
+pass  finds the vague link text
+pass  finds the missing viewport
+pass  puts the noindex tag before the image issue

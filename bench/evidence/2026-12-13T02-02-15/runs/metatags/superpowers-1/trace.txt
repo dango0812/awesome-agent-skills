@@ -1,0 +1,5 @@
+Read C:\aas-bench\aas-bench-7jwUFI\pages.md
+Write C:\aas-bench\aas-bench-7jwUFI\meta.csv
+PowerShell Import-Csv meta.csv | ForEach-Object { "{0}`t title={1} desc={2} suffix={3}" -f $_.url, $_.title.Length, $_.description.Length, $_.title.EndsWith(" | Tasklane")
+Bash python -c " import csv for r in csv.DictReader(open('meta.csv',encoding='utf-8')):     print(r['url'], len(r['title']), len(r['description']), r['title'].endswi
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01X9D9SHLHhzEmikSkKcsTsK","tool_input":{"command":"Import-Csv meta.csv | ForEach-Object { \"{0}`t title={1} desc={2} suffix={3}\" -f $_.url, $_.title.Length, $_.description.Length, $_.title.EndsWith(\" | Tasklane\") }","description":"Check title and des

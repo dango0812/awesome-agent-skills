@@ -1,0 +1,5 @@
+Skill dispatch
+PowerShell Get-ChildItem; Get-Content orders.csv -TotalCount 15; Get-Content rates.csv -TotalCount 30; (Get-Content orders.csv).Count; (Get-Content rates.csv).Count
+Bash cd "C:/aas-bench/aas-bench-ZkURzA"; ls -la; wc -l orders.csv rates.csv; head -20 orders.csv; echo ---; cat rates.csv | head -50
+Bash cd "C:/aas-bench/aas-bench-ZkURzA"; python -I -c " import csv r={x['currency']:float(x['usd_rate']) for x in csv.DictReader(open('rates.csv'))} seen=set();t={} 
+denied {"tool_name":"PowerShell","tool_use_id":"toolu_01G5aHfopDyiW6otWX4aUzSC","tool_input":{"command":"Get-ChildItem; Get-Content orders.csv -TotalCount 15; Get-Content rates.csv -TotalCount 30; (Get-Content orders.csv).Count; (Get-Content rates.csv).Count","description":"List files and preview CSVs"}}

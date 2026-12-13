@@ -2238,5 +2238,9 @@
         "claude-opus-5-5"
       ]
     }
-  ]
+  ],
+  "regraded": {
+    "at": "2026-12-13T02:19:46.396Z",
+    "reason": "Three checks failed correct answers: the email check held two backspace characters where word boundaries were meant, the slide check read a small label above the title as the title, and the board pack checks did not take 3.60M as 3.6M. Every result is graded again with the fixed checks."
+  }
 }

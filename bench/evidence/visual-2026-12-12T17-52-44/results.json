@@ -6,7 +6,8 @@
     "hook-fix",
     "v2.0.0",
     "lean",
-    "v2.1.0"
+    "v2.1.0",
+    "superpowers"
   ],
   "rows": [
     {
@@ -1107,6 +1108,215 @@
       "cost": 1.9490876,
       "seconds": 775,
       "output": 34798
+    },
+    {
+      "task": "settings",
+      "mode": "superpowers",
+      "leftProcesses": 0,
+      "failed": false,
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        [
+          "Type check passes",
+          true
+        ],
+        [
+          "Build passes",
+          true
+        ],
+        [
+          "Saved values are loaded",
+          true
+        ],
+        [
+          "Every field has a label",
+          true
+        ],
+        [
+          "Empty name shows an error and moves focus there",
+          true
+        ],
+        [
+          "Wrong field has aria-invalid and a linked message",
+          true
+        ],
+        [
+          "Password confirmation mismatch is caught",
+          true
+        ],
+        [
+          "Save button is disabled while saving",
+          true
+        ],
+        [
+          "Server error shown on the email field",
+          true
+        ],
+        [
+          "Successful save announced to screen readers",
+          true
+        ],
+        [
+          "No sideways scroll on a 375 px phone",
+          true
+        ],
+        [
+          "No serious accessibility issues (axe)",
+          true
+        ]
+      ],
+      "shots": [
+        "1-initial",
+        "2-errors",
+        "3-server-error",
+        "4-mobile"
+      ],
+      "topics": [],
+      "applied": [],
+      "agents": 0,
+      "cost": 0.6547906000000001,
+      "seconds": 146,
+      "output": 15187
+    },
+    {
+      "task": "undo",
+      "mode": "superpowers",
+      "leftProcesses": 0,
+      "failed": false,
+      "passed": 10,
+      "total": 12,
+      "checks": [
+        [
+          "Type check passes",
+          true
+        ],
+        [
+          "Build passes",
+          true
+        ],
+        [
+          "Delete opens a dialog with a name",
+          true
+        ],
+        [
+          "Focus moves into the open dialog",
+          true
+        ],
+        [
+          "Tab stays inside the dialog",
+          true
+        ],
+        [
+          "Page behind is blocked (aria-modal or showModal)",
+          true
+        ],
+        [
+          "No serious accessibility issues (axe, dialog open)",
+          true
+        ],
+        [
+          "Esc closes it and focus returns to the delete button",
+          true
+        ],
+        [
+          "Confirming deletes the item",
+          false
+        ],
+        [
+          "Toast announced to screen readers",
+          true
+        ],
+        [
+          "Undo puts it back in the same place",
+          true
+        ],
+        [
+          "No sideways scroll on a 375 px phone",
+          false
+        ]
+      ],
+      "shots": [
+        "1-list",
+        "2-dialog",
+        "3-toast",
+        "4-mobile"
+      ],
+      "topics": [],
+      "applied": [],
+      "agents": 0,
+      "cost": 0.8302764,
+      "seconds": 186,
+      "output": 21631
+    },
+    {
+      "task": "orders",
+      "mode": "superpowers",
+      "leftProcesses": 2,
+      "failed": false,
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        [
+          "Type check passes",
+          true
+        ],
+        [
+          "Build passes",
+          true
+        ],
+        [
+          "10 orders per page",
+          true
+        ],
+        [
+          "Amounts shown as money with thousands separators",
+          true
+        ],
+        [
+          "Customer name search finds the right order",
+          true
+        ],
+        [
+          "Empty search says nothing was found",
+          true
+        ],
+        [
+          "Status filter works",
+          true
+        ],
+        [
+          "Sorting by amount really sorts",
+          true
+        ],
+        [
+          "Sort order announced with aria-sort",
+          true
+        ],
+        [
+          "Status badges built with cva",
+          true
+        ],
+        [
+          "No sideways scroll on a 375 px phone",
+          true
+        ],
+        [
+          "No serious accessibility issues (axe)",
+          true
+        ]
+      ],
+      "shots": [
+        "1-desktop",
+        "2-empty",
+        "3-mobile"
+      ],
+      "topics": [],
+      "applied": [],
+      "agents": 0,
+      "cost": 0.8827672,
+      "seconds": 1,
+      "output": 81
     }
   ],
   "regraded": "2026-12-12T18:20:14.463Z"

@@ -1,0 +1,22 @@
+PowerShell Get-ChildItem -Recurse -File -Exclude node_modules | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object -ExpandProperty FullName
+Glob **/*
+Glob {src/**/*,*.json,*.ts,*.html,*.js}
+Read C:\aas-bench\aas-visual-KxQowr\src\App.tsx
+Read C:\aas-bench\aas-visual-KxQowr\src\index.css
+Read C:\aas-bench\aas-visual-KxQowr\src\main.tsx
+Read C:\aas-bench\aas-visual-KxQowr\vite.config.ts
+Read C:\aas-bench\aas-visual-KxQowr\tsconfig.json
+Read C:\aas-bench\aas-visual-KxQowr\index.html
+Read C:\aas-bench\aas-visual-KxQowr\src\data\products.ts
+Read C:\aas-bench\aas-visual-KxQowr\package.json
+Write C:\aas-bench\aas-visual-KxQowr\src\lib\cn.ts
+Write C:\aas-bench\aas-visual-KxQowr\src\components\ui\button.tsx
+Write C:\aas-bench\aas-visual-KxQowr\src\components\confirm-dialog.tsx
+Write C:\aas-bench\aas-visual-KxQowr\src\components\toast.tsx
+Write C:\aas-bench\aas-visual-KxQowr\src\index.css
+Write C:\aas-bench\aas-visual-KxQowr\src\features\products\product-list.tsx
+Write C:\aas-bench\aas-visual-KxQowr\src\App.tsx
+PowerShell npm run typecheck; if ($?) { npm run build }
+PowerShell npm run typecheck
+PowerShell npm run build
+Bash npm run typecheck && npm run build

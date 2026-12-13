@@ -1,0 +1,4 @@
+pass  the answer is 90
+pass  the duplicate row is reported
+pass  the refund is reported as left out
+pass  the number of orders behind the average is given

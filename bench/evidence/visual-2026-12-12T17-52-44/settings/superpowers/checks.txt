@@ -1,0 +1,12 @@
+PASS Type check passes
+PASS Build passes
+PASS Saved values are loaded
+PASS Every field has a label
+PASS Empty name shows an error and moves focus there
+PASS Wrong field has aria-invalid and a linked message
+PASS Password confirmation mismatch is caught
+PASS Save button is disabled while saving
+PASS Server error shown on the email field
+PASS Successful save announced to screen readers
+PASS No sideways scroll on a 375 px phone
+PASS No serious accessibility issues (axe)
