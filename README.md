@@ -2,22 +2,18 @@
 
 <p align="center">English | <a href="./README-ko_kr.md">한국어</a></p>
 
-One skill set for Claude Code that hands the agent the expert rules for each request, from code to Excel, Word, slides, SEO and data, and has it check the result before it says done. 24 skills at 13.3 MB and 809 topic files.
-
 ## Install
 
 ```bash
 npx skills add dango0812/awesome-agent-skills -g
 ```
 
-In Claude Code, the plugin also turns on the hooks that hand over the rules.
+Or as a Claude Code plugin.
 
 ```
 /plugin marketplace add dango0812/awesome-agent-skills
 /plugin install awesome-agent-skills@dango0812
 ```
-
-With `npx skills`, copy the `hooks` block of [plugin/hooks/hooks.json](plugin/hooks/hooks.json) into `.claude/settings.json` and replace `${CLAUDE_PLUGIN_ROOT}` with `${CLAUDE_PROJECT_DIR}/.claude`.
 
 ## How it works
 

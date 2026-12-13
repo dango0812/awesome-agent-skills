@@ -55,12 +55,11 @@ test('the skill list and the plugin readme name every card', () => {
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 
-test('the readmes state the current skill count and size', () => {
+test('the banner states the current skill count and size', () => {
   const mb = (walk(SKILL).reduce((n, f) => n + Buffer.byteLength(read(f).split(CR).join('')), 0) / 1e6).toFixed(1);
-  const ko = cards.length + '개, 전체 용량 ' + mb + 'MB';
-  const en = cards.length + ' skills at ' + mb + ' MB';
-  assert.ok(read(ROOT, 'README-ko_kr.md').includes(ko), 'README-ko_kr.md should say ' + ko);
-  assert.ok(read(ROOT, 'README.md').includes(en), 'README.md should say ' + en);
+  const banner = read(ROOT, 'docs/banner.svg');
+  assert.ok(banner.includes('>' + mb + ' MB<'), 'docs/banner.svg should say ' + mb + ' MB');
+  assert.ok(banner.includes('>' + cards.length + ' skills, '), 'docs/banner.svg should say ' + cards.length + ' skills');
 });
 
 test('the plugin folder holds only files the plugin directory accepts, plus hook scripts', () => {

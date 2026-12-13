@@ -2,22 +2,18 @@
 
 <p align="center"><a href="./README.md">English</a> | 한국어</p>
 
-요청마다 코드, 엑셀, 워드, 슬라이드, SEO, 데이터까지 맞는 전문 규칙을 AI에게 넘기고, 완료 전 결과 확인까지 시키는 Claude Code 스킬셋. 스킬 24개, 전체 용량 13.3MB, 주제 파일 809개
-
 ## 설치
 
 ```bash
 npx skills add dango0812/awesome-agent-skills -g
 ```
 
-Claude Code 플러그인 설치 시 규칙을 넘겨주는 hook도 함께 적용
+또는 Claude Code 플러그인으로 설치
 
 ```
 /plugin marketplace add dango0812/awesome-agent-skills
 /plugin install awesome-agent-skills@dango0812
 ```
-
-`npx skills` 설치는 [plugin/hooks/hooks.json](plugin/hooks/hooks.json)의 `hooks` 부분을 `.claude/settings.json`에 복사하고 `${CLAUDE_PLUGIN_ROOT}`를 `${CLAUDE_PROJECT_DIR}/.claude`로 교체
 
 ## 작동 방식
 
