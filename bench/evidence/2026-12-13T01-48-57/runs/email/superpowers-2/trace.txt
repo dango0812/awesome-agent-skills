@@ -1,2 +1,0 @@
-Glob **/notes.txt
-Read C:\aas-bench\aas-bench-h2nL62\notes.txt

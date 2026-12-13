@@ -1,5 +1,0 @@
-Glob **/*
-Read C:\aas-bench\aas-bench-lvPrEP\notes.md
-Bash python -c "import docx; print(docx.__version__ if hasattr(docx,'__version__') else 'ok')"; node -e "require('docx'); console.log('node docx ok')" 2>&1 | head -1
-Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-lvPrEP\8be035b0-8cc1-46a6-8f63-797b7d01bed5\scratchpad\make_proposal.py
-Bash cd "C:/aas-bench/aas-bench-lvPrEP" && python "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-lvPrEP/8be035b0-8cc1-46a6-8f63-797b7d01bed5/scratchpa

@@ -1,2 +1,0 @@
-Read C:\aas-bench\aas-bench-3fTtH9\changes.diff
-Glob **/*

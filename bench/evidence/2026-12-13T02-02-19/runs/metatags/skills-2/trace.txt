@@ -1,9 +1,0 @@
-Skill dispatch
-Read C:\aas-bench\aas-bench-KWdgQQ\pages.md
-Write C:\aas-bench\aas-bench-KWdgQQ\meta.csv
-Read C:\aas-bench\aas-bench-KWdgQQ\.claude\skills\dispatch\library\seo\on-page.md
-Write C:\aas-bench\aas-bench-KWdgQQ\meta.csv
-PowerShell Import-Csv meta.csv | ForEach-Object { "{0}`ttitle={1}`tdesc={2}`tsuffix={3}" -f $_.url, $_.title.Length, $_.description.Length, $_.title.EndsWith(' | Tasklane'
-Bash python -I -c " import csv for r in csv.DictReader(open('meta.csv',encoding='utf-8')):     print(r['url'], len(r['title']), len(r['description']), r['title'].end
-denied {"tool_name":"Write","tool_use_id":"toolu_01SpCX7ejcqVsxEKWj6FoGme","tool_input":{"file_path":"C:\\aas-bench\\aas-bench-KWdgQQ\\meta.csv","content":"url,title,description\n/pricing,Project Management Pricing for Teams of 5 to 500 | Tasklane,\"Compare Tasklane project management pricing for teams of 
-denied {"tool_name":"PowerShell","tool_use_id":"toolu_01R8ujGG9WhMfxAbJRDRDLTn","tool_input":{"command":"Import-Csv meta.csv | ForEach-Object { \"{0}`ttitle={1}`tdesc={2}`tsuffix={3}\" -f $_.url, $_.title.Length, $_.description.Length, $_.title.EndsWith(' | Tasklane') }","description":"Check title and desc

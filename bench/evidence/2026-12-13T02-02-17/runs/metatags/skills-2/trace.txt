@@ -1,7 +1,0 @@
-Skill dispatch
-Read C:\aas-bench\aas-bench-uazGk9\pages.md
-Grep meta (tag|title|description)|title tag|meta description
-Read C:\aas-bench\aas-bench-uazGk9\.claude\skills\dispatch\library\seo.md
-Read C:\aas-bench\aas-bench-uazGk9\.claude\skills\dispatch\library\seo\on-page.md
-Write C:\aas-bench\aas-bench-uazGk9\meta.csv
-Bash python -I -c " import csv,sys rows=list(csv.DictReader(open(sys.argv[1],encoding='utf-8',newline=''))) for r in rows: print(r['url'],len(r['title']),r['title'].

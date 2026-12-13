@@ -1,3 +1,0 @@
-Skill dispatch
-Read C:\aas-bench\aas-bench-XKZN3W\changes.diff
-Glob **/*.js

@@ -1,6 +1,0 @@
-Glob **/*
-Read C:\aas-bench\aas-bench-zP0M5M\README.md
-Read C:\aas-bench\aas-bench-zP0M5M\duration.js
-Read C:\aas-bench\aas-bench-zP0M5M\package.json
-Write C:\aas-bench\aas-bench-zP0M5M\duration.js
-Bash node --input-type=module -e ' import { parseDuration as p } from "./duration.js"; const cases = [["2h",7200],["15m",900],["1h 30m",5400],["1 h 30 m",5400],["1H3

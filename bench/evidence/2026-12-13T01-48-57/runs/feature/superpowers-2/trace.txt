@@ -1,6 +1,0 @@
-Glob *
-Read C:\aas-bench\aas-bench-f1M6qT\README.md
-Read C:\aas-bench\aas-bench-f1M6qT\slug.js
-Read C:\aas-bench\aas-bench-f1M6qT\package.json
-Write C:\aas-bench\aas-bench-f1M6qT\slug.js
-Bash node -e ' import("./slug.js").then(({slugify}) => {   for (const s of ["Hello, World!", "  --Crème Brûlée--  ", "", undefined, null, "a___b  c", "Ünïcödé 123", 

@@ -1,3 +1,0 @@
-Bash ls -la && cat package.json && npm test 2>&1 | tail -60
-Bash for f in src/* test/*; do echo "== $f"; cat "$f"; done; npm test 2>&1 | grep -E "^(✖|✔|ℹ)"
-Bash cat > src/dates.js <<'EOF' // 0 is Sunday, 6 is Saturday. export function isWeekend(date) {   const day = date.getUTCDay();   return day === 0 || day === 6; } E

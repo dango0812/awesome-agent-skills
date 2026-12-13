@@ -1,2 +1,0 @@
-Glob **/*
-Read C:\aas-bench\aas-bench-ggHuNO\page.html

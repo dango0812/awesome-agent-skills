@@ -168,7 +168,7 @@ test('a name joined by hyphens counts as one word', () => {
   assert.ok(tokens('put it in _components').includes('_components'));
 });
 
-// The panel as subagents scored lower at three times the cost (bench/evidence/2026-12-12T04-36-01), so the gate no longer asks for it.
+// The panel as subagents scored lower at three times the cost in a bench run on 2026-12-12, so the gate no longer asks for it.
 test('once a topic is open, a file change goes through without any subagent', () => {
   assert.equal(decide(pre, transcript(request('fix the bug'), topic, result('text'))), null);
 });
