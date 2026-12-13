@@ -1,7 +1,0 @@
-Skill dispatch
-Read C:\aas-bench\aas-bench-IGcTz3\pages.md
-Grep meta|title|description|csv
-Grep ^- (meta (tag|description|title)|title tag|serp|csv|snippet|메타 태그|메타 설명)
-Read C:\aas-bench\aas-bench-IGcTz3\.claude\skills\dispatch\library\seo\on-page.md
-Read C:\aas-bench\aas-bench-IGcTz3\.claude\skills\dispatch\library\seo\index.md
-Bash cd "C:/aas-bench/aas-bench-IGcTz3" && python -I - <<'EOF' import csv rows=[ ("/pricing","Project Management Pricing for Teams of 5 to 500 | Tasklane",  "Compare

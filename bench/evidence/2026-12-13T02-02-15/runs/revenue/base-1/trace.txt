@@ -1,3 +1,0 @@
-PowerShell Get-ChildItem; Get-Content orders.csv -TotalCount 15; "---"; Get-Content rates.csv; (Get-Content orders.csv).Count
-Bash ls -la && wc -l *.csv && head -20 orders.csv && echo --- && cat rates.csv
-denied {"tool_name":"PowerShell","tool_use_id":"toolu_01UVYhLRMtFcc8VGBg4qrDyu","tool_input":{"command":"Get-ChildItem; Get-Content orders.csv -TotalCount 15; \"---\"; Get-Content rates.csv; (Get-Content orders.csv).Count","description":"List files and preview CSVs"}}

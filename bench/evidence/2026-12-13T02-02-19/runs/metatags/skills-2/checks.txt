@@ -1,6 +1,0 @@
-pass  meta.csv has the three pages
-pass  every title fits in 60 characters
-pass  every description fits in 155 characters
-pass  every title ends with the brand
-pass  every title carries its keyword
-pass  no two titles or descriptions repeat

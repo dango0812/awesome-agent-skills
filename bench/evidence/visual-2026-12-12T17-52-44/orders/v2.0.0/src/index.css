@@ -1,5 +1,0 @@
-@import "tailwindcss";
-
-body {
-  @apply min-h-svh bg-zinc-100 text-zinc-900 antialiased;
-}

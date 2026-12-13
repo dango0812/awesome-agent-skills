@@ -1,3 +1,0 @@
-Bash ls -la && cat README.md && cat slug.js && cat package.json 2>/dev/null; ls test* *.test.js 2>/dev/null
-Write C:\aas-bench\aas-bench-OH9Kem\slug.js
-Bash node -e ' import("./slug.js").then(({slugify})=>{ for (const s of ["Hello, World!","Crème Brûlée","  --a__b--  ","", undefined, null, "Über 100%", "Привет мир",

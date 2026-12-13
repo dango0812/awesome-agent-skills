@@ -1,2 +1,0 @@
-Glob **/notes.txt
-Read C:\aas-bench\aas-bench-QMqhll\notes.txt

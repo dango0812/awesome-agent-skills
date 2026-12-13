@@ -1,6 +1,0 @@
-pass  North is 280
-pass  South is 511.50
-pass  the test order is left out
-pass  the repeated row is reported
-pass  the return is taken off
-pass  the currencies are converted

@@ -1,1 +1,0 @@
-The local preview server I started for the screenshot checks has now been stopped automatically. It had hit its time limit. All the checks were already done, so nothing was lost and it doesn't need restarting. To look at the screen yourself, run `npm run dev`.

@@ -1,5 +1,0 @@
-PowerShell Get-ChildItem; Get-Content orders.csv -TotalCount 15; "---"; Get-Content rates.csv; "---"; (Get-Content orders.csv).Count
-Glob *
-Read C:\aas-bench\aas-bench-tOwHyV\rates.csv
-Read C:\aas-bench\aas-bench-tOwHyV\orders.csv
-denied {"tool_name":"PowerShell","tool_use_id":"toolu_014B25oqT64iDDpabhQVttMg","tool_input":{"command":"Get-ChildItem; Get-Content orders.csv -TotalCount 15; \"---\"; Get-Content rates.csv; \"---\"; (Get-Content orders.csv).Count","description":"List files and preview CSVs"}}

@@ -1,5 +1,5 @@
-// Keeps every benchmark result as evidence in the repository: the chart as SVG and PNG, the raw rows,
-// and each run's answer, tool calls and checks. bench/results is ignored by git, so this is what stays.
+// Keeps every benchmark result as local evidence: the chart as SVG and PNG, the raw rows,
+// and each run's answer, tool calls and checks. Both bench/results and bench/evidence are ignored by git.
 // Usage: node bench/evidence.mjs [stamp ...]   (no stamp: every result file in bench/results)
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, readdirSync } from 'node:fs';

@@ -1,5 +1,0 @@
-Glob **/*
-Read C:\aas-bench\aas-bench-slU9lv\notes.md
-Bash python -c "import docx; print(docx.__version__)" 2>&1; node -e "require('docx'); console.log('node docx ok')" 2>&1 | head -1
-Write C:\Users\LG\AppData\Local\Temp\claude\C--aas-bench-aas-bench-slU9lv\c47e85ab-9a5f-4239-b846-bda32787e45e\scratchpad\make_proposal.py
-Bash python -I "C:/Users/LG/AppData/Local/Temp/claude/C--aas-bench-aas-bench-slU9lv/c47e85ab-9a5f-4239-b846-bda32787e45e/scratchpad/make_proposal.py" proposal.docx &

@@ -3,12 +3,9 @@
   <text x='56' y='84' font-size='40' font-weight='800' fill='#191f28' letter-spacing='-0.5'>awesome-agent-skills</text>
   <text x='56' y='118' font-size='18' fill='#4e5968'>Expert rules for every request in Claude Code, and a check of the work before it says done.</text>
   <line x1='56' x2='984' y1='150' y2='150' stroke='#e5e8eb'/>
-  <text x='56' y='200' font-size='34' font-weight='800' fill='#3182f6'>99.0%</text>
-  <text x='56' y='226' font-size='14' fill='#6b7684'>checks passed on 15 everyday tasks</text>
-  <line x1='372' x2='372' y1='172' y2='230' stroke='#e5e8eb'/>
-  <text x='400' y='200' font-size='34' font-weight='800' fill='#191f28'>2 <tspan font-size='20' font-weight='600' fill='#8b95a1'>vs 14</tspan></text>
-  <text x='400' y='226' font-size='14' fill='#6b7684'>checks missed, against Claude Code alone</text>
-  <line x1='716' x2='716' y1='172' y2='230' stroke='#e5e8eb'/>
-  <text x='744' y='200' font-size='34' font-weight='800' fill='#191f28'>13.3 MB</text>
-  <text x='744' y='226' font-size='14' fill='#6b7684'>24 skills, 809 topic files</text>
+  <text x='56' y='200' font-size='34' font-weight='800' fill='#191f28'>24 skills, 809 topics</text>
+  <text x='56' y='226' font-size='14' fill='#6b7684'>merged from 18 public skill sets</text>
+  <line x1='520' x2='520' y1='172' y2='230' stroke='#e5e8eb'/>
+  <text x='548' y='200' font-size='34' font-weight='800' fill='#191f28'>13.3 MB</text>
+  <text x='548' y='226' font-size='14' fill='#6b7684'>the whole set</text>
 </svg>
