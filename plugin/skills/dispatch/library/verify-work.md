@@ -7,7 +7,7 @@ Proves the work does what was asked before anyone says it is done, with fresh ev
 - Evidence before claims. If you did not run it in this session on the current code, you do not know it.
 - Before any claim of done, name the check, run it in full now, read the whole output and the exit code, then say what it shows.
 - Map every requirement and every listed case to a proof, and mark each one proven, reasoned, failed or not checked.
-- Anything with a screen gets opened in a real browser and used, with the console and the network checked.
+- Anything with a screen gets opened in a real browser and used, with the console and the network checked. If the browser will not start after two tries, report the screen as not checked rather than working around it.
 - Should, probably and seems mean you have not verified. Go and run it.
 - Report exactly. Pass, fail, could not run or blocked, never rounded up, and say what you did not verify.
 

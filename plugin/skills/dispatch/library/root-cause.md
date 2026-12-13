@@ -6,9 +6,9 @@ Finds the mechanism behind a bug, an error, a crash, a failing test or a slowdow
 
 - No fix until one mechanism explains every symptom you saw.
 - First build a loop that goes red on this exact symptom, one command that runs in seconds.
-- Read the whole error and check what changed recently before forming any theory.
+- Read the whole error and check what changed recently before forming any theory. For an error message a user sees, find the code that shows that exact message and list every path that leads to it. Reproduce the likeliest path in a unit test that fakes the boundary, such as a worker, the network or audio, before reaching for a browser.
+- If the cause cannot be confirmed in a short loop, fix only the path a test proves and say plainly what stays unconfirmed. After three failed fixes, stop and question the design instead of trying a fourth.
 - List a few ranked hypotheses, test one at a time with the cheapest probe, and undo each probe that proved it wrong.
-- After three failed fixes, stop and question the design instead of trying a fourth.
 - Fix the cause once, at the layer that owns it, and keep the repro as a regression test.
 
 ## Topics

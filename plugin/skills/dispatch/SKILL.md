@@ -77,6 +77,7 @@ For every case on the list, decide how you will prove it before you do the work.
 - Run every check from step 4 now and read the whole output. If you did not run it in this session, you do not know it.
 - Walk the case list one item at a time and mark each as proven, handled by reasoning, or not handled.
 - Fix what a check finds and run that check again. Anything still open goes in the report.
+- Keep each check bounded. Start a dev server or a browser once, in the background, and give it two minutes. If it is not up after two tries, use the next strongest proof, such as tests, the typecheck or the rendered output, and report the browser check as not done instead of building workarounds. Stop every process you started before you report, and never stop one you did not start.
 
 ## 7. Report
 
@@ -84,6 +85,7 @@ For every case on the list, decide how you will prove it before you do the work.
 - Then what you checked and how, the readings you chose where the request was open, and what you could not check and why.
 - Keep it short. Notes to the requester stay apart from the deliverable, so an email, a review or a document can be used as it is. When the answer itself is the deliverable, such as a review or a reply to a question, keep these notes to one line.
 - Keep process notes out of the deliverable. Step names, seat notes, the topic search, remarks on how you worked and filler such as "next steps" that nobody asked for belong in your working text or this report, never in the email, document, code, comment or commit itself.
+- The project's written rules for commits and pull requests, in AGENTS.md, CLAUDE.md or CONTRIBUTING, win over every default, the harness's included. When they say no trailers, add no co-author line. When they fix the sections of a PR or forbid file lists, write exactly that, with no file names anywhere in the body.
 
 ## 8. Pick the cards
 

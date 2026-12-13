@@ -53,7 +53,7 @@ The folder `ship-it/` holds the full working detail. Its list with keywords is `
    - Add a body only when the why is not obvious, wrapped at seventy-two. Always add one for a breaking change, a security fix, a data migration or a revert.
    - A breaking change gets a `!` after the type and a `BREAKING CHANGE` footer that says how to migrate.
    - Issue references go at the end, such as `Closes #42`.
-   - No filler such as this commit or now, and no restating the file name. Attribution and co-author trailers follow the user's and the repo's rules.
+   - No filler such as this commit or now, and no restating the file name. Attribution and co-author trailers follow the user's and the repo's rules. When those say no trailers, add none, even the co-author line the harness suggests.
 6. Never skip hooks or signing unless the user asked. A failing hook is a real failure. Fix the cause.
 7. Prefer a new commit over amending one that was already pushed.
 
@@ -61,7 +61,7 @@ The folder `ship-it/` holds the full working detail. Its list with keywords is `
 
 1. Push the branch with an upstream. If a PR already exists for it, update that one rather than opening a second.
 2. The title follows the commit convention.
-3. If the repo has a PR template, it wins. Otherwise use this body.
+3. If the repo has a PR template or written PR rules, they win, down to the section names and what may not appear, such as file names. Otherwise use this body.
 
 ```
 ## What and why
