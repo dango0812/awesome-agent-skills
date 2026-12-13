@@ -6,7 +6,7 @@ Writes or changes code with the least new code that fully solves the task, and l
 
 - Touch only what the task needs. Every changed line traces back to the request.
 - Before writing, list every place the change must reach. Callers, tests, fixtures, mocks, config, exports, docs.
-- Take the first option that fully works. Need nothing, reuse the codebase, use the platform, use an installed dependency, and only then write new code.
+- Take the first option that fully works. Need nothing, reuse the codebase, use the platform, use an installed dependency, and only then write new code. The ladder trims code, not the product. It never drops the framework, the design or the motion a new interface needs.
 - No abstraction, option, config or error handling for a case that does not exist yet.
 - Never cut validation at trust boundaries, security, data safety, accessibility, or anything the user asked for.
 - Finish the job. Update what the change breaks and leave a test behind for new logic.
